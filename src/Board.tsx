@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { animateMoves } from "./motion";
+import { useState, useLayoutEffect, useMemo, useRef } from "react";
 import { defaultPieces } from "react-chessboard";
 import { SQUARES, type Chess, type Square, type Move } from "chess.js";
 import { names } from "../chess/game";
@@ -10,6 +11,7 @@ function point(square: string, flip: boolean) {
   return [(i % 8) + 0.5, Math.floor(i / 8) + 0.5];
 }
 export function Board({
+  t,
   score,
   badge,
   arrow,
@@ -20,6 +22,7 @@ export function Board({
   play,
   locked,
 }: {
+  t: (key: string) => string;
   score?: number;
   badge?: Grade;
   arrow?: string;
@@ -33,12 +36,33 @@ export function Board({
   const [from, select] = useState<Square>();
   const [promotion, promote] = useState<Move[]>();
   const moves = from ? board.moves({ square: from, verbose: true }) : [];
-  const last = board.history({ verbose: true }).at(-1);
-  function click(square: Square) {
+  const history = useMemo(() => board.history({ verbose: true }), [board]);
+  const last = history.at(-1);
+  const grid = useRef<HTMLDivElement>(null);
+  const previous = useRef(board.fen());
+  const dropped = useRef<string | undefined>(undefined);
+  const fen = board.fen();
+  useLayoutEffect(() => {
+    const before = previous.current;
+    previous.current = fen;
+    const drag = dropped.current;
+    dropped.current = undefined;
+    if (before === fen) return;
+    select(undefined);
+    promote(undefined);
+    const moves = history.slice(-2);
+    const start = moves.findIndex((move) => move.before === before);
+    if (start >= 0 && grid.current)
+      return animateMoves(grid.current, moves.slice(start), flip, drag);
+  }, [fen, flip, history]);
+  function click(square: Square, drag = false) {
     if (locked) return;
     const choices = moves.filter((m) => m.to === square);
     if (choices.length > 1) promote(choices);
-    else if (choices.length) play(choices[0].san);
+    else if (choices.length) {
+      dropped.current = drag ? choices[0].san : undefined;
+      play(choices[0].san);
+    }
     select(
       !choices.length &&
         from !== square &&
@@ -51,8 +75,8 @@ export function Board({
     <div className="field">
       <div
         className="meter"
-        title="Evaluation from White’s perspective"
-        aria-label={"White evaluation " + scoreText(score)}
+        title={t("Evaluation from White’s perspective")}
+        aria-label={t("White evaluation") + " " + scoreText(score)}
       >
         <div
           style={{
@@ -61,7 +85,7 @@ export function Board({
           }}
         />
       </div>
-      <div className="board">
+      <div className="board" ref={grid}>
         {(flip ? [...SQUARES].reverse() : SQUARES).map((s, i) => {
           const p = board.get(s);
           const check =
@@ -70,7 +94,7 @@ export function Board({
           return (
             <button
               key={s}
-              aria-label={s + (p ? " " + names[p.type] : "")}
+              aria-label={s + (p ? " " + t(names[p.type]) : "")}
               title={s}
               className={[
                 (i + Math.floor(i / 8)) % 2 ? "dark" : "light",
@@ -83,11 +107,11 @@ export function Board({
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault();
-                click(s);
+                click(s, true);
               }}
             >
               {badge?.to === s && (
-                <b className={"badge " + badge.label} title={badge.label}>
+                <b className={"badge " + badge.label} title={t(badge.label)}>
                   {marks[badge.label]}
                 </b>
               )}
@@ -132,13 +156,13 @@ export function Board({
         {promotion && (
           <div className="veil">
             <article>
-              <h3>Promote pawn</h3>
+              <h3>{t("Promote pawn")}</h3>
               {promotion.map((m) => (
                 <button key={m.san} onClick={() => play(m.san)}>
-                  {names[m.promotion!]}
+                  {t(names[m.promotion!])}
                 </button>
               ))}
-              <button onClick={() => promote(undefined)}>Cancel</button>
+              <button onClick={() => promote(undefined)}>{t("Cancel")}</button>
             </article>
           </div>
         )}

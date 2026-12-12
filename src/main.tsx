@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import "@fontsource-variable/dm-sans";
 import "./style.css";
+import { enableSound, playMove, unlockAudio } from "./sound";
 import { Board } from "./Board";
 import { Owl } from "./Owl";
 import { initial, parseGame, replay, type Game } from "../chess/game";
@@ -44,7 +45,17 @@ import { explainMotifs } from "../chess/explain";
 import { bots } from "../chess/coach";
 import { usePosition, scoreText } from "./position";
 
+import { useLanguage, type Language } from "./language";
+import {
+  guidanceText,
+  motifText,
+  practiceText,
+  type Guidance,
+} from "./coachText";
+
 type Answer = {
+  guidance?: Guidance;
+  attempt?: { result: Grade; correct: boolean };
   text?: string;
   notice?: string;
   target?: string;
@@ -55,8 +66,10 @@ type Answer = {
 };
 import { browserSearch, request } from "./engine";
 const tabs = ["Play", "Puzzles", "Lessons", "Review"];
-const levels = bots.map((b) => b.name + " · " + b.elo);
+
 function App() {
+  const { language, setLanguage, t } = useLanguage();
+  const levels = bots.map((b) => t(b.name) + " · " + b.elo);
   const [depth, setDepth] = useState(8);
   const [configured, configure] = useState(false);
   const [feedback, enable] = useState(true);
@@ -116,6 +129,16 @@ function App() {
     badge?.label === "Blunder";
   const checking = feedback && check === match && !live;
   const legal = useMemo(() => board.moves({ verbose: true }), [board]);
+  const answerText = answer.attempt
+    ? practiceText(answer.attempt.result, answer.attempt.correct, t)
+    : answer.guidance && language !== "en"
+      ? guidanceText(
+          answer.guidance,
+          legal,
+          board.history({ verbose: true }).at(-1),
+          t,
+        )
+      : answer.text && t(answer.text);
   const arrowFor = (san?: string) => legal.find((m) => m.san === san)?.lan;
   const bestArrow =
     mode === 3 ? arrowFor(focus?.best.pv[variation]) : answer.arrow;
@@ -134,13 +157,15 @@ function App() {
     : variation
       ? "Best line"
       : board.isCheckmate()
-        ? "Checkmate · " + (board.turn() === "w" ? "Black" : "White") + " wins"
+        ? board.turn() === "w"
+          ? "Checkmate · Black wins"
+          : "Checkmate · White wins"
         : board.isDraw()
           ? "Draw"
           : current.result
-            ? "Result " + current.result
+            ? t("Result") + " " + current.result
             : pos !== n || mode === 3
-              ? "Move " + pos
+              ? t("Move") + " " + pos
               : done
                 ? "Completed"
                 : thinking
@@ -211,18 +236,9 @@ function App() {
       if (!ctrl.signal.aborted) wait(false);
     }
   }
-  function tick() {
-    if (!sound || !window.AudioContext) return;
-    const a = new AudioContext(),
-      o = a.createOscillator(),
-      v = a.createGain();
-    o.frequency.value = 330;
-    v.gain.setValueAtTime(0.075, a.currentTime);
-    v.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.09);
-    o.connect(v).connect(a.destination);
-    o.start();
-    o.stop(a.currentTime + 0.1);
-    o.onended = () => void a.close();
+  function toggleSound() {
+    enableSound(!sound);
+    setSound(!sound);
   }
   useEffect(() => {
     if (!thinking || checking || warn) return;
@@ -238,7 +254,7 @@ function App() {
           replay(next);
           setMatch(next);
           clear();
-          tick();
+          playMove(move);
         }
       } catch {
         if (!ctrl.signal.aborted) fail("Opponent unavailable.");
@@ -259,7 +275,7 @@ function App() {
     clear();
     if (!learning) {
       const next = { ...game, moves: [...game.moves, san] };
-      tick();
+      playMove(san);
       verify(next);
       setMatch(next);
       return;
@@ -276,25 +292,10 @@ function App() {
       );
       if (ctrl.signal.aborted) return;
       if (next) {
-        tick();
+        playMove(san);
         setPractice(next);
-        respond({
-          text:
-            san +
-            " · " +
-            result.label +
-            ". " +
-            (result.motifs.join(" · ") || "You found the target move."),
-        });
-      } else {
-        const refutation =
-          result.loss >= 100 && result.reply
-            ? " Black can play " + result.reply.pv.slice(0, 3).join(" ") + "."
-            : "";
-        respond({
-          text: san + " misses the exercise goal." + refutation + " Try again.",
-        });
       }
+      respond({ attempt: { result, correct: !!next } });
     } catch {
       if (!ctrl.signal.aborted)
         respond({ text: "Could not verify this move. Try again." });
@@ -325,7 +326,7 @@ function App() {
     <label className="level">
       {levels[level]} <ChevronDown size={14} />
       <select
-        aria-label="Difficulty"
+        aria-label={t("Difficulty")}
         value={level}
         onChange={(e) => {
           setLevel(+e.target.value);
@@ -334,7 +335,7 @@ function App() {
       >
         {levels.map((l, i) => (
           <option key={l} value={i}>
-            {l} · {bots[i].style}
+            {l} · {t(bots[i].style)}
           </option>
         ))}
       </select>
@@ -350,11 +351,11 @@ function App() {
         </div>
         <strong>
           {mode === 3
-            ? color
+            ? t(color)
             : human
-              ? "You"
+              ? t("You")
               : learning
-                ? "Practice partner"
+                ? t("Practice partner")
                 : "MindBot"}
         </strong>
         {!human && !mode
@@ -362,30 +363,30 @@ function App() {
           : mode !== 3 && (
               <span className="side">
                 {piece(color)}
-                {color}
+                {t(color)}
               </span>
             )}
         <div className="spacer" />
         {top ? (
           <>
             <button
-              title="Take back"
+              title={t("Take back")}
               disabled={!n || mode === 3}
               onClick={undo}
             >
               <Undo2 />
             </button>
-            <button title="Flip board" onClick={() => setFlip(!flip)}>
+            <button title={t("Flip board")} onClick={() => setFlip(!flip)}>
               <ArrowDownUp />
             </button>
           </>
         ) : (
           <>
-            <span className="eval" title="White evaluation">
+            <span className="eval" title={t("White evaluation")}>
               {scoreText(live?.score)}
             </span>
             <span className="turn" aria-live="polite">
-              {status}
+              {t(status)}
             </span>
           </>
         )}
@@ -398,7 +399,7 @@ function App() {
     show("Import / Export");
   };
   return (
-    <>
+    <div onPointerDownCapture={unlockAudio} onKeyDownCapture={unlockAudio}>
       <header>
         <div className="bar">
           <div className="brand">
@@ -413,18 +414,18 @@ function App() {
                 onClick={() => navigate(i)}
               >
                 <Icon />
-                {tabs[i]}
+                {t(tabs[i])}
               </button>
             ))}
           </nav>
           <div className="actions">
             <button
-              title={sound ? "Mute" : "Enable sound"}
-              onClick={() => setSound(!sound)}
+              title={t(sound ? "Mute" : "Enable sound")}
+              onClick={toggleSound}
             >
               {sound ? <Volume2 /> : <VolumeX />}
             </button>
-            <button title="Settings" onClick={() => show("Settings")}>
+            <button title={t("Settings")} onClick={() => show("Settings")}>
               <Settings />
             </button>
           </div>
@@ -434,8 +435,9 @@ function App() {
         <section>
           {player(true)}
           <Board
-            key={board.fen() + mode + id}
+            key={mode + "-" + id + "-" + game.start}
             board={board}
+            t={t}
             score={live?.score}
             badge={!learning ? badge : undefined}
             arrow={bestArrow}
@@ -460,7 +462,7 @@ function App() {
                 setRetry(retry + 1);
               }}
             >
-              {error} Retry
+              {t(error)} {t("Retry")}
             </button>
           )}
         </section>
@@ -469,7 +471,7 @@ function App() {
             <article>
               <select
                 className="course"
-                aria-label="Exercise"
+                aria-label={t("Exercise")}
                 value={id}
                 onChange={(e) => navigate(mode, +e.target.value)}
               >
@@ -477,32 +479,33 @@ function App() {
                   (c, i) =>
                     ids.includes(i) && (
                       <option key={i} value={i}>
-                        {c.title}
+                        {t(c.title)}
                       </option>
                     ),
                 )}
               </select>
               <p>
                 {done ? (
-                  "Well played! " + course.why
+                  t("Well played!") + " " + t(course.why)
                 ) : (
                   <>
-                    Step {step + 1} of {Math.ceil(course.line.length / 2)} ·{" "}
+                    {t("Step")} {step + 1} {t("of")}{" "}
+                    {Math.ceil(course.line.length / 2)} ·{" "}
                     {course.title.startsWith("Mate in") && n
-                      ? "Find the shortest forced mate."
-                      : course.steps[step]}
+                      ? t("Find the shortest forced mate.")
+                      : t(course.steps[step])}
                   </>
                 )}
               </p>
               <div className="row">
-                <button onClick={() => navigate(mode, id)}>Retry</button>
+                <button onClick={() => navigate(mode, id)}>{t("Retry")}</button>
                 <button
                   className="primary"
                   onClick={() =>
                     navigate(mode, ids[(ids.indexOf(id) + 1) % ids.length])
                   }
                 >
-                  Next {mode === 1 ? "puzzle" : "lesson"}
+                  {t(mode === 1 ? "Next puzzle" : "Next lesson")}
                 </button>
               </div>
             </article>
@@ -510,71 +513,85 @@ function App() {
           <article className="coach">
             <h2>
               <Sparkles />
-              {mode === 3 ? "Game review" : "AI Coach"}
+              {t(mode === 3 ? "Game review" : "AI Coach")}
             </h2>
-            {!answer.text && !busy && !learning && mode === 0 && !n && <Owl />}
+            {!answerText && !busy && !learning && mode === 0 && !n && <Owl />}
             <div
-              className={!answer.text && !busy && !mode && !n ? "intro" : ""}
+              className={!answerText && !busy && !mode && !n ? "intro" : ""}
               aria-live="polite"
             >
               {warn ? (
                 <>
-                  That move is a blunder. {explainMotifs(badge.motifs)}
+                  {t("That move is a blunder.")}{" "}
+                  {language === "en"
+                    ? explainMotifs(badge.motifs)
+                    : motifText(badge.motifs, t) + " "}
                   {badge.reply &&
-                    "Your opponent can play " +
+                    t("Your opponent can play") +
+                      " " +
                       badge.reply.pv.slice(0, 3).join(" ") +
                       ". "}
-                  Try {badge.best.san} instead.
+                  {t("Try")} {badge.best.san}
+                  {language === "en" ? " instead." : "."}
                 </>
               ) : (
-                answer.text ||
+                answerText ||
                 (busy ? (
-                  "Analyzing the position…"
+                  t("Analyzing the position…")
                 ) : mode === 3 ? (
-                  "Play a game or import a PGN to review key moments."
+                  t("Play a game or import a PGN to review key moments.")
                 ) : learning ? (
-                  "Ask for a hint or try a move on the board."
+                  t("Ask for a hint or try a move on the board.")
                 ) : over ? (
-                  "Game over. Review the turning points and find improvements."
+                  t(
+                    "Game over. Review the turning points and find improvements.",
+                  )
                 ) : thinking ? (
-                  "Let’s see how MindBot responds."
+                  t("Let’s see how MindBot responds.")
                 ) : n ? (
-                  "Use a hint to plan your next move, or explore why the last move works."
+                  t(
+                    "Use a hint to plan your next move, or explore why the last move works.",
+                  )
                 ) : (
                   <>
-                    Welcome! I’m your AI chess coach. I’ll help you understand
-                    each move and improve your game.
+                    {t(
+                      "Welcome! I’m your AI chess coach. I’ll help you understand each move and improve your game.",
+                    )}
                   </>
                 ))
               )}
-              {answer.notice && <small>{answer.notice}</small>}
+              {answer.notice && <small>{t(answer.notice)}</small>}
             </div>
             {warn && (
               <div className="row">
                 <button className="primary" onClick={undo}>
-                  Retry move
+                  {t("Retry move")}
                 </button>
-                <button onClick={() => verify(undefined)}>Play on</button>
+                <button onClick={() => verify(undefined)}>
+                  {t("Play on")}
+                </button>
               </div>
             )}
             {answer.report && (
               <div className="analysis">
                 <strong>
-                  Accuracy · White {accuracy(answer.report, "w")} · Black{" "}
-                  {accuracy(answer.report, "b")}
+                  {t("Accuracy")} · {t("White")} {accuracy(answer.report, "w")}{" "}
+                  · {t("Black")} {accuracy(answer.report, "b")}
                 </strong>
                 {focus && (
                   <>
                     <p>
-                      {focus.san} · {focus.label} ·{" "}
+                      {focus.san} · {t(focus.label)} ·{" "}
                       {focus.loss > 9000
-                        ? "Mate swing"
-                        : focus.loss + " cp lost"}{" "}
-                      · Win chance lost {focus.swing.toFixed(1)} pp
+                        ? t("Mate swing")
+                        : focus.loss + " " + t("cp lost")}{" "}
+                      · {t("Win chance lost")} {focus.swing.toFixed(1)} pp
                       <br />
-                      {explainMotifs(focus.motifs) || focus.motifs.join(" · ")}
+                      {(language === "en" && explainMotifs(focus.motifs)) ||
+                        motifText(focus.motifs, t)}
                     </p>
-                    Best line <button onClick={() => preview(0)}>Reset</button>
+                    {t("Best line")}{" "}
+                    <button onClick={() => preview(0)}>{t("Reset")}</button>
                     {focus.best.pv.map((san, i) => (
                       <button
                         key={i}
@@ -590,7 +607,7 @@ function App() {
             )}
             {answer.candidates?.length ? (
               <div className="analysis">
-                <strong>Top moves · side to move</strong>
+                <strong>{t("Top moves · side to move")}</strong>
                 {answer.candidates.map((c) => (
                   <div key={c.san}>
                     {scoreText(c.score)} &nbsp; {c.pv.slice(0, 4).join(" ")}
@@ -607,14 +624,14 @@ function App() {
                     onClick={() => coach("hint")}
                   >
                     <Lightbulb />
-                    {hint && hint < 3 ? "Next hint" : "Get a hint"}
+                    {t(hint && hint < 3 ? "Next hint" : "Get a hint")}
                   </button>
                   <button
                     disabled={busy || thinking}
                     onClick={() => coach("coach")}
                   >
                     <MessageCircleQuestion />
-                    Explain move
+                    {t("Explain move")}
                   </button>
                 </div>
                 {configured && (
@@ -625,13 +642,13 @@ function App() {
                     }}
                   >
                     <input
-                      placeholder="Ask your coach…"
+                      placeholder={t("Ask your coach…")}
                       value={query}
                       maxLength={400}
                       onChange={(e) => ask(e.target.value)}
                     />
                     <button
-                      title="Send question"
+                      title={t("Send question")}
                       disabled={busy || thinking || !query.trim()}
                     >
                       <SendHorizontal />
@@ -650,21 +667,21 @@ function App() {
                     verify(undefined);
                   }}
                 />
-                Coach Feedback
+                {t("Coach Feedback")}
               </label>
             )}
             {mode === 3 && n > 0 && !busy && !answer.report && (
               <button onClick={() => coach("review", undefined, game)}>
-                Retry analysis
+                {t("Retry analysis")}
               </button>
             )}
           </article>
           <article className="history">
             <h2>
               <ListOrdered />
-              {mode === 3 ? "Turning points" : "Move history"}
+              {t(mode === 3 ? "Turning points" : "Move history")}
               <span className="spacer" />
-              <button title="Import / Export" onClick={io}>
+              <button title={t("Import / Export")} onClick={io}>
                 <ArrowRightLeft />
               </button>
             </h2>
@@ -672,36 +689,42 @@ function App() {
               {!n ? (
                 <div className="empty">
                   <History />
-                  Moves will appear here
+                  {t("Moves will appear here")}
                 </div>
               ) : mode === 3 ? (
                 <div>
                   {answer.report
                     ?.slice()
                     .sort((a, b) => b.loss - a.loss)
-                    .map((t) => (
+                    .map((turn) => (
                       <button
                         className={
-                          "point " + (pos === t.ply - 1 ? "activeMove" : "")
+                          "point " + (pos === turn.ply - 1 ? "activeMove" : "")
                         }
-                        key={t.ply}
-                        onClick={() => jump(t.ply - 1)}
+                        key={turn.ply}
+                        onClick={() => jump(turn.ply - 1)}
                       >
                         <b>
                           {origin.moveNumber() +
                             Math.floor(
-                              (t.ply - 1 + (origin.turn() === "b" ? 1 : 0)) / 2,
+                              (turn.ply - 1 + (origin.turn() === "b" ? 1 : 0)) /
+                                2,
                             )}
-                          {(t.ply % 2 === 1) === (origin.turn() === "w")
+                          {(turn.ply % 2 === 1) === (origin.turn() === "w")
                             ? "."
                             : "..."}{" "}
-                          {t.san} · {t.label}
+                          {turn.san} · {t(turn.label)}
                         </b>
-                        {t.san === t.best.san || t.label === "Good"
-                          ? t.motifs.join(", ")
-                          : `Try ${t.best.san}. It ${t.best.idea}. ` +
-                            (t.reply
-                              ? "The move played allows " + t.reply.san + "."
+                        {turn.san === turn.best.san || turn.label === "Good"
+                          ? language === "en"
+                            ? turn.motifs.join(", ")
+                            : motifText(turn.motifs, t)
+                          : `${t("Try")} ${turn.best.san}. ${language === "en" ? "It " + turn.best.idea + ". " : ""}` +
+                            (turn.reply
+                              ? t("The move played allows") +
+                                " " +
+                                turn.reply.san +
+                                "."
                               : "")}
                       </button>
                     ))}
@@ -737,7 +760,7 @@ function App() {
                 (Icon, i) => (
                   <button
                     key={i}
-                    title={["Start", "Previous", "Next", "End"][i]}
+                    title={t(["Start", "Previous", "Next", "End"][i])}
                     disabled={i < 2 ? !pos : pos === n}
                     onClick={() => jump([0, pos - 1, pos + 1, n][i])}
                   >
@@ -755,12 +778,12 @@ function App() {
               {over && !mode ? (
                 <>
                   <ChartNoAxesColumn />
-                  Review game
+                  {t("Review game")}
                 </>
               ) : (
                 <>
                   <Plus />
-                  New game
+                  {t("New game")}
                 </>
               )}
             </button>
@@ -776,30 +799,35 @@ function App() {
         >
           <article role="dialog">
             <h2>
-              {modal}
+              {t(modal)}
               <span className="spacer" />
-              <button title="Close" onClick={() => show("")}>
+              <button title={t("Close")} onClick={() => show("")}>
                 <X />
               </button>
             </h2>
             {modal === "Import / Export" ? (
               <>
                 <p>
-                  Export the displayed position or paste a game below. Import
-                  replaces the current match and you play the side to move.
+                  {t(
+                    "Export the displayed position or paste a game below. Import replaces the current match and you play the side to move.",
+                  )}
                 </p>
                 <div className="row">
-                  <button onClick={() => edit(board.fen())}>Export FEN</button>
-                  <button onClick={() => edit(board.pgn())}>Export PGN</button>
+                  <button onClick={() => edit(board.fen())}>
+                    {t("Export FEN")}
+                  </button>
+                  <button onClick={() => edit(board.pgn())}>
+                    {t("Export PGN")}
+                  </button>
                 </div>
                 <textarea
-                  aria-label="PGN or FEN"
-                  placeholder="Paste PGN or FEN"
+                  aria-label={t("PGN or FEN")}
+                  placeholder={t("Paste PGN or FEN")}
                   value={input}
                   onChange={(e) => edit(e.target.value)}
                   onFocus={(e) => e.target.select()}
                 />
-                {error && <p>{error}</p>}
+                {error && <p>{t(error)}</p>}
                 <button
                   className="primary"
                   onClick={() => {
@@ -811,30 +839,49 @@ function App() {
                     }
                   }}
                 >
-                  Import
+                  {t("Import")}
                 </button>
               </>
             ) : (
               <>
-                <p>Opponent difficulty {difficulty}</p>
+                <p>
+                  {t("Opponent difficulty")} {difficulty}
+                </p>
                 {modal === "New game" ? (
                   <>
-                    <p>Choose your side. Starting replaces this match.</p>
+                    <p>
+                      {t("Choose your side. Starting replaces this match.")}
+                    </p>
                     <div className="row">
                       <button onClick={() => start()}>
-                        {piece("white")}White
+                        {piece("white")}
+                        {t("White")}
                       </button>
                       <button onClick={() => start(initial, "b")}>
-                        {piece("black")}Black
+                        {piece("black")}
+                        {t("Black")}
                       </button>
                     </div>
                   </>
                 ) : (
                   <>
-                    <p className="settings">
-                      Analysis depth{" "}
+                    <label className="settings">
+                      {t("Language")}
                       <select
-                        aria-label="Analysis depth"
+                        value={language}
+                        onChange={(e) =>
+                          setLanguage(e.target.value as Language)
+                        }
+                      >
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                      </select>
+                    </label>
+                    <p className="settings">
+                      {t("Analysis depth")}{" "}
+                      <select
+                        aria-label={t("Analysis depth")}
                         value={depth}
                         onChange={(e) => {
                           setDepth(+e.target.value);
@@ -849,14 +896,14 @@ function App() {
                         ))}
                       </select>
                     </p>
-                    <button onClick={() => setSound(!sound)}>
-                      Sound {sound ? "on" : "off"}
+                    <button onClick={toggleSound}>
+                      {t(sound ? "Sound on" : "Sound off")}
                     </button>
-                    <button onClick={io}>Import / Export</button>
+                    <button onClick={io}>{t("Import / Export")}</button>
                     <p>
-                      Stockfish runs locally. Ratings are estimates. Only
-                      submitted questions send the position to a configured
-                      coach.
+                      {t(
+                        "Stockfish runs locally. Ratings are estimates. Only submitted questions send the position to a configured coach.",
+                      )}
                     </p>
                   </>
                 )}
@@ -865,7 +912,7 @@ function App() {
           </article>
         </div>
       )}
-    </>
+    </div>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
