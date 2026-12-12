@@ -84,3 +84,12 @@ test("chooses black, changes difficulty, exports and plays a promotion", async (
   await page.getByRole("button", { name: "queen", exact: true }).click();
   await expect(page.getByText(/Step 2/)).toBeVisible();
 });
+test("plays and gives hints when a static host rejects API posts", async ({
+  page,
+}) => {
+  await page.route("**/api/chess", (route) => route.fulfill({ status: 405 }));
+  await move(page, "e2", "e4");
+  await expect(page.locator(".moves button")).toHaveCount(2);
+  await page.getByText("Get a hint").click();
+  await expect(page.getByText(/Gemini is offline/)).toBeVisible();
+});

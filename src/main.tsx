@@ -43,17 +43,7 @@ type Answer = {
   report?: Awaited<ReturnType<typeof review>>;
   move?: string;
 };
-async function request(data: object, signal?: AbortSignal): Promise<Answer> {
-  const res = await fetch("/api/chess", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-    signal,
-  });
-  const json = await res.json();
-  if (!res.ok) throw Error(json.error);
-  return json;
-}
+import {request} from "./engine"
 const tabs = ["Play", "Puzzles", "Lessons", "Review"];
 const levels = ["Beginner", "Intermediate", "Advanced"];
 function App() {

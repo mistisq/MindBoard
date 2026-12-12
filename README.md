@@ -12,11 +12,11 @@ See [AGENTS.md](AGENTS.md) for architecture, test commands, limitations and next
 
 ## Publish to Cloudflare
 
-This setup requires Node 24, Docker running locally, and a Cloudflare Workers Paid account with Containers enabled. Container usage and Gemini requests can incur charges. A static Pages upload alone cannot run the chess engine.
+Use Node 24. Both Pages and Workers serve Stockfish 19 Lite in a browser Web Worker. Play, hints and review work even when the coaching API is offline.
 
-1. From the repository root, run `npm ci`, then `npm run cf:check` to build and validate without publishing.
-2. Run `npx wrangler login`, check the account with `npx wrangler whoami`, then run `npm run deploy` to publish the Worker, static assets and API container. Choose a different Worker name in wrangler.jsonc first if you already use mindboard.
-3. In the Cloudflare dashboard open **Workers & Pages → mindboard → Settings → Variables and Secrets → Add**. Choose **Secret**, enter **GEMINI_API_KEY** as the name and paste only the key as the value. Save and deploy. Alternatively run `npx wrangler secret put GEMINI_API_KEY` in your own terminal and paste the key at its hidden prompt. The model name lives in wrangler.jsonc.
-4. After a fresh container starts, open `/api/status` on the deployed URL and look for `"configured":true`. This checks presence only. Test a hint to verify Google accepts the key. A running container may need to sleep for five idle minutes before picking up a secret change.
+- Pages Git integration uses the repository root, build command `npm run build` and output directory `dist`. The functions/api directory supplies the coaching endpoint.
+- Workers Builds uses the repository root, build command `npm run cf:build` and deploy command `npx wrangler deploy`. Run `npm run cf:check` for a local dry run.
 
-The local .env.local file stays on your machine. Never put a key in client code, wrangler.jsonc or Git. For a private classroom, protect the site with Cloudflare Access before adding the key. The IP request limit is not a billing cap. Configure provider quotas before sharing the URL.
+In the project serving your URL, add GEMINI_API_KEY as a production runtime **Secret** under Settings → Variables and Secrets. Redeploy and check /api/status for the configured flag. Pages and Workers have separate secrets. Keep .env.example as a public template. Configure quotas before sharing.
+
+Stockfish.js 19.0.2 is distributed under [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html). See the [source repository](https://github.com/nmrugg/stockfish.js) and [package](https://www.npmjs.com/package/stockfish/v/19.0.2).

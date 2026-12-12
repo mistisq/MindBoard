@@ -11,7 +11,9 @@
     "start": "tsx server/index.ts --production",
     "deploy": "npm run cf:build && wrangler deploy",
     "cf:check": "npm run cf:build && wrangler deploy --dry-run",
-    "cf:build": "npm run build && esbuild server/container.ts --bundle --platform=node --target=node24 --outfile=.container/api.cjs"
+    "cf:build": "npm run build",
+    "prebuild": "node scripts/stockfish.mjs",
+    "predev": "node scripts/stockfish.mjs"
   },
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
 import { Chess, type Move } from "chess.js";
 import { describe, names } from "../chess/game";
-import { tactics } from "./engine";
+import { tactics } from "./analysis";
 
 export function purpose(m: Move) {
   const motifs = tactics(m);

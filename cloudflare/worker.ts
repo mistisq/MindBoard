@@ -1,36 +1,72 @@
-import { Container } from "@cloudflare/containers";
-
-interface Env {
-  CHESS: DurableObjectNamespace<ChessServer>;
-  GEMINI_API_KEY?: string;
-  GEMINI_MODEL: string;
-  LIMIT: RateLimit;
+import { Chess } from "chess.js";
+import { describe } from "../chess/game";
+import { tactics, type Search } from "../chess/analysis";
+import { answer, key, type Config } from "../server/gemini";
+interface Env extends Config {
+  LIMIT?: RateLimit;
 }
 
-export class ChessServer extends Container<Env> {
-  defaultPort = 3000;
-  sleepAfter = "5m";
-  enableInternet = true;
-  envVars = {
-    GEMINI_MODEL: this.env.GEMINI_MODEL,
-    GEMINI_API_KEY: this.env.GEMINI_API_KEY ?? "",
+// Scores come from browser Stockfish. Reconstruct every move and motif on the server.
+function verifiedSearch(rows: { san: string; score: number }[][]): Search {
+  return async (fens, _depth, count = 2) => {
+    if (!Array.isArray(rows) || rows.length !== fens.length) throw Error();
+    return fens.map((fen, i) => {
+      const board = new Chess(fen);
+      const row = rows[i];
+      if (
+        !Array.isArray(row) ||
+        row.length > count ||
+        (!row.length && !board.isGameOver())
+      )
+        throw Error();
+      return row.map(({ san, score }) => {
+        if (
+          typeof san !== "string" ||
+          san === "--" ||
+          !Number.isInteger(score) ||
+          Math.abs(score) > 100000
+        )
+          throw Error();
+        const move = board.move(san, { strict: true });
+        if (move.san !== san) throw Error();
+        board.undo();
+        return { san, score, idea: describe(move), motifs: tactics(move) };
+      });
+    });
   };
 }
+export async function handle(request: Request, env: Env) {
+  const path = new URL(request.url).pathname;
+  if (path === "/api/status" && request.method === "GET")
+    return Response.json({ configured: !!key(env) });
+  if (path !== "/api/chess" || request.method !== "POST")
+    return new Response("Not found", { status: 404 });
+  if (
+    env.LIMIT &&
+    !(
+      await env.LIMIT.limit({
+        key: request.headers.get("CF-Connecting-IP") ?? "local",
+      })
+    ).success
+  )
+    return new Response("Busy", { status: 429 });
+  try {
+    const raw = await request.text();
+    if (raw.length > 65536) return new Response("Too large", { status: 413 });
+    const input = JSON.parse(raw);
+    if (!["coach", "hint", "review"].includes(input.action)) throw Error();
+    const result = await answer(input, verifiedSearch(input.scores), env);
+    return Response.json(result);
+  } catch {
+    return Response.json({ error: "Invalid chess request" }, { status: 400 });
+  }
+}
+export default { fetch: handle } satisfies ExportedHandler<Env>;
 
-// Cloudflare serves Vite assets directly. Only the API needs Node and Stockfish.
-export default {
-  async fetch(request, env) {
-    const path = new URL(request.url).pathname;
-    if (path === "/api/status" && request.method === "GET")
-      return env.CHESS.getByName("main").fetch(request);
-    if (path !== "/api/chess" || request.method !== "POST")
-      return new Response("Not found", { status: 404 });
-    const key = request.headers.get("CF-Connecting-IP") ?? "local";
-    if (!(await env.LIMIT.limit({ key })).success)
-      return Response.json(
-        { error: "Please wait a minute and retry." },
-        { status: 429 },
-      );
-    return env.CHESS.getByName("main").fetch(request);
-  },
-} satisfies ExportedHandler<Env>;
+// Older uploads registered this Durable Object. Preserve its export on upgrades
+// without provisioning a new namespace or starting any containers.
+export class ChessServer {
+  async fetch() {
+    return new Response("Engine moved to the browser", { status: 410 });
+  }
+}
