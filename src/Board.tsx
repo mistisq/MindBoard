@@ -1,6 +1,6 @@
 import { animateMoves } from "./motion";
 import { useState, useLayoutEffect, useMemo, useRef } from "react";
-import { defaultPieces } from "react-chessboard";
+import { Piece, type PieceStyle } from "./Piece";
 import { SQUARES, Chess, type Square, type Move } from "chess.js";
 import { names } from "../chess/game";
 import { MoveIcon } from "./MoveIcon";
@@ -20,6 +20,8 @@ export function Board({
   arrow,
   threat,
   board,
+  history,
+  pieceStyle,
   flip,
   target,
   play,
@@ -32,6 +34,8 @@ export function Board({
   arrow?: string;
   threat?: string;
   board: Chess;
+  history: Move[];
+  pieceStyle: PieceStyle;
   flip: boolean;
   target?: string;
   play: (san: string, dropped?: boolean) => void;
@@ -43,40 +47,52 @@ export function Board({
     () => (from ? board.moves({ square: from, verbose: true }) : []),
     [board, from],
   );
-  const history = useMemo(() => board.history({ verbose: true }), [board]);
-  const last = history.at(-1);
   const grid = useRef<HTMLDivElement>(null);
   const previous = useRef(board.fen());
-  // Keep a dropped piece on its destination while Stockfish verifies a drill.
-  const [drop, setDrop] = useState<Move>();
+  // Show the legal attempt immediately, even while the engine grades it.
+  const [attempt, setAttempt] = useState<Move>();
+  const dropped = useRef<Move | undefined>(undefined);
+  const pending =
+    locked && attempt?.before === board.fen() ? attempt : undefined;
   const display = useMemo(
-    () =>
-      locked && drop?.before === board.fen() ? new Chess(drop.after) : board,
-    [board, locked, drop],
+    () => (pending ? new Chess(pending.after) : board),
+    [board, pending],
   );
+  const last = pending ?? history.at(-1);
+  const fen = display.fen();
   useLayoutEffect(() => {
-    if (!locked || board.fen() !== drop?.before) setDrop(undefined);
-  }, [board, locked, drop]);
-  const fen = board.fen();
+    if (attempt && !pending) setAttempt(undefined);
+  }, [attempt, pending]);
   useLayoutEffect(() => {
     const before = previous.current;
     previous.current = fen;
 
     if (before === fen) return;
+    const drop = dropped.current;
+    dropped.current = undefined;
     select(undefined);
     promote(undefined);
-    const moves = history.slice(-2);
+    const moves = pending ? [pending] : history.slice(-2);
     const start = moves.findIndex((move) => move.before === before);
     if (start >= 0 && grid.current)
-      return animateMoves(grid.current, moves.slice(start), flip, drop?.san);
-  }, [fen, flip, history]);
+      return animateMoves(
+        grid.current,
+        moves.slice(start),
+        flip,
+        drop?.before === before ? drop.san : undefined,
+      );
+  }, [fen, flip, history, pending]);
+  function commit(move: Move, drag = false) {
+    dropped.current = drag ? move : undefined;
+    setAttempt(move);
+    play(move.san, drag);
+  }
   function click(square: Square, drag = false) {
     if (locked) return;
     const choices = moves.filter((m) => m.to === square);
     if (choices.length > 1) promote(choices);
     else if (choices.length) {
-      setDrop(drag ? choices[0] : undefined);
-      play(choices[0].san, drag);
+      commit(choices[0], drag);
     }
     select(
       !choices.length &&
@@ -137,9 +153,7 @@ export function Board({
                   }
                   {...(!locked && p.color === board.turn() ? handlers(s) : {})}
                 >
-                  {defaultPieces[p.color + p.type.toUpperCase()]({
-                    fill: p.color === "w" ? "#fffdfa" : "#252321",
-                  })}
+                  <Piece style={pieceStyle} color={p.color} type={p.type} />
                 </span>
               )}
             </button>
@@ -184,12 +198,14 @@ export function Board({
                     aria-label={t(names[m.promotion!])}
                     onClick={() => {
                       promote(undefined);
-                      play(m.san);
+                      commit(m);
                     }}
                   >
-                    {defaultPieces[m.color + m.promotion!.toUpperCase()]({
-                      fill: m.color === "w" ? "#fffdfa" : "#252321",
-                    })}
+                    <Piece
+                      style={pieceStyle}
+                      color={m.color}
+                      type={m.promotion!}
+                    />
                   </button>
                 ))}
               </div>

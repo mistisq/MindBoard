@@ -31,9 +31,17 @@ import "@fontsource-variable/dm-sans";
 import "./style.css";
 import { enableSound, playMove, unlockAudio } from "./sound";
 import { MoveIcon } from "./MoveIcon";
+import { GameMenu } from "./GameMenu";
+import { savedStyle } from "./Piece";
 import { Board } from "./Board";
 import { Owl } from "./Owl";
-import { initial, parseGame, replay, type Game } from "../chess/game";
+import {
+  initial,
+  parseGame,
+  replay,
+  replayWithHistory,
+  type Game,
+} from "../chess/game";
 import {
   verifyAttempt,
   courses,
@@ -70,6 +78,7 @@ const tabs = ["Play", "Puzzles", "Lessons", "Review"];
 function App() {
   const { language, setLanguage, t } = useLanguage();
   const levels = bots.map((b) => t(b.name) + " · " + b.elo);
+  const [pieceStyle, setPieceStyle] = useState(savedStyle);
   const [depth, setDepth] = useState(8);
   const [configured, configure] = useState(false);
   const [feedback, enable] = useState(true);
@@ -111,13 +120,14 @@ function App() {
     result: pos === n ? game.result : undefined,
   };
   const focus = answer.report?.[pos];
-  const board = useMemo(() => {
-    const b = replay(current);
+  const { board, history } = useMemo(() => {
+    const { board: b, history } = replayWithHistory(current);
     if (variation)
-      for (const move of focus?.best.pv.slice(0, variation) ?? []) b.move(move);
-    return b;
+      for (const move of focus?.best.pv.slice(0, variation) ?? [])
+        history.push(b.move(move));
+    return { board: b, history };
   }, [game, pos, variation, focus]);
-  const live = usePosition(board, depth);
+  const live = usePosition(board, depth, history.at(-1));
   const badge = variation
     ? undefined
     : (answer.report?.[pos - 1] ?? live?.last);
@@ -132,12 +142,7 @@ function App() {
   const answerText = answer.attempt
     ? practiceText(answer.attempt.result, answer.attempt.correct, t)
     : answer.guidance && language !== "en"
-      ? guidanceText(
-          answer.guidance,
-          legal,
-          board.history({ verbose: true }).at(-1),
-          t,
-        )
+      ? guidanceText(answer.guidance, legal, history.at(-1), t)
       : answer.text && t(answer.text);
   const arrowFor = (san?: string) => legal.find((m) => m.san === san)?.lan;
   const bestArrow =
@@ -145,7 +150,10 @@ function App() {
   const danger =
     warn || (mode === 3 && !variation && (badge?.loss ?? 0) >= 100);
   const threat = danger ? arrowFor(badge?.reply?.san) : undefined;
-  const origin = replay({ start: game.start, moves: [] });
+  const origin = useMemo(
+    () => replay({ start: game.start, moves: [] }),
+    [game.start],
+  );
   const done =
     learning &&
     (n === course.line.length || (pos === n && board.isCheckmate()));
@@ -259,7 +267,7 @@ function App() {
       } catch {
         if (!ctrl.signal.aborted) fail("Opponent unavailable.");
       }
-    }, 350);
+    }, 110);
     return () => {
       ctrl.abort();
       clearTimeout(timer);
@@ -273,9 +281,9 @@ function App() {
   async function play(san: string, dropped = false) {
     if (thinking || over || mode === 3 || pos !== n || done) return;
     clear();
+    playMove(san, dropped);
     if (!learning) {
       const next = { ...game, moves: [...game.moves, san] };
-      playMove(san, dropped);
       verify(next);
       setMatch(next);
       return;
@@ -292,9 +300,7 @@ function App() {
       );
       if (ctrl.signal.aborted) return;
       if (next) {
-        playMove(san, dropped);
-        if (next.moves[n + 1])
-          playMove(next.moves[n + 1], false, dropped ? 0 : 0.15);
+        if (next.moves[n + 1]) playMove(next.moves[n + 1]);
         setPractice(next);
       }
       respond({ attempt: { result, correct: !!next } });
@@ -430,6 +436,22 @@ function App() {
             <button title={t("Settings")} onClick={() => show("Settings")}>
               <Settings />
             </button>
+            <GameMenu
+              t={t}
+              style={pieceStyle}
+              choose={(value) => {
+                setPieceStyle(value);
+                try {
+                  localStorage.setItem("mistichess.pieces", value);
+                } catch {
+                  /* Session-only when storage is blocked. */
+                }
+              }}
+              newGame={() => show("New game")}
+              flip={() => setFlip(!flip)}
+              settings={() => show("Settings")}
+              transfer={io}
+            />
           </div>
         </div>
       </header>
@@ -439,6 +461,8 @@ function App() {
           <Board
             key={mode + "-" + id + "-" + game.start}
             board={board}
+            history={history}
+            pieceStyle={pieceStyle}
             t={t}
             score={live?.score}
             wrong={

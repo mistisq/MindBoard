@@ -260,3 +260,52 @@ test("retries a rejected promotion with piece icons and finishes the fork", asyn
   await move(page, "c8", "a7");
   await expect(page.getByText(/Well played/)).toBeVisible();
 });
+
+test("menu changes pieces across reloads and promotion on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.getByTitle("Menu").click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await menu.getByRole("button", { name: "Ivory" }).click();
+  await expect(page.locator('.board span svg[fill="#fff6dc"]')).toHaveCount(16);
+  await menu.getByRole("button", { name: "Lagoon" }).click();
+  await expect(menu.getByRole("button", { name: "Lagoon" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await menu.getByText("Flip board").click();
+  await expect(page.locator(".board > button").first()).toHaveAttribute(
+    "title",
+    "h1",
+  );
+  await page.reload();
+  await expect(page.locator('.board span svg[fill="#14647a"]')).toHaveCount(16);
+  await page.getByText("Lessons").click();
+  await page.getByLabel("Exercise").selectOption({ label: "Knight promotion" });
+  await move(page, "c7", "c8");
+  await expect(page.locator('.choices svg[fill="#cefff4"]')).toHaveCount(4);
+});
+
+test("shows a clicked practice move before verification and restores a rejected attempt", async ({
+  page,
+}) => {
+  let release = () => {};
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/stockfish/*.js", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  try {
+    await page.getByText("Lessons").click();
+    await move(page, "d2", "d4");
+    await expect(page.locator('[title="d4"] span')).toBeVisible();
+    await expect(page.locator(".moves button")).toHaveCount(0);
+  } finally {
+    release();
+  }
+  await expect(page.locator('[title="d4"].wrong')).toBeVisible();
+  await expect(page.locator('[title="d2"] span')).toBeVisible();
+});

@@ -1,14 +1,13 @@
 import { useState, useEffect } from "react";
-import type { Chess } from "chess.js";
+import type { Chess, Move } from "chess.js";
 import { grade, type Grade } from "../chess/analysis";
 import { browserSearch } from "./engine";
 
 type Position = { board: Chess; depth: number; score?: number; last?: Grade };
-export function usePosition(board: Chess, depth: number) {
+export function usePosition(board: Chess, depth: number, m: Move | undefined) {
   const [result, set] = useState<Position>();
   useEffect(() => {
     const ctrl = new AbortController();
-    const m = board.history({ verbose: true }).at(-1);
     browserSearch(ctrl.signal)(
       [board.fen(), ...(m ? [m.before] : [])],
       depth,
@@ -31,7 +30,7 @@ export function usePosition(board: Chess, depth: number) {
         if (!ctrl.signal.aborted) set({ board, depth });
       });
     return () => ctrl.abort();
-  }, [board, depth]);
+  }, [board, depth, m]);
   return result?.board === board && result.depth === depth ? result : undefined;
 }
 export function scoreText(score?: number) {

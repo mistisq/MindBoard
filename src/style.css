@@ -872,3 +872,75 @@ textarea {
     font-weight: 750;
   }
 }
+
+.gameMenu {
+  width: min(440px, 94vw);
+  border: 0;
+  padding: 0;
+  border-radius: 19px;
+  color: inherit;
+}
+.gameMenu::backdrop {
+  background: #231c175c;
+}
+.menuActions,
+.pieceStyles {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 16px 0 22px;
+}
+.menuActions button {
+  justify-content: start;
+  background: #f8f7f3;
+  text-align: left;
+}
+.menuActions svg {
+  color: var(--accent);
+  flex: none;
+}
+.gameMenu h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.pieceStyles {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 10px;
+}
+.pieceStyles button {
+  flex-direction: column;
+  border: 2px solid var(--line);
+  padding: 8px 2px;
+  font-size: 14px;
+}
+.pieceStyles button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #fff5ea;
+  color: #973e21;
+}
+.pieceStyles span {
+  display: flex;
+  justify-content: center;
+}
+.pieceStyles svg {
+  width: min(11vw, 46px);
+  height: auto;
+}
+.gameMenu button.primary {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  padding: 12px;
+}
+.gameMenu button.primary:hover {
+  background: #a04423;
+}
+@media (max-width: 420px) {
+  .gameMenu article {
+    padding: 14px;
+  }
+  .menuActions button {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
