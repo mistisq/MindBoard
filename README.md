@@ -4,15 +4,17 @@ Play chess against Stockfish, practice tactical patterns and opening or endgame 
 
 Use Node.js 24. Run `npm ci` and `npm run dev`, then open http://localhost:3000.
 
+For offline reload, run `npm run build` and `npm start`. Visit the production site once on localhost or HTTPS and let the service worker install. It saves the board, exercises, fonts, sounds and engine on the device. Clearing site data removes that copy. You can also run the local server without internet after installing the dependencies.
+
 The welcome menu previews 15 boards and 15 piece styles. Choose from 25 languages. The 20 newer translations cover the main controls and common prompts. Some coaching, exercise and settings text falls back to English. These preferences stay in local storage. Select White or Black to start, or close the menu to explore the classroom.
 
-The classroom has 42 puzzles and 43 lessons. Open Menu → Icon guide for the seven move grades, arrows and legal move markers. Animations follow the display refresh rate and respect reduced motion. A sustained 90 FPS depends on the display, browser and device.
+The classroom has 42 puzzles and 43 lessons. Find **Endgame drills** in the Lessons exercise picker. Open Menu → Icon guide for the seven move grades, arrows and legal move markers. Animations follow the display refresh rate and respect reduced motion. Enable **Settings → FPS · ms** to see the frame rate and average frame time. A sustained 90 FPS depends on the display, browser and device.
 
 Unlimited play supports takebacks and automatic blunder pauses. Bullet (1 minute), Blitz (5 minutes) and Rapid (10 minutes) give each side a separate clock with no increment. Clocks start immediately, pause when browsing history or other classroom tabs and resume on returning to live play. A timeout awards the opponent the win. Imported positions are untimed.
 
-No key is required. Stockfish runs in a browser worker from local assets. Settings controls analysis depth. Coach Feedback pauses after a blunder for a retry. In Review select a turning point, then click moves in the best line to explore it. Green arrows show suggestions and red arrows show threats. Ratings and accuracy are estimates. Beginner and Intermediate use shallow searches. Advanced and Expert use Stockfish’s rating limits. Master searches up to depth 14 without a rating cap. Timed opponents budget up to 2% of their remaining clock per search with a 25 ms minimum.
+No key is required. Stockfish runs in a browser worker from local assets. Settings controls analysis depth. Coach Feedback pauses after a blunder for a retry. In Review select a turning point, then click moves in the best line to explore it. Green arrows show suggestions and red arrows show threats. Ratings and accuracy are estimates. Beginner and Intermediate use shallow searches. Advanced, Expert and Master use Stockfish’s rating limits at 1400, 1900 and 2400. Timed opponents budget up to 2% of their remaining clock per search with a 25 ms minimum.
 
-For optional position Q&A, copy `.env.example` to `.env.local`, set `CHESS_AI_API_KEY`, `CHESS_AI_BASE_URL` (including `/v1` where applicable) and `CHESS_AI_MODEL`, then restart. The server appends `/chat/completions`. Submitting a question shares the position, moves, engine context and question with the configured provider. The chat field stays hidden without a provider. External providers may charge for requests.
+For optional position Q&A, copy `.env.example` to `.env.local`, set `CHESS_AI_API_KEY`, `CHESS_AI_BASE_URL` (including `/v1` where applicable) and `CHESS_AI_MODEL`, then restart. The server appends `/chat/completions`. Submitting a question shares the position, moves, engine context and question with the configured provider. Hints and **Explain position** stay local even with a draft in the chat field. The chat field stays hidden without a provider. External providers may charge for requests.
 
 Use the arrows in Move history to import or export PGN and FEN. Export before reloading to keep your game.
 
@@ -28,11 +30,11 @@ Stockfish.js 19.0.2 is distributed under [GPLv3](https://www.gnu.org/licenses/gp
 
 ## Board notes and coach reactions
 
-Right-click a piece or square to pin it in gold. Drag with the right mouse button to draw a blue arrow. On touchscreens choose **Draw arrows**, tap to pin or drag between squares, then choose **Done** to play. In drawing mode, keyboard users can press Enter on a square to pin it, or Shift+Enter on the start and Enter on the end of an arrow.
+Right-click a piece or square to pin it in gold. Drag with the right mouse button to draw a blue arrow. Hold Shift for green, Alt for red or Ctrl for gold. Knight arrows bend after two squares. Castling shows both paths. On touchscreens hold still for 420 ms and drag, or choose **Draw arrows**, pick a color, tap to pin or drag between squares, then choose **Done** to play. In drawing mode, keyboard users can press Enter on a square to pin it, or Shift+Enter on the start and Enter on the end of an arrow.
 
-Repeat a mark to remove it, or use the eraser to clear your notes. Notes follow board flips and clear when the position changes. They leave coach hints and legal moves intact.
+Repeat a mark to remove it, or use the eraser to clear your notes. Notes follow board flips and clear on an ordinary board click or position change. They leave coach hints and legal moves intact.
 
-The owl opens its beak in surprise for a blunder, looks concerned after smaller errors, and cheers for strong moves. These reactions are silent and respect reduced motion.
+With Coach Feedback enabled, the owl reacts to your untimed moves and keeps your feedback visible through the bot reply. Practice feedback also follows your attempt. The owl opens its beak in surprise for a blunder, looks concerned after smaller errors, and cheers for strong moves. These reactions are silent and respect reduced motion.
 
 ## Piece sounds
 

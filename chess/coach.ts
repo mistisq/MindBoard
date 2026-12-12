@@ -56,12 +56,11 @@ export async function analyze(input: Task, evaluate: Search) {
     // Always finish a mate in one, even at the introductory levels.
     const mate = legal.find((move) => move.san.endsWith("#"));
     if (mate) return { move: mate.san };
-    const master = level === bots.length - 1;
     const [options] = await evaluate(
       [b.fen()],
       bot.depth,
       level === 0 ? 10 : level === 1 ? 3 : 1,
-      level >= 2 && !master ? bot.elo : undefined,
+      level >= 2 ? bot.elo : undefined,
     );
     if (level === 1) {
       // Prefer forcing moves only if they stay within half a pawn of best.
@@ -153,6 +152,9 @@ export async function analyze(input: Task, evaluate: Search) {
     task: task?.title,
     objective: task?.steps[Math.floor(history.length / 2)],
     expectedIdea: choice && purpose(choice),
+    lastIdea: last && purpose(last),
+    nudge: hint && choice ? clue(choice, 1) : undefined,
+    teachingLine: task?.line.slice(history.length, history.length + 5),
     expected,
     mistake: mistake?.san,
     stage,

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useLayoutEffect, useEffect, useRef, type PointerEvent } from "react";
 import { SQUARES, type Square } from "chess.js";
 
 type Drag = {
@@ -19,6 +19,10 @@ export function usePieceDrag(
   select: (s: Square) => void,
   drop: (s: Square) => void,
 ) {
+  const callbacks = useRef({ select, drop });
+  useLayoutEffect(() => {
+    callbacks.current = { select, drop };
+  });
   const active = useRef<Drag | undefined>(undefined);
   const suppressClick = useRef(false);
   useEffect(
@@ -36,7 +40,7 @@ export function usePieceDrag(
     if (!drag.moving) {
       if (Math.hypot(dx, dy) < 5) return;
       drag.moving = true;
-      select(square);
+      callbacks.current.select(square);
       e.currentTarget.classList.add("dragging");
     }
     drag.dx = dx;
@@ -79,9 +83,9 @@ export function usePieceDrag(
     e.currentTarget.style.removeProperty("transform");
     suppressClick.current = commit;
     const to = SQUARES.find((s) => s === target?.title);
-    if (commit && to) drop(to);
+    if (commit && to) callbacks.current.drop(to);
   }
-  return {
+  return useRef({
     onPointerDownCapture: () => {
       suppressClick.current = false;
     },
@@ -111,5 +115,5 @@ export function usePieceDrag(
       onLostPointerCapture: (e: PointerEvent<HTMLSpanElement>) =>
         finish(e, false),
     }),
-  };
+  }).current;
 }

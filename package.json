@@ -12,7 +12,8 @@
     "start": "tsx server/index.ts --production",
     "cf:check": "npm run build && wrangler pages functions build --outdir .wrangler/pages-check",
     "prebuild": "node scripts/stockfish.mjs",
-    "predev": "node scripts/stockfish.mjs"
+    "predev": "node scripts/stockfish.mjs",
+    "postbuild": "node scripts/offline.mjs"
   },
   "repository": {
     "type": "git",

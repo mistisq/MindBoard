@@ -7,7 +7,8 @@ import { MoveIcon } from "./MoveIcon";
 import { usePieceDrag } from "./drag";
 import { probability, type Grade } from "../chess/analysis";
 import { scoreText } from "./position";
-import { BoardNotes, point } from "./BoardNotes";
+import { arrowPaths } from "./arrows";
+import { BoardNotes } from "./BoardNotes";
 export const Board = memo(function Board({
   t,
   score,
@@ -98,25 +99,23 @@ export const Board = memo(function Board({
         : undefined,
     );
   }
+  const events = useRef(click);
+  useLayoutEffect(() => {
+    events.current = click;
+  });
   const { handlers, ...dragEvents } = usePieceDrag(select, (s) =>
     click(s, true),
   );
   return (
-    <BoardNotes position={fen} flip={flip} t={t} disabled={!!promotion}>
+    <BoardNotes
+      board={display}
+      position={fen}
+      flip={flip}
+      t={t}
+      disabled={!!promotion}
+    >
       <div className="field">
-        <div
-          className="meter"
-          title={t("Evaluation from White’s perspective")}
-          aria-label={t("White evaluation") + " " + scoreText(score)}
-        >
-          <div
-            style={{
-              transform: `scaleY(${probability(score ?? 0) / 100})`,
-              transformOrigin: flip ? "top" : "bottom",
-              [flip ? "top" : "bottom"]: 0,
-            }}
-          />
-        </div>
+        <Meter t={t} score={score} flip={flip} />
         <div className="board" ref={grid} {...dragEvents}>
           {(flip ? [...SQUARES].reverse() : SQUARES).map((s, i) => {
             const p = display.get(s);
@@ -126,10 +125,18 @@ export const Board = memo(function Board({
               display.inCheck();
             const legal = moves.some((m) => m.to === s);
             return (
-              <button
+              <Cell
                 key={s}
-                aria-label={s + (p ? " " + t(names[p.type]) : "")}
-                title={s}
+                s={s}
+                i={i}
+                display={display}
+                events={events}
+                handlers={handlers}
+                t={t}
+                pieceStyle={pieceStyle}
+                badge={badge?.to === s ? badge : undefined}
+                wrong={wrong === s}
+                movable={!locked && p?.color === board.turn()}
                 className={[
                   (i + Math.floor(i / 8)) % 2 ? "dark" : "light",
                   last && (s === last.to || s === last.from) ? "last" : "",
@@ -138,47 +145,24 @@ export const Board = memo(function Board({
                   from === s || target === s ? "picked" : "",
                   legal ? (p ? "capture" : "legal") : "",
                 ].join(" ")}
-                onClick={() => click(s)}
-              >
-                {badge?.to === s && (
-                  <MoveIcon label={badge.label} title={t(badge.label)} />
-                )}
-                {wrong === s && <MoveIcon label="Blunder" title={t("Retry")} />}
-                {i % 8 === 0 && <small>{s[1]}</small>}
-                {i >= 56 && <small className="file">{s[0]}</small>}
-                {p && (
-                  <span
-                    className={
-                      !locked && p.color === board.turn()
-                        ? "movable"
-                        : undefined
-                    }
-                    {...(!locked && p.color === board.turn()
-                      ? handlers(s)
-                      : {})}
-                  >
-                    <Piece style={pieceStyle} color={p.color} type={p.type} />
-                  </span>
-                )}
-              </button>
+              />
             );
           })}
           <svg className="arrows" viewBox="0 0 8 8" aria-hidden="true">
             {[arrow, threat].map((lan, i) => {
               if (!lan) return null;
-              const [x, y] = point(lan.slice(0, 2), flip);
-              const [a, b] = point(lan.slice(2, 4), flip);
-              const length = Math.hypot(a - x, b - y);
+              const from = SQUARES.find((s) => s === lan.slice(0, 2));
+              if (!from) return null;
               return (
-                <g
-                  key={i}
-                  transform={`translate(${x} ${y}) rotate(${(Math.atan2(b - y, a - x) * 180) / Math.PI})`}
-                  fill={i ? "#cb4327" : "#15835c"}
-                  opacity=".83"
-                >
-                  <path
-                    d={`M0 -.082 H${length - 0.43} v-.14 L${length - 0.06} 0 l-.37 .222 v-.14 H0Z`}
-                  />
+                <g key={i} fill={i ? "#cb4327" : "#15835c"} opacity=".83">
+                  {arrowPaths(
+                    from,
+                    lan.slice(2, 4),
+                    flip,
+                    display.get(from)?.type,
+                  ).map((path, j) => (
+                    <path key={j} {...path} />
+                  ))}
                 </g>
               );
             })}
@@ -222,5 +206,82 @@ export const Board = memo(function Board({
         </div>
       </div>
     </BoardNotes>
+  );
+});
+
+type Translate = (key: string) => string;
+const Meter = memo(function Meter({
+  t,
+  score,
+  flip,
+}: {
+  t: Translate;
+  score?: number;
+  flip: boolean;
+}) {
+  return (
+    <div
+      className="meter"
+      title={t("Evaluation from White’s perspective")}
+      aria-label={t("White evaluation") + " " + scoreText(score)}
+    >
+      <div
+        style={{
+          transform: `scaleY(${probability(score ?? 0) / 100})`,
+          transformOrigin: flip ? "top" : "bottom",
+          [flip ? "top" : "bottom"]: 0,
+        }}
+      />
+    </div>
+  );
+});
+
+type DragHandlers = ReturnType<typeof usePieceDrag>["handlers"];
+const Cell = memo(function Cell({
+  s,
+  i,
+  display,
+  events,
+  handlers,
+  className,
+  t,
+  movable,
+  badge,
+  wrong,
+  pieceStyle,
+}: {
+  s: Square;
+  i: number;
+  display: Chess;
+  className: string;
+  t: Translate;
+  movable: boolean;
+  badge?: Grade;
+  wrong: boolean;
+  pieceStyle: PieceStyle;
+  events: React.RefObject<(s: Square) => void>;
+  handlers: DragHandlers;
+}) {
+  const p = display.get(s);
+  return (
+    <button
+      aria-label={s + (p ? " " + t(names[p.type]) : "")}
+      title={s}
+      className={className}
+      onClick={() => events.current(s)}
+    >
+      {badge && <MoveIcon label={badge.label} title={t(badge.label)} />}
+      {wrong && <MoveIcon label="Blunder" title={t("Retry")} />}
+      {i % 8 === 0 && <small>{s[1]}</small>}
+      {i >= 56 && <small className="file">{s[0]}</small>}
+      {p && (
+        <span
+          className={movable ? "movable" : undefined}
+          {...(movable ? handlers(s) : {})}
+        >
+          <Piece style={pieceStyle} color={p.color} type={p.type} />
+        </span>
+      )}
+    </button>
   );
 });

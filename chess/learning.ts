@@ -175,6 +175,13 @@ export const lessonIds = [
   14,
   ...newLessons.map((_, i) => original.length + newPuzzles.length + i),
 ];
+// Use the same ten-piece endgame cutoff as the positional explainer.
+export const endgames = lessonIds.filter(
+  (id) => courses[id].start.split(" ")[0].replace(/[^a-z]/gi, "").length <= 10,
+);
+export const openings = lessonIds.filter((id) => !endgames.includes(id));
+export const orderedLessons = [...openings, ...endgames];
+
 export function attempt(game: Game, id: number, san: string) {
   const { line } = courses[id];
   const n = game.moves.length;

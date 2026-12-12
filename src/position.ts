@@ -1,37 +1,35 @@
-import { createEvaluations } from "./evaluations";
 import { useState, useEffect } from "react";
 import type { Chess, Move } from "chess.js";
-import { grade, type Grade } from "../chess/analysis";
-import { browserSearch } from "./engine";
+import { type Grade } from "../chess/analysis";
+import { runJob } from "./engine";
 
-const evaluate = createEvaluations();
 type Position = { board: Chess; depth: number; score?: number; last?: Grade };
 export function usePosition(board: Chess, depth: number, m: Move | undefined) {
   const [result, set] = useState<Position>();
   useEffect(() => {
     const ctrl = new AbortController();
-    evaluate(
-      [board.fen(), ...(m ? [m.before] : [])],
-      depth,
-      browserSearch(ctrl.signal),
-    )
-      .then(([now, previous]) => {
-        if (ctrl.signal.aborted) return;
-        const best = board.isDraw() ? undefined : now[0];
-        const score =
-          (board.isCheckmate() ? -10000 : (best?.score ?? 0)) *
-          (board.turn() === "w" ? 1 : -1);
-        set({
-          board,
+    const timer = setTimeout(() => {
+      runJob(
+        "position",
+        {
+          fen: board.fen(),
+          draw: board.isDraw(),
           depth,
-          score,
-          last: m ? grade(m, previous, best) : undefined,
+          move: m && { before: m.before, san: m.san },
+        },
+        ctrl.signal,
+      )
+        .then((result) => {
+          if (!ctrl.signal.aborted) set({ board, depth, ...result });
+        })
+        .catch(() => {
+          if (!ctrl.signal.aborted) set({ board, depth });
         });
-      })
-      .catch(() => {
-        if (!ctrl.signal.aborted) set({ board, depth });
-      });
-    return () => ctrl.abort();
+    }, 40);
+    return () => {
+      clearTimeout(timer);
+      ctrl.abort();
+    };
   }, [board, depth, m]);
   return result?.board === board && result.depth === depth ? result : undefined;
 }

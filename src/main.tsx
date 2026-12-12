@@ -9,6 +9,7 @@ import {
   type Clock,
 } from "../chess/clock";
 import {
+  memo,
   useLayoutEffect,
   useCallback,
   useMemo,
@@ -50,6 +51,7 @@ import { enableSound, playMove, unlockAudio } from "./sound";
 import { MoveIcon } from "./MoveIcon";
 import { GameMenu } from "./GameMenu";
 import { ClassicFinishes, savedStyle } from "./Piece";
+import { FrameMeter } from "./FrameMeter";
 import { Board } from "./Board";
 import { Owl, reaction } from "./Owl";
 import {
@@ -60,12 +62,13 @@ import {
   type Game,
 } from "../chess/game";
 import {
-  verifyAttempt,
   courses,
   puzzleIds,
-  lessonIds,
+  openings,
+  endgames,
+  orderedLessons,
 } from "../chess/learning";
-import { accuracy, type Candidate, type Grade } from "../chess/analysis";
+import { marks, accuracy, type Candidate, type Grade } from "../chess/analysis";
 import { explainMotifs } from "../chess/explain";
 import { bots } from "../chess/coach";
 import { usePosition, scoreText } from "./position";
@@ -89,7 +92,7 @@ type Answer = {
   candidates?: Candidate[];
   move?: string;
 };
-import { browserSearch, request } from "./engine";
+import { runJob, request } from "./engine";
 const tabs = ["Play", "Puzzles", "Lessons", "Review"];
 
 function App() {
@@ -109,6 +112,8 @@ function App() {
   const [now, tick] = useState(() => performance.now());
   const [depth, setDepth] = useState(8);
   const [configured, configure] = useState(false);
+  const [fps, setFps] = useState(false);
+  const [reviewed, setReviewed] = useState<Grade>();
   const [feedback, enable] = useState(true);
   const [check, verify] = useState<Game>();
   const [variation, preview] = useState(0);
@@ -137,8 +142,13 @@ function App() {
     [retry, setRetry] = useState(0);
   const pending = useRef<AbortController | null>(null);
   const learning = mode === 1 || mode === 2;
-  const ids = mode === 1 ? puzzleIds : lessonIds;
+  const ids = mode === 1 ? puzzleIds : orderedLessons;
   const course = courses[id];
+  const courseOption = (i: number) => (
+    <option key={i} value={i}>
+      {t(courses[i].title)}
+    </option>
+  );
   const game = learning ? practice : match;
   const n = game.moves.length,
     pos = ply ?? n;
@@ -162,12 +172,12 @@ function App() {
   const badge = variation
     ? undefined
     : (answer.report?.[pos - 1] ?? live?.last);
-  const warn =
-    !mode &&
-    feedback &&
-    check === match &&
-    pos === n &&
-    badge?.label === "Blunder";
+  // Only play() can mark a game as a learner submission. Freeze that
+  // response through the bot reply, even if the new position grades later.
+  const submitted =
+    !mode && check === match && pos === n && feedback ? live?.last : undefined;
+  const learner = submitted ?? reviewed;
+  const warn = submitted?.label === "Blunder";
   const checking = feedback && check === match && !live;
   const needsLegal = !!(
     (answer.guidance && language !== "en") ||
@@ -198,13 +208,11 @@ function App() {
     (n === course.line.length || (pos === n && board.isCheckmate()));
   const over = useMemo(() => board.isGameOver(), [board]) || !!current.result;
   const intro = !answerText && !busy && !mode && !n;
-  const mood = learning
-    ? answer.attempt
-      ? answer.attempt.correct
-        ? "excited"
-        : "concerned"
-      : "calm"
-    : reaction(mode === 3 ? (focus ?? badge)?.label : badge?.label);
+  const mood = answer.attempt
+    ? answer.attempt.correct
+      ? reaction(answer.attempt.result.label)
+      : "concerned"
+    : reaction(learner?.label);
   const timed = clock && !mode && pos === n;
   const running = timed && !over;
   function flag(timer: Clock) {
@@ -273,6 +281,8 @@ function App() {
                         ? "In check"
                         : "Your turn";
   function clear() {
+    verify(undefined);
+    setReviewed(undefined);
     preview(0);
     pending.current?.abort();
     wait(false);
@@ -287,6 +297,11 @@ function App() {
     if (mode !== 3) clear();
     seek(p === n ? undefined : p);
   }
+  const latestJump = useRef(jump);
+  useLayoutEffect(() => {
+    latestJump.current = jump;
+  });
+  const jumpTo = useCallback((p: number) => latestJump.current(p), []);
   function start(g = initial, color = "w", minutes = 0) {
     const time = performance.now();
     tick(time);
@@ -311,24 +326,23 @@ function App() {
       setPractice({ start: courses[index].start, moves: [] });
     if (m === 3 && match.moves.length) void coach("review", undefined, match);
   }
-  async function coach(action: string, wrong?: string, g: Game = current) {
+  async function coach(action: string, question?: string, g: Game = current) {
     pending.current?.abort();
     const ctrl = new AbortController();
     pending.current = ctrl;
     const stage = (hint % 3) + 1;
     if (action === "hint") setHint(stage);
     wait(true);
-    ask("");
-    respond(wrong ? { text: wrong + " misses the goal. Try again." } : {});
+    if (question) ask("");
+    respond({});
     try {
       const result = await request(
         {
           action,
           game: g,
           stage,
-          wrong,
           course: learning && action !== "review" ? id : undefined,
-          question: action === "coach" && !wrong ? query : "",
+          question,
           depth,
         },
         ctrl.signal,
@@ -368,6 +382,7 @@ function App() {
           if (!switchClock()) return;
           setMatch(next);
           clear();
+          setReviewed(submitted);
           playMove(move);
         }
       } catch {
@@ -399,11 +414,10 @@ function App() {
     pending.current = ctrl;
     wait(true);
     try {
-      const { next, result } = await verifyAttempt(
-        game,
-        id,
-        san,
-        browserSearch(ctrl.signal),
+      const { next, result } = await runJob(
+        "practice",
+        { game, id, san },
+        ctrl.signal,
       );
       if (ctrl.signal.aborted) return;
       if (next) {
@@ -579,6 +593,7 @@ function App() {
           </div>
         </div>
       </header>
+      {fps && <FrameMeter />}
       <main>
         <section>
           {player(true)}
@@ -594,7 +609,7 @@ function App() {
                 ? answer.attempt.result.to
                 : undefined
             }
-            badge={!learning ? badge : undefined}
+            badge={mode === 3 ? badge : submitted}
             arrow={bestArrow}
             threat={threat}
             flip={flip}
@@ -630,13 +645,17 @@ function App() {
                 value={id}
                 onChange={(e) => navigate(mode, +e.target.value)}
               >
-                {courses.map(
-                  (c, i) =>
-                    ids.includes(i) && (
-                      <option key={i} value={i}>
-                        {t(c.title)}
-                      </option>
-                    ),
+                {mode === 1 ? (
+                  puzzleIds.map(courseOption)
+                ) : (
+                  <>
+                    <optgroup label={t("Openings")}>
+                      {openings.map(courseOption)}
+                    </optgroup>
+                    <optgroup label={t("Endgame drills")}>
+                      {endgames.map(courseOption)}
+                    </optgroup>
+                  </>
                 )}
               </select>
               <p>
@@ -690,18 +709,27 @@ function App() {
                 <>
                   {t("That move is a blunder.")}{" "}
                   {language === "en"
-                    ? explainMotifs(badge.motifs)
-                    : motifText(badge.motifs, t) + " "}
-                  {badge.reply &&
+                    ? explainMotifs(submitted.motifs)
+                    : motifText(submitted.motifs, t) + " "}
+                  {submitted.reply &&
                     t("Your opponent can play") +
                       " " +
-                      badge.reply.pv.slice(0, 3).join(" ") +
+                      submitted.reply.pv.slice(0, 3).join(" ") +
                       ". "}
-                  {t("Try")} {badge.best.san}
+                  {t("Try")} {submitted.best.san}
                   {language === "en" ? " instead." : "."}
                 </>
               ) : (
                 answerText ||
+                (!busy && learner && (
+                  <span className="learnerGrade">
+                    {learner.san} · {t(learner.label)} {marks[learner.label]}{" "}
+                    {(language === "en" && explainMotifs(learner.motifs)) ||
+                      motifText(learner.motifs, t)}
+                    {learner.loss >= 50 &&
+                      " " + t("Try") + " " + learner.best.san + "."}
+                  </span>
+                )) ||
                 (busy ? (
                   t("Analyzing the position…")
                 ) : mode === 3 ? (
@@ -712,8 +740,6 @@ function App() {
                   t(
                     "Game over. Review the turning points and find improvements.",
                   )
-                ) : thinking ? (
-                  t("Let’s see how MistiChess responds.")
                 ) : n ? (
                   t(
                     "Use a hint to plan your next move, or explore why the last move works.",
@@ -797,14 +823,14 @@ function App() {
                     onClick={() => coach("coach")}
                   >
                     <MessageCircleQuestion />
-                    {t("Explain move")}
+                    {language === "en" ? "Explain position" : t("Explain move")}
                   </button>
                 </div>
                 {configured && (
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
-                      if (query.trim()) void coach("coach");
+                      if (query.trim()) void coach("coach", query.trim());
                     }}
                   >
                     <input
@@ -829,6 +855,7 @@ function App() {
                   type="checkbox"
                   checked={feedback}
                   onChange={(e) => {
+                    setReviewed(undefined);
                     enable(e.target.checked);
                     verify(undefined);
                   }}
@@ -879,7 +906,7 @@ function App() {
                           {(turn.ply % 2 === 1) === (origin.turn() === "w")
                             ? "."
                             : "..."}{" "}
-                          {turn.san} · {t(turn.label)}{" "}
+                          {turn.san} · {t(turn.label)} {marks[turn.label]}{" "}
                           <MoveIcon label={turn.label} title={t(turn.label)} />
                         </b>
                         {turn.san === turn.best.san || turn.label === "Good"
@@ -899,24 +926,16 @@ function App() {
               ) : (
                 <div className="moves">
                   {game.moves.map((san, i) => {
-                    const turn = origin;
-                    const offset = turn.turn() === "b" ? 1 : 0;
-                    const white = (i + offset) % 2 === 0;
                     return (
-                      <div key={i} style={{ display: "contents" }}>
-                        {(white || !i) && (
-                          <span>
-                            {turn.moveNumber() + Math.floor((i + offset) / 2)}.
-                          </span>
-                        )}
-                        {!white && !i && <span>…</span>}
-                        <button
-                          onClick={() => jump(i + 1)}
-                          className={i + 1 === pos ? "activeMove" : ""}
-                        >
-                          {san}
-                        </button>
-                      </div>
+                      <HistoryMove
+                        key={i}
+                        san={san}
+                        i={i}
+                        black={origin.turn() === "b"}
+                        first={origin.moveNumber()}
+                        active={pos === i + 1}
+                        jump={jumpTo}
+                      />
                     );
                   })}
                 </div>
@@ -1055,6 +1074,14 @@ function App() {
                   <button onClick={toggleSound}>
                     {t(sound ? "Sound on" : "Sound off")}
                   </button>
+                  <label className="settings">
+                    FPS · ms
+                    <input
+                      type="checkbox"
+                      checked={fps}
+                      onChange={(e) => setFps(e.target.checked)}
+                    />
+                  </label>
                   <SoundSettings t={t} enabled={sound} />
                   <button onClick={io}>{t("Import / Export")}</button>
                   <p>
@@ -1077,3 +1104,40 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </>,
 );
+
+const HistoryMove = memo(function HistoryMove({
+  san,
+  i,
+  black,
+  first,
+  active,
+  jump,
+}: {
+  san: string;
+  i: number;
+  black: boolean;
+  first: number;
+  active: boolean;
+  jump: (p: number) => void;
+}) {
+  const index = i + Number(black),
+    white = index % 2 === 0;
+  return (
+    <>
+      {(white || !i) && <span>{first + Math.floor(index / 2)}.</span>}
+      {!white && !i && <span>…</span>}
+      <button
+        onClick={() => jump(i + 1)}
+        className={active ? "activeMove" : ""}
+      >
+        {san}
+      </button>
+    </>
+  );
+});
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {
+    // Browsers with storage disabled can still use the local server.
+  });
+}
