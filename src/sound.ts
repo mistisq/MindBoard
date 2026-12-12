@@ -54,26 +54,96 @@ export function enableSound(value: boolean) {
   }
 }
 
+export const clipsByEvent = {
+  Move: "e4",
+  Capture: "Nxd5",
+  Castling: "O-O",
+  Check: "Qh5+",
+  Checkmate: "Qh7#",
+};
+export type SoundEvent = keyof typeof clipsByEvent;
+export function soundEvent(san: string): SoundEvent {
+  if (san.endsWith("#")) return "Checkmate";
+  if (san.endsWith("+")) return "Check";
+  if (san.startsWith("O-O")) return "Castling";
+  return san.includes("x") ? "Capture" : "Move";
+}
+const cache = new Map<SoundEvent, Promise<AudioBuffer | undefined>>();
+const key = (event: SoundEvent) => "mistichess.audio." + event;
+export function customSound(event: SoundEvent) {
+  try {
+    return !!localStorage.getItem(key(event));
+  } catch {
+    return false;
+  }
+}
+function loadCustom(audio: AudioContext, event: SoundEvent) {
+  if (!cache.has(event)) {
+    let data: string | null = null;
+    try {
+      data = localStorage.getItem(key(event));
+    } catch {
+      /* Use the stock sounds. */
+    }
+    cache.set(
+      event,
+      data
+        ? decode(audio, data).catch(() => undefined)
+        : Promise.resolve(undefined),
+    );
+  }
+  return cache.get(event);
+}
+async function decode(audio: AudioContext, data: string) {
+  const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+  const sound = await audio.decodeAudioData(bytes.buffer);
+  if (sound.duration > 3) throw Error("Clip too long");
+  return sound;
+}
+export async function setCustomSound(event: SoundEvent, file?: File) {
+  if (!file) {
+    localStorage.removeItem(key(event));
+    cache.delete(event);
+    return;
+  }
+  if (file.size > 300000 || !file.size) throw Error("Invalid clip size");
+  context ??= new AudioContext({ latencyHint: "interactive" });
+  const data = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1]);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+  const sound = await decode(context, data);
+  localStorage.setItem(key(event), data);
+  cache.set(event, Promise.resolve(sound));
+}
+
 export async function playMove(san: string, dropped = false) {
   const audio = context;
   if (!enabled || !audio || !clips) return;
   const current = generation;
   const start = audio.currentTime;
-  const buffer = await clips;
+  const custom = await loadCustom(audio, soundEvent(san));
+  const buffer = custom ?? (await clips);
   if (!buffer || current !== generation || audio.currentTime > start + 0.3)
     return;
 
   const place = (clip: number, offset: number, volume: number) => {
     const source = audio.createBufferSource();
     source.buffer = buffer;
-    source.playbackRate.value = 0.975 + Math.random() * 0.05;
+    source.playbackRate.value = custom ? 1 : 1.06 + Math.random() * 0.035;
     const gain = audio.createGain();
     gain.gain.value = volume;
     source.connect(gain).connect(audio.destination);
     source.onended = () => active.delete(source);
     active.add(source);
     // Web Audio measures duration in buffer seconds, independent of pitch.
-    source.start(start + offset, clip * clipLength, clipLength);
+    source.start(
+      start + offset,
+      clip * clipLength,
+      custom?.duration ?? clipLength,
+    );
   };
 
   // The piece is nearly settled by the last third of the eased slide.
@@ -81,6 +151,10 @@ export async function playMove(san: string, dropped = false) {
     dropped || matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 0
       : 0.075;
+  if (custom) {
+    place(0, landing, 0.85);
+    return;
+  }
   const variant = Math.random() < 0.5 ? 0 : 1;
   const capture = san.includes("x");
   const check = /[+#]$/.test(san);
@@ -92,5 +166,7 @@ export async function playMove(san: string, dropped = false) {
     capture ? Math.max(0.065, landing) : landing,
     san.endsWith("#") ? 1 : pawn && !capture && !check ? 0.77 : 0.91,
   );
+  if (check) place(1, landing + 0.115, 0.48);
+  if (san.endsWith("#")) place(5, landing + 0.23, 0.68);
   if (san.startsWith("O-O")) place(3 - variant, landing + 0.105, 0.73);
 }

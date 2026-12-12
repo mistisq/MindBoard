@@ -32,3 +32,42 @@ export function MoveIcon({
     </b>
   );
 }
+
+const guide = [
+  [
+    "Brilliant",
+    "A standout move that offers a piece but keeps a good position.",
+  ],
+  ["Great", "A move clearly stronger than the next choice."],
+  ["Best", "The engine’s first choice or an immediate checkmate."],
+  ["Good", "A sound alternative that gives up very little."],
+  ["Inaccuracy", "A small slip that gives the opponent more options."],
+  ["Mistake", "A clear setback, such as losing a pawn without compensation."],
+  [
+    "Blunder",
+    "A serious error, like losing a queen or allowing forced mate. A red cross in practice also means try again.",
+  ],
+] as const;
+
+export function MoveGuide({ t }: { t: (s: string) => string }) {
+  return (
+    <details className="guide">
+      <summary>{t("Icon guide")}</summary>
+      {guide.map(([label, text]) => (
+        <div key={label}>
+          <MoveIcon label={label} title={t(label)} />
+          <span>
+            <strong>{t(label)}</strong>
+            <br />
+            {t(text)}
+          </span>
+        </div>
+      ))}
+      <p>
+        {t(
+          "Green arrows suggest a move. Red arrows show a threat. Dots show legal moves and rings mark captures.",
+        )}
+      </p>
+    </details>
+  );
+}

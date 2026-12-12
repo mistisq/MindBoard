@@ -4,7 +4,9 @@ Play chess against Stockfish, practice tactical patterns and opening or endgame 
 
 Use Node.js 24. Run `npm ci` and `npm run dev`, then open http://localhost:3000.
 
-The welcome menu previews 15 boards and 15 piece styles. Choose English, Spanish, French, German or Portuguese. These preferences stay in local storage. Select White or Black to start, or close the menu to explore the classroom.
+The welcome menu previews 15 boards and 15 piece styles. Choose from 25 languages. The 20 newer translations cover the main controls and common prompts. Some coaching, exercise and settings text falls back to English. These preferences stay in local storage. Select White or Black to start, or close the menu to explore the classroom.
+
+The classroom has 42 puzzles and 43 lessons. Open Menu → Icon guide for the seven move grades, arrows and legal move markers. Animations follow the display refresh rate and respect reduced motion. A sustained 90 FPS depends on the display, browser and device.
 
 Unlimited play supports takebacks and automatic blunder pauses. Bullet (1 minute), Blitz (5 minutes) and Rapid (10 minutes) give each side a separate clock with no increment. Clocks start immediately, pause when browsing history or other classroom tabs and resume on returning to live play. A timeout awards the opponent the win. Imported positions are untimed.
 
@@ -26,4 +28,4 @@ Stockfish.js 19.0.2 is distributed under [GPLv3](https://www.gnu.org/licenses/gp
 
 ## Piece sounds
 
-The six sounds in `src/pieces.wav` are trimmed, normalized excerpts from [chess pieces.wav by simone_ds](https://freesound.org/people/simone_ds/sounds/366065/), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The browser plays them locally. Use the speaker button or Settings to mute them.
+The six sounds in `src/pieces.wav` are trimmed, normalized excerpts from [chess pieces.wav by simone_ds](https://freesound.org/people/simone_ds/sounds/366065/), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The browser plays them locally. Use the speaker button or Settings to mute them. In Settings → Custom sounds, select a move, capture, castle, check or checkmate and choose a browser-supported audio file (up to 300 KB and 3 seconds). Clips stay in local browser storage. Preview plays the current event and Reset restores its stock sound. Checks and mates take priority over captures and castling.

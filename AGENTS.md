@@ -47,7 +47,7 @@ For every change, commit the work on a feature branch, push it to GitHub, and op
 
 ## Current status and roadmap
 
-Implemented play for both colors, five presets, feedback with retry, history and takeback, import/export, three hint stages, local explanations, seven puzzles, eight lessons, accuracy and interactive turning points. The optional provider has mocked test coverage. Records are capped at 600 plies. Deep review takes longer on low-powered devices.
+Implemented play for both colors, five presets, feedback with retry, history and takeback, import/export, three hint stages, local explanations, 42 puzzles, 43 lessons, accuracy and interactive turning points. The optional provider has mocked test coverage. Records are capped at 600 plies. Deep review takes longer on low-powered devices.
 
 1. Add authentication and per-user quotas before public provider access. Configure quota controls for Pages. Smoke-test a configured provider and verify the deployed board and status endpoint.
 2. Calibrate ratings and grades with annotated positions, expand endgames and handle equivalent motif solutions. Geometry can overstate attacks by pinned pieces.

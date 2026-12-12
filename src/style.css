@@ -638,7 +638,7 @@ textarea {
   position: absolute;
   width: 100%;
   background: white;
-  transition: height 0.32s;
+  height: 100%;
 }
 .arrows {
   position: absolute;
@@ -960,7 +960,6 @@ textarea {
 }
 .setup::backdrop {
   background: #38261b82;
-  backdrop-filter: blur(8px);
 }
 .setupBar,
 .pickers,
@@ -1137,5 +1136,123 @@ textarea {
   .timed time {
     font-size: 15px;
     padding: 4px 6px;
+  }
+}
+
+/* The top layer traps focus. Contain touch and wheel scrolling here too. */
+html:has(dialog[open], .veil) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+dialog,
+.veil article {
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+.gameMenu,
+.veil article {
+  max-height: 92dvh;
+}
+.board .sliding {
+  z-index: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meter div {
+    transition: transform 240ms ease-out;
+  }
+  dialog[open],
+  .veil article,
+  .board .badge,
+  .arrows,
+  aside > article {
+    animation: appear 155ms ease-out;
+  }
+  button:not(.board > button) {
+    transition: transform 110ms ease-out;
+  }
+  button:not(.board > button):enabled:active {
+    transform: scale(0.97);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.guide,
+.sounds {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fcfaf6;
+}
+summary {
+  cursor: pointer;
+  padding: 12px;
+  font-weight: 700;
+}
+.guide > div {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 8px;
+  padding: 7px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.guide p {
+  margin: 12px;
+  font-size: 14px;
+}
+.sounds fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0 10px 12px;
+}
+.sounds input {
+  display: block;
+  max-width: 100%;
+  margin-top: 6px;
+}
+.sounds label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.sounds .row {
+  flex-wrap: wrap;
+}
+.sounds select {
+  max-width: 100%;
+}
+.setupBar select {
+  max-width: 35%;
+}
+nav button,
+.menuActions button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 460px) {
+  nav button {
+    flex-direction: column;
+    line-height: 1;
+    font-size: 12px;
+  }
+  nav svg {
+    flex: none;
+  }
+  .setupBar {
+    gap: 4px;
+  }
+  .setupBar .brand {
+    font-size: 18px;
+  }
+  .setupBar .brand svg {
+    width: 24px;
   }
 }

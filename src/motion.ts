@@ -9,8 +9,9 @@ export function animateMoves(
 ) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const animations: Animation[] = [];
-  const unit = ((flip ? -1 : 1) * grid.getBoundingClientRect().width) / 8;
-  if (!unit) return;
+  // The board is an inline-size container. A square is one eighth
+  // of its width, so the browser can resolve slides without forcing layout.
+  const unit = (flip ? -1 : 1) * 12.5;
   function slide(from: string, to: string, delay: number) {
     const piece = grid.querySelector<HTMLElement>(
       `button[title="${to}"] > span`,
@@ -19,11 +20,12 @@ export function animateMoves(
 
     const x = (from.charCodeAt(0) - to.charCodeAt(0)) * unit;
     const y = (+to[1] - +from[1]) * unit;
+    piece.classList.add("sliding");
     animations.push(
       piece.animate(
         [
-          { transform: `translate(${x}px, ${y}px)`, zIndex: 2 },
-          { transform: "translate(0,0)", zIndex: 2 },
+          { transform: `translate3d(${x}cqw, ${y}cqw, 0)` },
+          { transform: "translate3d(0,0,0)" },
         ],
         {
           duration: Math.min(
@@ -36,6 +38,9 @@ export function animateMoves(
         },
       ),
     );
+    const animation = animations[animations.length - 1];
+    animation.onfinish = animation.oncancel = () =>
+      piece.classList.remove("sliding");
   }
   moves.forEach((move, index) => {
     const delay = dropped ? 0 : index * 120;

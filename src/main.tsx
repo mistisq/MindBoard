@@ -1,3 +1,4 @@
+import { SoundSettings } from "./SoundSettings";
 import { Setup, Languages } from "./Setup";
 import { boards, savedTheme, type Theme } from "./themes";
 import {
@@ -7,7 +8,14 @@ import {
   displayTime,
   type Clock,
 } from "../chess/clock";
-import { useMemo, useState, useEffect, useRef } from "react";
+import {
+  useLayoutEffect,
+  useCallback,
+  useMemo,
+  useState,
+  useEffect,
+  useRef,
+} from "react";
 import { createRoot } from "react-dom/client";
 import {
   Swords,
@@ -41,7 +49,7 @@ import "./style.css";
 import { enableSound, playMove, unlockAudio } from "./sound";
 import { MoveIcon } from "./MoveIcon";
 import { GameMenu } from "./GameMenu";
-import { savedStyle } from "./Piece";
+import { ClassicFinishes, savedStyle } from "./Piece";
 import { Board } from "./Board";
 import { Owl } from "./Owl";
 import {
@@ -391,6 +399,15 @@ function App() {
       if (!ctrl.signal.aborted) wait(false);
     }
   }
+  // Keep the board independent of clock ticks and coach input while
+  // dispatching each move against the latest committed game state.
+  const latestPlay = useRef(play);
+  useLayoutEffect(() => {
+    latestPlay.current = play;
+  });
+  const submitMove = useCallback((san: string, dropped?: boolean) => {
+    void latestPlay.current(san, dropped);
+  }, []);
   function undo() {
     clear();
     seek(undefined);
@@ -563,7 +580,7 @@ function App() {
             threat={threat}
             flip={flip}
             target={pos === n ? answer.target : undefined}
-            play={play}
+            play={submitMove}
             locked={
               (learning && busy) ||
               over ||
@@ -1014,6 +1031,7 @@ function App() {
                   <button onClick={toggleSound}>
                     {t(sound ? "Sound on" : "Sound off")}
                   </button>
+                  <SoundSettings t={t} enabled={sound} />
                   <button onClick={io}>{t("Import / Export")}</button>
                   <p>
                     {t(
@@ -1029,4 +1047,9 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <>
+    <ClassicFinishes />
+    <App />
+  </>,
+);

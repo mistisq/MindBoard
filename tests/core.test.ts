@@ -1,7 +1,13 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { Chess } from "chess.js";
 import { initial, replay, replayWithHistory, parseGame } from "../chess/game";
-import { attempt, courses, lessonIds, verifyAttempt } from "../chess/learning";
+import {
+  attempt,
+  courses,
+  lessonIds,
+  puzzleIds,
+  verifyAttempt,
+} from "../chess/learning";
 import { classify, tactics, evaluate, review } from "../server/engine";
 import { app } from "../server/api";
 import { once } from "node:events";
@@ -195,8 +201,21 @@ it("keeps chat optional and contains provider failures", async () => {
   }
 });
 
-it.each(lessonIds)(
-  "verifies every step of lesson %i with Stockfish",
+it("lists every lesson and puzzle once with a distinct title", () => {
+  expect(puzzleIds).toHaveLength(42);
+  expect(lessonIds).toHaveLength(43);
+  expect([...puzzleIds, ...lessonIds].sort((a, b) => a - b)).toEqual(
+    courses.map((_, i) => i),
+  );
+  expect(new Set(courses.map((c) => c.title)).size).toBe(courses.length);
+  for (const c of courses)
+    if (c.title.startsWith("Mate in"))
+      expect(replay({ start: c.start, moves: c.line }).isCheckmate()).toBe(
+        true,
+      );
+});
+it.each([...lessonIds, ...puzzleIds.slice(7)])(
+  "verifies every step of exercise %i with Stockfish",
   async (id) => {
     const course = courses[id];
     let game: typeof initial = { start: course.start, moves: [] };
@@ -261,4 +280,19 @@ describe("computer decisions", () => {
       move: "Nc3",
     });
   });
+});
+
+import { interfaceText, languages } from "../src/locales";
+import { isLanguage, translate } from "../src/language";
+it("keeps new interface translations aligned and falls back for missing text", () => {
+  expect(Object.keys(languages)).toHaveLength(25);
+  expect(isLanguage("constructor")).toBe(false);
+  for (const [code, pack] of Object.entries(interfaceText)) {
+    expect(Object.keys(pack)).toEqual(Object.keys(interfaceText.it));
+    expect(Object.values(pack).every(Boolean)).toBe(true);
+    if (!isLanguage(code)) throw Error(code);
+    expect(translate(code, "Play")).toBe(pack.Play);
+    expect(translate(code, "white")).toBe(pack.White);
+    expect(translate(code, "Unknown message")).toBe("Unknown message");
+  }
 });

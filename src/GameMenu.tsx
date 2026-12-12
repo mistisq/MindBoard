@@ -1,3 +1,4 @@
+import { MoveGuide } from "./MoveIcon";
 import { BoardPicker } from "./Setup";
 import type { Theme } from "./themes";
 import { useRef, useState } from "react";
@@ -87,6 +88,7 @@ export function GameMenu({
                 </button>
               ))}
             </div>
+            <MoveGuide t={t} />
             <BoardPicker theme={theme} choose={chooseTheme} t={t} />
             <h3>{t("Piece style")}</h3>
             <div className="pieceStyles">

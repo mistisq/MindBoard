@@ -364,3 +364,79 @@ test("bullet flags a player, locks the board and resets for blitz", async ({
   await expect(page.locator(".moves button")).toHaveCount(1);
   await expect(page.locator(".activeClock")).toHaveText(/^(5:00|4:5\d)$/);
 });
+
+test("menu scrolls independently and describes all move badges", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.getByTitle("Menu").click();
+  const menu = page.locator(".gameMenu");
+  await menu.getByText("Icon guide").click();
+  await expect(menu.locator(".guide .badge")).toHaveCount(7);
+  await expect(menu.locator(".guide")).toContainText("serious error");
+  await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
+  await menu.evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await page.mouse.move(180, 360);
+  await page.mouse.wheel(0, 900);
+  await expect(menu.getByText("Back to board")).toBeInViewport();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
+});
+
+test("offers 25 languages and keeps exercises accessible on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.reload();
+  const languages = page.locator(".setupBar select");
+  await expect(languages.locator("option")).toHaveCount(25);
+  for (const code of await languages
+    .locator("option")
+    .evaluateAll((options) => options.map((o) => o.getAttribute("value")!))) {
+    await languages.selectOption(code);
+    await expect(page.locator("html")).toHaveAttribute("lang", code);
+    expect(
+      await page
+        .locator(".setup")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+      code,
+    ).toBe(true);
+  }
+  await languages.selectOption("ru");
+  await page.reload();
+  await page.getByRole("button", { name: "Белые", exact: true }).click();
+  await page.getByText("Задачи", { exact: true }).click();
+  await expect(page.locator(".course option")).toHaveCount(42);
+  await page.getByText("Уроки", { exact: true }).click();
+  await expect(page.locator(".course option")).toHaveCount(43);
+});
+
+test("previews saved custom audio, rejects bad files and restores stock", async ({
+  page,
+}) => {
+  await page.getByTitle("Settings").click();
+  await page.getByText("Custom sounds").click();
+  const field = page.locator(".sounds input");
+  await field.setInputFiles({
+    name: "bad.wav",
+    mimeType: "audio/wav",
+    buffer: Buffer.from("not audio"),
+  });
+  await expect(page.getByRole("alert")).toBeVisible();
+  await page.evaluate(() => {
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (args[2] === 1.5) document.body.dataset.custom = "yes";
+      start.apply(this, args);
+    };
+  });
+  await field.setInputFiles("src/pieces.wav");
+  await expect(page.locator("body")).toHaveAttribute("data-custom", "yes");
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  await page.getByTitle("Settings").click();
+  await page.getByText("Custom sounds").click();
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(page.locator(".sounds label")).toContainText("Stock");
+});
