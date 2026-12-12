@@ -209,3 +209,56 @@ it.each(lessonIds)(
   },
   15000,
 );
+
+import { displayTime, remaining, settle, startClock } from "../chess/clock";
+import { analyze } from "../chess/coach";
+
+describe("match clocks", () => {
+  it("charges only the moving side and rejects moves at the deadline", () => {
+    expect(startClock(0, 0)).toBeUndefined();
+    const white = startClock(1, 100)!;
+    const black = settle(white, 2100, true);
+    expect(remaining(black, "w", 4100)).toBe(58000);
+    expect(remaining(black, "b", 4100)).toBe(58000);
+    expect(settle(black, 62100, true)).toMatchObject({
+      turn: "b",
+      b: 0,
+      since: null,
+    });
+    expect(displayTime(1)).toBe("0:01");
+    expect(displayTime(600000)).toBe("10:00");
+  });
+  it("keeps the paused balance", () => {
+    const paused = settle(startClock(5, 0)!, 1300, false);
+    expect(remaining(paused, "w", 600000)).toBe(298700);
+  });
+});
+describe("computer decisions", () => {
+  it("finishes a forced mate even on beginner", async () => {
+    const game = { ...initial, moves: ["f3", "e5", "g4"] };
+    expect(await analyze({ action: "play", level: 0, game }, vi.fn())).toEqual({
+      move: "Qh4#",
+    });
+  });
+  it("avoids an inferior forcing move and removes the cap for Master", async () => {
+    const candidate = { idea: "", motifs: [], pv: [] };
+    const search = vi.fn(async () => [
+      [
+        { ...candidate, san: "e4", score: 30 },
+        { ...candidate, san: "d4", score: 10 },
+      ],
+    ]);
+    await analyze({ action: "play", level: 4, game: initial }, search);
+    expect(search).toHaveBeenCalledWith([initial.start], 14, 1, undefined);
+    const game = { ...initial, moves: ["e4", "d5"] };
+    search.mockResolvedValue([
+      [
+        { ...candidate, san: "Nc3", score: 50 },
+        { ...candidate, san: "exd5", score: -150 },
+      ],
+    ]);
+    expect(await analyze({ action: "play", level: 1, game }, search)).toEqual({
+      move: "Nc3",
+    });
+  });
+});

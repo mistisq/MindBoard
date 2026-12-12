@@ -2,7 +2,10 @@ import { searchPositions, type Search } from "../chess/analysis";
 import { analyze, type Task } from "../chess/coach";
 
 // Each request owns its worker so a takeback can interrupt an active search.
-export function browserSearch(signal: AbortSignal): Search {
+export function browserSearch(
+  signal: AbortSignal,
+  moveTimeMs?: number,
+): Search {
   return async (fens, depth = 6, count = 3, elo?: number) => {
     signal.throwIfAborted();
     const worker = new Worker("/stockfish/stockfish-19-lite-single.js");
@@ -40,6 +43,7 @@ export function browserSearch(signal: AbortSignal): Search {
           return lines.shift()!;
         },
         elo,
+        moveTimeMs,
       );
     } finally {
       clearTimeout(timer);
@@ -48,8 +52,12 @@ export function browserSearch(signal: AbortSignal): Search {
     }
   };
 }
-export async function request(input: Task, signal: AbortSignal) {
-  const search = browserSearch(signal);
+export async function request(
+  input: Task,
+  signal: AbortSignal,
+  moveTimeMs?: number,
+) {
+  const search = browserSearch(signal, moveTimeMs);
   let scores: { san: string; score: number }[][] = [];
   const { context, ...local } = await analyze(input, async (...args) => {
     const rows = await search(...args);

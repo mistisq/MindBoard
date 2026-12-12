@@ -1,3 +1,5 @@
+import { BoardPicker } from "./Setup";
+import type { Theme } from "./themes";
 import { useRef, useState } from "react";
 import {
   ArrowRightLeft,
@@ -13,6 +15,8 @@ export function GameMenu({
   t,
   style,
   choose,
+  theme,
+  chooseTheme,
   newGame,
   flip,
   settings,
@@ -20,6 +24,8 @@ export function GameMenu({
 }: {
   t: (key: string) => string;
   style: PieceStyle;
+  theme: Theme;
+  chooseTheme: (theme: Theme) => void;
   choose: (style: PieceStyle) => void;
   newGame: () => void;
   flip: () => void;
@@ -81,6 +87,7 @@ export function GameMenu({
                 </button>
               ))}
             </div>
+            <BoardPicker theme={theme} choose={chooseTheme} t={t} />
             <h3>{t("Piece style")}</h3>
             <div className="pieceStyles">
               {styles.map((option) => (
