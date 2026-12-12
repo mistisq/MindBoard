@@ -38,6 +38,7 @@ test("retries a fork and practices opening replies on mobile", async ({
   await page.getByText("Puzzles").click();
   await move(page, "e4", "d6");
   await expect(page.getByText(/misses/)).toBeVisible();
+  await expect(page.locator('[title="d6"].wrong .badge svg')).toBeVisible();
   await move(page, "e4", "f6");
   await expect(page.getByText(/Step 2/)).toBeVisible();
   await move(page, "f6", "h7");
@@ -222,4 +223,40 @@ test("MistiChess preserves the previous language and uses recorded capture sound
   await move(page, "e4", "d5");
   await expect(page.locator("body")).toHaveAttribute("data-light", "yes");
   await expect(page.locator("body")).toHaveAttribute("data-firm", "yes");
+});
+
+test("drags pieces and clears incorrect lesson feedback on retry", async ({
+  page,
+}) => {
+  await page.getByText("Lessons").click();
+  await page
+    .locator('[title="d2"] span')
+    .dragTo(page.getByTitle("d4", { exact: true }));
+  await expect(page.locator('[title="d4"].wrong')).toBeVisible();
+  await expect(page.locator('[title="d2"] span')).toHaveCount(1);
+  await expect(page.locator(".coach .miss")).toContainText("d4");
+  await page.getByTitle("Flip board").click();
+  await page
+    .locator('[title="e2"] span')
+    .dragTo(page.getByTitle("e4", { exact: true }));
+  await expect(page.getByText(/Step 2/)).toBeVisible();
+  await expect(page.locator(".wrong")).toHaveCount(0);
+  await expect(page.locator(".moves button")).toHaveCount(2);
+});
+
+test("retries a rejected promotion with piece icons and finishes the fork", async ({
+  page,
+}) => {
+  await page.getByText("Lessons").click();
+  await page.getByLabel("Exercise").selectOption({ label: "Knight promotion" });
+  await move(page, "c7", "c8");
+  await expect(page.locator(".choices button svg")).toHaveCount(4);
+  await expect(page.locator(".choices")).toHaveText("");
+  await page.getByRole("button", { name: "queen", exact: true }).click();
+  await expect(page.locator('[title="c8"].wrong')).toBeVisible();
+  await move(page, "c7", "c8");
+  await page.getByRole("button", { name: "knight", exact: true }).click();
+  await expect(page.getByText(/Step 2/)).toBeVisible();
+  await move(page, "c8", "a7");
+  await expect(page.getByText(/Well played/)).toBeVisible();
 });

@@ -741,6 +741,75 @@ const messages: Record<string, Record<Exclude<Language, "en">, string>> = {
     es: "Al mover el caballo, la torre tiene libre la columna e.",
     fr: "Le déplacement du cavalier libère la colonne e pour la tour.",
   },
+  "Kingside castling": { es: "Enroque corto", fr: "Petit roque" },
+  "Move your king two squares toward the h1 rook.": {
+    es: "Mueve el rey dos casillas hacia la torre de h1.",
+    fr: "Avancez le roi de deux cases vers la tour h1.",
+  },
+  "The king shelters behind three pawns and the rook enters play on f1.": {
+    es: "El rey queda detrás de tres peones y la torre entra en juego en f1.",
+    fr: "Le roi se protège derrière trois pions et la tour entre en jeu en f1.",
+  },
+  "En passant": { es: "Captura al paso", fr: "Prise en passant" },
+  "Black just played d7–d5. Capture as if the pawn had stopped on d6.": {
+    es: "Las negras acaban de jugar d7–d5. Captura como si el peón se hubiera detenido en d6.",
+    fr: "Les Noirs viennent de jouer d7–d5. Capturez comme si le pion s’était arrêté en d6.",
+  },
+  "En passant is available only on the very next move after the double advance.":
+    {
+      es: "Solo puedes capturar al paso justo después del avance doble.",
+      fr: "La prise en passant doit suivre immédiatement la double avancée.",
+    },
+  "Knight promotion": {
+    es: "Promoción a caballo",
+    fr: "Promotion en cavalier",
+  },
+  "Promote with check and attack the queen on a7 at the same time.": {
+    es: "Corona con jaque y ataca a la vez la dama de a7.",
+    fr: "Faites une promotion avec échec en attaquant aussi la dame en a7.",
+  },
+  "Complete the fork by taking the queen.": {
+    es: "Completa el doble ataque capturando la dama.",
+    fr: "Terminez la fourchette en prenant la dame.",
+  },
+  "Only a knight on c8 attacks both e7 and a7.": {
+    es: "Solo un caballo en c8 ataca a la vez e7 y a7.",
+    fr: "Seul un cavalier en c8 attaque à la fois e7 et a7.",
+  },
+  "Scotch Game": { es: "Apertura escocesa", fr: "Partie écossaise" },
+  "Claim the center with e4.": {
+    es: "Ocupa el centro con e4.",
+    fr: "Occupez le centre avec e4.",
+  },
+  "Challenge e5 with a two-square push of your d-pawn.": {
+    es: "Ataca e5 avanzando dos casillas el peón de d.",
+    fr: "Contestez e5 en avançant le pion d de deux cases.",
+  },
+  "Recapture on d4 with your knight.": {
+    es: "Recupera en d4 con tu caballo.",
+    fr: "Reprenez en d4 avec le cavalier.",
+  },
+  "Your knight occupies the center and both bishops have open diagonals.": {
+    es: "Tu caballo ocupa el centro y ambos alfiles tienen diagonales abiertas.",
+    fr: "Votre cavalier occupe le centre et les deux fous ont des diagonales ouvertes.",
+  },
+  "Kingside fianchetto": { es: "Fianchetto de rey", fr: "Fianchetto côté roi" },
+  "Control e5 by developing the g1 knight toward the center.": {
+    es: "Controla e5 desarrollando el caballo de g1 hacia el centro.",
+    fr: "Contrôlez e5 en développant le cavalier g1 vers le centre.",
+  },
+  "Make room for the bishop by moving the g-pawn one square.": {
+    es: "Abre paso al alfil avanzando el peón de g una casilla.",
+    fr: "Faites place au fou en avançant le pion g d’une case.",
+  },
+  "Place your bishop on the long diagonal from g2 to a8.": {
+    es: "Coloca el alfil en la gran diagonal de g2 a a8.",
+    fr: "Placez le fou sur la grande diagonale de g2 à a8.",
+  },
+  "Once the knight leaves f3, the bishop will put pressure on d5.": {
+    es: "Cuando el caballo deje f3, el alfil presionará d5.",
+    fr: "Lorsque le cavalier quittera f3, le fou fera pression sur d5.",
+  },
   "Italian Game": {
     es: "Apertura italiana",
     fr: "Partie italienne",

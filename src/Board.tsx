@@ -1,9 +1,11 @@
 import { animateMoves } from "./motion";
 import { useState, useLayoutEffect, useMemo, useRef } from "react";
 import { defaultPieces } from "react-chessboard";
-import { SQUARES, type Chess, type Square, type Move } from "chess.js";
+import { SQUARES, Chess, type Square, type Move } from "chess.js";
 import { names } from "../chess/game";
-import { marks, probability, type Grade } from "../chess/analysis";
+import { MoveIcon } from "./MoveIcon";
+import { usePieceDrag } from "./drag";
+import { probability, type Grade } from "../chess/analysis";
 import { scoreText } from "./position";
 function point(square: string, flip: boolean) {
   const index = SQUARES.indexOf(square as Square);
@@ -14,6 +16,7 @@ export function Board({
   t,
   score,
   badge,
+  wrong,
   arrow,
   threat,
   board,
@@ -25,6 +28,7 @@ export function Board({
   t: (key: string) => string;
   score?: number;
   badge?: Grade;
+  wrong?: Square;
   arrow?: string;
   threat?: string;
   board: Chess;
@@ -35,32 +39,43 @@ export function Board({
 }) {
   const [from, select] = useState<Square>();
   const [promotion, promote] = useState<Move[]>();
-  const moves = from ? board.moves({ square: from, verbose: true }) : [];
+  const moves = useMemo(
+    () => (from ? board.moves({ square: from, verbose: true }) : []),
+    [board, from],
+  );
   const history = useMemo(() => board.history({ verbose: true }), [board]);
   const last = history.at(-1);
   const grid = useRef<HTMLDivElement>(null);
   const previous = useRef(board.fen());
-  const dropped = useRef<string | undefined>(undefined);
+  // Keep a dropped piece on its destination while Stockfish verifies a drill.
+  const [drop, setDrop] = useState<Move>();
+  const display = useMemo(
+    () =>
+      locked && drop?.before === board.fen() ? new Chess(drop.after) : board,
+    [board, locked, drop],
+  );
+  useLayoutEffect(() => {
+    if (!locked || board.fen() !== drop?.before) setDrop(undefined);
+  }, [board, locked, drop]);
   const fen = board.fen();
   useLayoutEffect(() => {
     const before = previous.current;
     previous.current = fen;
-    const drag = dropped.current;
-    dropped.current = undefined;
+
     if (before === fen) return;
     select(undefined);
     promote(undefined);
     const moves = history.slice(-2);
     const start = moves.findIndex((move) => move.before === before);
     if (start >= 0 && grid.current)
-      return animateMoves(grid.current, moves.slice(start), flip, drag);
+      return animateMoves(grid.current, moves.slice(start), flip, drop?.san);
   }, [fen, flip, history]);
   function click(square: Square, drag = false) {
     if (locked) return;
     const choices = moves.filter((m) => m.to === square);
     if (choices.length > 1) promote(choices);
     else if (choices.length) {
-      dropped.current = drag ? choices[0].san : undefined;
+      setDrop(drag ? choices[0] : undefined);
       play(choices[0].san, drag);
     }
     select(
@@ -71,6 +86,9 @@ export function Board({
         : undefined,
     );
   }
+  const { handlers, ...dragEvents } = usePieceDrag(select, (s) =>
+    click(s, true),
+  );
   return (
     <div className="field">
       <div
@@ -85,11 +103,11 @@ export function Board({
           }}
         />
       </div>
-      <div className="board" ref={grid}>
+      <div className="board" ref={grid} {...dragEvents}>
         {(flip ? [...SQUARES].reverse() : SQUARES).map((s, i) => {
-          const p = board.get(s);
+          const p = display.get(s);
           const check =
-            p?.type === "k" && p.color === board.turn() && board.inCheck();
+            p?.type === "k" && p.color === display.turn() && display.inCheck();
           const legal = moves.some((m) => m.to === s);
           return (
             <button
@@ -100,30 +118,24 @@ export function Board({
                 (i + Math.floor(i / 8)) % 2 ? "dark" : "light",
                 last && (s === last.to || s === last.from) ? "last" : "",
                 check ? "check" : "",
+                wrong === s ? "wrong" : "",
                 from === s || target === s ? "picked" : "",
                 legal ? (p ? "capture" : "legal") : "",
               ].join(" ")}
               onClick={() => click(s)}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                click(s, true);
-              }}
             >
               {badge?.to === s && (
-                <b className={"badge " + badge.label} title={t(badge.label)}>
-                  {marks[badge.label]}
-                </b>
+                <MoveIcon label={badge.label} title={t(badge.label)} />
               )}
+              {wrong === s && <MoveIcon label="Blunder" title={t("Retry")} />}
               {i % 8 === 0 && <small>{s[1]}</small>}
               {i >= 56 && <small className="file">{s[0]}</small>}
               {p && (
                 <span
-                  draggable={!locked && p.color === board.turn()}
-                  onDragStart={(e) => {
-                    select(s);
-                    e.dataTransfer.setData("text/plain", s);
-                  }}
+                  className={
+                    !locked && p.color === board.turn() ? "movable" : undefined
+                  }
+                  {...(!locked && p.color === board.turn() ? handlers(s) : {})}
                 >
                   {defaultPieces[p.color + p.type.toUpperCase()]({
                     fill: p.color === "w" ? "#fffdfa" : "#252321",
@@ -154,14 +166,33 @@ export function Board({
           })}
         </svg>
         {promotion && (
-          <div className="veil">
+          <div
+            className="veil promotion"
+            role="dialog"
+            aria-label={t("Promote pawn")}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") promote(undefined);
+            }}
+          >
             <article>
               <h3>{t("Promote pawn")}</h3>
-              {promotion.map((m) => (
-                <button key={m.san} onClick={() => play(m.san)}>
-                  {t(names[m.promotion!])}
-                </button>
-              ))}
+              <div className="choices">
+                {[...promotion].reverse().map((m, i) => (
+                  <button
+                    autoFocus={i === 0}
+                    key={m.san}
+                    aria-label={t(names[m.promotion!])}
+                    onClick={() => {
+                      promote(undefined);
+                      play(m.san);
+                    }}
+                  >
+                    {defaultPieces[m.color + m.promotion!.toUpperCase()]({
+                      fill: m.color === "w" ? "#fffdfa" : "#252321",
+                    })}
+                  </button>
+                ))}
+              </div>
               <button onClick={() => promote(undefined)}>{t("Cancel")}</button>
             </article>
           </div>
