@@ -2,8 +2,8 @@ import { searchPositions, type Search } from "../chess/analysis";
 import { analyze, type Task } from "../chess/coach";
 
 // Each request owns its worker so a takeback can interrupt an active search.
-function browserSearch(signal: AbortSignal): Search {
-  return async (fens, depth = 6, count = 2) => {
+export function browserSearch(signal: AbortSignal): Search {
+  return async (fens, depth = 6, count = 3, elo?: number) => {
     signal.throwIfAborted();
     const worker = new Worker("/stockfish/stockfish-19-lite-single.js");
     const lines: string[] = [];
@@ -14,12 +14,17 @@ function browserSearch(signal: AbortSignal): Search {
       wake?.();
     };
     worker.onerror = stop;
+    let timer = setTimeout(stop, 45000);
     worker.onmessage = ({ data }) => {
+      if (data.startsWith("bestmove")) {
+        clearTimeout(timer);
+        timer = setTimeout(stop, 45000);
+      }
       lines.push(data);
       wake?.();
     };
     signal.addEventListener("abort", stop);
-    const timer = setTimeout(stop, 45000);
+
     try {
       return await searchPositions(
         fens,
@@ -34,6 +39,7 @@ function browserSearch(signal: AbortSignal): Search {
           if (failed) throw Error("Stockfish stopped");
           return lines.shift()!;
         },
+        elo,
       );
     } finally {
       clearTimeout(timer);
@@ -50,7 +56,8 @@ export async function request(input: Task, signal: AbortSignal) {
     scores = rows.map((row) => row.map(({ san, score }) => ({ san, score })));
     return rows;
   });
-  if (!context) return local;
+  if (!context || !input.question?.trim() || input.action !== "coach")
+    return local;
   try {
     const res = await fetch("/api/chess", {
       method: "POST",
@@ -64,6 +71,6 @@ export async function request(input: Task, signal: AbortSignal) {
     return { ...local, text: data.text, notice: data.notice };
   } catch {
     signal.throwIfAborted();
-    return { ...local, notice: "Gemini is offline. Showing local analysis." };
+    return { ...local, notice: "Coach is offline. Showing local analysis." };
   }
 }

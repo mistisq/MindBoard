@@ -13,7 +13,10 @@ export default defineConfig({
   },
   webServer: {
     command: "tsx server/index.ts",
-    env: { PORT: "3199", GEMINI_API_KEY: "your_google_gemini_api_key_here" },
+    env: {
+      PORT: "3199",
+      CHESS_AI_API_KEY: "",
+    },
     url: "http://127.0.0.1:3199/api/status",
     timeout: 30000,
   },

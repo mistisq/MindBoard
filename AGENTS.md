@@ -2,7 +2,7 @@
 
 ## Project overview
 
-MindBoard is a single-page chess classroom. Play a match, switch to a tactical drill or a guided lesson, then return to the match or review it. The original checkout at 69a280d contained only a README. This module establishes the repository's first application stack.
+MindBoard is a single-page chess classroom. Play a match, switch to a tactical drill or a guided lesson, then return to the match or review it. The browser runs the chess classroom locally. A server-side provider can answer free-form position questions. No key is needed for the board, bots, exercises, hints, feedback or review.
 
 ## Tech stack and commands
 
@@ -21,34 +21,35 @@ Use Node.js 24 and npm from the repository root. The server runs TypeScript via 
 | Build client assets | `npm run build` |
 | Serve built assets and API | `npm start` |
 
-Keep dev dependencies installed for the server's tsx runner. PORT overrides the default. Playwright launches a separate server on 3199 with a placeholder key. The SDK is mocked in API tests. Do not use real credentials in fixtures.
-
-For Gemini, copy .env.example to .env.local, set GEMINI_API_KEY and restart the server. GEMINI_MODEL defaults to gemini-2.5-flash. Process environment values take precedence over .env.local and then .env. Both files are ignored. Never add a VITE_ prefix to secrets. GET /api/status reports configuration without exposing values.
+Keep dev dependencies installed for the server's tsx runner. PORT overrides the default. Playwright launches a separate server on 3199 with chat disabled. Provider calls are mocked in API tests. Run `node scripts/stockfish.mjs` before standalone Playwright on a fresh checkout. The dev, build and test scripts do this automatically. Do not use real credentials in fixtures.
 
 ## Architecture and key directories
 
-- src/main.tsx manages separate match and practice records with React hooks. The selected ply controls the visible prefix. Abort stale coach and bot requests when changing positions. src/Board.tsx handles square selection, drag and drop, promotion and highlights. react-chessboard supplies the SVG pieces. src/Owl.tsx and src/style.css contain illustration and responsive styling.
-- chess/game.ts defines Game as a starting FEN, canonical SAN array and optional result. replay reconstructs a chess.js board. parseGame imports mainline PGN or FEN. Export uses the displayed prefix. Reloading clears in-memory state.
-- chess/learning.ts holds four puzzles followed by three lessons. Each line alternates learner moves and scripted responses. attempt returns null on a mismatch and leaves the position intact. Keep course indices in sync with the mode selectors in src/main.tsx.
-- server/index.ts loads configuration and mounts Express. The local server/api.ts handles POST /api/chess actions play, hint, coach and review. It rebuilds the board, computes context and calls @google/genai for prose. The provider receives verified position, legal moves, SAN history, tactical and score context, and any question. Missing configuration and provider failures show a notice with local guidance from server/explain.ts.
-- For the local Node API, server/engine.ts launches the npm Stockfish 19 lite single-threaded UCI binary. Keep its filename synchronized with dependency upgrades. Search uses fixed depths 2, 5 and 9 for play, 6 for coaching and 5 for quick review. Beginner rotates among top candidates. Scores use the side to move. Review estimates centipawn loss with cutoffs 50, 100 and 200. Mate uses a large signed score. Tactics are geometric heuristics.
-- tests/core.test.ts covers game reconstruction, exercises, motifs, real Stockfish and mocked Gemini. tests/app.e2e.ts covers desktop, mobile and API flows.
+- `src/main.tsx` holds match and practice records in React state. The history cursor selects a prefix. Review previews replay a separate principal variation (PV) from the selected pre-move position. A pending learner move pauses the bot until feedback finishes. Clear stale requests when navigating, starting, retrying or taking back.
+- `src/Board.tsx` owns click and drag interaction, promotion, square badges, evaluation meter and SVG arrows. Green suggests a move and red shows the opponent's reply. Pieces come from react-chessboard. Keep responsive styles in `src/style.css` and the illustration in `src/Owl.tsx`.
+- `chess/game.ts` validates starting FEN, canonical SAN history and optional result using chess.js. Reconstruct via replay to preserve repetition. parseGame accepts FEN or mainline PGN. Export uses the displayed position. Annotations and side variations are discarded. Reload clears state.
+- `scripts/stockfish.mjs` copies Stockfish 19 Lite single-thread JS, WASM and GPL license from npm. Keep filenames in sync with `src/engine.ts` and `server/engine.ts`. Each browser search owns a dedicated Web Worker terminated on abort or completion. Node uses a bounded child process for API calls. `src/position.ts` ties evaluation and the latest grade to the active board and depth.
+- `chess/analysis.ts` parses UCI MultiPV into legal SAN lines (up to eight plies). Analysis uses three candidates at depth 6, 8, 10 or 12. Engine scores favor the side to move. Negate the reply score for mover loss. The board meter favors White. Mate is signed 10000 minus distance. Win chance is a logistic estimate. Loss thresholds are 50/100/200 cp or 6/12/25 percentage points. Best moves separated by 150 cp earn Great, with Brilliant for an apparently sound undefended sacrifice. Accuracy averages an exponential penalty on win chance lost. These are local heuristics.
+- `chess/coach.ts` selects bots and assembles hints, explanations and review. The 400 and 900 presets approximate weaker players through shallow candidate selection. Higher presets use Stockfish's limited bestmove. The engine's Elo floor is 1320. Limited play can vary. Keep grading searches unrestricted. `chess/explain.ts` translates geometric motifs and threats into plain language.
+- `chess/learning.ts` defines exercises, puzzleIds and lessonIds. Verify practice moves with Stockfish. Motif and opening lessons require their teaching line. Mate drills allow engine-proven alternatives within the remaining move budget. Recheck every course after changes.
+- `server/index.ts` loads environment variables and mounts Express. `server/api.ts` handles status and chess requests. `server/coach.ts` keeps analysis local and gates optional chat. `server/openai.ts` implements chat completions. The browser only posts explicitly submitted questions. Cloudflare Pages serves the built client. The Pages Function in `functions/api/[[path]].ts` validates browser candidate SAN and treats scores as advisory. Run `npm run cf:check` to build the site and bundle the Pages Function locally. See README for hosting.
+- `tests/core.test.ts` covers game integrity, courses, motifs, grading, real engine and mocked providers. `tests/app.e2e.ts` covers browser play, review, feedback, mobile practice and API errors.
 
 ## Coding conventions and guardrails
 
-Use strict types, ES modules and Prettier defaults. Keep UI code out of chess/ and runtime server imports out of src/. Validate each move with chess.js, including engine choices and exercise replies. Reject null moves, impossible castling rights and continuation after terminal states. Never execute model output. Render generated explanations as text. Keep provider errors and secrets out of responses and logs. Run the checks above and replay every course after editing curriculum.
+Use strict TypeScript, ES modules and Prettier defaults. Keep UI code out of chess/ and server imports out of src/. Run engine evaluation off the main thread. Validate every move with chess.js, including replies and variations. Reject null moves, impossible castling rights and moves after game over. Preserve deterministic rules and keyless core features. Run typecheck, lint, tests and build before handoff.
+
+For optional Q&A copy .env.example to .env.local and restart after setting CHESS_AI_API_KEY, CHESS_AI_BASE_URL and CHESS_AI_MODEL. The base URL includes the API version. The adapter appends /chat/completions. Process environment overrides .env.local then .env. GET /api/status exposes only configuration state. Never commit credentials, use a VITE_ prefix for secrets, log provider errors or execute model output. Render answers as text.
+
+## Pull request workflow
+
+For every change, commit the work on a feature branch, push it to GitHub, and open a pull request against `main`. Update the existing PR for follow-up changes on the same branch. Include a summary, test results and any known limitations, then share the PR link with the user.
 
 ## Current status and roadmap
 
-Implemented legal play for either side, three bot levels, history navigation and takeback, import/export, progressive hints, tutor questions, guided practice, and selectable post-game turning points. The API limits records to 600 plies and bounds concurrent work. Quick review scores are estimates. PGN annotations and variations are not retained.
+Implemented play for both colors, five presets, feedback with retry, history and takeback, import/export, three hint stages, local explanations, seven puzzles, three lessons, accuracy and interactive turning points. The optional provider has mocked test coverage. Records are capped at 600 plies. Deep review takes longer on low-powered devices.
 
-1. Smoke-test all three Gemini flows with a configured key and evaluate hint leakage and factual accuracy on annotated positions.
-2. Before public deployment add authentication, per-user quotas, and a bounded worker pool with cancellation and deeper review for critical positions.
-3. Add saved matches and exercise progress, support alternate correct continuations, and expand endgames.
-4. Extract the coach and history panels as the UI grows. Improve keyboard navigation, dialog focus and screen-reader announcements.
-
-## Cloudflare hosting
-
-Browser play uses src/engine.ts. scripts/stockfish.mjs copies the matching JS, WASM and license from npm before dev/build. chess/analysis.ts shares UCI parsing, motifs and review with Node. chess/coach.ts and chess/explain.ts build deterministic guidance. server/gemini.ts is server-only. Treat browser scores as advisory. cloudflare/worker.ts replays the game and validates submitted moves before calling Gemini. functions/api/[[path]].ts shares this handler with Pages.
-
-See README.md for build settings. Run npm run cf:check to validate the Worker bundle. No container is required. Keep the legacy ChessServer class export for earlier Worker uploads. The Worker has a rate limit binding. Pages needs its own quota controls. Test the deployed site with an actual move as well as /api/status.
+1. Add authentication and per-user quotas before public provider access. Configure quota controls for Pages. Smoke-test a configured provider and verify the deployed board and status endpoint.
+2. Calibrate ratings and grades with annotated positions, expand endgames and handle equivalent motif solutions. Geometry can overstate attacks by pinned pieces.
+3. Cache repeated evaluations, add review progress and persist games and exercise progress locally.
+4. Extract the history and coach panels. Improve keyboard navigation, dialog focus and screen-reader announcements.

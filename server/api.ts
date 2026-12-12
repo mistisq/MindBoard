@@ -1,6 +1,6 @@
 import express from "express";
 import { evaluate } from "./engine";
-import { answer, key } from "./gemini";
+import { answer, key } from "./coach";
 export const app = express();
 app.use(express.json({ limit: "32kb" }));
 app.get("/api/status", (_, res) =>

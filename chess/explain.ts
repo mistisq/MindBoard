@@ -49,3 +49,31 @@ export function clue(m: Move, stage: number) {
     "."
   );
 }
+
+export function explainMotifs(motifs: string[]) {
+  const notes: string[] = [];
+  for (const motif of motifs) {
+    const square = motif.split(" ").at(-1);
+    if (motif.startsWith("hanging "))
+      notes.push(
+        "The piece on " + square + " is attacked and has no defender.",
+      );
+    if (motif.startsWith("undefended "))
+      notes.push("Nothing defends the piece on " + square + ".");
+    if (motif.startsWith("missed capture "))
+      notes.push("Look for the capture " + square + ".");
+    if (motif === "missed forced mate")
+      notes.push("There was a forced checkmate before this move.");
+    if (motif === "back-rank threat")
+      notes.push(
+        "The opponent can check along the back rank. Look for an escape square.",
+      );
+    if (motif === "king still in the center")
+      notes.push(
+        "The king is still in the center. Check whether castling is safe.",
+      );
+    if (motif === "exposed king")
+      notes.push("No pawns shield the king on the next rank.");
+  }
+  return notes.length ? notes.slice(0, 2).join(" ") + " " : "";
+}

@@ -5,15 +5,8 @@ import { attempt, courses } from "../chess/learning";
 import { classify, tactics, evaluate, review } from "../server/engine";
 import { app } from "../server/api";
 import { once } from "node:events";
-const generateContent = vi.hoisted(() => vi.fn());
-vi.mock("@google/genai", () => ({
-  GoogleGenAI: class {
-    models = { generateContent };
-  },
-}));
 afterEach(() => {
   vi.unstubAllEnvs();
-  generateContent.mockReset();
 });
 describe("position integrity", () => {
   it("rejects illegal moves, broken input and moves after mate", () => {
@@ -24,7 +17,7 @@ describe("position integrity", () => {
     ).toThrow();
   });
   it("round trips a custom starting position and promotion", () => {
-    const c = courses.at(-1)!;
+    const c = courses[6];
     const b = replay({ start: c.start, moves: c.line });
     expect(replay(parseGame(b.pgn())).fen()).toEqual(b.fen());
     expect(parseGame(b.fen()).start).toEqual(b.fen());
@@ -59,7 +52,7 @@ it("returns repeatable legal choices", async () => {
   expect(new Chess().moves()).toContain(a[0].san);
 });
 it("grades losses and detects a missed mate threat", async () => {
-  expect([49, 50, 100, 200].map(classify)).toEqual([
+  expect([49, 50, 100, 200].map((x) => classify(x))).toEqual([
     "Good",
     "Inaccuracy",
     "Mistake",
@@ -67,10 +60,10 @@ it("grades losses and detects a missed mate threat", async () => {
   ]);
   const report = await review(replay(parseGame("1. f3 e5 2. g4 Qh4# 0-1")));
   expect(report[2].label).toBe("Blunder");
-  expect(report[3].label).toBe("Good");
+  expect(["Great", "Best"]).toContain(report[3].label);
 });
-it("grounds all Gemini tasks in replayed data, and returns safe fallback on failure", async () => {
-  vi.stubEnv("GEMINI_API_KEY", "fake-key");
+it("serves local coaching, hints and review without a key", async () => {
+  vi.stubEnv("CHESS_AI_API_KEY", "");
   const server = app.listen(0, "127.0.0.1");
   await once(server, "listening");
   const address = server.address();
@@ -83,19 +76,17 @@ it("grounds all Gemini tasks in replayed data, and returns safe fallback on fail
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ game, action, stage: 1 }),
       }).then((r) => r.json());
-    generateContent.mockResolvedValue({ text: "Verified." });
+    const status = await fetch(
+      "http://127.0.0.1:" + address.port + "/api/status",
+    );
+    expect(await status.json()).toEqual({ configured: false });
     for (const action of ["coach", "hint", "review"]) {
-      expect((await call(action)).text).toEqual("Verified.");
-      const data = JSON.parse(generateContent.mock.lastCall![0].contents);
-      expect(data.fen).toBe(replay(game).fen());
-      expect(data.history).toEqual(["e4"]);
-      expect(data.legal).toContain("e5");
-      expect(action === "review" ? data.turning : data.options).toHaveLength(
-        action === "review" ? 1 : 2,
-      );
+      const result = await call(action);
+      expect(result.text).toBeTruthy();
+      expect(result.notice).toBeUndefined();
+      if (action === "review") expect(result.report[0].san).toBe("e4");
+      if (action === "coach") expect(result.candidates).toHaveLength(3);
     }
-    generateContent.mockRejectedValue(Error("fake-key"));
-    expect((await call("coach")).notice).toContain("unavailable");
   } finally {
     server.close();
   }
@@ -104,4 +95,92 @@ it("blocks analysis-only null moves and phantom castling before search", () => {
   expect(() => replay({ ...initial, moves: ["--"] })).toThrow();
   expect(() => parseGame("4k3/8/8/8/8/8/8/4K3 w K - 0 1")).toThrow();
   expect(replay(parseGame(new Chess().pgn())).fen()).toBe(initial.start);
+});
+
+import { grade, accuracy, type Candidate } from "../chess/analysis";
+import { answer, key } from "../server/coach";
+import { verifyAttempt } from "../chess/learning";
+function candidate(san: string, score: number): Candidate {
+  return { san, score, idea: "", motifs: [], pv: [san] };
+}
+it("measures swing from the mover's side and rewards a unique sacrifice", () => {
+  const b = new Chess();
+  const m = b.move("e4");
+  const best = candidate("e4", 40);
+  expect(grade(m, [best, candidate("d4", 20)]).label).toBe("Best");
+  expect(grade(m, [best, candidate("d4", -180)]).label).toBe("Great");
+  const black = b.move("f6");
+  const error = grade(black, [candidate("e5", 0)], candidate("d4", 230));
+  expect(error.loss).toBe(230);
+  expect(error.swing).toBeGreaterThan(15);
+  expect(accuracy([error], "b")).not.toBe("100%");
+  expect(accuracy([error], "w")).toBe("–");
+  const sacrifice = new Chess("6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1").move(
+    "Qd8+",
+  );
+  expect(tactics(sacrifice)).toContain("back-rank check");
+  const offer = new Chess("6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1").move("Qd6");
+  expect(tactics(offer)).toContain("undefended d6");
+  const offered = new Chess("6k1/4pppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1").move(
+    "Qd6",
+  );
+  expect(tactics(offered)).toContain("hanging d6");
+  expect(
+    grade(offered, [candidate("Qd6", 250), candidate("Qd5", 0)]).label,
+  ).toBe("Brilliant");
+});
+it("detects missed forced mates, captures and center control", () => {
+  const move = new Chess().move("e4");
+  expect(tactics(move)).toContain("center control");
+  const b = new Chess("6k1/5ppp/8/8/8/8/6PP/R5K1 w - - 0 1");
+  expect(
+    grade(b.move("Ra2"), [candidate("Ra8#", 9999)], candidate("h6", 0)).motifs,
+  ).toContain("missed forced mate");
+  const missed = new Chess("4k3/8/8/8/8/4q3/8/4R1K1 w - - 0 1").move("Kh1");
+  expect(
+    grade(missed, [candidate("Rxe3+", 400)], candidate("Qxe1+", 500)).motifs,
+  ).toContain("missed capture Rxe3+");
+});
+it("verifies a mate in three against real engine replies", async () => {
+  let g: typeof initial = { start: courses[9].start, moves: [] };
+  for (const san of ["Kf6", "Rh1", "Rh8#"]) {
+    const result = await verifyAttempt(g, 9, san, evaluate);
+    expect(result.next).toBeTruthy();
+    g = result.next!;
+  }
+  expect(replay(g).isCheckmate()).toBe(true);
+}, 15000);
+it("keeps chat optional and contains provider failures", async () => {
+  const env = {
+    CHESS_AI_BASE_URL: "https://example.test/v1/",
+    CHESS_AI_API_KEY: "fake-secret",
+    CHESS_AI_MODEL: "test",
+  };
+  const call = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({
+        choices: [{ message: { content: "Control the center." } }],
+      }),
+    )
+    .mockRejectedValueOnce(Error("fake-secret"));
+  vi.stubGlobal("fetch", call);
+  try {
+    const task = { action: "coach", game: initial, question: "Why e4?" };
+    const search = async () => [[candidate("e4", 20)]];
+    expect(key({})).toBeNull();
+    await answer(task, search, {});
+    await answer({ ...task, action: "hint" }, search, env);
+    expect(call).not.toHaveBeenCalled();
+    expect((await answer(task, search, env)).text).toBe("Control the center.");
+    const [url, options] = call.mock.calls[0];
+    expect(url).toBe("https://example.test/v1/chat/completions");
+    expect(options.headers.Authorization).toBe("Bearer fake-secret");
+    expect(JSON.parse(options.body).model).toBe("test");
+    const fallback = await answer(task, search, env);
+    expect(fallback.text).toContain("e4");
+    expect(JSON.stringify(fallback)).not.toContain("fake-secret");
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

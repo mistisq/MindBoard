@@ -1,11 +1,19 @@
-import { clue, purpose } from "./explain";
+import { clue, purpose, explainMotifs } from "./explain";
 import { replay, describe, type Game } from "./game";
 import { courses } from "./learning";
-import { review, tactics, type Search } from "./analysis";
+import { grade, review, tactics, type Search } from "./analysis";
+export const bots = [
+  { name: "Beginner", style: "Curious", elo: 400, depth: 2 },
+  { name: "Intermediate", style: "Adventurous", elo: 900, depth: 4 },
+  { name: "Advanced", style: "Balanced", elo: 1400, depth: 7 },
+  { name: "Expert", style: "Precise", elo: 1900, depth: 9 },
+  { name: "Master", style: "Relentless", elo: 2400, depth: 11 },
+];
 export type Task = {
   game: Game;
   action: string;
   level?: number;
+  depth?: number;
   stage?: number;
   course?: number;
   question?: string;
@@ -21,6 +29,8 @@ export async function analyze(input: Task, evaluate: Search) {
     question,
     wrong,
   } = input;
+  const depth =
+    input.depth && [6, 8, 10, 12].includes(input.depth) ? input.depth : 8;
   const b = replay(game);
   if (!["play", "coach", "hint", "review"].includes(action)) throw Error();
   const legal = b.moves({ verbose: true });
@@ -30,28 +40,42 @@ export async function analyze(input: Task, evaluate: Search) {
   if (
     task &&
     (task.start !== game.start ||
-      history.some((m, i) => task.line[i] !== m.san))
+      (!task.title.startsWith("Mate in") &&
+        history.some((m, i) => task.line[i] !== m.san)))
   )
     throw Error();
-  const expected = task?.line[history.length];
+  const expected = task?.title.startsWith("Mate in")
+    ? undefined
+    : task?.line[history.length];
   const mistake = legal.find((m) => m.san === wrong);
 
   if (action === "play") {
-    if (![0, 1, 2].includes(level) || b.isGameOver())
+    const bot = bots[level];
+    if (!bot || !Number.isInteger(level) || b.isGameOver())
       throw Error("Cannot play here");
     const [options] = await evaluate(
       [b.fen()],
-      [2, 5, 9][level],
-      level === 0 ? 6 : 1,
+      bot.depth,
+      level === 0 ? 10 : 3,
+      bot.elo,
     );
-    return {
-      move: options[level === 0 ? history.length % options.length : 0].san,
-    };
+    if (level === 1) {
+      const forcing = options.find((o) => /[x+#]/.test(o.san));
+      if (forcing) return { move: forcing.san };
+    }
+    const index =
+      level === 0
+        ? (history.length * 3 + 4) % options.length
+        : level === 1
+          ? history.length % options.length
+          : 0;
+    return { move: options[index].san };
   }
-  const report = action === "review" ? await review(b, evaluate) : undefined;
+  const report =
+    action === "review" ? await review(b, evaluate, depth) : undefined;
   const [options, previous = []] = report
     ? [[], []]
-    : await evaluate([b.fen(), ...(last ? [last.before] : [])]);
+    : await evaluate([b.fen(), ...(last ? [last.before] : [])], depth, 3);
   const choice = legal.find((m) => m.san === (expected || options[0]?.san));
   const turning = report
     ?.slice()
@@ -78,8 +102,23 @@ export async function analyze(input: Task, evaluate: Search) {
       clue(choice, 1);
   } else if (hint && choice) {
     text = clue(choice, stage);
+    if (stage === 3) {
+      const line =
+        options.find((x) => x.san === choice.san)?.pv ??
+        task?.line.slice(history.length);
+      if (line && line.length > 1)
+        text += " Line: " + line.slice(0, 5).join(" ") + ".";
+    }
   } else {
-    if (last) text = last.san + " " + purpose(last) + ". ";
+    if (last) {
+      text = last.san + " " + purpose(last) + ". ";
+      text += explainMotifs(grade(last, previous, options[0]).motifs);
+      if (risk && options[0])
+        text +=
+          "The reply " +
+          options[0].pv.slice(0, 3).join(" ") +
+          " shows the danger. ";
+    }
     if (risk)
       text +=
         "This loses ground compared with " +
@@ -121,6 +160,13 @@ export async function analyze(input: Task, evaluate: Search) {
     context,
     text,
     report,
-    target: hint && stage === 3 ? choice?.to : undefined,
+    target:
+      hint && stage >= 2
+        ? stage === 2
+          ? choice?.from
+          : choice?.to
+        : undefined,
+    arrow: mistake || (hint && stage < 3) ? undefined : choice?.lan,
+    candidates: !task && (!hint || stage === 3) ? options : undefined,
   };
 }

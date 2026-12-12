@@ -1,3 +1,4 @@
+import { grade } from "./analysis";
 import { DEFAULT_POSITION } from "chess.js";
 import { replay, type Game } from "./game";
 export const courses = [
@@ -70,7 +71,37 @@ export const courses = [
     ],
     why: "Checking from g4 gains time against the h-pawn’s promotion threat.",
   },
+  {
+    title: "Mate in 1 · Back rank",
+    start: "6k1/5ppp/8/8/8/8/6PP/R5K1 w - - 0 1",
+    line: ["Ra8#"],
+    steps: ["Find a check the king cannot escape."],
+    why: "The pawns block every escape from the back rank.",
+  },
+  {
+    title: "Mate in 2 · Rook endgame",
+    start: "7k/8/5K2/8/8/8/8/R7 w - - 0 1",
+    line: ["Kf7", "Kh7", "Rh1#"],
+    steps: [
+      "Use the king to take away the g-file.",
+      "Deliver mate along the edge.",
+    ],
+    why: "The king covers the escape squares while the rook checks.",
+  },
+  {
+    title: "Mate in 3 · Rook endgame",
+    start: "7k/8/8/4K3/8/8/8/R7 w - - 0 1",
+    line: ["Kf6", "Kg8", "Rh1", "Kf8", "Rh8#"],
+    steps: [
+      "Approach the corner on the diagonal.",
+      "Cut off the h-file.",
+      "Finish on the eighth rank.",
+    ],
+    why: "Restricting the king before checking keeps it on the edge.",
+  },
 ];
+export const puzzleIds = [0, 1, 2, 3, 7, 8, 9];
+export const lessonIds = [4, 5, 6];
 export function attempt(game: Game, id: number, san: string) {
   const { line } = courses[id];
   const n = game.moves.length;
@@ -78,4 +109,37 @@ export function attempt(game: Game, id: number, san: string) {
   const next = { ...game, moves: [...game.moves, ...line.slice(n, n + 2)] };
   replay(next);
   return next;
+}
+
+// For motif exercises the specified pattern is the goal, even if another
+// move evaluates similarly. Mate drills accept any proven finish in budget.
+export async function verifyAttempt(
+  game: Game,
+  id: number,
+  san: string,
+  search: import("./analysis").Search,
+) {
+  const course = courses[id];
+  const n = game.moves.length;
+  const position = replay(game);
+  const move = position.move(san, { strict: true });
+  const mate = course.title.startsWith("Mate in");
+  const scripted = attempt(game, id, san);
+  const [before, after] = await search(
+    [move.before, move.after],
+    mate ? 10 : 6,
+    3,
+  );
+  const reply = after[0];
+  const result = grade(move, before, reply);
+  let next = scripted;
+  if (mate) {
+    const remaining = (course.line.length - n - 1) / 2;
+    if (position.isCheckmate()) next = { ...game, moves: [...game.moves, san] };
+    else if (reply && reply.score <= -10000 + remaining) {
+      next = { ...game, moves: [...game.moves, san, reply.san] };
+      replay(next);
+    } else next = null;
+  }
+  return { next, result };
 }
