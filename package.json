@@ -1,5 +1,5 @@
 {
-  "name": "mindboard",
+  "name": "mistichess",
   "version": "1.0.0",
   "description": "A chess classroom with Stockfish analysis and optional conversational coaching.",
   "scripts": {

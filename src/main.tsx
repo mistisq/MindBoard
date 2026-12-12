@@ -270,12 +270,12 @@ function App() {
     const scroll = el?.closest(".scroll");
     if (el && scroll) scroll.scrollTop = el.offsetTop - scroll.clientHeight / 2;
   }, [pos, mode]);
-  async function play(san: string) {
+  async function play(san: string, dropped = false) {
     if (thinking || over || mode === 3 || pos !== n || done) return;
     clear();
     if (!learning) {
       const next = { ...game, moves: [...game.moves, san] };
-      playMove(san);
+      playMove(san, dropped);
       verify(next);
       setMatch(next);
       return;
@@ -292,7 +292,8 @@ function App() {
       );
       if (ctrl.signal.aborted) return;
       if (next) {
-        playMove(san);
+        playMove(san, dropped);
+        if (next.moves[n + 1]) playMove(next.moves[n + 1], false, 0.15);
         setPractice(next);
       }
       respond({ attempt: { result, correct: !!next } });
@@ -356,7 +357,7 @@ function App() {
               ? t("You")
               : learning
                 ? t("Practice partner")
-                : "MindBot"}
+                : "MistiChess"}
         </strong>
         {!human && !mode
           ? difficulty
@@ -404,7 +405,7 @@ function App() {
         <div className="bar">
           <div className="brand">
             <ChessKnight />
-            Mindboard
+            MistiChess
           </div>
           <nav>
             {[Swords, Puzzle, BookOpen, ChartNoAxesColumn].map((Icon, i) => (
@@ -547,7 +548,7 @@ function App() {
                     "Game over. Review the turning points and find improvements.",
                   )
                 ) : thinking ? (
-                  t("Let’s see how MindBot responds.")
+                  t("Let’s see how MistiChess responds.")
                 ) : n ? (
                   t(
                     "Use a hint to plan your next move, or explore why the last move works.",

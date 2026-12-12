@@ -367,9 +367,9 @@ const messages: Record<string, Record<Exclude<Language, "en">, string>> = {
     es: "Partida terminada. Revisa los momentos clave para mejorar.",
     fr: "Partie terminée. Revoyez les moments clés pour progresser.",
   },
-  "Let’s see how MindBot responds.": {
-    es: "Veamos cómo responde MindBot.",
-    fr: "Voyons la réponse de MindBot.",
+  "Let’s see how MistiChess responds.": {
+    es: "Veamos cómo responde MistiChess.",
+    fr: "Voyons la réponse de MistiChess.",
   },
   "Use a hint to plan your next move, or explore why the last move works.": {
     es: "Pide una pista para planear tu próxima jugada o descubre por qué funciona la anterior.",
@@ -850,7 +850,9 @@ const messages: Record<string, Record<Exclude<Language, "en">, string>> = {
 export function useLanguage() {
   const [language, setLanguage] = useState<Language>(() => {
     try {
-      const saved = localStorage.getItem("mindboard.language");
+      const saved =
+        localStorage.getItem("mistichess.language") ??
+        localStorage.getItem("mindboard.language");
       if (saved === "es" || saved === "fr") return saved;
     } catch {
       /* Storage may be disabled. */
@@ -860,7 +862,7 @@ export function useLanguage() {
   useEffect(() => {
     document.documentElement.lang = language;
     try {
-      localStorage.setItem("mindboard.language", language);
+      localStorage.setItem("mistichess.language", language);
     } catch {
       /* The setting still works for this session. */
     }

@@ -1,4 +1,4 @@
-# MindBoard
+# MistiChess
 
 Play chess against Stockfish, practice tactical patterns and opening or endgame positions, and explore turning points with the built-in coach.
 
@@ -19,3 +19,7 @@ Use Node 24 and the repository root with build command `npm run build` and outpu
 For optional position chat, set CHESS_AI_API_KEY as a Pages runtime secret and configure CHESS_AI_MODEL and CHESS_AI_BASE_URL in Variables and Secrets. Redeploy and check /api/status for the configured flag. Keep .env.example as a public template. Configure quotas before sharing.
 
 Stockfish.js 19.0.2 is distributed under [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html). See the [source repository](https://github.com/nmrugg/stockfish.js) and [package](https://www.npmjs.com/package/stockfish/v/19.0.2).
+
+## Piece sounds
+
+The six sounds in `src/pieces.wav` are trimmed, normalized excerpts from [chess pieces.wav by simone_ds](https://freesound.org/people/simone_ds/sounds/366065/), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The browser plays them locally. Use the speaker button or Settings to mute them.

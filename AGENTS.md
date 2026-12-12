@@ -1,8 +1,8 @@
-# MindBoard
+# MistiChess
 
 ## Project overview
 
-MindBoard is a single-page chess classroom. Play a match, switch to a tactical drill or a guided lesson, then return to the match or review it. The browser runs the chess classroom locally. A server-side provider can answer free-form position questions. No key is needed for the board, bots, exercises, hints, feedback or review.
+MistiChess is a single-page chess classroom. Play a match, switch to a tactical drill or a guided lesson, then return to the match or review it. The browser runs the chess classroom locally. A server-side provider can answer free-form position questions. No key is needed for the board, bots, exercises, hints, feedback or review.
 
 ## Tech stack and commands
 
