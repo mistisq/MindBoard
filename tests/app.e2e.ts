@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 test("plays, browses, flips, takes back and asks for progressive hints", async ({
   page,
 }) => {
-  await page.getByText("Get a hint").click();
+  await page.getByRole("button", { name: "Get a hint" }).click();
   await expect(page.getByText(/Gemini is off/)).toBeVisible();
   await page.getByText("Next hint").click();
   await expect(page.getByText(/Consider the/)).toBeVisible();
@@ -90,6 +90,6 @@ test("plays and gives hints when a static host rejects API posts", async ({
   await page.route("**/api/chess", (route) => route.fulfill({ status: 405 }));
   await move(page, "e2", "e4");
   await expect(page.locator(".moves button")).toHaveCount(2);
-  await page.getByText("Get a hint").click();
+  await page.getByRole("button", { name: "Get a hint" }).click();
   await expect(page.getByText(/Gemini is offline/)).toBeVisible();
 });

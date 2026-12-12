@@ -35,11 +35,24 @@ export async function answer(input: Task, evaluate: Search, env: Config) {
         ? result.text + " " + response.text
         : response.text;
     return { ...result, text };
-  } catch {
+  } catch (error) {
+    // Return only known categories. Provider messages can include sensitive details.
+    const status =
+      error && typeof error === "object" && "status" in error
+        ? error.status
+        : undefined;
+    const reason =
+      new Map([
+        [400, "Google rejected the key or request."],
+        [401, "Google could not authenticate the key."],
+        [403, "Google denied access to the model."],
+        [404, "Google could not find the configured model."],
+        [429, "Google reported a quota or rate limit."],
+        [503, "Google reported a temporary service issue."],
+      ]).get(Number(status)) ?? "Check your key, model and quota.";
     return {
       ...result,
-      notice:
-        "Gemini unavailable. Check your key, model and quota. Showing local analysis.",
+      notice: `Gemini unavailable. ${reason} Showing local analysis.`,
     };
   }
 }
