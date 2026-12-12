@@ -5,15 +5,8 @@ import { attempt, courses } from "../chess/learning";
 import { classify, tactics, evaluate, review } from "../server/engine";
 import { app } from "../server/api";
 import { once } from "node:events";
-const generateContent = vi.hoisted(() => vi.fn());
-vi.mock("@google/genai", () => ({
-  GoogleGenAI: class {
-    models = { generateContent };
-  },
-}));
 afterEach(() => {
   vi.unstubAllEnvs();
-  generateContent.mockReset();
 });
 describe("position integrity", () => {
   it("rejects illegal moves, broken input and moves after mate", () => {
@@ -69,8 +62,8 @@ it("grades losses and detects a missed mate threat", async () => {
   expect(report[2].label).toBe("Blunder");
   expect(["Great", "Best"]).toContain(report[3].label);
 });
-it("grounds all Gemini tasks in replayed data, and returns safe fallback on failure", async () => {
-  vi.stubEnv("GEMINI_API_KEY", "fake-key");
+it("serves local coaching, hints and review without a key", async () => {
+  vi.stubEnv("CHESS_AI_API_KEY", "");
   const server = app.listen(0, "127.0.0.1");
   await once(server, "listening");
   const address = server.address();
@@ -83,19 +76,17 @@ it("grounds all Gemini tasks in replayed data, and returns safe fallback on fail
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ game, action, stage: 1 }),
       }).then((r) => r.json());
-    generateContent.mockResolvedValue({ text: "Verified." });
+    const status = await fetch(
+      "http://127.0.0.1:" + address.port + "/api/status",
+    );
+    expect(await status.json()).toEqual({ configured: false });
     for (const action of ["coach", "hint", "review"]) {
-      expect((await call(action)).text).toEqual("Verified.");
-      const data = JSON.parse(generateContent.mock.lastCall![0].contents);
-      expect(data.fen).toBe(replay(game).fen());
-      expect(data.history).toEqual(["e4"]);
-      expect(data.legal).toContain("e5");
-      expect(action === "review" ? data.turning : data.options).toHaveLength(
-        action === "review" ? 1 : 3,
-      );
+      const result = await call(action);
+      expect(result.text).toBeTruthy();
+      expect(result.notice).toBeUndefined();
+      if (action === "review") expect(result.report[0].san).toBe("e4");
+      if (action === "coach") expect(result.candidates).toHaveLength(3);
     }
-    generateContent.mockRejectedValue(Error("fake-key"));
-    expect((await call("coach")).notice).toContain("unavailable");
   } finally {
     server.close();
   }
@@ -107,7 +98,7 @@ it("blocks analysis-only null moves and phantom castling before search", () => {
 });
 
 import { grade, accuracy, type Candidate } from "../chess/analysis";
-import { answer, key } from "../server/gemini";
+import { answer, key } from "../server/coach";
 import { verifyAttempt } from "../chess/learning";
 function candidate(san: string, score: number): Candidate {
   return { san, score, idea: "", motifs: [], pv: [san] };

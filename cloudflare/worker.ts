@@ -1,7 +1,7 @@
 import { Chess } from "chess.js";
 import { describe } from "../chess/game";
 import { tactics, type Search } from "../chess/analysis";
-import { answer, key, type Config } from "../server/gemini";
+import { answer, key, type Config } from "../server/coach";
 interface Env extends Config {
   LIMIT?: RateLimit;
 }

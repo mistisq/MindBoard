@@ -21,7 +21,7 @@ Use Node.js 24 and npm from the repository root. The server runs TypeScript via 
 | Build client assets | `npm run build` |
 | Serve built assets and API | `npm start` |
 
-Keep dev dependencies installed for the server's tsx runner. PORT overrides the default. Playwright launches a separate server on 3199 with a placeholder key. Provider calls are mocked in API tests. Run `node scripts/stockfish.mjs` before standalone Playwright on a fresh checkout. The dev, build and test scripts do this automatically. Do not use real credentials in fixtures.
+Keep dev dependencies installed for the server's tsx runner. PORT overrides the default. Playwright launches a separate server on 3199 with chat disabled. Provider calls are mocked in API tests. Run `node scripts/stockfish.mjs` before standalone Playwright on a fresh checkout. The dev, build and test scripts do this automatically. Do not use real credentials in fixtures.
 
 ## Architecture and key directories
 
@@ -32,18 +32,18 @@ Keep dev dependencies installed for the server's tsx runner. PORT overrides the 
 - `chess/analysis.ts` parses UCI MultiPV into legal SAN lines (up to eight plies). Analysis uses three candidates at depth 6, 8, 10 or 12. Engine scores favor the side to move. Negate the reply score for mover loss. The board meter favors White. Mate is signed 10000 minus distance. Win chance is a logistic estimate. Loss thresholds are 50/100/200 cp or 6/12/25 percentage points. Best moves separated by 150 cp earn Great, with Brilliant for an apparently sound undefended sacrifice. Accuracy averages an exponential penalty on win chance lost. These are local heuristics.
 - `chess/coach.ts` selects bots and assembles hints, explanations and review. The 400 and 900 presets approximate weaker players through shallow candidate selection. Higher presets use Stockfish's limited bestmove. The engine's Elo floor is 1320. Limited play can vary. Keep grading searches unrestricted. `chess/explain.ts` translates geometric motifs and threats into plain language.
 - `chess/learning.ts` defines exercises, puzzleIds and lessonIds. Verify practice moves with Stockfish. Motif and opening lessons require their teaching line. Mate drills allow engine-proven alternatives within the remaining move budget. Recheck every course after changes.
-- `server/index.ts` loads environment variables and mounts Express. `server/api.ts` handles status and chess requests. `server/gemini.ts` selects the provider and retains the Gemini API. `server/openai.ts` implements chat completions. The browser only posts explicitly submitted questions. The Cloudflare Worker in `cloudflare/worker.ts` validates browser candidate SAN and treats scores as advisory. Pages uses `functions/api/[[path]].ts`. Preserve the legacy ChessServer export for existing deployments. Run `npm run cf:check` for a local dry run. See README for hosting.
+- `server/index.ts` loads environment variables and mounts Express. `server/api.ts` handles status and chess requests. `server/coach.ts` keeps analysis local and gates optional chat. `server/openai.ts` implements chat completions. The browser only posts explicitly submitted questions. The Cloudflare Worker in `cloudflare/worker.ts` validates browser candidate SAN and treats scores as advisory. Pages uses `functions/api/[[path]].ts`. Preserve the legacy ChessServer export for existing deployments. Run `npm run cf:check` for a local dry run. See README for hosting.
 - `tests/core.test.ts` covers game integrity, courses, motifs, grading, real engine and mocked providers. `tests/app.e2e.ts` covers browser play, review, feedback, mobile practice and API errors.
 
 ## Coding conventions and guardrails
 
 Use strict TypeScript, ES modules and Prettier defaults. Keep UI code out of chess/ and server imports out of src/. Run engine evaluation off the main thread. Validate every move with chess.js, including replies and variations. Reject null moves, impossible castling rights and moves after game over. Preserve deterministic rules and keyless core features. Run typecheck, lint, tests and build before handoff.
 
-For optional Q&A copy .env.example to .env.local and restart after setting CHESS_AI_API_KEY, CHESS_AI_BASE_URL and CHESS_AI_MODEL. The base URL includes the API version. The adapter appends /chat/completions. An OpenAI-compatible key takes precedence over GEMINI_API_KEY. Process environment overrides .env.local then .env. GET /api/status exposes only configuration state. Never commit credentials, use a VITE_ prefix for secrets, log provider errors or execute model output. Render answers as text.
+For optional Q&A copy .env.example to .env.local and restart after setting CHESS_AI_API_KEY, CHESS_AI_BASE_URL and CHESS_AI_MODEL. The base URL includes the API version. The adapter appends /chat/completions. Process environment overrides .env.local then .env. GET /api/status exposes only configuration state. Never commit credentials, use a VITE_ prefix for secrets, log provider errors or execute model output. Render answers as text.
 
 ## Current status and roadmap
 
-Implemented play for both colors, five presets, feedback with retry, history and takeback, import/export, three hint stages, local explanations, seven puzzles, three lessons, accuracy and interactive turning points. The optional providers have mocked test coverage. Records are capped at 600 plies. Deep review takes longer on low-powered devices.
+Implemented play for both colors, five presets, feedback with retry, history and takeback, import/export, three hint stages, local explanations, seven puzzles, three lessons, accuracy and interactive turning points. The optional provider has mocked test coverage. Records are capped at 600 plies. Deep review takes longer on low-powered devices.
 
 1. Add authentication and per-user quotas before public provider access. Workers have a rate limit binding. Pages needs independent quota controls. Smoke-test a configured provider and verify the deployed board and status endpoint.
 2. Calibrate ratings and grades with annotated positions, expand endgames and handle equivalent motif solutions. Geometry can overstate attacks by pinned pieces.
