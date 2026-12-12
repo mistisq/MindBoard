@@ -5,13 +5,14 @@ export function reaction(label?: Grade["label"]) {
   switch (label) {
     case "Blunder":
       return "shocked";
-    case "Mistake":
     case "Inaccuracy":
+      return "curious";
+    case "Mistake":
       return "concerned";
     case "Great":
     case "Brilliant":
-      return "excited";
     case "Best":
+      return "excited";
     case "Good":
       return "happy";
     default:
@@ -84,6 +85,13 @@ export const Owl = memo(function Owl({ mood = "calm" }: { mood?: Mood }) {
         {shocked && (
           <path
             d="M43 30Q51 21 63 26M92 26Q104 21 112 30M126 38l13-7m-11 16 15 2M27 39l-12-8"
+            fill="none"
+            strokeWidth="4"
+          />
+        )}
+        {mood === "curious" && (
+          <path
+            d="M41 31Q52 20 66 30M91 36l18 -1"
             fill="none"
             strokeWidth="4"
           />

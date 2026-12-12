@@ -83,6 +83,9 @@ test("chooses black, changes difficulty, exports and plays a promotion", async (
   await page.getByRole("dialog").getByLabel("Difficulty").selectOption("0");
   await page.getByRole("button", { name: "Black", exact: true }).click();
   await expect(page.locator(".moves button")).toHaveCount(1);
+  await expect(page.locator(".meter")).not.toHaveAttribute("aria-label", /…/);
+  await expect(page.locator(".owl")).toHaveAttribute("data-mood", "calm");
+  await expect(page.locator(".board .badge,.learnerGrade")).toHaveCount(0);
   await page.getByTitle("Import / Export").click();
   await page.getByText("Export PGN").click();
   await expect(page.getByLabel("PGN or FEN")).toHaveValue(/1\./);
@@ -90,6 +93,9 @@ test("chooses black, changes difficulty, exports and plays a promotion", async (
   await expect(page.getByLabel("PGN or FEN")).toHaveValue(/ b /);
   await page.getByTitle("Close").click();
   await page.getByText("Lessons").click();
+  await expect(page.locator('optgroup[label="Endgame drills"]')).toContainText(
+    "Pawn endgame",
+  );
   await page.getByLabel("Exercise").selectOption("6");
   await move(page, "c7", "c8");
   await page.getByRole("button", { name: "queen", exact: true }).click();
@@ -489,4 +495,121 @@ test.describe("touch annotations", () => {
     await page.getByTitle("Clear markings").tap();
     await expect(page.locator(".arrows path")).toHaveCount(1);
   });
+});
+
+test("keeps only learner feedback after a reply and clears it on history navigation", async ({
+  page,
+}) => {
+  await move(page, "e2", "e4");
+  await expect(page.locator(".moves button")).toHaveCount(2, {
+    timeout: 15000,
+  });
+  await expect(page.locator(".meter")).not.toHaveAttribute("aria-label", /…/);
+  await expect(page.locator(".learnerGrade")).toContainText("e4 ·");
+  await expect(page.locator(".board .badge")).toHaveCount(0);
+  await page.getByTitle("Previous").click();
+  await expect(page.locator(".meter")).not.toHaveAttribute("aria-label", /…/);
+  await expect(page.locator(".learnerGrade")).toHaveCount(0);
+  await expect(page.locator(".owl")).toHaveAttribute("data-mood", "calm");
+  await page.getByTitle("End", { exact: true }).click();
+  await page.getByTitle("Take back").click();
+  await expect(page.locator(".owl")).toHaveAttribute("data-mood", "calm");
+});
+
+test("toggles colored knight annotations and clears on selection", async ({
+  page,
+}) => {
+  const draw = async () => {
+    await page.locator('.board [title="g1"]').hover();
+    await page.mouse.down({ button: "right" });
+    await page.locator('.board [title="f3"]').hover();
+    await page.mouse.up({ button: "right" });
+  };
+  await page.keyboard.down("Alt");
+  await draw();
+  await page.keyboard.up("Alt");
+  const arrow = page.locator('[data-arrow="g1f3"]');
+  await expect(arrow).toHaveAttribute("fill", "#d84332");
+  await expect(arrow).toHaveAttribute("d", /V2/);
+  await draw();
+  await expect(arrow).toHaveCount(0);
+  await draw();
+  await page.locator('.board [title="e2"]').click();
+  await expect(arrow).toHaveCount(0);
+});
+test.describe("long press", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 810 } });
+  test("transfers a piece touch to the overlay without playing", async ({
+    page,
+  }) => {
+    const session = await page.context().newCDPSession(page);
+    async function center(square: string) {
+      const box = await page
+        .locator('.board [title="' + square + '"]')
+        .boundingBox();
+      if (!box) throw Error("Missing square");
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    }
+    const from = await center("b1"),
+      to = await center("c3");
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [from],
+    });
+    await expect(page.locator('[data-pin="b1"]')).toBeVisible();
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [to],
+    });
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await expect(page.locator('[data-arrow="b1c3"]')).toHaveCount(1);
+    await expect(page.locator(".moves button,.picked")).toHaveCount(0);
+    await page.locator('.board [title="b1"]').tap();
+    await expect(page.locator(".picked")).toHaveCount(1);
+  });
+});
+
+test("samples frame time only while enabled", async ({ page }) => {
+  async function toggle() {
+    await page.getByTitle("Menu").click();
+    await page
+      .locator(".gameMenu")
+      .getByText("Settings", { exact: true })
+      .click();
+    await page.getByLabel("FPS · ms").click();
+    await page.getByTitle("Close").click();
+  }
+  await toggle();
+  await expect(page.locator(".fps")).toHaveText(/\d+ FPS · \d+\.\d ms/);
+  await toggle();
+  await expect(page.locator(".fps")).toHaveCount(0);
+});
+
+test("keeps draft questions private during local position explanations", async ({
+  page,
+}) => {
+  await page.route("**/api/status", (route) =>
+    route.fulfill({ json: { configured: true } }),
+  );
+  const questions: string[] = [];
+  await page.route("**/api/chess", (route) => {
+    questions.push(route.request().postDataJSON().question);
+    return route.fulfill({ json: { text: "Test answer" } });
+  });
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  const input = page.getByPlaceholder("Ask your coach…");
+  await input.fill("Which pawn?");
+  await page.getByText("Explain position").click();
+  await expect(page.locator(".analysis strong")).toContainText("Top moves", {
+    timeout: 15000,
+  });
+  expect(questions).toEqual([]);
+  await expect(input).toHaveValue("Which pawn?");
+  await page.getByTitle("Send question").click();
+  await expect(page.getByText("Test answer")).toBeVisible({ timeout: 15000 });
+  expect(questions).toEqual(["Which pawn?"]);
 });

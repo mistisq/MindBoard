@@ -1355,3 +1355,43 @@ nav button,
     transform: rotate(-12deg);
   }
 }
+.board {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.inks {
+  display: flex;
+  gap: 5px;
+}
+.inks button {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  padding: 0;
+  border: 2px solid white;
+}
+.inks button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  color: var(--ink);
+}
+@media (max-width: 600px) {
+  .inks + span {
+    display: none;
+  }
+  .inks {
+    flex: 1;
+    justify-content: center;
+  }
+}
+.fps {
+  position: fixed;
+  bottom: 8px;
+  left: 8px;
+  pointer-events: none;
+  background: #241e19e8;
+  color: white;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: 12px monospace;
+  z-index: 99;
+}

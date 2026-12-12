@@ -1,69 +1,53 @@
-import { searchPositions, type Search } from "../chess/analysis";
-import { analyze, type Task } from "../chess/coach";
+import type { Task } from "../chess/coach";
+import type { Inputs, Outputs } from "./jobs";
 
-// Each request owns its worker so a takeback can interrupt an active search.
-export function browserSearch(
+let service: Worker | undefined;
+export async function runJob<K extends keyof Inputs>(
+  kind: K,
+  data: Inputs[K],
   signal: AbortSignal,
-  moveTimeMs?: number,
-): Search {
-  return async (fens, depth = 6, count = 3, elo?: number) => {
-    signal.throwIfAborted();
-    const worker = new Worker("/stockfish/stockfish-19-lite-single.js");
-    const lines: string[] = [];
-    let wake: (() => void) | undefined;
-    let failed = false;
-    const stop = () => {
-      failed = true;
-      wake?.();
-    };
-    worker.onerror = stop;
-    let timer = setTimeout(stop, 45000);
-    worker.onmessage = ({ data }) => {
-      if (data.startsWith("bestmove")) {
-        clearTimeout(timer);
-        timer = setTimeout(stop, 45000);
-      }
-      lines.push(data);
-      wake?.();
-    };
-    signal.addEventListener("abort", stop);
-
-    try {
-      return await searchPositions(
-        fens,
-        depth,
-        count,
-        (s) => worker.postMessage(s),
-        async () => {
-          if (!lines.length && !failed)
-            await new Promise<void>((resolve) => {
-              wake = resolve;
-            });
-          if (failed) throw Error("Stockfish stopped");
-          return lines.shift()!;
-        },
-        elo,
-        moveTimeMs,
-      );
-    } finally {
-      clearTimeout(timer);
-      signal.removeEventListener("abort", stop);
-      worker.terminate();
+) {
+  signal.throwIfAborted();
+  const worker = (service ??= new Worker(
+    new URL("./analysis.worker.ts", import.meta.url),
+    { type: "module" },
+  ));
+  const { port1, port2 } = new MessageChannel();
+  return new Promise<Outputs[K]>((resolve, reject) => {
+    function cleanup() {
+      port1.close();
+      signal.removeEventListener("abort", abort);
+      worker.removeEventListener("error", fail);
     }
-  };
+    function abort() {
+      port1.postMessage("cancel");
+      cleanup();
+      reject(signal.reason);
+    }
+    function fail() {
+      if (service === worker) service = undefined;
+      cleanup();
+      reject(Error("Analysis worker unavailable"));
+    }
+    port1.onmessage = ({ data }: MessageEvent<Outputs[K] | null>) => {
+      cleanup();
+      if (data === null) reject(Error("Analysis failed"));
+      else resolve(data);
+    };
+    worker.addEventListener("error", fail);
+    signal.addEventListener("abort", abort);
+    worker.postMessage({ kind, data }, [port2]);
+  });
 }
 export async function request(
   input: Task,
   signal: AbortSignal,
   moveTimeMs?: number,
 ) {
-  const search = browserSearch(signal, moveTimeMs);
-  let scores: { san: string; score: number }[][] = [];
-  const { context, ...local } = await analyze(input, async (...args) => {
-    const rows = await search(...args);
-    scores = rows.map((row) => row.map(({ san, score }) => ({ san, score })));
-    return rows;
-  });
+  const {
+    result: { context, ...local },
+    scores,
+  } = await runJob("analyze", { input, moveTimeMs }, signal);
   if (!context || !input.question?.trim() || input.action !== "coach")
     return {
       ...local,

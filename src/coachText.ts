@@ -1,7 +1,6 @@
 import type { Move } from "chess.js";
 import type { analyze } from "../chess/coach";
 import { names } from "../chess/game";
-import { clue, purpose } from "../chess/explain";
 import type { Grade } from "../chess/analysis";
 
 type Translate = (key: string) => string;
@@ -48,8 +47,7 @@ export function practiceText(result: Grade, correct: boolean, t: Translate) {
   );
 }
 
-function idea(move: Move, t: Translate) {
-  const description = purpose(move);
+function idea(move: Move, t: Translate, description = "") {
   const translated = t(description);
   if (translated !== description) return translated;
   if (description.startsWith("adds pressure on "))
@@ -78,7 +76,7 @@ export function guidanceText(
   const { stage, options, expected, action, previous } = context;
   const choice = legal.find((m) => m.san === (expected ?? options[0]?.san));
   if (action === "hint" && choice) {
-    if (stage === 1) return t(clue(choice, 1));
+    if (stage === 1) return t(context.nudge ?? "");
     if (stage === 2)
       return [
         t("Consider"),
@@ -86,13 +84,14 @@ export function guidanceText(
         t("on"),
         choice.from + ".",
       ].join(" ");
-    const line = options.find((o) => o.san === choice.san)?.pv;
+    const line =
+      options.find((o) => o.san === choice.san)?.pv ?? context.teachingLine;
     return (
       t("Try") +
       " " +
       choice.san +
       " · " +
-      idea(choice, t) +
+      idea(choice, t, context.expectedIdea) +
       "." +
       (line && line.length > 1
         ? " " + t("Line") + " · " + line.slice(0, 5).join(" ") + "."
@@ -101,7 +100,7 @@ export function guidanceText(
   }
   const notes = [];
   if (last) {
-    notes.push(last.san + " · " + idea(last, t) + ".");
+    notes.push(last.san + " · " + idea(last, t, context.lastIdea) + ".");
     if (
       previous[0] &&
       last.san !== previous[0].san &&
@@ -113,7 +112,12 @@ export function guidanceText(
   }
   notes.push(
     choice
-      ? t("Try") + " " + choice.san + " · " + idea(choice, t) + "."
+      ? t("Try") +
+          " " +
+          choice.san +
+          " · " +
+          idea(choice, t, context.expectedIdea) +
+          "."
       : t("The game is over."),
   );
   return notes.join(" ");

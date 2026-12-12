@@ -259,7 +259,7 @@ describe("computer decisions", () => {
       move: "Qh4#",
     });
   });
-  it("avoids an inferior forcing move and removes the cap for Master", async () => {
+  it("avoids an inferior forcing move and limits Master to 2400", async () => {
     const candidate = { idea: "", motifs: [], pv: [] };
     const search = vi.fn(async () => [
       [
@@ -268,7 +268,7 @@ describe("computer decisions", () => {
       ],
     ]);
     await analyze({ action: "play", level: 4, game: initial }, search);
-    expect(search).toHaveBeenCalledWith([initial.start], 14, 1, undefined);
+    expect(search).toHaveBeenCalledWith([initial.start], 14, 1, 2400);
     const game = { ...initial, moves: ["e4", "d5"] };
     search.mockResolvedValue([
       [
@@ -321,6 +321,54 @@ it("matches coach expressions to grades", () => {
   expect(reaction()).toBe("calm");
   expect(reaction("Blunder")).toBe("shocked");
   expect(reaction("Mistake")).toBe("concerned");
-  expect(reaction("Best")).toBe("happy");
+  expect(reaction("Best")).toBe("excited");
   expect(reaction("Brilliant")).toBe("excited");
+});
+
+import { arrowPaths, point } from "../src/arrows";
+describe("board annotations", () => {
+  it("takes the long leg first in every knight direction and orientation", () => {
+    for (const flip of [true, false]) {
+      for (const to of ["b3", "b5", "c2", "c6", "e2", "e6", "f3", "f5"]) {
+        const [path] = arrowPaths("d4", to, flip, "n");
+        const [x, y] = point("d4", flip),
+          [a, b] = point(to, flip);
+        const angle =
+          (Number(path.transform.match(/rotate\(([^)]+)\)/)?.[1]) * Math.PI) /
+          180;
+        const bend = Number(path.d.match(/L\.975 (-?2) /)?.[1]);
+        expect(x + Math.cos(angle) - bend * Math.sin(angle)).toBeCloseTo(a);
+        expect(y + Math.sin(angle) + bend * Math.cos(angle)).toBeCloseTo(b);
+      }
+    }
+  });
+  it("separates both castling paths and falls back to a straight shaft", () => {
+    expect(arrowPaths("e8", "c8", true, "k")[1].transform).toContain(
+      "translate(7.5",
+    );
+    expect(arrowPaths("e1", "g1", false, "k")).toHaveLength(2);
+    expect(arrowPaths("e1", "f1", false, "k")).toHaveLength(1);
+    expect(arrowPaths("a1", "b3", false)[0].d).not.toContain("V");
+    expect(arrowPaths("b2", "e5", false, "b")[0].transform).toContain(
+      "rotate(-45)",
+    );
+    expect(arrowPaths("a1", "a1", false)).toEqual([]);
+  });
+});
+it("distinguishes risk from a forced back-rank loss", () => {
+  expect([6, 12, 25].map((swing) => classify(0, swing))).toEqual([
+    "Inaccuracy",
+    "Mistake",
+    "Blunder",
+  ]);
+  const b = new Chess("6k1/1p3ppp/8/8/8/8/6PP/R5K1 b - - 0 1");
+  const m = b.move("b6");
+  const reply = b.move("Ra8#");
+  const g = grade(m, [candidate("h6", 0)], {
+    ...candidate(reply.san, 9999),
+    motifs: tactics(reply),
+  });
+  expect(g.motifs).toContain("back-rank threat");
+  expect(g.label).toBe("Blunder");
+  expect(reaction("Inaccuracy")).toBe("curious");
 });
