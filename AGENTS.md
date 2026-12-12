@@ -41,6 +41,10 @@ Use strict TypeScript, ES modules and Prettier defaults. Keep UI code out of che
 
 For optional Q&A copy .env.example to .env.local and restart after setting CHESS_AI_API_KEY, CHESS_AI_BASE_URL and CHESS_AI_MODEL. The base URL includes the API version. The adapter appends /chat/completions. Process environment overrides .env.local then .env. GET /api/status exposes only configuration state. Never commit credentials, use a VITE_ prefix for secrets, log provider errors or execute model output. Render answers as text.
 
+## Pull request workflow
+
+For every change, commit the work on a feature branch, push it to GitHub, and open a pull request against `main`. Update the existing PR for follow-up changes on the same branch. Include a summary, test results and any known limitations, then share the PR link with the user.
+
 ## Current status and roadmap
 
 Implemented play for both colors, five presets, feedback with retry, history and takeback, import/export, three hint stages, local explanations, seven puzzles, three lessons, accuracy and interactive turning points. The optional provider has mocked test coverage. Records are capped at 600 plies. Deep review takes longer on low-powered devices.
