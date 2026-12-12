@@ -1,0 +1,86 @@
+import { test, expect, type Page } from "@playwright/test";
+async function move(page: Page, a: string, b: string) {
+  for (const s of [a, b])
+    await page.locator('.board [title="' + s + '"]').click();
+}
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+});
+test("plays, browses, flips, takes back and asks for progressive hints", async ({
+  page,
+}) => {
+  await page.getByText("Get a hint").click();
+  await expect(page.getByText(/Gemini is off/)).toBeVisible();
+  await page.getByText("Next hint").click();
+  await expect(page.getByText(/Consider the/)).toBeVisible();
+  await page.getByText("Next hint").click();
+  await expect(page.locator(".picked")).toHaveCount(1);
+  await move(page, "e2", "e5");
+  await expect(page.locator(".moves button")).toHaveCount(0);
+  await move(page, "e2", "e4");
+  await expect(page.locator(".moves button")).toHaveCount(2);
+  await page.getByTitle("Previous").click();
+  await expect(page.locator(".activeMove")).toHaveText("e4");
+  await page.getByTitle("End", { exact: true }).click();
+  await page.getByTitle("Flip board").click();
+  await expect(page.locator(".board button").first()).toHaveAttribute(
+    "title",
+    "h1",
+  );
+  await page.getByTitle("Take back").click();
+  await expect(page.getByText("Moves will appear here")).toBeVisible();
+});
+test("retries a fork and practices opening replies on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.getByText("Puzzles").click();
+  await move(page, "e4", "d6");
+  await expect(page.getByText(/misses/)).toBeVisible();
+  await move(page, "e4", "f6");
+  await move(page, "f6", "h7");
+  await expect(page.getByText(/Well played/)).toBeVisible();
+  await page.getByText("Lessons").click();
+  await move(page, "e2", "e4");
+  await expect(page.getByText(/Step 2/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
+});
+test("imports mate and selects a turning point", async ({ page }) => {
+  await page.getByTitle("Import / Export").click();
+  await page.getByLabel("PGN or FEN").fill("1. f3 e5 2. g4 Qh4# 0-1");
+  await page.getByRole("button", { name: "Import", exact: true }).click();
+  await expect(page.locator(".check")).toHaveCount(1);
+  await page.getByText("Review game").click();
+  await page.getByText(/g4 · Blunder/).click();
+  await expect(page.locator('[title="g2"] span')).toHaveCount(1);
+});
+test("rejects fabricated moves before analysis", async ({ request }) => {
+  const res = await request.post("/api/chess", {
+    data: {
+      action: "coach",
+      game: { start: "4k3/8/8/8/8/8/8/4K3 w - - 0 1", moves: ["Qh4#"] },
+    },
+  });
+  expect(res.status()).toBe(400);
+});
+test("chooses black, changes difficulty, exports and plays a promotion", async ({
+  page,
+}) => {
+  await page.getByText("New game").click();
+  await page.getByRole("dialog").getByLabel("Difficulty").selectOption("0");
+  await page.getByRole("button", { name: "Black", exact: true }).click();
+  await expect(page.locator(".moves button")).toHaveCount(1);
+  await page.getByTitle("Import / Export").click();
+  await page.getByText("Export PGN").click();
+  await expect(page.getByLabel("PGN or FEN")).toHaveValue(/1\./);
+  await page.getByText("Export FEN").click();
+  await expect(page.getByLabel("PGN or FEN")).toHaveValue(/ b /);
+  await page.getByTitle("Close").click();
+  await page.getByText("Lessons").click();
+  await page.getByLabel("Exercise").selectOption("6");
+  await move(page, "c7", "c8");
+  await page.getByRole("button", { name: "queen", exact: true }).click();
+  await expect(page.getByText(/Step 2/)).toBeVisible();
+});

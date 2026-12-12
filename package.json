@@ -1,0 +1,57 @@
+{
+  "name": "mindboard",
+  "version": "1.0.0",
+  "description": "A chess classroom with Stockfish analysis and optional Gemini coaching.",
+  "scripts": {
+    "test": "vitest run tests/core.test.ts && playwright test",
+    "dev": "tsx watch server/index.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit && tsc -p cloudflare",
+    "lint": "eslint .",
+    "start": "tsx server/index.ts --production",
+    "deploy": "npm run cf:build && wrangler deploy",
+    "cf:check": "npm run cf:build && wrangler deploy --dry-run",
+    "cf:build": "npm run build && esbuild server/container.ts --bundle --platform=node --target=node24 --outfile=.container/api.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mistisq/MindBoard.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mistisq/MindBoard/issues"
+  },
+  "homepage": "https://github.com/mistisq/MindBoard#readme",
+  "dependencies": {
+    "@cloudflare/containers": "^0.3.7",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@google/genai": "^3.9.0",
+    "chess.js": "^1.4.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-chessboard": "^5.12.4",
+    "react-dom": "^19.3.1",
+    "stockfish": "^19.0.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  },
+  "private": true
+}
