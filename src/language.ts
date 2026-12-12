@@ -47,6 +47,31 @@ const messages: Record<string, Record<"es" | "fr" | "de" | "pt", string>> = {
       de: "Ein schwerer Fehler, etwa der Verlust der Dame oder ein erzwungenes Matt. In Übungen bedeutet das rote Kreuz auch, dass du es noch einmal versuchen solltest.",
       pt: "Um erro grave, como perder a dama ou permitir um mate forçado. Nos exercícios, a cruz vermelha também pede uma nova tentativa.",
     },
+  "Draw arrows": {
+    es: "Dibujar",
+    fr: "Dessiner",
+    de: "Zeichnen",
+    pt: "Desenhar",
+  },
+  Done: { es: "Listo", fr: "Terminé", de: "Fertig", pt: "Pronto" },
+  "Clear markings": {
+    es: "Borrar marcas",
+    fr: "Effacer les marques",
+    de: "Markierungen löschen",
+    pt: "Apagar marcas",
+  },
+  "Tap to pin · Drag for arrows": {
+    es: "Toca para marcar · Arrastra para dibujar",
+    fr: "Touchez pour marquer · Glissez pour tracer",
+    de: "Tippen zum Markieren · Ziehen für Pfeile",
+    pt: "Toque para marcar · Arraste para desenhar",
+  },
+  "Right-click to pin · Right-drag for arrows": {
+    es: "Botón derecho para marcar o arrastrar",
+    fr: "Clic droit pour marquer ou tracer en glissant",
+    de: "Rechtsklick zum Markieren · Rechts ziehen für Pfeile",
+    pt: "Botão direito para marcar ou arrastar",
+  },
   Menu: { es: "Menú", fr: "Menu", de: "Menü", pt: "Menu" },
   "Piece style": {
     es: "Estilo de piezas",

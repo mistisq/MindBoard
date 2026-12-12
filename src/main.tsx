@@ -51,7 +51,7 @@ import { MoveIcon } from "./MoveIcon";
 import { GameMenu } from "./GameMenu";
 import { ClassicFinishes, savedStyle } from "./Piece";
 import { Board } from "./Board";
-import { Owl } from "./Owl";
+import { Owl, reaction } from "./Owl";
 import {
   initial,
   parseGame,
@@ -142,11 +142,14 @@ function App() {
   const game = learning ? practice : match;
   const n = game.moves.length,
     pos = ply ?? n;
-  const current = {
-    ...game,
-    moves: game.moves.slice(0, pos),
-    result: pos === n ? game.result : undefined,
-  };
+  const current = useMemo(
+    () => ({
+      ...game,
+      moves: game.moves.slice(0, pos),
+      result: pos === n ? game.result : undefined,
+    }),
+    [game, pos, n],
+  );
   const focus = answer.report?.[pos];
   const { board, history } = useMemo(() => {
     const { board: b, history } = replayWithHistory(current);
@@ -166,7 +169,15 @@ function App() {
     pos === n &&
     badge?.label === "Blunder";
   const checking = feedback && check === match && !live;
-  const legal = useMemo(() => board.moves({ verbose: true }), [board]);
+  const needsLegal = !!(
+    (answer.guidance && language !== "en") ||
+    (mode === 3 && (focus || badge?.reply)) ||
+    (warn && badge?.reply)
+  );
+  const legal = useMemo(
+    () => (needsLegal ? board.moves({ verbose: true }) : []),
+    [board, needsLegal],
+  );
   const answerText = answer.attempt
     ? practiceText(answer.attempt.result, answer.attempt.correct, t)
     : answer.guidance && language !== "en"
@@ -185,7 +196,15 @@ function App() {
   const done =
     learning &&
     (n === course.line.length || (pos === n && board.isCheckmate()));
-  const over = board.isGameOver() || !!current.result;
+  const over = useMemo(() => board.isGameOver(), [board]) || !!current.result;
+  const intro = !answerText && !busy && !mode && !n;
+  const mood = learning
+    ? answer.attempt
+      ? answer.attempt.correct
+        ? "excited"
+        : "concerned"
+      : "calm"
+    : reaction(mode === 3 ? (focus ?? badge)?.label : badge?.label);
   const timed = clock && !mode && pos === n;
   const running = timed && !over;
   function flag(timer: Clock) {
@@ -650,13 +669,18 @@ function App() {
             <h2>
               <Sparkles />
               {t(mode === 3 ? "Game review" : "AI Coach")}
+              {!intro && (
+                <span className="coachFace">
+                  <Owl mood={mood} />
+                </span>
+              )}
             </h2>
-            {!answerText && !busy && !learning && mode === 0 && !n && <Owl />}
+            {intro && <Owl />}
             <div
               className={
                 answer.attempt?.correct === false
                   ? "miss"
-                  : !answerText && !busy && !mode && !n
+                  : intro
                     ? "intro"
                     : ""
               }

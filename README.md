@@ -26,6 +26,14 @@ For optional position chat, set CHESS_AI_API_KEY as a Pages runtime secret and c
 
 Stockfish.js 19.0.2 is distributed under [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html). See the [source repository](https://github.com/nmrugg/stockfish.js) and [package](https://www.npmjs.com/package/stockfish/v/19.0.2).
 
+## Board notes and coach reactions
+
+Right-click a piece or square to pin it in gold. Drag with the right mouse button to draw a blue arrow. On touchscreens choose **Draw arrows**, tap to pin or drag between squares, then choose **Done** to play. In drawing mode, keyboard users can press Enter on a square to pin it, or Shift+Enter on the start and Enter on the end of an arrow.
+
+Repeat a mark to remove it, or use the eraser to clear your notes. Notes follow board flips and clear when the position changes. They leave coach hints and legal moves intact.
+
+The owl opens its beak in surprise for a blunder, looks concerned after smaller errors, and cheers for strong moves. These reactions are silent and respect reduced motion.
+
 ## Piece sounds
 
 The six sounds in `src/pieces.wav` are trimmed, normalized excerpts from [chess pieces.wav by simone_ds](https://freesound.org/people/simone_ds/sounds/366065/), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The browser plays them locally. Use the speaker button or Settings to mute them. In Settings → Custom sounds, select a move, capture, castle, check or checkmate and choose a browser-supported audio file (up to 300 KB and 3 seconds). Clips stay in local browser storage. Preview plays the current event and Reset restores its stock sound. Checks and mates take priority over captures and castling.

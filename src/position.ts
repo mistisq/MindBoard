@@ -1,17 +1,19 @@
+import { createEvaluations } from "./evaluations";
 import { useState, useEffect } from "react";
 import type { Chess, Move } from "chess.js";
 import { grade, type Grade } from "../chess/analysis";
 import { browserSearch } from "./engine";
 
+const evaluate = createEvaluations();
 type Position = { board: Chess; depth: number; score?: number; last?: Grade };
 export function usePosition(board: Chess, depth: number, m: Move | undefined) {
   const [result, set] = useState<Position>();
   useEffect(() => {
     const ctrl = new AbortController();
-    browserSearch(ctrl.signal)(
+    evaluate(
       [board.fen(), ...(m ? [m.before] : [])],
       depth,
-      3,
+      browserSearch(ctrl.signal),
     )
       .then(([now, previous]) => {
         if (ctrl.signal.aborted) return;

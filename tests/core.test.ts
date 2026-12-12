@@ -296,3 +296,31 @@ it("keeps new interface translations aligned and falls back for missing text", (
     expect(translate(code, "Unknown message")).toBe("Unknown message");
   }
 });
+
+import { createEvaluations } from "../src/evaluations";
+import { reaction } from "../src/Owl";
+it("reuses previous positions at the same depth and retries failed searches", async () => {
+  const run = createEvaluations();
+  const search = vi.fn(async (fens: string[]) =>
+    fens.map((san) => [{ san, score: 0, pv: [san], motifs: [], idea: "" }]),
+  );
+  await run(["A"], 8, search);
+  const result = await run(["B", "A"], 8, search);
+  expect(search).toHaveBeenLastCalledWith(["B"], 8, 3);
+  expect(result.map((row) => row[0].san)).toEqual(["B", "A"]);
+  await run(["A", "B"], 8, search);
+  expect(search).toHaveBeenCalledTimes(2);
+  await run(["A"], 10, search);
+  expect(search).toHaveBeenLastCalledWith(["A"], 10, 3);
+  search.mockRejectedValueOnce(Error("cancelled"));
+  await expect(run(["C"], 8, search)).rejects.toThrow("cancelled");
+  await run(["C"], 8, search);
+  expect(search).toHaveBeenCalledTimes(5);
+});
+it("matches coach expressions to grades", () => {
+  expect(reaction()).toBe("calm");
+  expect(reaction("Blunder")).toBe("shocked");
+  expect(reaction("Mistake")).toBe("concerned");
+  expect(reaction("Best")).toBe("happy");
+  expect(reaction("Brilliant")).toBe("excited");
+});

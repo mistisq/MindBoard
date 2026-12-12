@@ -7,11 +7,7 @@ import { MoveIcon } from "./MoveIcon";
 import { usePieceDrag } from "./drag";
 import { probability, type Grade } from "../chess/analysis";
 import { scoreText } from "./position";
-function point(square: string, flip: boolean) {
-  const index = SQUARES.indexOf(square as Square);
-  const i = flip ? 63 - index : index;
-  return [(i % 8) + 0.5, Math.floor(i / 8) + 0.5];
-}
+import { BoardNotes, point } from "./BoardNotes";
 export const Board = memo(function Board({
   t,
   score,
@@ -106,115 +102,125 @@ export const Board = memo(function Board({
     click(s, true),
   );
   return (
-    <div className="field">
-      <div
-        className="meter"
-        title={t("Evaluation from White’s perspective")}
-        aria-label={t("White evaluation") + " " + scoreText(score)}
-      >
+    <BoardNotes position={fen} flip={flip} t={t} disabled={!!promotion}>
+      <div className="field">
         <div
-          style={{
-            transform: `scaleY(${probability(score ?? 0) / 100})`,
-            transformOrigin: flip ? "top" : "bottom",
-            [flip ? "top" : "bottom"]: 0,
-          }}
-        />
-      </div>
-      <div className="board" ref={grid} {...dragEvents}>
-        {(flip ? [...SQUARES].reverse() : SQUARES).map((s, i) => {
-          const p = display.get(s);
-          const check =
-            p?.type === "k" && p.color === display.turn() && display.inCheck();
-          const legal = moves.some((m) => m.to === s);
-          return (
-            <button
-              key={s}
-              aria-label={s + (p ? " " + t(names[p.type]) : "")}
-              title={s}
-              className={[
-                (i + Math.floor(i / 8)) % 2 ? "dark" : "light",
-                last && (s === last.to || s === last.from) ? "last" : "",
-                check ? "check" : "",
-                wrong === s ? "wrong" : "",
-                from === s || target === s ? "picked" : "",
-                legal ? (p ? "capture" : "legal") : "",
-              ].join(" ")}
-              onClick={() => click(s)}
-            >
-              {badge?.to === s && (
-                <MoveIcon label={badge.label} title={t(badge.label)} />
-              )}
-              {wrong === s && <MoveIcon label="Blunder" title={t("Retry")} />}
-              {i % 8 === 0 && <small>{s[1]}</small>}
-              {i >= 56 && <small className="file">{s[0]}</small>}
-              {p && (
-                <span
-                  className={
-                    !locked && p.color === board.turn() ? "movable" : undefined
-                  }
-                  {...(!locked && p.color === board.turn() ? handlers(s) : {})}
-                >
-                  <Piece style={pieceStyle} color={p.color} type={p.type} />
-                </span>
-              )}
-            </button>
-          );
-        })}
-        <svg className="arrows" viewBox="0 0 8 8" aria-hidden="true">
-          {[arrow, threat].map((lan, i) => {
-            if (!lan) return null;
-            const [x, y] = point(lan.slice(0, 2), flip);
-            const [a, b] = point(lan.slice(2, 4), flip);
-            const length = Math.hypot(a - x, b - y);
+          className="meter"
+          title={t("Evaluation from White’s perspective")}
+          aria-label={t("White evaluation") + " " + scoreText(score)}
+        >
+          <div
+            style={{
+              transform: `scaleY(${probability(score ?? 0) / 100})`,
+              transformOrigin: flip ? "top" : "bottom",
+              [flip ? "top" : "bottom"]: 0,
+            }}
+          />
+        </div>
+        <div className="board" ref={grid} {...dragEvents}>
+          {(flip ? [...SQUARES].reverse() : SQUARES).map((s, i) => {
+            const p = display.get(s);
+            const check =
+              p?.type === "k" &&
+              p.color === display.turn() &&
+              display.inCheck();
+            const legal = moves.some((m) => m.to === s);
             return (
-              <g
-                key={i}
-                transform={`translate(${x} ${y}) rotate(${(Math.atan2(b - y, a - x) * 180) / Math.PI})`}
-                fill={i ? "#cb4327" : "#15835c"}
-                opacity=".83"
+              <button
+                key={s}
+                aria-label={s + (p ? " " + t(names[p.type]) : "")}
+                title={s}
+                className={[
+                  (i + Math.floor(i / 8)) % 2 ? "dark" : "light",
+                  last && (s === last.to || s === last.from) ? "last" : "",
+                  check ? "check" : "",
+                  wrong === s ? "wrong" : "",
+                  from === s || target === s ? "picked" : "",
+                  legal ? (p ? "capture" : "legal") : "",
+                ].join(" ")}
+                onClick={() => click(s)}
               >
-                <path
-                  d={`M0 -.082 H${length - 0.43} v-.14 L${length - 0.06} 0 l-.37 .222 v-.14 H0Z`}
-                />
-              </g>
+                {badge?.to === s && (
+                  <MoveIcon label={badge.label} title={t(badge.label)} />
+                )}
+                {wrong === s && <MoveIcon label="Blunder" title={t("Retry")} />}
+                {i % 8 === 0 && <small>{s[1]}</small>}
+                {i >= 56 && <small className="file">{s[0]}</small>}
+                {p && (
+                  <span
+                    className={
+                      !locked && p.color === board.turn()
+                        ? "movable"
+                        : undefined
+                    }
+                    {...(!locked && p.color === board.turn()
+                      ? handlers(s)
+                      : {})}
+                  >
+                    <Piece style={pieceStyle} color={p.color} type={p.type} />
+                  </span>
+                )}
+              </button>
             );
           })}
-        </svg>
-        {promotion && (
-          <div
-            className="veil promotion"
-            role="dialog"
-            aria-label={t("Promote pawn")}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") promote(undefined);
-            }}
-          >
-            <article>
-              <h3>{t("Promote pawn")}</h3>
-              <div className="choices">
-                {[...promotion].reverse().map((m, i) => (
-                  <button
-                    autoFocus={i === 0}
-                    key={m.san}
-                    aria-label={t(names[m.promotion!])}
-                    onClick={() => {
-                      promote(undefined);
-                      commit(m);
-                    }}
-                  >
-                    <Piece
-                      style={pieceStyle}
-                      color={m.color}
-                      type={m.promotion!}
-                    />
-                  </button>
-                ))}
-              </div>
-              <button onClick={() => promote(undefined)}>{t("Cancel")}</button>
-            </article>
-          </div>
-        )}
+          <svg className="arrows" viewBox="0 0 8 8" aria-hidden="true">
+            {[arrow, threat].map((lan, i) => {
+              if (!lan) return null;
+              const [x, y] = point(lan.slice(0, 2), flip);
+              const [a, b] = point(lan.slice(2, 4), flip);
+              const length = Math.hypot(a - x, b - y);
+              return (
+                <g
+                  key={i}
+                  transform={`translate(${x} ${y}) rotate(${(Math.atan2(b - y, a - x) * 180) / Math.PI})`}
+                  fill={i ? "#cb4327" : "#15835c"}
+                  opacity=".83"
+                >
+                  <path
+                    d={`M0 -.082 H${length - 0.43} v-.14 L${length - 0.06} 0 l-.37 .222 v-.14 H0Z`}
+                  />
+                </g>
+              );
+            })}
+          </svg>
+          {promotion && (
+            <div
+              className="veil promotion"
+              role="dialog"
+              aria-label={t("Promote pawn")}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") promote(undefined);
+              }}
+            >
+              <article>
+                <h3>{t("Promote pawn")}</h3>
+                <div className="choices">
+                  {[...promotion].reverse().map((m, i) => (
+                    <button
+                      autoFocus={i === 0}
+                      key={m.san}
+                      aria-label={t(names[m.promotion!])}
+                      onClick={() => {
+                        promote(undefined);
+                        commit(m);
+                      }}
+                    >
+                      <Piece
+                        style={pieceStyle}
+                        color={m.color}
+                        type={m.promotion!}
+                      />
+                    </button>
+                  ))}
+                </div>
+                <button onClick={() => promote(undefined)}>
+                  {t("Cancel")}
+                </button>
+              </article>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </BoardNotes>
   );
 });
