@@ -1,7 +1,10 @@
 import { Chess, DEFAULT_POSITION, type Move } from "chess.js";
 export type Game = { start: string; moves: string[]; result?: string };
 export const initial: Game = { start: DEFAULT_POSITION, moves: [] };
-export function replay({ start, moves, result }: Game) {
+export function replay(game: Game) {
+  return replayWithHistory(game).board;
+}
+export function replayWithHistory({ start, moves, result }: Game) {
   if (typeof start !== "string" || !Array.isArray(moves) || moves.length > 600)
     throw Error("Bad game");
   if (result !== undefined && !["1-0", "0-1", "1/2-1/2"].includes(result))
@@ -37,14 +40,13 @@ export function replay({ start, moves, result }: Game) {
     )
   )
     throw Error("Opponent already in check");
+  const history: Move[] = [];
   for (const san of moves) {
-    if (
-      typeof san !== "string" ||
-      san === "--" ||
-      b.isGameOver() ||
-      b.move(san, { strict: true }).san !== san
-    )
+    if (typeof san !== "string" || san === "--" || b.isGameOver())
       throw Error("Illegal move");
+    const move = b.move(san, { strict: true });
+    if (move.san !== san) throw Error("Illegal move");
+    history.push(move);
   }
   const ending = b.isCheckmate()
     ? b.turn() === "w"
@@ -55,7 +57,7 @@ export function replay({ start, moves, result }: Game) {
       : result;
   if (ending && ["1-0", "0-1", "1/2-1/2"].includes(ending))
     b.setHeader("Result", ending);
-  return b;
+  return { board: b, history };
 }
 export function parseGame(input: string): Game {
   const raw = input.trim();

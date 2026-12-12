@@ -27,8 +27,8 @@ export function animateMoves(
         ],
         {
           duration: Math.min(
-            205,
-            110 + (18 * Math.hypot(x, y)) / Math.abs(unit),
+            155,
+            85 + (12 * Math.hypot(x, y)) / Math.abs(unit),
           ),
           delay,
           easing: "cubic-bezier(.22,.65,.28,1)",
@@ -38,7 +38,7 @@ export function animateMoves(
     );
   }
   moves.forEach((move, index) => {
-    const delay = dropped ? 0 : index * 150;
+    const delay = dropped ? 0 : index * 120;
     if (move.san !== dropped && moves[index + 1]?.to !== move.to)
       slide(move.from, move.to, delay);
     if (move.isKingsideCastle() || move.isQueensideCastle()) {

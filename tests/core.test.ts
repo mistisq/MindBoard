@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { Chess } from "chess.js";
-import { initial, replay, parseGame } from "../chess/game";
+import { initial, replay, replayWithHistory, parseGame } from "../chess/game";
 import { attempt, courses, lessonIds, verifyAttempt } from "../chess/learning";
 import { classify, tactics, evaluate, review } from "../server/engine";
 import { app } from "../server/api";
@@ -9,6 +9,15 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 describe("position integrity", () => {
+  it("keeps the validated animation history in sync through castling", () => {
+    const { board, history } = replayWithHistory({
+      ...initial,
+      moves: ["e4", "e5", "Nf3", "Nc6", "Bc4", "Nf6", "O-O"],
+    });
+    expect(history.map((move) => move.san)).toEqual(board.history());
+    expect(history.at(-1)?.isKingsideCastle()).toBe(true);
+    expect(history.at(-1)?.after).toBe(board.fen());
+  });
   it("rejects illegal moves, broken input and moves after mate", () => {
     expect(() => replay({ ...initial, moves: ["e5"] })).toThrow();
     expect(() => parseGame("bad PGN")).toThrow();

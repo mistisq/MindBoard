@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 export type Language = "en" | "es" | "fr";
 const messages: Record<string, Record<Exclude<Language, "en">, string>> = {
+  Menu: { es: "Menú", fr: "Menu" },
+  "Piece style": { es: "Estilo de piezas", fr: "Style des pièces" },
+  Classic: { es: "Clásico", fr: "Classique" },
+  Ivory: { es: "Marfil", fr: "Ivoire" },
+  Lagoon: { es: "Laguna", fr: "Lagon" },
+  "Back to board": { es: "Volver al tablero", fr: "Retour à l’échiquier" },
   Language: {
     es: "Idioma",
     fr: "Langue",
