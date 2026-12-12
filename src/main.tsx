@@ -33,20 +33,41 @@ import "./style.css";
 import { Board } from "./Board";
 import { Owl } from "./Owl";
 import { initial, parseGame, replay, type Game } from "../chess/game";
-import { attempt, courses } from "../chess/learning";
-import type { review } from "../server/engine";
+import {
+  verifyAttempt,
+  courses,
+  puzzleIds,
+  lessonIds,
+} from "../chess/learning";
+import { accuracy, type Candidate, type Grade } from "../chess/analysis";
+import { explainMotifs } from "../chess/explain";
+import { bots } from "../chess/coach";
+import { usePosition, scoreText } from "./position";
 
 type Answer = {
   text?: string;
   notice?: string;
   target?: string;
-  report?: Awaited<ReturnType<typeof review>>;
+  report?: Grade[];
+  arrow?: string;
+  candidates?: Candidate[];
   move?: string;
 };
-import {request} from "./engine"
+import { browserSearch, request } from "./engine";
 const tabs = ["Play", "Puzzles", "Lessons", "Review"];
-const levels = ["Beginner", "Intermediate", "Advanced"];
+const levels = bots.map((b) => b.name + " · " + b.elo);
 function App() {
+  const [depth, setDepth] = useState(8);
+  const [configured, configure] = useState(false);
+  const [feedback, enable] = useState(true);
+  const [check, verify] = useState<Game>();
+  const [variation, preview] = useState(0);
+  useEffect(() => {
+    fetch("/api/status")
+      .then((r) => r.json())
+      .then((data) => configure(data.configured === true))
+      .catch(() => {});
+  }, []);
   const [mode, setMode] = useState(0),
     [id, setId] = useState(0);
   const [match, setMatch] = useState(initial),
@@ -66,6 +87,7 @@ function App() {
     [retry, setRetry] = useState(0);
   const pending = useRef<AbortController | null>(null);
   const learning = mode === 1 || mode === 2;
+  const ids = mode === 1 ? puzzleIds : lessonIds;
   const course = courses[id];
   const game = learning ? practice : match;
   const n = game.moves.length,
@@ -75,28 +97,59 @@ function App() {
     moves: game.moves.slice(0, pos),
     result: pos === n ? game.result : undefined,
   };
-  const board = useMemo(() => replay(current), [game, pos]);
+  const focus = answer.report?.[pos];
+  const board = useMemo(() => {
+    const b = replay(current);
+    if (variation)
+      for (const move of focus?.best.pv.slice(0, variation) ?? []) b.move(move);
+    return b;
+  }, [game, pos, variation, focus]);
+  const live = usePosition(board, depth);
+  const badge = variation
+    ? undefined
+    : (answer.report?.[pos - 1] ?? live?.last);
+  const warn =
+    !mode &&
+    feedback &&
+    check === match &&
+    pos === n &&
+    badge?.label === "Blunder";
+  const checking = feedback && check === match && !live;
+  const legal = useMemo(() => board.moves({ verbose: true }), [board]);
+  const arrowFor = (san?: string) => legal.find((m) => m.san === san)?.lan;
+  const bestArrow =
+    mode === 3 ? arrowFor(focus?.best.pv[variation]) : answer.arrow;
+  const danger =
+    warn || (mode === 3 && !variation && (badge?.loss ?? 0) >= 100);
+  const threat = danger ? arrowFor(badge?.reply?.san) : undefined;
   const origin = replay({ start: game.start, moves: [] });
-  const done = learning && n === course.line.length;
+  const done =
+    learning &&
+    (n === course.line.length || (pos === n && board.isCheckmate()));
   const over = board.isGameOver() || !!current.result;
   const thinking = !mode && pos === n && !over && side !== board.turn();
   const step = Math.floor(n / 2);
-  const status = board.isCheckmate()
-    ? "Checkmate · " + (board.turn() === "w" ? "Black" : "White") + " wins"
-    : board.isDraw()
-      ? "Draw"
-      : current.result
-        ? "Result " + current.result
-        : pos !== n || mode === 3
-          ? "Move " + pos
-          : done
-            ? "Completed"
-            : thinking
-              ? "Thinking…"
-              : board.inCheck()
-                ? "In check"
-                : "Your turn";
+  const status = warn
+    ? "Blunder"
+    : variation
+      ? "Best line"
+      : board.isCheckmate()
+        ? "Checkmate · " + (board.turn() === "w" ? "Black" : "White") + " wins"
+        : board.isDraw()
+          ? "Draw"
+          : current.result
+            ? "Result " + current.result
+            : pos !== n || mode === 3
+              ? "Move " + pos
+              : done
+                ? "Completed"
+                : thinking
+                  ? "Thinking…"
+                  : board.inCheck()
+                    ? "In check"
+                    : "Your turn";
   function clear() {
+    preview(0);
     pending.current?.abort();
     wait(false);
     respond({});
@@ -105,6 +158,7 @@ function App() {
     ask("");
   }
   function jump(p: number) {
+    preview(0);
     if (mode !== 3) clear();
     seek(p === n ? undefined : p);
   }
@@ -144,7 +198,8 @@ function App() {
           stage,
           wrong,
           course: learning && action !== "review" ? id : undefined,
-          question: query,
+          question: action === "coach" && !wrong ? query : "",
+          depth,
         },
         ctrl.signal,
       );
@@ -170,7 +225,7 @@ function App() {
     o.onended = () => void a.close();
   }
   useEffect(() => {
-    if (!thinking) return;
+    if (!thinking || checking || warn) return;
     const ctrl = new AbortController();
     const timer = setTimeout(async () => {
       try {
@@ -193,25 +248,59 @@ function App() {
       ctrl.abort();
       clearTimeout(timer);
     };
-  }, [thinking, match, level, retry]);
+  }, [thinking, match, level, retry, checking, warn]);
   useEffect(() => {
     const el = document.querySelector<HTMLElement>(".moves .activeMove");
     const scroll = el?.closest(".scroll");
     if (el && scroll) scroll.scrollTop = el.offsetTop - scroll.clientHeight / 2;
   }, [pos, mode]);
-  function play(san: string) {
+  async function play(san: string) {
     if (thinking || over || mode === 3 || pos !== n || done) return;
-    const next = learning
-      ? attempt(game, id, san)
-      : { ...game, moves: [...game.moves, san] };
-    if (!next) {
-      void coach("coach", san);
+    clear();
+    if (!learning) {
+      const next = { ...game, moves: [...game.moves, san] };
+      tick();
+      verify(next);
+      setMatch(next);
       return;
     }
-    tick();
-    clear();
-    if (learning) setPractice(next);
-    else setMatch(next);
+    const ctrl = new AbortController();
+    pending.current = ctrl;
+    wait(true);
+    try {
+      const { next, result } = await verifyAttempt(
+        game,
+        id,
+        san,
+        browserSearch(ctrl.signal),
+      );
+      if (ctrl.signal.aborted) return;
+      if (next) {
+        tick();
+        setPractice(next);
+        respond({
+          text:
+            san +
+            " · " +
+            result.label +
+            ". " +
+            (result.motifs.join(" · ") || "You found the target move."),
+        });
+      } else {
+        const refutation =
+          result.loss >= 100 && result.reply
+            ? " Black can play " + result.reply.pv.slice(0, 3).join(" ") + "."
+            : "";
+        respond({
+          text: san + " misses the exercise goal." + refutation + " Try again.",
+        });
+      }
+    } catch {
+      if (!ctrl.signal.aborted)
+        respond({ text: "Could not verify this move. Try again." });
+    } finally {
+      if (!ctrl.signal.aborted) wait(false);
+    }
   }
   function undo() {
     clear();
@@ -245,14 +334,14 @@ function App() {
       >
         {levels.map((l, i) => (
           <option key={l} value={i}>
-            {l}
+            {l} · {bots[i].style}
           </option>
         ))}
       </select>
     </label>
   );
   const player = (top: boolean) => {
-    const human = flip === (side === "b") ? !top : top;
+    const human = flip === (!learning && side === "b") ? !top : top;
     const color = flip === top ? "white" : "black";
     return (
       <div className="player">
@@ -291,9 +380,14 @@ function App() {
             </button>
           </>
         ) : (
-          <span className="turn" aria-live="polite">
-            {status}
-          </span>
+          <>
+            <span className="eval" title="White evaluation">
+              {scoreText(live?.score)}
+            </span>
+            <span className="turn" aria-live="polite">
+              {status}
+            </span>
+          </>
         )}
       </div>
     );
@@ -342,10 +436,21 @@ function App() {
           <Board
             key={board.fen() + mode + id}
             board={board}
+            score={live?.score}
+            badge={!learning ? badge : undefined}
+            arrow={bestArrow}
+            threat={threat}
             flip={flip}
             target={pos === n ? answer.target : undefined}
             play={play}
-            locked={over || thinking || mode === 3 || pos !== n || done}
+            locked={
+              (learning && busy) ||
+              over ||
+              thinking ||
+              mode === 3 ||
+              pos !== n ||
+              done
+            }
           />
           {player(false)}
           {error && !modal && (
@@ -370,7 +475,7 @@ function App() {
               >
                 {courses.map(
                   (c, i) =>
-                    i < 4 === (mode === 1) && (
+                    ids.includes(i) && (
                       <option key={i} value={i}>
                         {c.title}
                       </option>
@@ -383,7 +488,9 @@ function App() {
                 ) : (
                   <>
                     Step {step + 1} of {Math.ceil(course.line.length / 2)} ·{" "}
-                    {course.steps[step]}
+                    {course.title.startsWith("Mate in") && n
+                      ? "Find the shortest forced mate."
+                      : course.steps[step]}
                   </>
                 )}
               </p>
@@ -392,14 +499,7 @@ function App() {
                 <button
                   className="primary"
                   onClick={() =>
-                    navigate(
-                      mode,
-                      id === (mode === 1 ? 3 : 6)
-                        ? mode === 1
-                          ? 0
-                          : 4
-                        : id + 1,
-                    )
+                    navigate(mode, ids[(ids.indexOf(id) + 1) % ids.length])
                   }
                 >
                   Next {mode === 1 ? "puzzle" : "lesson"}
@@ -417,7 +517,17 @@ function App() {
               className={!answer.text && !busy && !mode && !n ? "intro" : ""}
               aria-live="polite"
             >
-              {answer.text ||
+              {warn ? (
+                <>
+                  That move is a blunder. {explainMotifs(badge.motifs)}
+                  {badge.reply &&
+                    "Your opponent can play " +
+                      badge.reply.pv.slice(0, 3).join(" ") +
+                      ". "}
+                  Try {badge.best.san} instead.
+                </>
+              ) : (
+                answer.text ||
                 (busy ? (
                   "Analyzing the position…"
                 ) : mode === 3 ? (
@@ -429,21 +539,71 @@ function App() {
                 ) : thinking ? (
                   "Let’s see how MindBot responds."
                 ) : n ? (
-                  "Want to understand this position? Ask about a move or get a hint."
+                  "Use a hint to plan your next move, or explore why the last move works."
                 ) : (
                   <>
                     Welcome! I’m your AI chess coach. I’ll help you understand
                     each move and improve your game.
                   </>
-                ))}
+                ))
+              )}
               {answer.notice && <small>{answer.notice}</small>}
             </div>
-            {mode !== 3 && (
+            {warn && (
+              <div className="row">
+                <button className="primary" onClick={undo}>
+                  Retry move
+                </button>
+                <button onClick={() => verify(undefined)}>Play on</button>
+              </div>
+            )}
+            {answer.report && (
+              <div className="analysis">
+                <strong>
+                  Accuracy · White {accuracy(answer.report, "w")} · Black{" "}
+                  {accuracy(answer.report, "b")}
+                </strong>
+                {focus && (
+                  <>
+                    <p>
+                      {focus.san} · {focus.label} ·{" "}
+                      {focus.loss > 9000
+                        ? "Mate swing"
+                        : focus.loss + " cp lost"}{" "}
+                      · Win chance lost {focus.swing.toFixed(1)} pp
+                      <br />
+                      {explainMotifs(focus.motifs) || focus.motifs.join(" · ")}
+                    </p>
+                    Best line <button onClick={() => preview(0)}>Reset</button>
+                    {focus.best.pv.map((san, i) => (
+                      <button
+                        key={i}
+                        className={variation === i + 1 ? "selected" : ""}
+                        onClick={() => preview(i + 1)}
+                      >
+                        {san}
+                      </button>
+                    ))}
+                  </>
+                )}
+              </div>
+            )}
+            {answer.candidates?.length ? (
+              <div className="analysis">
+                <strong>Top moves · side to move</strong>
+                {answer.candidates.map((c) => (
+                  <div key={c.san}>
+                    {scoreText(c.score)} &nbsp; {c.pv.slice(0, 4).join(" ")}
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            {mode !== 3 && !warn && (
               <>
                 <div className="row">
                   <button
                     className="primary"
-                    disabled={busy || thinking || over || done}
+                    disabled={busy || thinking || over || done || pos !== n}
                     onClick={() => coach("hint")}
                   >
                     <Lightbulb />
@@ -457,26 +617,41 @@ function App() {
                     Explain move
                   </button>
                 </div>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (query.trim()) void coach("coach");
-                  }}
-                >
-                  <input
-                    placeholder="Ask your coach…"
-                    value={query}
-                    maxLength={400}
-                    onChange={(e) => ask(e.target.value)}
-                  />
-                  <button
-                    title="Send question"
-                    disabled={busy || thinking || !query.trim()}
+                {configured && (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (query.trim()) void coach("coach");
+                    }}
                   >
-                    <SendHorizontal />
-                  </button>
-                </form>
+                    <input
+                      placeholder="Ask your coach…"
+                      value={query}
+                      maxLength={400}
+                      onChange={(e) => ask(e.target.value)}
+                    />
+                    <button
+                      title="Send question"
+                      disabled={busy || thinking || !query.trim()}
+                    >
+                      <SendHorizontal />
+                    </button>
+                  </form>
+                )}
               </>
+            )}
+            {!mode && (
+              <label className="feedback">
+                <input
+                  type="checkbox"
+                  checked={feedback}
+                  onChange={(e) => {
+                    enable(e.target.checked);
+                    verify(undefined);
+                  }}
+                />
+                Coach Feedback
+              </label>
             )}
             {mode === 3 && n > 0 && !busy && !answer.report && (
               <button onClick={() => coach("review", undefined, game)}>
@@ -522,7 +697,7 @@ function App() {
                             : "..."}{" "}
                           {t.san} · {t.label}
                         </b>
-                        {t.label === "Good"
+                        {t.san === t.best.san || t.label === "Good"
                           ? t.motifs.join(", ")
                           : `Try ${t.best.san}. It ${t.best.idea}. ` +
                             (t.reply
@@ -656,13 +831,32 @@ function App() {
                   </>
                 ) : (
                   <>
+                    <p className="settings">
+                      Analysis depth{" "}
+                      <select
+                        aria-label="Analysis depth"
+                        value={depth}
+                        onChange={(e) => {
+                          setDepth(+e.target.value);
+                          clear();
+                          if (mode === 3) {
+                            seek(undefined);
+                          }
+                        }}
+                      >
+                        {[6, 8, 10, 12].map((d) => (
+                          <option key={d}>{d}</option>
+                        ))}
+                      </select>
+                    </p>
                     <button onClick={() => setSound(!sound)}>
                       Sound {sound ? "on" : "off"}
                     </button>
                     <button onClick={io}>Import / Export</button>
                     <p>
-                      Local analysis by Stockfish. Coach requests send the
-                      position and your question to Gemini when configured.
+                      Stockfish runs locally. Ratings are estimates. Only
+                      submitted questions send the position to a configured
+                      coach.
                     </p>
                   </>
                 )}

@@ -10,11 +10,12 @@ test("plays, browses, flips, takes back and asks for progressive hints", async (
   page,
 }) => {
   await page.getByRole("button", { name: "Get a hint" }).click();
-  await expect(page.getByText(/Gemini is off/)).toBeVisible();
+  await expect(page.getByText("Next hint")).toBeEnabled();
   await page.getByText("Next hint").click();
   await expect(page.getByText(/Consider the/)).toBeVisible();
   await page.getByText("Next hint").click();
   await expect(page.locator(".picked")).toHaveCount(1);
+  await expect(page.locator(".arrows path")).toHaveCount(1);
   await move(page, "e2", "e5");
   await expect(page.locator(".moves button")).toHaveCount(0);
   await move(page, "e2", "e4");
@@ -38,6 +39,7 @@ test("retries a fork and practices opening replies on mobile", async ({
   await move(page, "e4", "d6");
   await expect(page.getByText(/misses/)).toBeVisible();
   await move(page, "e4", "f6");
+  await expect(page.getByText(/Step 2/)).toBeVisible();
   await move(page, "f6", "h7");
   await expect(page.getByText(/Well played/)).toBeVisible();
   await page.getByText("Lessons").click();
@@ -53,7 +55,14 @@ test("imports mate and selects a turning point", async ({ page }) => {
   await page.getByRole("button", { name: "Import", exact: true }).click();
   await expect(page.locator(".check")).toHaveCount(1);
   await page.getByText("Review game").click();
-  await page.getByText(/g4 · Blunder/).click();
+  await page
+    .locator(".point")
+    .filter({ hasText: /g4 · Blunder/ })
+    .click();
+  await expect(page.getByText(/Accuracy · White/)).toBeVisible();
+  await page.locator(".analysis button").nth(1).click();
+  await expect(page.locator(".turn")).toHaveText("Best line");
+  await page.getByText("Reset", { exact: true }).click();
   await expect(page.locator('[title="g2"] span')).toHaveCount(1);
 });
 test("rejects fabricated moves before analysis", async ({ request }) => {
@@ -91,5 +100,27 @@ test("plays and gives hints when a static host rejects API posts", async ({
   await move(page, "e2", "e4");
   await expect(page.locator(".moves button")).toHaveCount(2);
   await page.getByRole("button", { name: "Get a hint" }).click();
-  await expect(page.getByText(/Gemini is offline/)).toBeVisible();
+  await expect(page.getByText("Next hint")).toBeEnabled();
+});
+test("pauses for a blunder and restores the position on retry", async ({
+  page,
+}) => {
+  await expect(page.getByPlaceholder("Ask your coach…")).toHaveCount(0);
+  await page.getByTitle("Import / Export").click();
+  await page.getByLabel("PGN or FEN").fill("1. f3 e5 *");
+  await page.getByRole("button", { name: "Import", exact: true }).click();
+  await move(page, "g2", "g4");
+  await expect(page.locator(".badge.Blunder")).toBeVisible();
+  await expect(page.locator(".arrows path")).toHaveCount(1);
+  await page.getByText("Retry move").click();
+  await expect(page.locator(".moves button")).toHaveCount(2);
+  await expect(page.locator('[title="g2"] span')).toHaveCount(1);
+});
+test("accepts a second forced mating line", async ({ page }) => {
+  await page.getByText("Puzzles").click();
+  await page.getByLabel("Exercise").selectOption("8");
+  await move(page, "f6", "g6");
+  await expect(page.getByText(/Step 2/)).toBeVisible();
+  await move(page, "a1", "a8");
+  await expect(page.getByText(/Well played/)).toBeVisible();
 });

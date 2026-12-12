@@ -8,7 +8,7 @@ interface Env extends Config {
 
 // Scores come from browser Stockfish. Reconstruct every move and motif on the server.
 function verifiedSearch(rows: { san: string; score: number }[][]): Search {
-  return async (fens, _depth, count = 2) => {
+  return async (fens, _depth, count = 3) => {
     if (!Array.isArray(rows) || rows.length !== fens.length) throw Error();
     return fens.map((fen, i) => {
       const board = new Chess(fen);
@@ -30,7 +30,13 @@ function verifiedSearch(rows: { san: string; score: number }[][]): Search {
         const move = board.move(san, { strict: true });
         if (move.san !== san) throw Error();
         board.undo();
-        return { san, score, idea: describe(move), motifs: tactics(move) };
+        return {
+          san,
+          score,
+          pv: [san],
+          idea: describe(move),
+          motifs: tactics(move),
+        };
       });
     });
   };

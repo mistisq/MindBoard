@@ -592,3 +592,131 @@ textarea {
     margin-top: 10px;
   }
 }
+.field,
+.board {
+  position: relative;
+}
+.meter {
+  position: absolute;
+  left: -21px;
+  top: 0;
+  height: 100%;
+  width: 12px;
+  background: #352f2b;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #d6cec5;
+}
+.meter div {
+  position: absolute;
+  width: 100%;
+  background: white;
+  transition: height 0.32s;
+}
+.arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.badge {
+  position: absolute;
+  right: 2%;
+  top: 2%;
+  border-radius: 50%;
+  width: 4.1cqw;
+  height: 4.1cqw;
+  background: #33755a;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 2.45cqw;
+  z-index: 1;
+  box-shadow: 0 1px 4px #302c2944;
+}
+.Brilliant,
+.Great {
+  background: #197f91;
+}
+.Inaccuracy {
+  background: #ad740a;
+}
+.Mistake,
+.Blunder {
+  background: #b33e25;
+}
+.eval {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 14px;
+}
+.feedback,
+.settings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.feedback {
+  margin-top: 16px;
+  border-top: 1px solid #ebd8c8;
+  padding-top: 15px;
+}
+.feedback input {
+  flex: none;
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+.settings select {
+  font: inherit;
+  border: 1px solid var(--line);
+  padding: 6px;
+  border-radius: 6px;
+  background: white;
+}
+.analysis {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 12px 0;
+}
+.analysis strong {
+  color: #8c3c20;
+}
+.analysis button {
+  padding: 5px 8px;
+  background: white;
+  border: 1px solid var(--line);
+  margin: 3px 3px 0 0;
+}
+.analysis .selected {
+  background: #356953;
+  color: white;
+}
+@media (max-width: 930px) {
+  .field {
+    margin-left: 16px;
+  }
+  .meter {
+    left: -16px;
+    width: 9px;
+  }
+}
+@media (max-width: 420px) {
+  .player {
+    gap: 5px;
+  }
+  .player .level {
+    gap: 1px;
+    font-size: 11px;
+  }
+  .avatar {
+    width: 30px;
+    height: 30px;
+  }
+  .player .eval {
+    font-size: 12px;
+  }
+}

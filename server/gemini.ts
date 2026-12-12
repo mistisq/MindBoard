@@ -1,11 +1,13 @@
+import { askPosition, type Provider } from "./openai";
 import { GoogleGenAI } from "@google/genai";
 import { analyze, type Task } from "../chess/coach";
 import type { Search } from "../chess/analysis";
-export interface Config {
+export interface Config extends Provider {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
 }
 export function key(env: Config) {
+  if (env.CHESS_AI_API_KEY?.trim()) return env.CHESS_AI_API_KEY.trim();
   const k = env.GEMINI_API_KEY?.trim();
   return k && k !== "your_google_gemini_api_key_here" ? k : null;
 }
@@ -13,6 +15,17 @@ export async function answer(input: Task, evaluate: Search, env: Config) {
   const { context, ...result } = await analyze(input, evaluate);
   if (!context) return result;
   const apiKey = key(env);
+  if (env.CHESS_AI_API_KEY?.trim()) {
+    if (!context.question?.trim() || input.action !== "coach") return result;
+    try {
+      return { ...result, text: await askPosition(env, context) };
+    } catch {
+      return {
+        ...result,
+        notice: "Coach unavailable. Showing local analysis.",
+      };
+    }
+  }
   if (!apiKey)
     return { ...result, notice: "Gemini is off. Showing local analysis." };
   try {

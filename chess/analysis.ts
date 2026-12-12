@@ -1,4 +1,4 @@
-import { Chess, type Move } from "chess.js";
+import { Chess, type Move, type Square } from "chess.js";
 import { describe } from "../chess/game";
 
 export function tactics(m: Move) {
@@ -37,6 +37,46 @@ export function tactics(m: Move) {
         }
       b.put(h, h.square);
     }
+  const enemy = b.turn();
+  for (const p of pieces) {
+    if (p.color !== m.color || p.type === "k") continue;
+    if (!b.isAttacked(p.square, m.color)) {
+      if (b.isAttacked(p.square, enemy)) motifs.add("hanging " + p.square);
+      else if (p.square === m.to && p.type !== "p")
+        motifs.add("undefended " + p.square);
+    }
+  }
+  const king = b.findPiece({ type: "k", color: m.color })[0];
+  const shield = pieces.filter(
+    (p) =>
+      p.color === m.color &&
+      p.type === "p" &&
+      Math.abs(p.square.charCodeAt(0) - king.charCodeAt(0)) <= 1 &&
+      +p.square[1] === +king[1] + (m.color === "w" ? 1 : -1),
+  );
+  if (pieces.length > 10 && !shield.length) motifs.add("exposed king");
+  const rank = m.color === "w" ? "1" : "8";
+  if (
+    pieces.length > 10 &&
+    king[1] === rank &&
+    "de".includes(king[0]) &&
+    b.moveNumber() > 5
+  )
+    motifs.add("king still in the center");
+  if (
+    ["d4", "e4", "d5", "e5"].some(
+      (s) => s === m.to || b.attackers(s as Square, m.color).includes(m.to),
+    )
+  )
+    motifs.add("center control");
+  const enemyKing = b.findPiece({ type: "k", color: enemy })[0];
+  if (
+    "rq".includes(m.piece) &&
+    enemyKing[1] === m.to[1] &&
+    m.to[1] === (enemy === "w" ? "1" : "8") &&
+    b.inCheck()
+  )
+    motifs.add("back-rank check");
   return [...motifs];
 }
 export type Candidate = {
@@ -44,90 +84,184 @@ export type Candidate = {
   score: number;
   idea: string;
   motifs: string[];
+  pv: string[];
 };
 export type Search = (
   fens: string[],
   depth?: number,
   count?: number,
+  elo?: number,
 ) => Promise<Candidate[][]>;
+
 export async function searchPositions(
   fens: string[],
   depth: number,
   count: number,
   send: (s: string) => void,
   nextLine: () => Promise<string>,
+  elo?: number,
 ) {
   const result: Candidate[][] = [];
-
   send("uci");
+  while (!(await nextLine()).startsWith("uciok")) {
+    /* wait for Stockfish */
+  }
+  send("setoption name MultiPV value " + count);
+  if (elo) {
+    send("setoption name UCI_LimitStrength value true");
+    send("setoption name UCI_Elo value " + Math.max(1320, elo));
+  }
   for (const fen of fens) {
     const b = new Chess(fen);
     const options: Candidate[] = [];
     result.push(options);
     if (b.isGameOver()) continue;
     send("ucinewgame");
-    send("setoption name MultiPV value " + count);
     send("position fen " + b.fen());
     send("go depth " + depth);
     const choices = new Map<number, [string, number]>();
+    let played: string;
     while (true) {
       const value = await nextLine();
-      if (value.startsWith("bestmove")) break;
+      if (value.startsWith("bestmove")) {
+        played = value.split(" ")[1];
+        break;
+      }
       const match = value.match(
-        /multipv (\d+) score (cp|mate) (-?\d+).* pv (\w+)/,
+        /multipv (\d+) score (cp|mate) (-?\d+).* pv (.+)/,
       );
       if (match) {
-        const [, i, unit, n, uci] = match;
+        const [, i, unit, n, line] = match;
         choices.set(+i, [
-          uci,
+          line,
           unit === "cp" ? +n : Math.sign(+n) * (10000 - Math.abs(+n)),
         ]);
       }
     }
-    for (const [uci, score] of choices.values()) {
-      const m = b.move(uci);
+    for (const [line, score] of choices.values()) {
+      const variation = new Chess(fen);
+      const moves = line
+        .trim()
+        .split(/\s+/)
+        .slice(0, 8)
+        .map((uci) => variation.move(uci));
+      const m = moves[0];
       options.push({
         san: m.san,
         score,
         idea: describe(m),
         motifs: tactics(m),
+        pv: moves.map((x) => x.san),
       });
-      b.undo();
+    }
+    // Limited strength may select a move outside the displayed MultiPV.
+    if (elo && elo >= 1320) {
+      const m = b.move(played);
+      const selection = options.find((o) => o.san === m.san);
+      options.splice(
+        0,
+        options.length,
+        selection ?? {
+          san: m.san,
+          score: 0,
+          idea: describe(m),
+          motifs: tactics(m),
+          pv: [m.san],
+        },
+      );
     }
     if (!options.length) throw Error("No engine result");
   }
   return result;
 }
-export function classify(loss: number) {
-  return loss >= 200
-    ? "Blunder"
-    : loss >= 100
-      ? "Mistake"
-      : loss >= 50
-        ? "Inaccuracy"
-        : "Good";
+
+export const probability = (cp: number) => 100 / (1 + Math.exp(-cp / 270));
+export const marks = {
+  Brilliant: "!!",
+  Great: "!",
+  Best: "★",
+  Good: "✓",
+  Inaccuracy: "?!",
+  Mistake: "?",
+  Blunder: "??",
+};
+export function classify(loss: number, swing = 0) {
+  if (loss >= 200 || swing >= 25) return "Blunder";
+  if (loss >= 100 || swing >= 12) return "Mistake";
+  if (loss >= 50 || swing >= 6) return "Inaccuracy";
+  return "Good";
 }
-export async function review(b: Chess, evaluate: Search) {
+export function grade(
+  m: Move,
+  before: Candidate[],
+  reply?: Candidate,
+  ply = 1,
+) {
+  const best = before[0];
+  const optimal = best.san === m.san || m.san.endsWith("#");
+  const after = m.san.endsWith("#") ? 10000 : -(reply?.score ?? 0);
+  // A forced mate is a separate outcome. Equivalent mating lines
+  // should not be penalized for the difference in distance.
+  const loss =
+    optimal || (best.score > 9000 && after > 9000)
+      ? 0
+      : Math.max(0, best.score - after);
+  const swing = !loss
+    ? 0
+    : Math.max(0, probability(best.score) - probability(after));
+  const motifs = tactics(m);
+  let label: keyof typeof marks = classify(loss, swing);
+  if (optimal) {
+    const unique = before.length > 1 && best.score - before[1].score >= 150;
+    const sacrifice =
+      !m.captured &&
+      "bnrq".includes(m.piece) &&
+      motifs.includes("hanging " + m.to);
+    label =
+      unique && sacrifice && best.score >= 0
+        ? "Brilliant"
+        : unique
+          ? "Great"
+          : "Best";
+  }
+  if (!optimal && best.score > 9000 && after < 9000)
+    motifs.push("missed forced mate");
+  if (!optimal && best.san.includes("x") && !m.captured && loss >= 50)
+    motifs.push("missed capture " + best.san);
+  if (reply?.motifs.includes("back-rank check"))
+    motifs.push("back-rank threat");
+  if (reply?.san.endsWith("#")) motifs.push("allows mate " + reply.san);
+  return {
+    ply,
+    san: m.san,
+    color: m.color,
+    loss,
+    swing,
+    label,
+    best,
+    reply,
+    motifs,
+    after,
+    to: m.to,
+  };
+}
+export type Grade = ReturnType<typeof grade>;
+export function accuracy(report: Grade[], color: string) {
+  const rows = report.filter((r) => r.color === color);
+  return rows.length
+    ? Math.round(
+        (100 * rows.reduce((s, r) => s + Math.exp(-r.swing / 25), 0)) /
+          rows.length,
+      ) + "%"
+    : "–";
+}
+export async function review(b: Chess, evaluate: Search, depth = 6) {
   const moves = b.history({ verbose: true });
-  const scores = await evaluate([...moves.map((m) => m.before), b.fen()], 5, 1);
-  return moves.map((m, i) => {
-    const best = scores[i][0];
-    const after = scores[i + 1][0];
-    const loss =
-      best.san === m.san
-        ? 0
-        : Math.max(
-            0,
-            best.score + (after?.score ?? (m.san.endsWith("#") ? -10000 : 0)),
-          );
-    return {
-      ply: i + 1,
-      san: m.san,
-      loss,
-      label: classify(loss),
-      best,
-      reply: after,
-      motifs: tactics(m),
-    };
-  });
+  const scores = await evaluate(
+    [...moves.map((m) => m.before), b.fen()],
+    depth,
+    3,
+  );
+  if (b.isDraw()) scores[moves.length] = [];
+  return moves.map((m, i) => grade(m, scores[i], scores[i + 1][0], i + 1));
 }

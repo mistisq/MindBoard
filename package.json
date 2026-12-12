@@ -1,8 +1,9 @@
 {
   "name": "mindboard",
   "version": "1.0.0",
-  "description": "A chess classroom with Stockfish analysis and optional Gemini coaching.",
+  "description": "A chess classroom with Stockfish analysis and optional conversational coaching.",
   "scripts": {
+    "pretest": "node scripts/stockfish.mjs",
     "test": "vitest run tests/core.test.ts && playwright test",
     "dev": "tsx watch server/index.ts",
     "build": "vite build",
