@@ -4,7 +4,11 @@ Play chess against Stockfish, practice tactical patterns and opening or endgame 
 
 Use Node.js 24. Run `npm ci` and `npm run dev`, then open http://localhost:3000.
 
-No key is required. Stockfish runs in a browser worker from local assets. Settings controls analysis depth. Coach Feedback pauses after a blunder for a retry. In Review select a turning point, then click moves in the best line to explore it. Green arrows show suggestions and red arrows show threats. Ratings and accuracy are estimates. Beginner and Intermediate use shallow play below Stockfish’s native rating floor of 1320.
+The welcome menu previews 15 boards and 15 piece styles. Choose English, Spanish, French, German or Portuguese. These preferences stay in local storage. Select White or Black to start, or close the menu to explore the classroom.
+
+Unlimited play supports takebacks and automatic blunder pauses. Bullet (1 minute), Blitz (5 minutes) and Rapid (10 minutes) give each side a separate clock with no increment. Clocks start immediately, pause when browsing history or other classroom tabs and resume on returning to live play. A timeout awards the opponent the win. Imported positions are untimed.
+
+No key is required. Stockfish runs in a browser worker from local assets. Settings controls analysis depth. Coach Feedback pauses after a blunder for a retry. In Review select a turning point, then click moves in the best line to explore it. Green arrows show suggestions and red arrows show threats. Ratings and accuracy are estimates. Beginner and Intermediate use shallow searches. Advanced and Expert use Stockfish’s rating limits. Master searches up to depth 14 without a rating cap. Timed opponents budget up to 2% of their remaining clock per search with a 25 ms minimum.
 
 For optional position Q&A, copy `.env.example` to `.env.local`, set `CHESS_AI_API_KEY`, `CHESS_AI_BASE_URL` (including `/v1` where applicable) and `CHESS_AI_MODEL`, then restart. The server appends `/chat/completions`. Submitting a question shares the position, moves, engine context and question with the configured provider. The chat field stays hidden without a provider. External providers may charge for requests.
 

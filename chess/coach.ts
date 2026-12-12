@@ -4,10 +4,10 @@ import { courses } from "./learning";
 import { grade, review, tactics, type Search } from "./analysis";
 export const bots = [
   { name: "Beginner", style: "Curious", elo: 400, depth: 2 },
-  { name: "Intermediate", style: "Adventurous", elo: 900, depth: 4 },
-  { name: "Advanced", style: "Balanced", elo: 1400, depth: 7 },
-  { name: "Expert", style: "Precise", elo: 1900, depth: 9 },
-  { name: "Master", style: "Relentless", elo: 2400, depth: 11 },
+  { name: "Intermediate", style: "Adventurous", elo: 900, depth: 6 },
+  { name: "Advanced", style: "Balanced", elo: 1400, depth: 9 },
+  { name: "Expert", style: "Precise", elo: 1900, depth: 11 },
+  { name: "Master", style: "Relentless", elo: 2400, depth: 14 },
 ];
 export type Task = {
   game: Game;
@@ -53,22 +53,25 @@ export async function analyze(input: Task, evaluate: Search) {
     const bot = bots[level];
     if (!bot || !Number.isInteger(level) || b.isGameOver())
       throw Error("Cannot play here");
+    // Always finish a mate in one, even at the introductory levels.
+    const mate = legal.find((move) => move.san.endsWith("#"));
+    if (mate) return { move: mate.san };
+    const master = level === bots.length - 1;
     const [options] = await evaluate(
       [b.fen()],
       bot.depth,
-      level === 0 ? 10 : 3,
-      bot.elo,
+      level === 0 ? 10 : level === 1 ? 3 : 1,
+      level >= 2 && !master ? bot.elo : undefined,
     );
     if (level === 1) {
-      const forcing = options.find((o) => /[x+#]/.test(o.san));
-      if (forcing) return { move: forcing.san };
+      // Prefer forcing moves only if they stay within half a pawn of best.
+      const best = options[0];
+      const forcing = options.find(
+        (o) => o.score >= best.score - 50 && /[x+]/.test(o.san),
+      );
+      return { move: (forcing ?? best).san };
     }
-    const index =
-      level === 0
-        ? (history.length * 3 + 4) % options.length
-        : level === 1
-          ? history.length % options.length
-          : 0;
+    const index = level === 0 ? (history.length * 3 + 4) % options.length : 0;
     return { move: options[index].san };
   }
   const report =

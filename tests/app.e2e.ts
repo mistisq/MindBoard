@@ -5,6 +5,7 @@ async function move(page: Page, a: string, b: string) {
 }
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
+  await page.locator(".setup").getByTitle("Close").click();
 });
 test("plays, browses, flips, takes back and asks for progressive hints", async ({
   page,
@@ -138,6 +139,7 @@ test("switches languages without losing play and remembers the choice", async ({
   await expect(page.locator(".turn")).toHaveText("Tu turno");
   await expect(page.locator(".moves button").first()).toHaveText("e4");
   await page.reload();
+  await page.locator(".setup").getByRole("button").first().click();
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await page.getByText("Lecciones").click();
   await expect(page.getByText(/Ocupa el centro/)).toBeVisible();
@@ -198,6 +200,7 @@ test("MistiChess preserves the previous language and uses recorded capture sound
     localStorage.setItem("mindboard.language", "es");
   });
   await page.reload();
+  await page.locator(".setup").getByRole("button").first().click();
   await expect(page).toHaveTitle(/MistiChess/);
   await expect(page.locator(".brand")).toHaveText("MistiChess");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
@@ -280,6 +283,7 @@ test("menu changes pieces across reloads and promotion on mobile", async ({
     "h1",
   );
   await page.reload();
+  await page.locator(".setup").getByRole("button").first().click();
   await expect(page.locator('.board span svg[fill="#14647a"]')).toHaveCount(16);
   await page.getByText("Lessons").click();
   await page.getByLabel("Exercise").selectOption({ label: "Knight promotion" });
@@ -308,4 +312,55 @@ test("shows a clicked practice move before verification and restores a rejected 
   }
   await expect(page.locator('[title="d4"].wrong')).toBeVisible();
   await expect(page.locator('[title="d2"] span')).toBeVisible();
+});
+
+test("welcomes players, previews styles and remembers preferences", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.reload();
+  const setup = page.locator(".setup");
+  await expect(setup.getByLabel("Board style").locator("option")).toHaveCount(
+    15,
+  );
+  await expect(setup.getByLabel("Piece style").locator("option")).toHaveCount(
+    15,
+  );
+  await setup.getByLabel("Board style").selectOption("Marine");
+  await setup.getByLabel("Piece style").selectOption("Jade");
+  await setup.getByLabel("Language").selectOption("de");
+  await setup.getByLabel("Sprache").selectOption("pt");
+  await setup.getByText("Brancas", { exact: true }).click();
+  await expect(page.locator(".board .dark").first()).toHaveCSS(
+    "background-color",
+    "rgb(83, 130, 161)",
+  );
+  await expect(page.locator(".turn")).toHaveText("Sua vez");
+  await page.reload();
+  await expect(setup.getByLabel("Tabuleiro")).toHaveValue("Marine");
+  await expect(setup.getByLabel("Estilo das peças")).toHaveValue("Jade");
+  expect(await setup.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+});
+
+test("bullet flags a player, locks the board and resets for blitz", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.getByText("New game").click();
+  const setup = page.locator(".setup");
+  await setup.getByText("Bullet").click();
+  await setup.getByText("White", { exact: true }).click();
+  await expect(page.locator("time")).toHaveCount(2);
+  await page.clock.fastForward(61000);
+  await expect(page.locator(".turn")).toHaveText("Time out · 0-1");
+  await move(page, "e2", "e4");
+  await expect(page.locator(".moves button")).toHaveCount(0);
+  await page.getByTitle("Menu").click();
+  await page.locator(".gameMenu").getByText("New game").click();
+  await setup.getByText("Blitz").click();
+  await setup.getByText("Black", { exact: true }).click();
+  await expect(page.locator(".moves button")).toHaveCount(1);
+  await expect(page.locator(".activeClock")).toHaveText(/^(5:00|4:5\d)$/);
 });

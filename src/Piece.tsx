@@ -2,7 +2,27 @@ import { memo } from "react";
 import type { Color, PieceSymbol } from "chess.js";
 import { defaultPieces } from "react-chessboard";
 
-export const styles = ["Classic", "Ivory", "Lagoon"] as const;
+// Light, dark, outline and engraving colors.
+const palettes = {
+  Ivory: ["#fff6dc", "#51354a", "#322132", "#ffcb90"],
+  Lagoon: ["#cefff4", "#14647a", "#102e47", "#8af2db"],
+  Ruby: ["#ffefe9", "#9e243b", "#421127", "#ffb7b5"],
+  Jade: ["#daffdd", "#176250", "#0a3229", "#aaf5bb"],
+  Cobalt: ["#dfedff", "#234ba0", "#142653", "#92ceff"],
+  Honey: ["#ffe596", "#754019", "#3b2118", "#ffd76c"],
+  Orchid: ["#f7dcff", "#723e90", "#36134e", "#efadff"],
+  Frost: ["#efffff", "#40687f", "#142d40", "#b2f7ff"],
+  Ember: ["#ffd6a2", "#9d381e", "#492112", "#ffb166"],
+  Onyx: ["#ffffff", "#232329", "#121217", "#ebebfa"],
+  Mint: ["#abffeb", "#203341", "#112932", "#56e4c2"],
+  Sakura: ["#ffcdda", "#5c254a", "#381531", "#ff8eb8"],
+  Solar: ["#ffef78", "#27345e", "#101b38", "#ffda44"],
+  Copper: ["#ffd2ac", "#65372e", "#382321", "#e49a76"],
+} as const;
+export const styles = [
+  "Classic",
+  ...(Object.keys(palettes) as (keyof typeof palettes)[]),
+] as const;
 export type PieceStyle = (typeof styles)[number];
 
 export function savedStyle(): PieceStyle {
@@ -48,6 +68,22 @@ const shapes = {
     </>
   ),
 };
+const geometric = {
+  p: "M14 35L21 22L16 16V11L21 6H27L32 11V16L27 22L34 35Z",
+  n: "M12 35L26 20L16 24L9 19L19 11V5L24 9L31 6V12L37 18V35Z",
+  b: "M12 35L18 26L13 19L24 5L35 19L30 26L36 35Z",
+  r: "M12 35L16 23L9 18V7H16V14H21V7H27V14H32V7H39V18L32 23L36 35Z",
+  q: "M13 35L7 9L18 20L24 5L30 20L41 9L35 35Z",
+  k: "M13 35L16 27L9 17L14 12L22 16V10H17V6H22V2H26V6H31V10H26V16L34 12L39 17L32 27L35 35Z",
+} satisfies Record<PieceSymbol, string>;
+const carved = {
+  p: "M14 35Q23 28 20 22C11 19 16 7 24 5C32 7 37 19 28 22Q25 28 34 35Z",
+  n: "M12 35Q14 25 27 20Q19 24 14 25L8 20Q13 16 17 11L20 4L25 10Q33 5 37 15Q32 15 38 23L35 24L38 35Z",
+  b: "M12 35Q20 29 16 25Q7 18 21 11A4 4 0 1 1 27 11Q41 18 32 25Q28 29 36 35Z",
+  r: "M11 35Q20 24 12 20L9 11L15 8L18 14L21 13V6H27V13L30 14L33 8L39 11L36 20Q28 24 37 35Z",
+  q: "M12 35Q19 29 7 13Q19 26 15 9Q21 23 24 4Q27 23 33 9Q29 26 41 13Q29 29 36 35Z",
+  k: "M12 35Q19 28 13 24Q3 17 14 12L22 16V10H18V6H22V3H26V6H30V10H26V16L34 12Q45 17 35 24Q29 28 36 35Z",
+} satisfies Record<PieceSymbol, string>;
 const marks = {
   p: "M19 26H29",
   b: "M28 14L23 20M17 26H31",
@@ -71,15 +107,10 @@ export const Piece = memo(function Piece({
     return defaultPieces[color + type.toUpperCase()]({
       fill: white ? "#fffdfa" : "#252321",
     });
-  const blue = style === "Lagoon";
-  const ink = blue ? "#102e47" : "#322132";
-  const fill = white
-    ? blue
-      ? "#cefff4"
-      : "#fff6dc"
-    : blue
-      ? "#14647a"
-      : "#51354a";
+  const [light, dark, ink, detail] = palettes[style];
+  const fill = white ? light : dark;
+  const angular = ["Onyx", "Mint", "Sakura", "Solar", "Copper"].includes(style);
+  const ornate = ["Honey", "Orchid", "Frost", "Ember"].includes(style);
   return (
     <svg
       viewBox="0 0 48 48"
@@ -87,15 +118,28 @@ export const Piece = memo(function Piece({
       stroke={ink}
       strokeWidth="2.3"
       fill={fill}
-      strokeLinejoin="round"
+      strokeLinejoin={angular ? "miter" : "round"}
       strokeLinecap="round"
     >
-      {shapes[type]}
-      <path d="M13 34H35L39 40Q40 43 37 43H11Q8 43 9 40Z" />
+      {angular || ornate ? (
+        <path d={(angular ? geometric : carved)[type]} />
+      ) : (
+        shapes[type]
+      )}
+      <path
+        d={
+          angular
+            ? "M13 34H35L40 39V43H8V39Z"
+            : ornate
+              ? "M13 33H35Q41 35 36 38Q43 44 36 44H12Q5 44 12 38Q7 35 13 33Z"
+              : "M13 34H35L39 40Q40 43 37 43H11Q8 43 9 40Z"
+        }
+      />
+      {ornate && <path d="M14 30H34" strokeWidth="3" />}
       <path
         d={marks[type] + "M15 38H33"}
         fill="none"
-        stroke={white ? ink : blue ? "#8af2db" : "#ffcb90"}
+        stroke={white ? ink : detail}
         strokeWidth="2"
       />
     </svg>

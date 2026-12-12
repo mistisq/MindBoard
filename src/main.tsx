@@ -1,3 +1,12 @@
+import { Setup, Languages } from "./Setup";
+import { boards, savedTheme, type Theme } from "./themes";
+import {
+  startClock,
+  remaining,
+  settle,
+  displayTime,
+  type Clock,
+} from "../chess/clock";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -53,7 +62,7 @@ import { explainMotifs } from "../chess/explain";
 import { bots } from "../chess/coach";
 import { usePosition, scoreText } from "./position";
 
-import { useLanguage, type Language } from "./language";
+import { useLanguage } from "./language";
 import {
   guidanceText,
   motifText,
@@ -79,6 +88,17 @@ function App() {
   const { language, setLanguage, t } = useLanguage();
   const levels = bots.map((b) => t(b.name) + " · " + b.elo);
   const [pieceStyle, setPieceStyle] = useState(savedStyle);
+  const [theme, setTheme] = useState<Theme>(savedTheme);
+  useEffect(() => {
+    try {
+      localStorage.setItem("mistichess.pieces", pieceStyle);
+      localStorage.setItem("mistichess.board", theme);
+    } catch {
+      /* Session-only when storage is blocked. */
+    }
+  }, [theme, pieceStyle]);
+  const [clock, setClock] = useState<Clock>();
+  const [now, tick] = useState(() => performance.now());
   const [depth, setDepth] = useState(8);
   const [configured, configure] = useState(false);
   const [feedback, enable] = useState(true);
@@ -98,7 +118,7 @@ function App() {
     [flip, setFlip] = useState(false);
   const [side, setSide] = useState("w"),
     [sound, setSound] = useState(true);
-  const [modal, show] = useState(""),
+  const [modal, show] = useState("Welcome!"),
     [input, edit] = useState(""),
     [error, fail] = useState("");
   const [ply, seek] = useState<number>(),
@@ -158,29 +178,73 @@ function App() {
     learning &&
     (n === course.line.length || (pos === n && board.isCheckmate()));
   const over = board.isGameOver() || !!current.result;
+  const timed = clock && !mode && pos === n;
+  const running = timed && !over;
+  function flag(timer: Clock) {
+    clear();
+    setClock(timer);
+    setMatch({ ...match, result: timer.turn === "w" ? "0-1" : "1-0" });
+  }
+  function switchClock() {
+    if (!clock) return true;
+    const time = performance.now();
+    const next = settle(clock, time, true);
+    if (next.since === null) {
+      flag(next);
+      return false;
+    }
+    tick(time);
+    setClock(next);
+    return true;
+  }
+  useEffect(() => {
+    if (!clock || !running || clock.since === null) return;
+    const timer = setInterval(() => {
+      const time = performance.now();
+      const left = remaining(clock, clock.turn, time);
+      tick((previous) =>
+        Math.ceil(remaining(clock, clock.turn, previous) / 1000) ===
+        Math.ceil(left / 1000)
+          ? previous
+          : time,
+      );
+      if (!left) flag(settle(clock, time, false));
+    }, 100);
+    return () => clearInterval(timer);
+  }, [clock, running]);
+  function viewClock(live: boolean) {
+    if (!clock || match.result) return;
+    const time = performance.now();
+    if (live && clock.since === null) setClock({ ...clock, since: time });
+    if (!live && clock.since !== null) setClock(settle(clock, time, false));
+    tick(time);
+  }
   const thinking = !mode && pos === n && !over && side !== board.turn();
   const step = Math.floor(n / 2);
-  const status = warn
-    ? "Blunder"
-    : variation
-      ? "Best line"
-      : board.isCheckmate()
-        ? board.turn() === "w"
-          ? "Checkmate · Black wins"
-          : "Checkmate · White wins"
-        : board.isDraw()
-          ? "Draw"
-          : current.result
-            ? t("Result") + " " + current.result
-            : pos !== n || mode === 3
-              ? t("Move") + " " + pos
-              : done
-                ? "Completed"
-                : thinking
-                  ? "Thinking…"
-                  : board.inCheck()
-                    ? "In check"
-                    : "Your turn";
+  const status =
+    timed && current.result
+      ? t("Time out") + " · " + current.result
+      : warn
+        ? "Blunder"
+        : variation
+          ? "Best line"
+          : board.isCheckmate()
+            ? board.turn() === "w"
+              ? "Checkmate · Black wins"
+              : "Checkmate · White wins"
+            : board.isDraw()
+              ? "Draw"
+              : current.result
+                ? t("Result") + " " + current.result
+                : pos !== n || mode === 3
+                  ? t("Move") + " " + pos
+                  : done
+                    ? "Completed"
+                    : thinking
+                      ? "Thinking…"
+                      : board.inCheck()
+                        ? "In check"
+                        : "Your turn";
   function clear() {
     preview(0);
     pending.current?.abort();
@@ -191,11 +255,16 @@ function App() {
     ask("");
   }
   function jump(p: number) {
+    viewClock(!mode && p === n);
     preview(0);
     if (mode !== 3) clear();
     seek(p === n ? undefined : p);
   }
-  function start(g = initial, color = "w") {
+  function start(g = initial, color = "w", minutes = 0) {
+    const time = performance.now();
+    tick(time);
+    setClock(startClock(minutes, time));
+    verify(undefined);
     clear();
     setMode(0);
     setMatch(g);
@@ -205,6 +274,7 @@ function App() {
     show("");
   }
   function navigate(m: number, index = m === 2 ? 4 : 0) {
+    viewClock(m === 0);
     clear();
     seek(undefined);
     setMode(m);
@@ -256,10 +326,19 @@ function App() {
         const { move } = await request(
           { action: "play", level, game: match },
           ctrl.signal,
+          clock
+            ? Math.max(
+                25,
+                Math.floor(
+                  remaining(clock, clock.turn, performance.now()) / 50,
+                ),
+              )
+            : undefined,
         );
         if (!ctrl.signal.aborted && move) {
           const next = { ...match, moves: [...match.moves, move] };
           replay(next);
+          if (!switchClock()) return;
           setMatch(next);
           clear();
           playMove(move);
@@ -272,7 +351,7 @@ function App() {
       ctrl.abort();
       clearTimeout(timer);
     };
-  }, [thinking, match, level, retry, checking, warn]);
+  }, [thinking, match, level, retry, checking, warn, clock]);
   useEffect(() => {
     const el = document.querySelector<HTMLElement>(".moves .activeMove");
     const scroll = el?.closest(".scroll");
@@ -281,10 +360,11 @@ function App() {
   async function play(san: string, dropped = false) {
     if (thinking || over || mode === 3 || pos !== n || done) return;
     clear();
+    if (!learning && !switchClock()) return;
     playMove(san, dropped);
     if (!learning) {
       const next = { ...game, moves: [...game.moves, san] };
-      verify(next);
+      if (!clock) verify(next);
       setMatch(next);
       return;
     }
@@ -353,7 +433,7 @@ function App() {
     const human = flip === (!learning && side === "b") ? !top : top;
     const color = flip === top ? "white" : "black";
     return (
-      <div className="player">
+      <div className={timed ? "player timed" : "player"}>
         <div className={"avatar " + (human ? "human" : "")}>
           {human ? <UserRound /> : <img src="/bot.svg" alt="" />}
         </div>
@@ -375,11 +455,18 @@ function App() {
               </span>
             )}
         <div className="spacer" />
+        {timed && clock && (
+          <time
+            className={running && color[0] === clock.turn ? "activeClock" : ""}
+          >
+            {displayTime(remaining(clock, color === "white" ? "w" : "b", now))}
+          </time>
+        )}
         {top ? (
           <>
             <button
               title={t("Take back")}
-              disabled={!n || mode === 3}
+              disabled={!n || mode === 3 || (!!clock && !learning)}
               onClick={undo}
             >
               <Undo2 />
@@ -406,8 +493,14 @@ function App() {
     fail("");
     show("Import / Export");
   };
+  const languages = <Languages value={language} change={setLanguage} t={t} />;
+  const [light, dark] = boards[theme];
   return (
-    <div onPointerDownCapture={unlockAudio} onKeyDownCapture={unlockAudio}>
+    <div
+      style={{ ...{ "--light": light, "--dark": dark }, color: "inherit" }}
+      onPointerDownCapture={unlockAudio}
+      onKeyDownCapture={unlockAudio}
+    >
       <header>
         <div className="bar">
           <div className="brand">
@@ -439,14 +532,9 @@ function App() {
             <GameMenu
               t={t}
               style={pieceStyle}
-              choose={(value) => {
-                setPieceStyle(value);
-                try {
-                  localStorage.setItem("mistichess.pieces", value);
-                } catch {
-                  /* Session-only when storage is blocked. */
-                }
-              }}
+              choose={setPieceStyle}
+              theme={theme}
+              chooseTheme={setTheme}
               newGame={() => show("New game")}
               flip={() => setFlip(!flip)}
               settings={() => show("Settings")}
@@ -459,7 +547,7 @@ function App() {
         <section>
           {player(true)}
           <Board
-            key={mode + "-" + id + "-" + game.start}
+            key={[mode, id, game.start, game.result].join("-")}
             board={board}
             history={history}
             pieceStyle={pieceStyle}
@@ -694,7 +782,7 @@ function App() {
                 )}
               </>
             )}
-            {!mode && (
+            {!mode && !clock && (
               <label className="feedback">
                 <input
                   type="checkbox"
@@ -828,127 +916,115 @@ function App() {
           )}
         </aside>
       </main>
-      {modal && (
-        <div
-          className="veil"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) show("");
-          }}
-        >
-          <article role="dialog">
-            <h2>
-              {t(modal)}
-              <span className="spacer" />
-              <button title={t("Close")} onClick={() => show("")}>
-                <X />
-              </button>
-            </h2>
-            {modal === "Import / Export" ? (
-              <>
-                <p>
-                  {t(
-                    "Export the displayed position or paste a game below. Import replaces the current match and you play the side to move.",
-                  )}
-                </p>
-                <div className="row">
-                  <button onClick={() => edit(board.fen())}>
-                    {t("Export FEN")}
-                  </button>
-                  <button onClick={() => edit(board.pgn())}>
-                    {t("Export PGN")}
-                  </button>
-                </div>
-                <textarea
-                  aria-label={t("PGN or FEN")}
-                  placeholder={t("Paste PGN or FEN")}
-                  value={input}
-                  onChange={(e) => edit(e.target.value)}
-                  onFocus={(e) => e.target.select()}
-                />
-                {error && <p>{t(error)}</p>}
-                <button
-                  className="primary"
-                  onClick={() => {
-                    try {
-                      const g = parseGame(input);
-                      start(g, replay(g).turn());
-                    } catch {
-                      fail("Invalid PGN or FEN. Check the position and moves.");
-                    }
-                  }}
-                >
-                  {t("Import")}
+      {modal === "Welcome!" || modal === "New game" ? (
+        <Setup
+          welcome={modal === "Welcome!"}
+          t={t}
+          languages={languages}
+          difficulty={difficulty}
+          theme={theme}
+          chooseTheme={setTheme}
+          style={pieceStyle}
+          chooseStyle={setPieceStyle}
+          close={() => show("")}
+          start={(color, minutes) => start(initial, color, minutes)}
+        />
+      ) : (
+        modal && (
+          <div
+            className="veil"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) show("");
+            }}
+          >
+            <article role="dialog">
+              <h2>
+                {t(modal)}
+                <span className="spacer" />
+                <button title={t("Close")} onClick={() => show("")}>
+                  <X />
                 </button>
-              </>
-            ) : (
-              <>
-                <p>
-                  {t("Opponent difficulty")} {difficulty}
-                </p>
-                {modal === "New game" ? (
-                  <>
-                    <p>
-                      {t("Choose your side. Starting replaces this match.")}
-                    </p>
-                    <div className="row">
-                      <button onClick={() => start()}>
-                        {piece("white")}
-                        {t("White")}
-                      </button>
-                      <button onClick={() => start(initial, "b")}>
-                        {piece("black")}
-                        {t("Black")}
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <label className="settings">
-                      {t("Language")}
-                      <select
-                        value={language}
-                        onChange={(e) =>
-                          setLanguage(e.target.value as Language)
-                        }
-                      >
-                        <option value="en">English</option>
-                        <option value="es">Español</option>
-                        <option value="fr">Français</option>
-                      </select>
-                    </label>
-                    <p className="settings">
-                      {t("Analysis depth")}{" "}
-                      <select
-                        aria-label={t("Analysis depth")}
-                        value={depth}
-                        onChange={(e) => {
-                          setDepth(+e.target.value);
-                          clear();
-                          if (mode === 3) {
-                            seek(undefined);
-                          }
-                        }}
-                      >
-                        {[6, 8, 10, 12].map((d) => (
-                          <option key={d}>{d}</option>
-                        ))}
-                      </select>
-                    </p>
-                    <button onClick={toggleSound}>
-                      {t(sound ? "Sound on" : "Sound off")}
+              </h2>
+              {modal === "Import / Export" ? (
+                <>
+                  <p>
+                    {t(
+                      "Export the displayed position or paste a game below. Import replaces the current match and you play the side to move.",
+                    )}
+                  </p>
+                  <div className="row">
+                    <button onClick={() => edit(board.fen())}>
+                      {t("Export FEN")}
                     </button>
-                    <button onClick={io}>{t("Import / Export")}</button>
-                    <p>
-                      {t(
-                        "Stockfish runs locally. Ratings are estimates. Only submitted questions send the position to a configured coach.",
-                      )}
-                    </p>
-                  </>
-                )}
-              </>
-            )}
-          </article>
-        </div>
+                    <button onClick={() => edit(board.pgn())}>
+                      {t("Export PGN")}
+                    </button>
+                  </div>
+                  <textarea
+                    aria-label={t("PGN or FEN")}
+                    placeholder={t("Paste PGN or FEN")}
+                    value={input}
+                    onChange={(e) => edit(e.target.value)}
+                    onFocus={(e) => e.target.select()}
+                  />
+                  {error && <p>{t(error)}</p>}
+                  <button
+                    className="primary"
+                    onClick={() => {
+                      try {
+                        const g = parseGame(input);
+                        start(g, replay(g).turn());
+                      } catch {
+                        fail(
+                          "Invalid PGN or FEN. Check the position and moves.",
+                        );
+                      }
+                    }}
+                  >
+                    {t("Import")}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <p>
+                    {t("Opponent difficulty")} {difficulty}
+                  </p>
+                  <label className="settings">
+                    {t("Language")}
+                    {languages}
+                  </label>
+                  <p className="settings">
+                    {t("Analysis depth")}{" "}
+                    <select
+                      aria-label={t("Analysis depth")}
+                      value={depth}
+                      onChange={(e) => {
+                        setDepth(+e.target.value);
+                        clear();
+                        if (mode === 3) {
+                          seek(undefined);
+                        }
+                      }}
+                    >
+                      {[6, 8, 10, 12].map((d) => (
+                        <option key={d}>{d}</option>
+                      ))}
+                    </select>
+                  </p>
+                  <button onClick={toggleSound}>
+                    {t(sound ? "Sound on" : "Sound off")}
+                  </button>
+                  <button onClick={io}>{t("Import / Export")}</button>
+                  <p>
+                    {t(
+                      "Stockfish runs locally. Ratings are estimates. Only submitted questions send the position to a configured coach.",
+                    )}
+                  </p>
+                </>
+              )}
+            </article>
+          </div>
+        )
       )}
     </div>
   );

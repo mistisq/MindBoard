@@ -100,6 +100,7 @@ export async function searchPositions(
   send: (s: string) => void,
   nextLine: () => Promise<string>,
   elo?: number,
+  moveTimeMs?: number,
 ) {
   const result: Candidate[][] = [];
   send("uci");
@@ -118,7 +119,7 @@ export async function searchPositions(
     if (b.isGameOver()) continue;
     send("ucinewgame");
     send("position fen " + b.fen());
-    send("go depth " + depth);
+    send("go depth " + depth + (moveTimeMs ? " movetime " + moveTimeMs : ""));
     const choices = new Map<number, [string, number]>();
     let played: string;
     while (true) {
