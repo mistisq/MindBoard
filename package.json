@@ -1,5 +1,5 @@
 {
-  "name": "mindboard",
+  "name": "mistichess",
   "version": "1.0.0",
   "description": "A chess classroom with Stockfish analysis and optional conversational coaching.",
   "scripts": {
@@ -16,13 +16,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mistisq/MindBoard.git"
+    "url": "git+https://github.com/mistisq/MistiChess.git"
   },
   "type": "module",
   "bugs": {
-    "url": "https://github.com/mistisq/MindBoard/issues"
+    "url": "https://github.com/mistisq/MistiChess/issues"
   },
-  "homepage": "https://github.com/mistisq/MindBoard#readme",
+  "homepage": "https://github.com/mistisq/MistiChess#readme",
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
     "chess.js": "^1.4.0",

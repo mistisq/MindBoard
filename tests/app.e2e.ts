@@ -188,3 +188,38 @@ test("animates both castling pieces, honors reduced motion and mute", async ({
   await expect(page.locator(".board [data-slide]")).toHaveCount(0);
   await expect(page.locator("body")).toHaveAttribute("data-notes", "3");
 });
+
+test("MistiChess preserves the previous language and uses recorded capture sounds", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    localStorage.removeItem("mistichess.language");
+    localStorage.setItem("mindboard.language", "es");
+  });
+  await page.reload();
+  await expect(page).toHaveTitle(/MistiChess/);
+  await expect(page.locator(".brand")).toHaveText("MistiChess");
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect
+    .poll(() =>
+      page.evaluate(() => localStorage.getItem("mistichess.language")),
+    )
+    .toBe("es");
+  await page.evaluate(() => {
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.buffer?.duration === 1.5 && args[2] === 0.25) {
+        const offset = args[1] ?? 0;
+        if (offset < 0.5) document.body.dataset.light = "yes";
+        if (offset >= 1) document.body.dataset.firm = "yes";
+      }
+      start.apply(this, args);
+    };
+  });
+  await page.getByTitle("Importar / Exportar").click();
+  await page.getByLabel("PGN o FEN").fill("1. e4 d5 *");
+  await page.getByRole("button", { name: "Importar", exact: true }).click();
+  await move(page, "e4", "d5");
+  await expect(page.locator("body")).toHaveAttribute("data-light", "yes");
+  await expect(page.locator("body")).toHaveAttribute("data-firm", "yes");
+});

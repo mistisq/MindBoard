@@ -30,7 +30,7 @@ export function Board({
   board: Chess;
   flip: boolean;
   target?: string;
-  play: (san: string) => void;
+  play: (san: string, dropped?: boolean) => void;
   locked: boolean;
 }) {
   const [from, select] = useState<Square>();
@@ -61,7 +61,7 @@ export function Board({
     if (choices.length > 1) promote(choices);
     else if (choices.length) {
       dropped.current = drag ? choices[0].san : undefined;
-      play(choices[0].san);
+      play(choices[0].san, drag);
     }
     select(
       !choices.length &&
