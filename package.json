@@ -10,9 +10,7 @@
     "typecheck": "tsc --noEmit && tsc -p cloudflare",
     "lint": "eslint .",
     "start": "tsx server/index.ts --production",
-    "deploy": "npm run cf:build && wrangler deploy",
-    "cf:check": "npm run cf:build && wrangler deploy --dry-run",
-    "cf:build": "npm run build",
+    "cf:check": "npm run build && wrangler pages functions build --outdir .wrangler/pages-check",
     "prebuild": "node scripts/stockfish.mjs",
     "predev": "node scripts/stockfish.mjs"
   },
@@ -26,7 +24,6 @@
   },
   "homepage": "https://github.com/mistisq/MindBoard#readme",
   "dependencies": {
-    "@cloudflare/containers": "^0.3.7",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "chess.js": "^1.4.0",
     "dotenv": "^18.0.10",

@@ -6,7 +6,6 @@ export default [
       "dist/",
       "test-results/",
       ".wrangler/",
-      ".container/",
       "public/stockfish/",
     ],
   },

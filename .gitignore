@@ -8,5 +8,4 @@ test-results/
 
 .wrangler/
 .dev.vars*
-.container/
 public/stockfish/
