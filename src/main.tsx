@@ -23,7 +23,6 @@ import {
   Plus,
   X,
   ChessKnight,
-  Bot,
   UserRound,
   MessageCircleQuestion,
   History,
@@ -31,6 +30,7 @@ import {
 import "@fontsource-variable/dm-sans";
 import "./style.css";
 import { enableSound, playMove, unlockAudio } from "./sound";
+import { MoveIcon } from "./MoveIcon";
 import { Board } from "./Board";
 import { Owl } from "./Owl";
 import { initial, parseGame, replay, type Game } from "../chess/game";
@@ -293,7 +293,8 @@ function App() {
       if (ctrl.signal.aborted) return;
       if (next) {
         playMove(san, dropped);
-        if (next.moves[n + 1]) playMove(next.moves[n + 1], false, 0.15);
+        if (next.moves[n + 1])
+          playMove(next.moves[n + 1], false, dropped ? 0 : 0.15);
         setPractice(next);
       }
       respond({ attempt: { result, correct: !!next } });
@@ -348,7 +349,7 @@ function App() {
     return (
       <div className="player">
         <div className={"avatar " + (human ? "human" : "")}>
-          {human ? <UserRound /> : <Bot />}
+          {human ? <UserRound /> : <img src="/bot.svg" alt="" />}
         </div>
         <strong>
           {mode === 3
@@ -440,6 +441,11 @@ function App() {
             board={board}
             t={t}
             score={live?.score}
+            wrong={
+              learning && answer.attempt?.correct === false
+                ? answer.attempt.result.to
+                : undefined
+            }
             badge={!learning ? badge : undefined}
             arrow={bestArrow}
             threat={threat}
@@ -518,7 +524,13 @@ function App() {
             </h2>
             {!answerText && !busy && !learning && mode === 0 && !n && <Owl />}
             <div
-              className={!answerText && !busy && !mode && !n ? "intro" : ""}
+              className={
+                answer.attempt?.correct === false
+                  ? "miss"
+                  : !answerText && !busy && !mode && !n
+                    ? "intro"
+                    : ""
+              }
               aria-live="polite"
             >
               {warn ? (
@@ -714,7 +726,8 @@ function App() {
                           {(turn.ply % 2 === 1) === (origin.turn() === "w")
                             ? "."
                             : "..."}{" "}
-                          {turn.san} · {t(turn.label)}
+                          {turn.san} · {t(turn.label)}{" "}
+                          <MoveIcon label={turn.label} title={t(turn.label)} />
                         </b>
                         {turn.san === turn.best.san || turn.label === "Good"
                           ? language === "en"

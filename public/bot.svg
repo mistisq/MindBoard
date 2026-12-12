@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#f6ead2"/>
+  <g fill="#ff6900">
+    <path id="horse" d="M513 187Q490 187 471 197C466 171 450 166 439 134Q398 181 434 233L418 271Q414 281 423 302C415 351 419 370 452 400L462 437Q447 463 464 482C475 494 464 513 513 513ZM513 525Q462 525 458 493Q433 466 450 438L442 407L428 392Q421 501 352 625Q362 680 400 717Q361 718 392 749C392 797 314 789 355 850Q334 850 334 873V890H513Z"/>
+    <use href="#horse" transform="translate(1024 0) scale(-1 1)"/>
+  </g>
+  <g transform="translate(512 636)" fill="#f6ead2">
+    <circle r="62"/>
+    <path id="teeth" d="M-17 -55L-11 -79H11L17 -55ZM-17 55L-11 79H11L17 55Z"/>
+    <use href="#teeth" transform="rotate(45)"/><use href="#teeth" transform="rotate(90)"/><use href="#teeth" transform="rotate(135)"/>
+    <circle r="34" fill="#ff6900"/>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { Chess } from "chess.js";
 import { initial, replay, parseGame } from "../chess/game";
-import { attempt, courses } from "../chess/learning";
+import { attempt, courses, lessonIds, verifyAttempt } from "../chess/learning";
 import { classify, tactics, evaluate, review } from "../server/engine";
 import { app } from "../server/api";
 import { once } from "node:events";
@@ -33,6 +33,7 @@ describe("position integrity", () => {
 });
 it("rejects incorrect attempts and completes each course with its scripted replies", () => {
   courses.forEach((c, i) => {
+    expect(c.steps).toHaveLength(Math.ceil(c.line.length / 2));
     let game = { start: c.start, moves: [] as string[] };
     expect(attempt(game, i, "bad")).toBeNull();
     for (let j = 0; j < c.line.length; j += 2)
@@ -99,7 +100,7 @@ it("blocks analysis-only null moves and phantom castling before search", () => {
 
 import { grade, accuracy, type Candidate } from "../chess/analysis";
 import { answer, key } from "../server/coach";
-import { verifyAttempt } from "../chess/learning";
+
 function candidate(san: string, score: number): Candidate {
   return { san, score, idea: "", motifs: [], pv: [san] };
 }
@@ -184,3 +185,18 @@ it("keeps chat optional and contains provider failures", async () => {
     vi.unstubAllGlobals();
   }
 });
+
+it.each(lessonIds)(
+  "verifies every step of lesson %i with Stockfish",
+  async (id) => {
+    const course = courses[id];
+    let game: typeof initial = { start: course.start, moves: [] };
+    for (let i = 0; i < course.line.length; i += 2) {
+      const { next } = await verifyAttempt(game, id, course.line[i], evaluate);
+      expect(next?.moves).toEqual(course.line.slice(0, i + 2));
+      if (!next) throw Error(course.title);
+      game = next;
+    }
+  },
+  15000,
+);

@@ -99,9 +99,59 @@ export const courses = [
     ],
     why: "Restricting the king before checking keeps it on the edge.",
   },
+  {
+    title: "Kingside castling",
+    start:
+      "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    line: ["O-O"],
+    steps: ["Move your king two squares toward the h1 rook."],
+    why: "The king shelters behind three pawns and the rook enters play on f1.",
+  },
+  {
+    title: "En passant",
+    start: "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+    line: ["exd6"],
+    steps: [
+      "Black just played d7–d5. Capture as if the pawn had stopped on d6.",
+    ],
+    why: "En passant is available only on the very next move after the double advance.",
+  },
+  {
+    title: "Knight promotion",
+    start: "8/q1P1k3/8/8/8/7P/7K/8 w - - 0 1",
+    line: ["c8=N+", "Kd7", "Nxa7"],
+    steps: [
+      "Promote with check and attack the queen on a7 at the same time.",
+      "Complete the fork by taking the queen.",
+    ],
+    why: "Only a knight on c8 attacks both e7 and a7.",
+  },
+  {
+    title: "Scotch Game",
+    start: DEFAULT_POSITION,
+    line: ["e4", "e5", "Nf3", "Nc6", "d4", "exd4", "Nxd4"],
+    steps: [
+      "Claim the center with e4.",
+      "Develop your kingside knight to attack e5.",
+      "Challenge e5 with a two-square push of your d-pawn.",
+      "Recapture on d4 with your knight.",
+    ],
+    why: "Your knight occupies the center and both bishops have open diagonals.",
+  },
+  {
+    title: "Kingside fianchetto",
+    start: DEFAULT_POSITION,
+    line: ["Nf3", "d5", "g3", "Nf6", "Bg2"],
+    steps: [
+      "Control e5 by developing the g1 knight toward the center.",
+      "Make room for the bishop by moving the g-pawn one square.",
+      "Place your bishop on the long diagonal from g2 to a8.",
+    ],
+    why: "Once the knight leaves f3, the bishop will put pressure on d5.",
+  },
 ];
 export const puzzleIds = [0, 1, 2, 3, 7, 8, 9];
-export const lessonIds = [4, 5, 6];
+export const lessonIds = [4, 5, 6, 10, 11, 12, 13, 14];
 export function attempt(game: Game, id: number, san: string) {
   const { line } = courses[id];
   const n = game.moves.length;
