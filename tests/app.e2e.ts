@@ -113,6 +113,7 @@ test("pauses for a blunder and restores the position on retry", async ({
   await page.getByRole("button", { name: "Import", exact: true }).click();
   await move(page, "g2", "g4");
   await expect(page.locator(".badge.Blunder")).toBeVisible();
+  await expect(page.locator(".owl[data-mood=shocked] .gasp")).toBeVisible();
   await expect(page.locator(".arrows path")).toHaveCount(1);
   await page.getByText("Retry move").click();
   await expect(page.locator(".moves button")).toHaveCount(2);
@@ -439,4 +440,53 @@ test("previews saved custom audio, rejects bad files and restores stock", async 
   await page.getByText("Custom sounds").click();
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(page.locator(".sounds label")).toContainText("Stock");
+});
+
+test("pins and arrows follow the board without moving pieces", async ({
+  page,
+}) => {
+  const square = (s: string) => page.locator(`.board button[title="${s}"]`);
+  const pin = page.locator('[data-pin="e2"]');
+  const arrow = page.locator('[data-arrow="e2e4"]');
+  await square("e2").click({ button: "right" });
+  await expect(pin).toHaveAttribute("transform", "translate(4.5 6.5)");
+  await square("e2").hover();
+  await page.mouse.down({ button: "right" });
+  await square("e4").hover();
+  await page.mouse.up({ button: "right" });
+  await expect(arrow).toHaveCount(1);
+  await page.getByTitle("Flip board").click();
+  await expect(pin).toHaveAttribute("transform", "translate(3.5 1.5)");
+  await expect(arrow).toHaveAttribute("transform", /translate\(3.5 1.5\)/);
+  await square("e2").click({ button: "right" });
+  await expect(pin).toHaveCount(0);
+  await page.getByTitle("Clear markings").click();
+  await expect(arrow).toHaveCount(0);
+  await page.getByRole("button", { name: "Draw arrows", exact: true }).click();
+  await square("e2").dragTo(square("e4"));
+  await expect(arrow).toHaveCount(1);
+  await square("e2").click();
+  await expect(pin).toHaveCount(1);
+  await expect(page.locator(".moves button")).toHaveCount(0);
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await move(page, "e2", "e4");
+  await expect(arrow).toHaveCount(0);
+  await expect(pin).toHaveCount(0);
+});
+
+test.describe("touch annotations", () => {
+  test.use({ hasTouch: true, viewport: { width: 360, height: 740 } });
+  test("marks pieces on touch and preserves the coach hint", async ({
+    page,
+  }) => {
+    await page.getByText("Get a hint", { exact: true }).click();
+    await page.getByText("Next hint").click();
+    await page.getByText("Next hint").click();
+    await expect(page.locator(".arrows path")).toHaveCount(1);
+    await page.getByRole("button", { name: "Draw arrows", exact: true }).tap();
+    await page.locator('.board [title="b1"]').tap();
+    await expect(page.locator('[data-pin="b1"]')).toHaveCount(1);
+    await page.getByTitle("Clear markings").tap();
+    await expect(page.locator(".arrows path")).toHaveCount(1);
+  });
 });

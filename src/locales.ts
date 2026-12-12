@@ -28,6 +28,13 @@ export const languages = {
 export type Language = keyof typeof languages;
 export const interfaceText = {
   it: {
+    "Draw arrows": "Disegna",
+    Done: "Fine",
+    "Clear markings": "Cancella segni",
+    "Tap to pin · Drag for arrows":
+      "Tocca per segnare · Trascina per le frecce",
+    "Right-click to pin · Right-drag for arrows":
+      "Tasto destro per segnare o trascinare",
     Play: "Gioca",
     Puzzles: "Problemi",
     Lessons: "Lezioni",
@@ -112,6 +119,12 @@ export const interfaceText = {
       "Un errore grave, come perdere la donna o subire un matto forzato. Negli esercizi la croce rossa invita a riprovare.",
   },
   nl: {
+    "Draw arrows": "Tekenen",
+    Done: "Klaar",
+    "Clear markings": "Wis markeringen",
+    "Tap to pin · Drag for arrows": "Tik om te markeren · Sleep voor pijlen",
+    "Right-click to pin · Right-drag for arrows":
+      "Rechtsklik om te markeren of sleep met rechts",
     Play: "Spelen",
     Puzzles: "Puzzels",
     Lessons: "Lessen",
@@ -196,6 +209,13 @@ export const interfaceText = {
       "Een grote fout zoals dameverlies of geforceerd mat toelaten. Bij oefeningen betekent het rode kruis ook dat je opnieuw mag proberen.",
   },
   pl: {
+    "Draw arrows": "Rysuj",
+    Done: "Gotowe",
+    "Clear markings": "Usuń oznaczenia",
+    "Tap to pin · Drag for arrows":
+      "Dotknij, by zaznaczyć · Przeciągnij, by rysować",
+    "Right-click to pin · Right-drag for arrows":
+      "Prawy przycisk myszy oznacza lub rysuje",
     Play: "Graj",
     Puzzles: "Zadania",
     Lessons: "Lekcje",
@@ -280,6 +300,12 @@ export const interfaceText = {
       "Poważny błąd, np. strata hetmana lub dopuszczenie mata. W ćwiczeniach czerwony krzyżyk oznacza też ponowną próbę.",
   },
   ru: {
+    "Draw arrows": "Рисовать",
+    Done: "Готово",
+    "Clear markings": "Убрать отметки",
+    "Tap to pin · Drag for arrows": "Нажмите для метки · Проведите для стрелки",
+    "Right-click to pin · Right-drag for arrows":
+      "Правая кнопка мыши · Нажмите или тяните",
     Play: "Играть",
     Puzzles: "Задачи",
     Lessons: "Уроки",
@@ -364,6 +390,13 @@ export const interfaceText = {
       "Серьёзная ошибка, например потеря ферзя или неизбежный мат. В заданиях красный крестик также означает, что нужно попробовать ещё раз.",
   },
   uk: {
+    "Draw arrows": "Малювати",
+    Done: "Готово",
+    "Clear markings": "Стерти позначки",
+    "Tap to pin · Drag for arrows":
+      "Торкніться для позначки · Проведіть для стрілки",
+    "Right-click to pin · Right-drag for arrows":
+      "Права кнопка миші · Натисніть або тягніть",
     Play: "Грати",
     Puzzles: "Задачі",
     Lessons: "Уроки",
@@ -448,6 +481,12 @@ export const interfaceText = {
       "Серйозна помилка, як-от втрата ферзя або неминучий мат. У вправах червоний хрестик також означає повторну спробу.",
   },
   cs: {
+    "Draw arrows": "Kreslit",
+    Done: "Hotovo",
+    "Clear markings": "Smazat značky",
+    "Tap to pin · Drag for arrows": "Klepnutí označí · Tažení kreslí",
+    "Right-click to pin · Right-drag for arrows":
+      "Pravým tlačítkem označte nebo táhněte",
     Play: "Hrát",
     Puzzles: "Úlohy",
     Lessons: "Lekce",
@@ -532,6 +571,12 @@ export const interfaceText = {
       "Vážná chyba jako ztráta dámy nebo vynucený mat soupeře. Červený křížek ve cvičení znamená i další pokus.",
   },
   sv: {
+    "Draw arrows": "Rita",
+    Done: "Klar",
+    "Clear markings": "Rensa markeringar",
+    "Tap to pin · Drag for arrows": "Tryck för markering · Dra för pilar",
+    "Right-click to pin · Right-drag for arrows":
+      "Högerklicka för att markera eller dra med höger",
     Play: "Spela",
     Puzzles: "Problem",
     Lessons: "Lektioner",
@@ -616,6 +661,12 @@ export const interfaceText = {
       "Ett allvarligt fel som att förlora damen eller tillåta forcerad matt. I övningar betyder rött kryss även försök igen.",
   },
   da: {
+    "Draw arrows": "Tegn",
+    Done: "Færdig",
+    "Clear markings": "Ryd markeringer",
+    "Tap to pin · Drag for arrows": "Tryk for at markere · Træk for pile",
+    "Right-click to pin · Right-drag for arrows":
+      "Højreklik for at markere eller træk med højre",
     Play: "Spil",
     Puzzles: "Opgaver",
     Lessons: "Lektioner",
@@ -700,6 +751,12 @@ export const interfaceText = {
       "En alvorlig fejl som at miste dronningen eller tillade en tvungen mat. I øvelser betyder rødt kryds også prøv igen.",
   },
   nb: {
+    "Draw arrows": "Tegn",
+    Done: "Ferdig",
+    "Clear markings": "Fjern markeringer",
+    "Tap to pin · Drag for arrows": "Trykk for å merke · Dra for piler",
+    "Right-click to pin · Right-drag for arrows":
+      "Høyreklikk for å merke eller dra med høyre",
     Play: "Spill",
     Puzzles: "Oppgaver",
     Lessons: "Leksjoner",
@@ -784,6 +841,12 @@ export const interfaceText = {
       "En alvorlig feil som å miste dronningen eller tillate tvungen matt. I oppgaver betyr rødt kryss også prøv igjen.",
   },
   fi: {
+    "Draw arrows": "Piirrä",
+    Done: "Valmis",
+    "Clear markings": "Poista merkinnät",
+    "Tap to pin · Drag for arrows": "Merkitse napauttamalla · Piirrä vetämällä",
+    "Right-click to pin · Right-drag for arrows":
+      "Merkitse tai vedä hiiren oikealla painikkeella",
     Play: "Pelaa",
     Puzzles: "Tehtävät",
     Lessons: "Opit",
@@ -868,6 +931,13 @@ export const interfaceText = {
       "Vakava virhe, kuten kuningattaren menetys tai pakkomatin salliminen. Tehtävissä punainen rasti kehottaa myös yrittämään uudelleen.",
   },
   ro: {
+    "Draw arrows": "Desenează",
+    Done: "Gata",
+    "Clear markings": "Șterge marcajele",
+    "Tap to pin · Drag for arrows":
+      "Atinge pentru marcaj · Trage pentru săgeți",
+    "Right-click to pin · Right-drag for arrows":
+      "Clic dreapta pentru a marca sau a trage",
     Play: "Joacă",
     Puzzles: "Probleme",
     Lessons: "Lecții",
@@ -952,6 +1022,12 @@ export const interfaceText = {
       "O eroare gravă precum pierderea damei sau permiterea unui mat forțat. La exerciții crucea roșie cere și o nouă încercare.",
   },
   hu: {
+    "Draw arrows": "Rajzolás",
+    Done: "Kész",
+    "Clear markings": "Jelölések törlése",
+    "Tap to pin · Drag for arrows": "Érintés a jelöléshez · Húzás a nyílhoz",
+    "Right-click to pin · Right-drag for arrows":
+      "Jobb gombbal jelölj vagy húzz nyilat",
     Play: "Játék",
     Puzzles: "Feladatok",
     Lessons: "Leckék",
@@ -1036,6 +1112,12 @@ export const interfaceText = {
       "Súlyos hiba, például vezérvesztés vagy kényszermatt engedése. A feladatokban a piros kereszt új próbát is jelez.",
   },
   tr: {
+    "Draw arrows": "Çiz",
+    Done: "Bitti",
+    "Clear markings": "İşaretleri sil",
+    "Tap to pin · Drag for arrows": "İşaretlemek için dokun · Ok için sürükle",
+    "Right-click to pin · Right-drag for arrows":
+      "Sağ tıkla işaretle veya sürükle",
     Play: "Oyna",
     Puzzles: "Bulmaca",
     Lessons: "Dersler",
@@ -1120,6 +1202,12 @@ export const interfaceText = {
       "Veziri kaybetmek veya zorunlu mata izin vermek gibi ciddi bir hata. Alıştırmalarda kırmızı çarpı tekrar dene anlamına da gelir.",
   },
   el: {
+    "Draw arrows": "Σχεδίαση",
+    Done: "Τέλος",
+    "Clear markings": "Σβήσιμο σημαδιών",
+    "Tap to pin · Drag for arrows": "Πάτησε για σήμανση · Σύρε για βέλη",
+    "Right-click to pin · Right-drag for arrows":
+      "Δεξί κλικ για σήμανση ή σύρε για βέλη",
     Play: "Παιχνίδι",
     Puzzles: "Γρίφοι",
     Lessons: "Μαθήματα",
@@ -1204,6 +1292,12 @@ export const interfaceText = {
       "Σοβαρό λάθος όπως απώλεια βασίλισσας ή αναγκαστικό ματ. Στις ασκήσεις ο κόκκινος σταυρός σημαίνει επίσης νέα προσπάθεια.",
   },
   id: {
+    "Draw arrows": "Gambar",
+    Done: "Selesai",
+    "Clear markings": "Hapus tanda",
+    "Tap to pin · Drag for arrows": "Ketuk untuk menandai · Seret untuk panah",
+    "Right-click to pin · Right-drag for arrows":
+      "Klik kanan untuk menandai atau seret dengan kanan",
     Play: "Main",
     Puzzles: "Teka-teki",
     Lessons: "Pelajaran",
@@ -1288,6 +1382,12 @@ export const interfaceText = {
       "Kesalahan besar seperti kehilangan menteri atau membiarkan lawan memaksa skakmat. Dalam latihan tanda silang merah juga berarti coba lagi.",
   },
   vi: {
+    "Draw arrows": "Vẽ",
+    Done: "Xong",
+    "Clear markings": "Xóa dấu",
+    "Tap to pin · Drag for arrows": "Chạm để đánh dấu · Kéo để vẽ",
+    "Right-click to pin · Right-drag for arrows":
+      "Nhấp chuột phải để đánh dấu hoặc kéo để vẽ",
     Play: "Chơi",
     Puzzles: "Câu đố",
     Lessons: "Bài học",
@@ -1372,6 +1472,12 @@ export const interfaceText = {
       "Lỗi nghiêm trọng như mất hậu hoặc để đối thủ chiếu hết bắt buộc. Trong bài tập dấu chéo đỏ cũng có nghĩa là thử lại.",
   },
   ja: {
+    "Draw arrows": "描く",
+    Done: "完了",
+    "Clear markings": "印を消す",
+    "Tap to pin · Drag for arrows": "タップで印 · ドラッグで矢印",
+    "Right-click to pin · Right-drag for arrows":
+      "右クリックで印 · 右ドラッグで矢印",
     Play: "対局",
     Puzzles: "パズル",
     Lessons: "レッスン",
@@ -1456,6 +1562,12 @@ export const interfaceText = {
       "クイーンを失ったり、強制メイトを許したりする大きなミス。練習では赤いバツは再挑戦の合図でもあります。",
   },
   ko: {
+    "Draw arrows": "그리기",
+    Done: "완료",
+    "Clear markings": "표시 지우기",
+    "Tap to pin · Drag for arrows": "탭하여 표시 · 드래그로 화살표",
+    "Right-click to pin · Right-drag for arrows":
+      "우클릭으로 표시 · 우클릭 드래그로 화살표",
     Play: "대국",
     Puzzles: "퍼즐",
     Lessons: "레슨",
@@ -1539,6 +1651,12 @@ export const interfaceText = {
       "퀸을 잃거나 강제 체크메이트를 허용하는 등 심각한 실수입니다. 연습에서 빨간 가위표는 다시 시도하라는 의미도 있습니다.",
   },
   zh: {
+    "Draw arrows": "标注",
+    Done: "完成",
+    "Clear markings": "清除标注",
+    "Tap to pin · Drag for arrows": "点按标记 · 拖动画箭头",
+    "Right-click to pin · Right-drag for arrows":
+      "右键标记 · 按住右键拖动画箭头",
     Play: "对弈",
     Puzzles: "谜题",
     Lessons: "课程",
@@ -1622,6 +1740,12 @@ export const interfaceText = {
       "严重失误，例如丢后或让对手有机会强制将死。练习中的红叉也表示请重试。",
   },
   hi: {
+    "Draw arrows": "बनाएँ",
+    Done: "हो गया",
+    "Clear markings": "निशान मिटाएँ",
+    "Tap to pin · Drag for arrows": "निशान के लिए टैप करें · तीर के लिए खींचें",
+    "Right-click to pin · Right-drag for arrows":
+      "दायाँ क्लिक करें या दायाँ बटन दबाकर खींचें",
     Play: "खेलें",
     Puzzles: "पहेलियाँ",
     Lessons: "पाठ",
