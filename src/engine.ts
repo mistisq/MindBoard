@@ -57,7 +57,10 @@ export async function request(input: Task, signal: AbortSignal) {
     return rows;
   });
   if (!context || !input.question?.trim() || input.action !== "coach")
-    return local;
+    return {
+      ...local,
+      guidance: input.action === "review" ? undefined : context,
+    };
   try {
     const res = await fetch("/api/chess", {
       method: "POST",
@@ -71,6 +74,10 @@ export async function request(input: Task, signal: AbortSignal) {
     return { ...local, text: data.text, notice: data.notice };
   } catch {
     signal.throwIfAborted();
-    return { ...local, notice: "Coach is offline. Showing local analysis." };
+    return {
+      ...local,
+      guidance: context,
+      notice: "Coach is offline. Showing local analysis.",
+    };
   }
 }

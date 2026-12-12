@@ -124,3 +124,67 @@ test("accepts a second forced mating line", async ({ page }) => {
   await move(page, "a1", "a8");
   await expect(page.getByText(/Well played/)).toBeVisible();
 });
+
+test("switches languages without losing play and remembers the choice", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await move(page, "e2", "e4");
+  await expect(page.locator(".moves button")).toHaveCount(2);
+  await page.getByTitle("Settings").click();
+  await page.getByLabel("Language").selectOption("es");
+  await page.getByTitle("Cerrar").click();
+  await expect(page.locator(".turn")).toHaveText("Tu turno");
+  await expect(page.locator(".moves button").first()).toHaveText("e4");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await page.getByText("Lecciones").click();
+  await expect(page.getByText(/Ocupa el centro/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
+  await page.getByTitle("Ajustes").click();
+  await page.getByLabel("Idioma").selectOption("fr");
+  await page.getByTitle("Fermer").click();
+  await expect(page.getByText(/Occupez le centre/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "e2 pion" })).toBeVisible();
+  await page.getByText("Indice", { exact: true }).click();
+  await expect(page.getByText(/Comment renforcer/)).toBeVisible();
+  await page.getByText("Indice suivant").click();
+  await expect(page.getByText(/Pensez à cette pièce pion en e2/)).toBeVisible();
+});
+
+test("animates both castling pieces, honors reduced motion and mute", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...args) {
+      this.setAttribute("data-slide", "yes");
+      return animate.apply(this, args);
+    };
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      document.body.dataset.notes = String(
+        Number(document.body.dataset.notes ?? 0) + 1,
+      );
+      start.apply(this, args);
+    };
+  });
+  await page.getByTitle("Import / Export").click();
+  await page.getByLabel("PGN or FEN").fill("4k3/8/8/8/8/8/8/4K2R w K - 0 1");
+  await page.getByRole("button", { name: "Import", exact: true }).click();
+  await move(page, "e1", "g1");
+  await expect(
+    page.locator('[title="g1"] [data-slide], [title="f1"] [data-slide]'),
+  ).toHaveCount(2);
+  await expect(page.locator(".moves button")).toHaveCount(2);
+  await expect(page.locator("body")).toHaveAttribute("data-notes", "3");
+  await page.getByTitle("Mute").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByTitle("Take back").click();
+  await move(page, "e1", "g1");
+  await expect(page.locator(".moves button")).toHaveCount(2);
+  await expect(page.locator(".board [data-slide]")).toHaveCount(0);
+  await expect(page.locator("body")).toHaveAttribute("data-notes", "3");
+});
