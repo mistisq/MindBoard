@@ -3,7 +3,8 @@ import { ChessKnight, X } from "lucide-react";
 import { controls } from "../chess/clock";
 import { Piece, styles, type PieceStyle } from "./Piece";
 import { boards, themes, type Theme } from "./themes";
-import type { Language } from "./language";
+import { languages } from "./locales";
+import { isLanguage, type Language } from "./language";
 
 export function Languages({
   value,
@@ -18,13 +19,13 @@ export function Languages({
     <select
       aria-label={t("Language")}
       value={value}
-      onChange={(e) => change(e.target.value as Language)}
+      onChange={(e) => isLanguage(e.target.value) && change(e.target.value)}
     >
-      <option value="en">English</option>
-      <option value="es">Español</option>
-      <option value="fr">Français</option>
-      <option value="de">Deutsch</option>
-      <option value="pt">Português</option>
+      {Object.entries(languages).map(([code, name]) => (
+        <option key={code} lang={code} value={code}>
+          {name}
+        </option>
+      ))}
     </select>
   );
 }

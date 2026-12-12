@@ -1,7 +1,9 @@
+import { newLessons } from "./lessons";
+import { newPuzzles } from "./puzzles";
 import { grade } from "./analysis";
 import { DEFAULT_POSITION } from "chess.js";
 import { replay, type Game } from "./game";
-export const courses = [
+const original = [
   {
     title: "Royal fork",
     start: "4k3/7q/8/8/4N3/8/8/6K1 w - - 0 1",
@@ -150,8 +152,29 @@ export const courses = [
     why: "Once the knight leaves f3, the bishop will put pressure on d5.",
   },
 ];
-export const puzzleIds = [0, 1, 2, 3, 7, 8, 9];
-export const lessonIds = [4, 5, 6, 10, 11, 12, 13, 14];
+// Keep the original IDs stable for saved links and coach requests.
+export const courses = [...original, ...newPuzzles, ...newLessons];
+export const puzzleIds = [
+  0,
+  1,
+  2,
+  3,
+  7,
+  8,
+  9,
+  ...newPuzzles.map((_, i) => original.length + i),
+];
+export const lessonIds = [
+  4,
+  5,
+  6,
+  10,
+  11,
+  12,
+  13,
+  14,
+  ...newLessons.map((_, i) => original.length + newPuzzles.length + i),
+];
 export function attempt(game: Game, id: number, san: string) {
   const { line } = courses[id];
   const n = game.moves.length;

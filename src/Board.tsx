@@ -1,5 +1,5 @@
 import { animateMoves } from "./motion";
-import { useState, useLayoutEffect, useMemo, useRef } from "react";
+import { memo, useState, useLayoutEffect, useMemo, useRef } from "react";
 import { Piece, type PieceStyle } from "./Piece";
 import { SQUARES, Chess, type Square, type Move } from "chess.js";
 import { names } from "../chess/game";
@@ -12,7 +12,7 @@ function point(square: string, flip: boolean) {
   const i = flip ? 63 - index : index;
   return [(i % 8) + 0.5, Math.floor(i / 8) + 0.5];
 }
-export function Board({
+export const Board = memo(function Board({
   t,
   score,
   badge,
@@ -114,7 +114,8 @@ export function Board({
       >
         <div
           style={{
-            height: probability(score ?? 0) + "%",
+            transform: `scaleY(${probability(score ?? 0) / 100})`,
+            transformOrigin: flip ? "top" : "bottom",
             [flip ? "top" : "bottom"]: 0,
           }}
         />
@@ -216,4 +217,4 @@ export function Board({
       </div>
     </div>
   );
-}
+});

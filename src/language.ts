@@ -1,6 +1,52 @@
-import { useEffect, useState } from "react";
-export type Language = "en" | "es" | "fr" | "de" | "pt";
-const messages: Record<string, Record<Exclude<Language, "en">, string>> = {
+import { useCallback, useEffect, useState } from "react";
+import { languages, interfaceText, type Language } from "./locales";
+export type { Language };
+export function isLanguage(value: string | null): value is Language {
+  return !!value && Object.hasOwn(languages, value);
+}
+
+const messages: Record<string, Record<"es" | "fr" | "de" | "pt", string>> = {
+  "Icon guide": {
+    es: "Guía de iconos",
+    fr: "Guide des icônes",
+    de: "Symbolerklärung",
+    pt: "Guia de ícones",
+  },
+  "Custom sounds": {
+    es: "Sonidos personalizados",
+    fr: "Sons personnalisés",
+    de: "Eigene Töne",
+    pt: "Sons personalizados",
+  },
+  Preview: { es: "Escuchar", fr: "Écouter", de: "Anhören", pt: "Ouvir" },
+  Stock: {
+    es: "Predeterminado",
+    fr: "Par défaut",
+    de: "Standard",
+    pt: "Padrão",
+  },
+  Custom: {
+    es: "Personalizado",
+    fr: "Personnalisé",
+    de: "Eigener Ton",
+    pt: "Personalizado",
+  },
+  Capture: { es: "Captura", fr: "Prise", de: "Schlagen", pt: "Captura" },
+  Castling: { es: "Enroque", fr: "Roque", de: "Rochade", pt: "Roque" },
+  Check: { es: "Jaque", fr: "Échec", de: "Schach", pt: "Xeque" },
+  Checkmate: {
+    es: "Jaque mate",
+    fr: "Échec et mat",
+    de: "Schachmatt",
+    pt: "Xeque-mate",
+  },
+  "A serious error, like losing a queen or allowing forced mate. A red cross in practice also means try again.":
+    {
+      es: "Un error grave, como perder la dama o permitir un mate forzado. En los ejercicios, la cruz roja también pide volver a intentarlo.",
+      fr: "Une grosse erreur, comme perdre la dame ou permettre un mat forcé. Dans les exercices, la croix rouge invite aussi à réessayer.",
+      de: "Ein schwerer Fehler, etwa der Verlust der Dame oder ein erzwungenes Matt. In Übungen bedeutet das rote Kreuz auch, dass du es noch einmal versuchen solltest.",
+      pt: "Um erro grave, como perder a dama ou permitir um mate forçado. Nos exercícios, a cruz vermelha também pede uma nova tentativa.",
+    },
   Menu: { es: "Menú", fr: "Menu", de: "Menü", pt: "Menu" },
   "Piece style": {
     es: "Estilo de piezas",
@@ -1236,8 +1282,7 @@ export function useLanguage() {
       const saved =
         localStorage.getItem("mistichess.language") ??
         localStorage.getItem("mindboard.language");
-      if (saved === "es" || saved === "fr" || saved === "de" || saved === "pt")
-        return saved;
+      if (isLanguage(saved)) return saved;
     } catch {
       /* Storage may be disabled. */
     }
@@ -1251,7 +1296,33 @@ export function useLanguage() {
       /* The setting still works for this session. */
     }
   }, [language]);
-  const t = (key: string) =>
-    language === "en" ? key : (messages[key]?.[language] ?? key);
+  const t = useCallback((key: string) => translate(language, key), [language]);
   return { language, setLanguage, t };
+}
+
+const aliases: Record<string, string> = {
+  white: "White",
+  black: "Black",
+  Difficulty: "Opponent difficulty",
+  "Next hint": "Get a hint",
+  "Next puzzle": "Next",
+  "Next lesson": "Next",
+  "Retry move": "Retry",
+  "Retry analysis": "Retry",
+  "Play on": "Play",
+  Mute: "Sound off",
+  "Enable sound": "Sound on",
+  "Game review": "Review game",
+};
+export function translate(language: Language, key: string): string {
+  if (language === "en") return key;
+  if (
+    language === "es" ||
+    language === "fr" ||
+    language === "de" ||
+    language === "pt"
+  )
+    return messages[key]?.[language] ?? key;
+  const labels: Record<string, string> = interfaceText[language];
+  return labels[aliases[key] ?? key] ?? key;
 }

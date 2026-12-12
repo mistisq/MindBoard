@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useId } from "react";
 import type { Color, PieceSymbol } from "chess.js";
 import { defaultPieces } from "react-chessboard";
 
@@ -44,7 +44,7 @@ const shapes = {
     </>
   ),
   n: (
-    <path d="M13 35Q14 29 25 23L26 19L17 24L10 21L18 12L19 6L24 10L30 7L29 12Q39 17 35 35Z" />
+    <path d="M12 35Q14 29 24 23L26 19L16 25Q11 26 9 20L17 11L18 5L23 9L28 5L29 10Q40 15 36 35Z" />
   ),
   r: (
     <path d="M10 9H16V15H21V9H27V15H32V9H38V19L33 23V30L36 35H12L15 30V23L10 19Z" />
@@ -87,12 +87,34 @@ const carved = {
 const marks = {
   p: "M19 26H29",
   b: "M28 14L23 20M17 26H31",
-  n: "M20 15H21M30 16Q36 21 32 30",
+  n: "M19 15h.7M13 21h.3M29 14Q36 20 32 30",
   r: "M15 23H33M24 26V29",
-  q: "M15 28H33",
-  k: "M24 17V24M15 28H33",
+  q: "M15 28Q24 25 33 28M22 23l2-3 2 3",
+  k: "M24 17V24M15 28Q24 25 33 28M22 23l2-3 2 3",
 };
 
+export function ClassicFinishes() {
+  return (
+    <svg
+      aria-hidden="true"
+      style={{ position: "absolute", width: 0, height: 0 }}
+    >
+      <defs>
+        <linearGradient id="porcelain" x2="80%" y2="100%">
+          <stop stopColor="#fff5df" />
+          <stop offset=".35" stopColor="#fff" />
+          <stop offset=".8" stopColor="#fff9ee" />
+          <stop offset="1" stopColor="#d7bd9c" />
+        </linearGradient>
+        <linearGradient id="ebony" x2="80%" y2="100%">
+          <stop stopColor="#675856" />
+          <stop offset=".4" stopColor="#393033" />
+          <stop offset="1" stopColor="#15131b" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
 export const Piece = memo(function Piece({
   style,
   color,
@@ -102,10 +124,11 @@ export const Piece = memo(function Piece({
   color: Color;
   type: PieceSymbol;
 }) {
+  const polish = useId();
   const white = color === "w";
   if (style === "Classic")
     return defaultPieces[color + type.toUpperCase()]({
-      fill: white ? "#fffdfa" : "#252321",
+      fill: white ? "url(#porcelain) #fffdfa" : "url(#ebony) #252321",
     });
   const [light, dark, ink, detail] = palettes[style];
   const fill = white ? light : dark;
@@ -121,20 +144,31 @@ export const Piece = memo(function Piece({
       strokeLinejoin={angular ? "miter" : "round"}
       strokeLinecap="round"
     >
-      {angular || ornate ? (
-        <path d={(angular ? geometric : carved)[type]} />
-      ) : (
-        shapes[type]
-      )}
-      <path
-        d={
-          angular
-            ? "M13 34H35L40 39V43H8V39Z"
-            : ornate
-              ? "M13 33H35Q41 35 36 38Q43 44 36 44H12Q5 44 12 38Q7 35 13 33Z"
-              : "M13 34H35L39 40Q40 43 37 43H11Q8 43 9 40Z"
-        }
-      />
+      <defs>
+        <linearGradient id={polish} x2="85%" y2="100%">
+          <stop stopColor={white ? "#fff" : detail} />
+          <stop offset=".32" stopColor={fill} />
+          <stop offset=".7" stopColor={fill} />
+          <stop offset="1" stopColor={ink} stopOpacity=".85" />
+        </linearGradient>
+      </defs>
+      <g fill={`url(#${polish})`}>
+        {angular || ornate ? (
+          <path d={(angular ? geometric : carved)[type]} />
+        ) : (
+          shapes[type]
+        )}
+        <path
+          d={
+            angular
+              ? "M13 34H35L40 39V43H8V39Z"
+              : ornate
+                ? "M13 33H35Q41 35 36 38Q43 44 36 44H12Q5 44 12 38Q7 35 13 33Z"
+                : "M13 34H35L39 40Q40 43 37 43H11Q8 43 9 40Z"
+          }
+        />
+      </g>
+      <path d="M15 36H32" stroke="#fff" strokeOpacity=".55" strokeWidth="1.3" />
       {ornate && <path d="M14 30H34" strokeWidth="3" />}
       <path
         d={marks[type] + "M15 38H33"}

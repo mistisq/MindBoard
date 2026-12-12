@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import { SQUARES, type Square } from "chess.js";
 
 type Drag = {
@@ -6,6 +6,9 @@ type Drag = {
   x: number;
   y: number;
   moving: boolean;
+  frame?: number;
+  dx: number;
+  dy: number;
   target?: HTMLElement;
   grid: HTMLElement;
   bounds: DOMRect;
@@ -18,6 +21,13 @@ export function usePieceDrag(
 ) {
   const active = useRef<Drag | undefined>(undefined);
   const suppressClick = useRef(false);
+  useEffect(
+    () => () => {
+      if (active.current?.frame !== undefined)
+        cancelAnimationFrame(active.current.frame);
+    },
+    [],
+  );
   function track(e: PointerEvent<HTMLSpanElement>, square: Square) {
     const drag = active.current;
     if (!drag || drag.id !== e.pointerId) return;
@@ -29,25 +39,33 @@ export function usePieceDrag(
       select(square);
       e.currentTarget.classList.add("dragging");
     }
-    e.currentTarget.style.transform = `translate3d(${dx}px,${dy}px,0)`;
-    // Avoid a synchronous hit test after writing the transform on every event.
-    const { left, top, width, height } = drag.bounds;
-    const col = Math.floor((8 * (e.clientX - left)) / width);
-    const row = Math.floor((8 * (e.clientY - top)) / height);
-    const cell =
-      col >= 0 && col < 8 && row >= 0 && row < 8
-        ? drag.grid.children[row * 8 + col]
-        : undefined;
-    const target = cell instanceof HTMLButtonElement ? cell : undefined;
-    if (target !== drag.target) {
-      drag.target?.classList.remove("hovered");
-      drag.target = target;
-      drag.target?.classList.add("hovered");
-    }
+    drag.dx = dx;
+    drag.dy = dy;
+    if (drag.frame !== undefined) return;
+    const piece = e.currentTarget;
+    drag.frame = requestAnimationFrame(() => {
+      drag.frame = undefined;
+      piece.style.transform = `translate3d(${drag.dx}px,${drag.dy}px,0)`;
+      // Avoid a synchronous hit test after writing the transform on every event.
+      const { left, top, width, height } = drag.bounds;
+      const col = Math.floor((8 * (drag.x + drag.dx - left)) / width);
+      const row = Math.floor((8 * (drag.y + drag.dy - top)) / height);
+      const cell =
+        col >= 0 && col < 8 && row >= 0 && row < 8
+          ? drag.grid.children[row * 8 + col]
+          : undefined;
+      const target = cell instanceof HTMLButtonElement ? cell : undefined;
+      if (target !== drag.target) {
+        drag.target?.classList.remove("hovered");
+        drag.target = target;
+        drag.target?.classList.add("hovered");
+      }
+    });
   }
   function finish(e: PointerEvent<HTMLSpanElement>, commit: boolean) {
     const drag = active.current;
     if (!drag || drag.id !== e.pointerId) return;
+    if (drag.frame !== undefined) cancelAnimationFrame(drag.frame);
     active.current = undefined;
     if (!drag.moving) return;
     // Recheck once on release in case the board moved during the drag.
@@ -84,6 +102,8 @@ export function usePieceDrag(
           x: e.clientX,
           y: e.clientY,
           moving: false,
+          dx: 0,
+          dy: 0,
         };
       },
       onPointerMove: (e: PointerEvent<HTMLSpanElement>) => track(e, square),
