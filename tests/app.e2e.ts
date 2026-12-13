@@ -1021,3 +1021,32 @@ test("solves today's daily puzzle, replays a past day and keeps the streak on re
   await expect(card).toContainText("Streak 1");
   expect(errors).toEqual([]);
 });
+
+test("matches bot art to ratings and remembers the coach", async ({ page }) => {
+  for (const [level, piece] of [
+    "pawn",
+    "knight",
+    "bishop",
+    "rook",
+    "queen",
+  ].entries()) {
+    await page
+      .getByLabel("Difficulty", { exact: true })
+      .selectOption(String(level));
+    await expect(page.locator(".avatar .botIcon")).toHaveAttribute(
+      "data-piece",
+      piece,
+    );
+    await expect(page.locator(".player .level")).toContainText(
+      String(400 + 500 * level),
+    );
+  }
+  const picker = page.locator(".mentorPicker select");
+  await expect(picker.locator("option")).toHaveCount(6);
+  await picker.selectOption("Atlas");
+  await page.reload();
+  await expect(page.locator(".coach .owl")).toHaveAttribute(
+    "data-coach",
+    "Atlas",
+  );
+});
