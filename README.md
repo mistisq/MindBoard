@@ -16,7 +16,7 @@ No key is required. Stockfish runs in a browser worker from local assets. Settin
 
 For optional position Q&A, copy `.env.example` to `.env.local`, set `CHESS_AI_API_KEY`, `CHESS_AI_BASE_URL` (including `/v1` where applicable) and `CHESS_AI_MODEL`, then restart. The server appends `/chat/completions`. Submitting a question shares the position, moves, engine context and question with the configured provider. Hints and **Explain position** stay local even with a draft in the chat field. The chat field stays hidden without a provider. External providers may charge for requests.
 
-Use the arrows in Move history to import or export PGN and FEN. Export before reloading to keep your game.
+Use the arrows in Move history to import or export PGN and FEN. Open **Menu → My games** to review the last 100 finished matches, including completed PGN imports. Opening a saved game pauses your current match. Choose Play to resume it. Games stay in this browser in IndexedDB. Stockfish adds move grades in the background. If you close the page early, opening the game in Review completes the analysis. **Clear all** deletes the saved games after confirmation. Export unfinished games before reloading, and export any games you want to keep before clearing site data.
 
 See [AGENTS.md](AGENTS.md) for architecture, test commands, limitations and next steps. The server runs [Stockfish.js](https://github.com/nmrugg/stockfish.js) as a separate process under GPLv3.
 

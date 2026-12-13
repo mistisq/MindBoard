@@ -375,6 +375,10 @@ test("bullet flags a player, locks the board and resets for blitz", async ({
   await expect(page.locator("time")).toHaveCount(2);
   await page.clock.fastForward(61000);
   await expect(page.locator(".turn")).toHaveText("Time out · 0-1");
+  await myGames(page);
+  await expect(page.locator(".savedGame")).toContainText("Bullet");
+  await expect(page.locator(".savedGame")).toContainText("0-1");
+  await page.locator(".veil").getByTitle("Close").click();
   await move(page, "e2", "e4");
   await expect(page.locator(".moves button")).toHaveCount(0);
   await page.getByTitle("Menu").click();
@@ -625,4 +629,108 @@ test("keeps draft questions private during local position explanations", async (
   await page.getByTitle("Send question").click();
   await expect(page.getByText("Test answer")).toBeVisible({ timeout: 15000 });
   expect(questions).toEqual(["Which pawn?"]);
+});
+
+async function myGames(page: Page) {
+  await page.getByTitle("Menu").click();
+  await page.locator(".gameMenu").getByText("My games").click();
+}
+
+test("saves a played mate, reopens graded Review across reloads and keeps Export", async ({
+  page,
+}) => {
+  await page.getByTitle("Import / Export").click();
+  await page.getByLabel("PGN or FEN").fill("1. f3 e5 2. g4 *");
+  await page.getByRole("button", { name: "Import", exact: true }).click();
+  await move(page, "d8", "h4");
+  await expect(page.getByText("Review game")).toBeVisible();
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const path = "/src/archive.ts";
+          const archive: typeof import("../src/archive") = await import(path);
+          return (await archive.listGames())[0]?.grades.map((g) => g.san);
+        }),
+      { timeout: 15000 },
+    )
+    .toEqual(["f3", "e5", "g4", "Qh4#"]);
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  await page.getByTitle("Import / Export").click();
+  await page.getByLabel("PGN or FEN").fill("1. d4 d5 *");
+  await page.getByRole("button", { name: "Import", exact: true }).click();
+  await myGames(page);
+  const row = page.locator(".savedGame");
+  await expect(row).toHaveCount(1);
+  await expect(row).toContainText("0-1");
+  await expect(row).toContainText("Black · Intermediate · 900 · Unlimited");
+  await row.click();
+  await expect(page.locator(".point")).toHaveCount(4);
+  await page.getByTitle("Import / Export").click();
+  await page.getByText("Export PGN").click();
+  await expect(page.getByLabel("PGN or FEN")).toHaveValue(
+    /1\. f3 e5 2\. g4 Qh4# 0-1/,
+  );
+  await page.locator(".veil").getByTitle("Close").click();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(page.locator(".moves button")).toHaveText(["d4", "d5"]);
+  await myGames(page);
+  await page.getByText("Clear all").click();
+  await page.getByText("Cancel").click();
+  await expect(row).toHaveCount(1);
+  await page.getByText("Clear all").click();
+  await page.getByText("Clear all").click();
+  await expect(page.getByText("No finished games yet.")).toBeVisible();
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  await myGames(page);
+  await expect(page.getByText("No finished games yet.")).toBeVisible();
+});
+
+test("evicts the oldest game and ignores grades after clearing", async ({
+  page,
+}) => {
+  const result = await page.evaluate(async () => {
+    const path = "/src/archive.ts";
+    const {
+      saveGame,
+      listGames,
+      clearGames,
+      saveGrades,
+      gameLimit,
+    }: typeof import("../src/archive") = await import(path);
+    const gamePath = "/chess/game.ts";
+    const { initial }: typeof import("../chess/game") = await import(gamePath);
+    let id: IDBValidKey = 0;
+    for (let i = 0; i <= gameLimit; i++)
+      id = await saveGame(
+        { ...initial, result: "0-1" },
+        { color: "w", minutes: 1, level: 1 },
+        8,
+      );
+    const games = await listGames();
+    await clearGames();
+    await saveGrades(id, 8, []);
+    return [
+      games.length,
+      games[0].id,
+      games.at(-1)?.id,
+      (await listGames()).length,
+    ];
+  });
+  expect(result).toEqual([100, 101, 2, 0]);
+});
+
+test("blocked IndexedDB leaves Export available", async ({ page }) => {
+  await page.evaluate(() =>
+    Object.defineProperty(window, "indexedDB", { value: undefined }),
+  );
+  await page.getByTitle("Import / Export").click();
+  await page.getByLabel("PGN or FEN").fill("1. e4 1-0");
+  await page.getByRole("button", { name: "Import", exact: true }).click();
+  await expect(page.getByRole("alert")).toHaveText("Game storage unavailable.");
+  await page.getByTitle("Import / Export").click();
+  await page.getByText("Export PGN").click();
+  await expect(page.getByLabel("PGN or FEN")).toHaveValue(/1\. e4 1-0/);
 });

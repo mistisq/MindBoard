@@ -19,6 +19,11 @@ export type Task = {
   question?: string;
   wrong?: string;
 };
+export function reviewText(report: Awaited<ReturnType<typeof review>>) {
+  return report.some((t) => t.loss >= 50)
+    ? "Start with the largest swings below. Select a move to see the position before it."
+    : "No major swings found in this quick review.";
+}
 export async function analyze(input: Task, evaluate: Search) {
   const {
     game,
@@ -92,9 +97,7 @@ export async function analyze(input: Task, evaluate: Search) {
   const alternative = legal.find((m) => m.san === options[1]?.san);
   let text = "";
   if (report) {
-    text = turning?.some((t) => t.loss >= 50)
-      ? "Start with the largest swings below. Select a move to see the position before it."
-      : "No major swings found in this quick review.";
+    text = reviewText(report);
   } else if (mistake && choice) {
     text =
       mistake.san +

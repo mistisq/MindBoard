@@ -1395,3 +1395,11 @@ nav button,
   font: 12px monospace;
   z-index: 99;
 }
+.veil .savedGame {
+  background: #f8f7f3;
+  padding: 12px;
+  line-height: 1.5;
+}
+.veil .savedGame:hover {
+  background: #fbe2cd;
+}

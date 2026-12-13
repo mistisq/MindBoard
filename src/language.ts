@@ -6,6 +6,42 @@ export function isLanguage(value: string | null): value is Language {
 }
 
 const messages: Record<string, Record<"es" | "fr" | "de" | "pt", string>> = {
+  "My games": {
+    es: "Mis partidas",
+    fr: "Mes parties",
+    de: "Meine Partien",
+    pt: "Minhas partidas",
+  },
+  "Clear all": {
+    es: "Borrar todo",
+    fr: "Tout effacer",
+    de: "Alle löschen",
+    pt: "Limpar tudo",
+  },
+  "Delete all saved games?": {
+    es: "¿Borrar todas las partidas guardadas?",
+    fr: "Supprimer toutes les parties enregistrées ?",
+    de: "Alle gespeicherten Partien löschen?",
+    pt: "Excluir todas as partidas salvas?",
+  },
+  "Saved on this device": {
+    es: "Guardadas en este dispositivo",
+    fr: "Enregistrées sur cet appareil",
+    de: "Auf diesem Gerät gespeichert",
+    pt: "Salvas neste dispositivo",
+  },
+  "No finished games yet.": {
+    es: "Aún no hay partidas terminadas.",
+    fr: "Aucune partie terminée.",
+    de: "Noch keine Partien beendet.",
+    pt: "Nenhuma partida concluída.",
+  },
+  "Game storage unavailable.": {
+    es: "No se puede acceder a las partidas guardadas.",
+    fr: "Stockage des parties indisponible.",
+    de: "Partienspeicher nicht verfügbar.",
+    pt: "Armazenamento de partidas indisponível.",
+  },
   "Icon guide": {
     es: "Guía de iconos",
     fr: "Guide des icônes",
