@@ -1,3 +1,5 @@
+import { lessonTasks } from "../chess/lessonTasks";
+import { readProgress, saveProgress, solve } from "./lessonProgress";
 import { intents, type Intent, type Choices } from "../chess/intent";
 import type { Color } from "chess.js";
 import { MyProfile } from "./MyProfile";
@@ -150,6 +152,7 @@ function App() {
   const [check, verify] = useState<Game>();
   const [variation, preview] = useState(0);
   useEffect(() => {
+    if (!navigator.onLine) return;
     fetch("/api/status")
       .then((r) => r.json())
       .then((data) => configure(data.configured === true))
@@ -157,6 +160,9 @@ function App() {
   }, []);
   const [mode, setMode] = useState(0),
     [id, setId] = useState(0);
+  const [progress, setProgress] = useState(readProgress);
+  const [taskIndex, setTaskIndex] = useState(0);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [liveMatch, setMatch] = useState(() => openMatch(initial)),
     [practice, setPractice] = useState(initial);
   const match = liveMatch.game;
@@ -222,10 +228,21 @@ function App() {
   const pending = useRef<AbortController | null>(null);
   const learning = mode === 1 || mode === 2;
   const ids = mode === 1 ? puzzleIds : orderedLessons;
-  const course = courses[id];
+  const tasks = mode === 2 ? lessonTasks(id) : [];
+  const active = tasks[taskIndex];
+  const source = active?.source ?? id;
+  const course = courses[source];
+  const solved = progress[id]?.solved ?? [];
+  const supplement = source !== id;
+  const firstPly = supplement ? active.step * 2 : 0;
+  const progressText = (i: number) => {
+    const count = progress[i]?.solved.length ?? 0;
+    return count + "/5" + (count === 5 ? " ✓" : "");
+  };
   const courseOption = (i: number) => (
     <option key={i} value={i}>
       {t(courses[i].title)}
+      {mode === 2 && " · " + progressText(i)}
     </option>
   );
   const game = learning ? practice : mode === 3 && archived ? archived : match;
@@ -296,7 +313,9 @@ function App() {
   );
   const done =
     learning &&
-    (n === course.line.length || (pos === n && board.isCheckmate()));
+    ((supplement && n > firstPly) ||
+      n === course.line.length ||
+      (pos === n && board.isCheckmate()));
   const over =
     useMemo(() => board.isGameOver(), [board]) ||
     !!current.result ||
@@ -355,6 +374,10 @@ function App() {
   }
   const thinking = !mode && pos === n && !over && side !== board.turn();
   const step = Math.floor(n / 2);
+  const taskNumber = supplement
+    ? taskIndex
+    : Math.min(step, course.steps.length - 1);
+  const following = tasks.findIndex((task) => !solved.includes(task.key));
   const status =
     timed && current.result
       ? t("Time out") + " · " + current.result
@@ -372,13 +395,15 @@ function App() {
                 ? t("Result") + " " + current.result
                 : pos !== n || mode === 3
                   ? t("Move") + " " + pos
-                  : done
+                  : done && (mode !== 2 || solved.length === 5)
                     ? "Completed"
-                    : thinking
-                      ? "Thinking…"
-                      : board.inCheck()
-                        ? "In check"
-                        : "Your turn";
+                    : done
+                      ? "Step solved"
+                      : thinking
+                        ? "Thinking…"
+                        : board.inCheck()
+                          ? "In check"
+                          : "Your turn";
   function clear() {
     chooseIntent(undefined);
     setPlan(undefined);
@@ -428,7 +453,12 @@ function App() {
     setFlip(record.color === "b");
     show("");
   }
-  function navigate(m: number, index = m === 2 ? 4 : 0, saved?: Game) {
+  function navigate(
+    m: number,
+    index = m === 2 ? 4 : 0,
+    saved?: Game,
+    requested?: number,
+  ) {
     setArchived(saved);
     viewClock(m === 0);
     clear();
@@ -436,8 +466,20 @@ function App() {
     setMode(m);
     setId(index);
     setFlip(m === 0 && side === "b");
-    if (m === 1 || m === 2)
-      setPractice({ start: courses[index].start, moves: [] });
+    if (m === 2) {
+      const list = lessonTasks(index);
+      const resume = list.findIndex(
+        (task) => !progress[index]?.solved.includes(task.key),
+      );
+      const selected = requested ?? Math.max(0, resume);
+      const task = list[selected];
+      const original = courses[task.source];
+      setTaskIndex(selected);
+      setPractice({
+        start: original.start,
+        moves: original.line.slice(0, task.step * 2),
+      });
+    } else if (m === 1) setPractice({ start: courses[index].start, moves: [] });
     const target = saved ?? match;
     if (m === 3 && target.moves.length) void coach("review", undefined, target);
   }
@@ -472,7 +514,7 @@ function App() {
                 action,
                 game: g,
                 stage,
-                course: learning ? id : undefined,
+                course: learning ? source : undefined,
                 question,
                 depth,
               },
@@ -580,11 +622,16 @@ function App() {
     try {
       const { next, result } = await runJob(
         "practice",
-        { game, id, san },
+        { game, id: source, san },
         ctrl.signal,
       );
       if (ctrl.signal.aborted) return;
       if (next) {
+        if (mode === 2) {
+          const record = solve(progress, id, tasks[taskNumber].key);
+          setProgress({ ...progress, [id]: record });
+          setSaveFailed(!saveProgress(record));
+        }
         if (next.moves[n + 1]) playMove(next.moves[n + 1]);
         setPractice(next);
       }
@@ -687,7 +734,7 @@ function App() {
           <>
             <button
               title={t("Take back")}
-              disabled={!n || mode === 3 || (!!clock && !learning)}
+              disabled={n <= firstPly || mode === 3 || (!!clock && !learning)}
               onClick={undo}
             >
               <Undo2 />
@@ -776,7 +823,7 @@ function App() {
         <section>
           {player(true)}
           <Board
-            key={[mode, id, game.start, game.result].join("-")}
+            key={[mode, id, taskIndex, game.start, game.result].join("-")}
             board={board}
             history={history}
             pieceStyle={pieceStyle}
@@ -854,13 +901,51 @@ function App() {
                   </>
                 )}
               </select>
+              {mode === 2 && (
+                <>
+                  <p>{t(courses[id].why)}</p>
+                  <div className="row lessonTasks">
+                    {tasks.map((task, i) => (
+                      <button
+                        key={task.key}
+                        aria-current={i === taskNumber ? "step" : undefined}
+                        aria-label={
+                          t("Step") +
+                          " " +
+                          (i + 1) +
+                          (solved.includes(task.key)
+                            ? " · " + t("Completed")
+                            : "")
+                        }
+                        onClick={() => navigate(2, id, undefined, i)}
+                      >
+                        {i + 1}
+                        {solved.includes(task.key) ? " ✓" : ""}
+                      </button>
+                    ))}
+                  </div>
+                  {tasks.length < 5 && (
+                    <small>
+                      {t("Available tasks")} · {tasks.length}/5
+                    </small>
+                  )}
+                  {saveFailed && (
+                    <small role="alert">{t("Game storage unavailable.")}</small>
+                  )}
+                  {supplement && <p>{t(course.title)}</p>}
+                </>
+              )}
               <p>
                 {done ? (
-                  t("Well played!") + " " + t(course.why)
+                  (mode === 2 && solved.length === 5
+                    ? t("Completed")
+                    : t("Well played!")) +
+                  (mode === 1 ? " " + t(course.why) : "")
                 ) : (
                   <>
-                    {t("Step")} {step + 1} {t("of")}{" "}
-                    {Math.ceil(course.line.length / 2)} ·{" "}
+                    {t("Step")} {mode === 2 ? taskNumber + 1 : step + 1}{" "}
+                    {t("of")}{" "}
+                    {mode === 2 ? 5 : Math.ceil(course.line.length / 2)} ·{" "}
                     {course.title.startsWith("Mate in") && n
                       ? t("Find the shortest forced mate.")
                       : t(course.steps[step])}
@@ -868,9 +953,23 @@ function App() {
                 )}
               </p>
               <div className="row">
-                <button onClick={() => navigate(mode, id)}>{t("Retry")}</button>
                 <button
-                  className="primary"
+                  onClick={() =>
+                    navigate(mode, id, undefined, supplement ? taskIndex : 0)
+                  }
+                >
+                  {t("Retry")}
+                </button>
+                {done && following >= 0 && (
+                  <button
+                    className="primary"
+                    onClick={() => navigate(2, id, undefined, following)}
+                  >
+                    {t("Next task")}
+                  </button>
+                )}
+                <button
+                  className={done && following >= 0 ? "" : "primary"}
                   onClick={() =>
                     navigate(mode, ids[(ids.indexOf(id) + 1) % ids.length])
                   }

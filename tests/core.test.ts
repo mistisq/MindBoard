@@ -669,3 +669,39 @@ describe("history twin", () => {
     ).toBe("exd5");
   });
 });
+
+import { lessonTasks } from "../chess/lessonTasks";
+import { solve, readProgress } from "../src/lessonProgress";
+
+it("uses distinct original positions and only the documented gaps", () => {
+  const gaps: number[] = [];
+  for (const id of lessonIds) {
+    const tasks = lessonTasks(id);
+    if (tasks.length < 5) gaps.push(id);
+    expect(tasks.length).toBeLessThanOrEqual(5);
+    const positions = tasks.map(({ source, step }) => {
+      const { start, line } = courses[source];
+      const board = replay({ start, moves: line.slice(0, step * 2) });
+      expect(board.moves()).toContain(line[step * 2]);
+      return board.fen().split(" ").slice(0, 4).join(" ");
+    });
+    expect(new Set(positions).size, courses[id].title).toBe(tasks.length);
+  }
+  expect(gaps).toEqual([11, 14, 74, 81]);
+});
+
+it("counts a task once and ignores stale or malformed progress", () => {
+  const first = solve({}, 4, "4.0");
+  expect(solve({ 4: first }, 4, "4.0")).toBe(first);
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) =>
+      key.endsWith(".4")
+        ? JSON.stringify({ ...first, solved: ["4.0", "4.0", "unknown"] })
+        : "{",
+  });
+  try {
+    expect(readProgress()).toEqual({ 4: first });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

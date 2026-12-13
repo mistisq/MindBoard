@@ -272,7 +272,7 @@ test("retries a rejected promotion with piece icons and finishes the fork", asyn
   page,
 }) => {
   await page.getByText("Lessons").click();
-  await page.getByLabel("Exercise").selectOption({ label: "Knight promotion" });
+  await page.getByLabel("Exercise").selectOption("12");
   await move(page, "c7", "c8");
   await expect(page.locator(".choices button svg")).toHaveCount(4);
   await expect(page.locator(".choices")).toHaveText("");
@@ -307,7 +307,7 @@ test("menu changes pieces across reloads and promotion on mobile", async ({
   await page.locator(".setup").getByRole("button").first().click();
   await expect(page.locator('.board span svg[fill="#14647a"]')).toHaveCount(16);
   await page.getByText("Lessons").click();
-  await page.getByLabel("Exercise").selectOption({ label: "Knight promotion" });
+  await page.getByLabel("Exercise").selectOption("12");
   await move(page, "c7", "c8");
   await expect(page.locator('.choices svg[fill="#cefff4"]')).toHaveCount(4);
 });
@@ -925,4 +925,40 @@ test("unlocks the twin at 30 games, plays from history, then uses Stockfish", as
     await clearGames();
   });
   await expect(page.locator(".player select").first()).toHaveValue("1");
+});
+
+test("resumes a lesson and completes it only after five distinct tasks", async ({
+  page,
+}) => {
+  test.slow();
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  const selected = page.locator(".course option:checked");
+  await page.getByText("Lessons").click();
+  await expect(selected).toHaveText("Italian Game · 0/5");
+  await move(page, "e2", "e4");
+  await expect(selected).toHaveText("Italian Game · 1/5");
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  await page.getByText("Lessons").click();
+  await expect(page.getByText(/Step 2 of 5/)).toBeVisible();
+  await move(page, "g1", "f3");
+  await expect(selected).toHaveText("Italian Game · 2/5");
+  await move(page, "f1", "c4");
+  await page.getByText("Next task").click();
+  await move(page, "c2", "c3");
+  await expect(selected).toHaveText("Italian Game · 4/5");
+  await page.getByText("Next task").click();
+  await move(page, "d2", "d4");
+  await expect(selected).toHaveText("Italian Game · 5/5 ✓");
+  await page.getByText("Next lesson").click();
+  await expect(selected).toHaveText("Queen’s Gambit · 0/5");
+  await page.getByLabel("Exercise").selectOption("11");
+  await move(page, "e5", "d6");
+  await expect(selected).toHaveText("En passant · 1/5");
+  await expect(page.getByText("Available tasks · 1/5")).toBeVisible();
+  expect(errors).toEqual([]);
 });
