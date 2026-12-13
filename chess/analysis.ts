@@ -246,7 +246,7 @@ export function grade(
     to: m.to,
   };
 }
-export type Grade = ReturnType<typeof grade>;
+export type Grade = ReturnType<typeof grade> & import("./insights").Insight;
 export function accuracy(report: Grade[], color: string) {
   const rows = report.filter((r) => r.color === color);
   return rows.length

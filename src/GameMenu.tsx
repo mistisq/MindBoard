@@ -7,6 +7,7 @@ import {
   ArrowDownUp,
   Menu,
   History,
+  ChartColumn,
   Plus,
   Settings,
   X,
@@ -24,6 +25,7 @@ export function GameMenu({
   settings,
   transfer,
   myGames,
+  profile,
 }: {
   t: (key: string) => string;
   style: PieceStyle;
@@ -35,12 +37,14 @@ export function GameMenu({
   settings: () => void;
   transfer: () => void;
   myGames: () => void;
+  profile?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const actions = [
     [Plus, "New game", newGame],
     [History, "My games", myGames],
+    ...(profile ? [[ChartColumn, "My profile", profile] as const] : []),
     [ArrowDownUp, "Flip board", flip],
     [ArrowRightLeft, "Import / Export", transfer],
     [Settings, "Settings", settings],

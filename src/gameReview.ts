@@ -1,3 +1,4 @@
+import { withInsights } from "../chess/insights";
 import { reviewText } from "../chess/coach";
 import type { Game } from "../chess/game";
 import { saveGame, saveGrades, type Details, type SavedGame } from "./archive";
@@ -5,6 +6,7 @@ import { request } from "./engine";
 
 type Review = { text: string; report: SavedGame["grades"] };
 type Entry = {
+  details: Details;
   id: Promise<IDBValidKey>;
   depth: number;
   review?: Promise<Review>;
@@ -22,7 +24,7 @@ export function archiveMatch(
 ) {
   if (entries.has(game)) return;
   const id = saveGame(game, details, depth);
-  entries.set(game, { id, depth });
+  entries.set(game, { id, depth, details });
   id.catch(onError);
   if (game.moves.length) {
     // Opening the saved PGN retries interrupted or unavailable analysis.
@@ -34,7 +36,7 @@ export function archiveMatch(
 
 export function restoreReview(game: Game, record: SavedGame) {
   const { grades, depth, id } = record;
-  const entry: Entry = { id: Promise.resolve(id), depth };
+  const entry: Entry = { id: Promise.resolve(id), depth, details: record };
   if (
     grades.length === game.moves.length &&
     grades.every(
@@ -54,12 +56,19 @@ export async function reviewGame(
   depth: number,
   signal: AbortSignal,
   onError: () => void,
+  live?: Details,
 ) {
   const entry = entries.get(game);
   if (entry?.depth === depth && entry.review) return entry.review;
   const job = request({ action: "review", game, depth }, signal).then(
     ({ text, report }) => {
       if (!report) throw Error("Missing review");
+      const details = entry?.details ?? live;
+      if (details?.learnerMoves)
+        return {
+          text,
+          report: withInsights(report, details.learnerMoves, details.minutes),
+        };
       return { text, report };
     },
   );
@@ -71,6 +80,7 @@ export async function reviewGame(
         if (entry.review === job)
           void entry.id
             .then((id) => saveGrades(id, depth, report))
+            .then(() => window.dispatchEvent(new Event("mistichess:grades")))
             .catch(onError);
       },
       () => {

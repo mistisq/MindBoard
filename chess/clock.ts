@@ -9,12 +9,15 @@ export const controls = [
 
 export type Clock = Record<Color, number> & {
   turn: Color;
+  turnBalance: number;
   since: number | null;
 };
 
 export function startClock(minutes: number, now: number): Clock | undefined {
   const ms = minutes * 60000;
-  return ms ? { w: ms, b: ms, turn: "w", since: now } : undefined;
+  return ms
+    ? { w: ms, b: ms, turn: "w", turnBalance: ms, since: now }
+    : undefined;
 }
 export function remaining(clock: Clock, color: Color, now: number) {
   const elapsed =
@@ -28,6 +31,9 @@ export function settle(clock: Clock, now: number, move: boolean): Clock {
   const switchTurn = move && left > 0;
   return {
     ...clock,
+    turnBalance: switchTurn
+      ? clock[clock.turn === "w" ? "b" : "w"]
+      : clock.turnBalance,
     [clock.turn]: left,
     turn: switchTurn ? (clock.turn === "w" ? "b" : "w") : clock.turn,
     since: switchTurn ? now : null,

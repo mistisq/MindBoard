@@ -150,7 +150,7 @@ it("blocks analysis-only null moves and phantom castling before search", () => {
   expect(replay(parseGame(new Chess().pgn())).fen()).toBe(initial.start);
 });
 
-import { grade, accuracy, type Candidate } from "../chess/analysis";
+import { grade, accuracy, type Candidate, type Grade } from "../chess/analysis";
 import { answer, key } from "../server/coach";
 
 function candidate(san: string, score: number): Candidate {
@@ -408,4 +408,101 @@ it("distinguishes risk from a forced back-rank loss", () => {
   expect(g.motifs).toContain("back-rank threat");
   expect(g.label).toBe("Blunder");
   expect(reaction("Inaccuracy")).toBe("curious");
+});
+
+import { causeOf, withInsights } from "../chess/insights";
+import { summarize } from "../src/profile";
+import type { SavedGame } from "../src/archive";
+
+describe("experimental insights", () => {
+  const candidate = (san: string, motifs: string[] = []) => ({
+    san,
+    score: 150,
+    idea: "",
+    pv: [san],
+    motifs,
+  });
+  const row: Grade = grade(
+    new Chess().move("e4"),
+    [candidate("d4")],
+    candidate("e5"),
+  );
+  it("requires a mistake or blunder and prioritizes a confirmed loss over geometry", () => {
+    expect(causeOf({ ...row, label: "Inaccuracy" })).toBeUndefined();
+    expect(causeOf(row)).toBe("Other");
+    const hanging = {
+      ...row,
+      motifs: ["hanging e4"],
+      best: candidate("Nf6+", ["fork"]),
+    };
+    expect(causeOf(hanging)).toBe("Fork");
+    expect(causeOf({ ...hanging, reply: candidate("Nxe4+") })).toBe(
+      "Hung piece",
+    );
+    expect(causeOf({ ...hanging, reply: candidate("Qh4#") })).toBe(
+      "Ignored reply",
+    );
+    expect(causeOf({ ...row, reply: candidate("Bb4", ["pin"]) })).toBe("Pin");
+    expect(
+      causeOf({ ...row, label: "Mistake", best: candidate("Bxf7+") }),
+    ).toBe("Missed check");
+    expect(causeOf({ ...row, best: candidate("Bxf7") })).toBe("Missed capture");
+  });
+  it("counts active time across pauses and uses strict speed cutoffs", () => {
+    const paused = settle(startClock(5, 0)!, 400, false);
+    const next = settle({ ...paused, since: 10000 }, 10599, true);
+    const elapsed = paused.turnBalance - next.w;
+    expect(elapsed).toBe(999);
+    expect(next.turnBalance).toBe(300000);
+    for (const [minutes, ms, fast] of [
+      [5, elapsed, true],
+      [5, 1000, false],
+      [1, 500, false],
+      [10, 1999, true],
+      [0, null, false],
+    ] as const) {
+      expect(withInsights([row], { 1: ms }, minutes)[0].playedTooFast).toBe(
+        fast,
+      );
+    }
+    expect(withInsights([row], {}, 1)[0].playedTooFast).toBe(false);
+  });
+  it("counts only submitted moves, separates speed and respects local calendar boundaries", () => {
+    const now = new Date(2026, 11, 13, 12);
+    const record: SavedGame = {
+      date: +new Date(2026, 11, 7),
+      level: 0,
+      minutes: 5,
+      color: "w",
+      pgn: "",
+      result: "*",
+      depth: 6,
+      id: 1,
+      learnerMoves: { 1: 200 },
+      grades: withInsights(
+        [row, { ...row, color: "b", ply: 2 }, { ...row, ply: 3 }],
+        { 1: 200 },
+        5,
+      ),
+    };
+    const games = [
+      record,
+      { ...record, learnerMoves: undefined },
+      { ...record, grades: [] },
+      { ...record, date: record.date - 1 },
+      { ...record, date: +new Date(2026, 10, 30) },
+    ];
+    const week = summarize(games, "This week", now);
+    expect(week).toMatchObject({
+      games: 1,
+      pending: 1,
+      blunders: 1,
+      mistakes: 0,
+    });
+    expect(week.rows.map(([key, g]) => [key, g.count])).toEqual([
+      ["Other", 1],
+      ["Played too fast", 1],
+    ]);
+    expect(summarize(games, "This month", now).blunders).toBe(2);
+  });
 });

@@ -734,3 +734,41 @@ test("blocked IndexedDB leaves Export available", async ({ page }) => {
   await page.getByText("Export PGN").click();
   await expect(page.getByLabel("PGN or FEN")).toHaveValue(/1\. e4 1-0/);
 });
+
+test("experimental profile links a learner blunder to the saved turning point", async ({
+  page,
+}) => {
+  await page.getByTitle("Menu").click();
+  await expect(page.getByText("My profile", { exact: true })).toHaveCount(0);
+  await page.locator(".gameMenu").getByText("Settings").click();
+  await page.getByLabel(/Experimental/).check();
+  await page.locator(".veil").getByTitle("Close").click();
+  await page.getByTitle("Import / Export").click();
+  await page.getByLabel("PGN or FEN").fill("1. f3 e5 *");
+  await page.getByRole("button", { name: "Import", exact: true }).click();
+  await move(page, "g2", "g4");
+  await page.getByText("Play on", { exact: true }).click();
+  await expect(page.getByText("Review game")).toBeVisible();
+  await page.getByTitle("Menu").click();
+  await page.locator(".gameMenu").getByText("My profile").click();
+  await expect(page.locator(".causeRow")).toHaveText([/Ignored reply\s*1/], {
+    timeout: 15000,
+  });
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  await page.setViewportSize({ width: 375, height: 720 });
+  await page.getByTitle("Menu").click();
+  await page.locator(".gameMenu").getByText("My profile").click();
+  await page.getByText("This month").click();
+  await expect(page.locator(".profile")).toContainText("Blunders 1");
+  expect(
+    await page
+      .locator(".profile")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+  await page.getByText("View turning point").click();
+  await expect(page.locator(".point.activeMove")).toContainText("g4");
+  await expect(page.locator(".point.activeMove .insight")).toHaveText(
+    "Ignored reply",
+  );
+});

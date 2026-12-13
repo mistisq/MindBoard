@@ -1403,3 +1403,82 @@ nav button,
 .veil .savedGame:hover {
   background: #fbe2cd;
 }
+
+.veil article.profile {
+  width: min(820px, 94vw);
+}
+.periods,
+.profileGrid h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.periods button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+.profileGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px;
+}
+.profileGrid section {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+.profileGrid h3 {
+  margin: 0 0 14px;
+}
+.profileGrid .owl {
+  width: 44px;
+  height: auto;
+  margin: 0;
+  position: static;
+}
+.profileGrid hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 18px 0;
+}
+.causeRow {
+  display: grid;
+  grid-template-columns: 48% 1fr 3ch;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 12px 8px;
+}
+.causeRow b {
+  text-align: right;
+}
+.causeRow[aria-pressed="true"] {
+  background: #fbe8de;
+}
+.causeRow svg {
+  vertical-align: middle;
+}
+.track,
+.track span {
+  display: block;
+  height: 10px;
+  background: var(--line);
+  border-radius: 8px;
+}
+.track span {
+  background: var(--accent);
+}
+.insight {
+  display: block;
+  font-weight: 700;
+  color: #994223;
+}
+@media (max-width: 680px) {
+  .profileGrid {
+    grid-template-columns: 1fr;
+  }
+  .profileGrid section {
+    padding: 10px;
+  }
+}
