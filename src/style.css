@@ -1643,3 +1643,37 @@ dialog.vision {
   width: 20px;
   height: 20px;
 }
+.avatar .botIcon {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.setupBot,
+.mentorPicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.setupBot > img,
+.setupBot > svg {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+.mentorPicker {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #ebd7bf;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mentorPicker select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #e1c9ab;
+  border-radius: 8px;
+  background: #fffefa;
+  padding: 6px 12px;
+  cursor: pointer;
+}

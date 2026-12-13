@@ -66,7 +66,8 @@ import { GameMenu } from "./GameMenu";
 import { ClassicFinishes, savedStyle } from "./Piece";
 import { FrameMeter } from "./FrameMeter";
 import { Board } from "./Board";
-import { Owl, reaction } from "./Owl";
+import { BotIcon } from "./BotIcon";
+import { Owl, reaction, coaches, savedCoach } from "./Owl";
 import {
   initial,
   maxPlies,
@@ -115,18 +116,20 @@ const tabs = ["Play", "Puzzles", "Lessons", "Review"];
 
 function App() {
   const { language, setLanguage, t } = useLanguage();
+  const [mentor, setMentor] = useState(savedCoach);
   const levels = bots.map((b) => t(b.name) + " · " + b.elo);
   levels.push(t("My twin"));
   const [pieceStyle, setPieceStyle] = useState(savedStyle);
   const [theme, setTheme] = useState<Theme>(savedTheme);
   useEffect(() => {
     try {
+      localStorage.setItem("mistichess.coach", mentor.name);
       localStorage.setItem("mistichess.pieces", pieceStyle);
       localStorage.setItem("mistichess.board", theme);
     } catch {
       /* Session-only when storage is blocked. */
     }
-  }, [theme, pieceStyle]);
+  }, [theme, pieceStyle, mentor]);
   const [experimental, setExperimental] = useState(() => {
     try {
       return localStorage.getItem("mistichess.insights") === "true";
@@ -746,7 +749,11 @@ function App() {
     return (
       <div className={timed ? "player timed" : "player"}>
         <div className={"avatar " + (human ? "human" : "")}>
-          {human ? <UserRound /> : <img src="/bot.svg" alt="" />}
+          {human ? (
+            <UserRound />
+          ) : (
+            <BotIcon elo={mode ? undefined : bots[level]?.elo} />
+          )}
         </div>
         <strong>
           {mode === 3
@@ -1073,11 +1080,11 @@ function App() {
               {t(mode === 3 ? "Game review" : "AI Coach")}
               {!intro && (
                 <span className="coachFace">
-                  <Owl mood={mood} />
+                  <Owl coach={mentor} mood={mood} />
                 </span>
               )}
             </h2>
-            {intro && <Owl />}
+            {intro && <Owl coach={mentor} />}
             <div
               className={
                 answer.attempt?.correct === false
@@ -1292,6 +1299,17 @@ function App() {
                 {t("Retry analysis")}
               </button>
             )}
+            <label className="mentorPicker">
+              {t("AI Coach")}
+              <select
+                value={mentor.name}
+                onChange={(e) => setMentor(coaches[e.target.selectedIndex])}
+              >
+                {coaches.map((c) => (
+                  <option key={c.name}>{c.name}</option>
+                ))}
+              </select>
+            </label>
           </article>
           <article className="history">
             <h2>
@@ -1425,7 +1443,10 @@ function App() {
           languages={languages}
           difficulty={
             <>
-              {difficulty}
+              <span className="setupBot">
+                <BotIcon elo={bots[level]?.elo} />
+                {difficulty}
+              </span>
               <small className="twinStatus" role="status">
                 {t("My twin")} · {twinStatus}
                 {twin &&
@@ -1463,6 +1484,7 @@ function App() {
               </h2>
               {modal === "My profile" && profileEnabled ? (
                 <MyProfile
+                  mentor={mentor}
                   experimental={experimental}
                   explain={explain}
                   t={t}
