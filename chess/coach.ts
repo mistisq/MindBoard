@@ -24,7 +24,11 @@ export function reviewText(report: Awaited<ReturnType<typeof review>>) {
     ? "Start with the largest swings below. Select a move to see the position before it."
     : "No major swings found in this quick review.";
 }
-export async function analyze(input: Task, evaluate: Search) {
+export async function analyze(
+  input: Task,
+  evaluate: Search,
+  custom?: import("./learning").Course,
+) {
   const {
     game,
     action,
@@ -41,7 +45,8 @@ export async function analyze(input: Task, evaluate: Search) {
   const legal = b.moves({ verbose: true });
   const history = b.history({ verbose: true });
   const last = history.at(-1);
-  const task = Number.isInteger(course) ? courses[course!] : undefined;
+  const task =
+    custom ?? (Number.isInteger(course) ? courses[course!] : undefined);
   if (
     task &&
     (task.start !== game.start ||

@@ -962,3 +962,29 @@ test("resumes a lesson and completes it only after five distinct tasks", async (
   await expect(page.getByText("Available tasks · 1/5")).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("filters Endless puzzles, keeps hints and returns to classic", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+  await page.getByText("Puzzles", { exact: true }).click();
+  await page.getByText("Endless", { exact: true }).click();
+  await page.getByLabel("Puzzle theme").selectOption("0");
+  await page.getByLabel("Rating range").selectOption("0");
+  const title = page
+    .locator("aside strong")
+    .filter({ hasText: /Fork · (?:[4-9]\d\d|10\d\d) · #/ });
+  await expect(title).toBeVisible();
+  const first = await title.innerText();
+  await page.getByText("Get a hint", { exact: true }).click();
+  await expect(page.getByText("Next hint")).toBeEnabled();
+  await page.getByText("Next puzzle").click();
+  await expect(title).not.toHaveText(first);
+  await page.getByText("Classic", { exact: true }).click();
+  await expect(page.locator(".course option")).toHaveCount(42);
+  expect(errors).toEqual([]);
+});

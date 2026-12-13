@@ -20,7 +20,9 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(cacheName);
-      const paths = Object.keys(assets);
+      const paths = Object.keys(assets).filter(
+        (path) => !path.startsWith("/endless/") || path.endsWith("-first.bin"),
+      );
       const results = await Promise.allSettled(
         paths.map((path) => download(cache, path)),
       );
@@ -28,7 +30,9 @@ self.addEventListener("install", (event) => {
       for (const [i, result] of results.entries()) {
         if (
           result.status === "rejected" &&
-          (paths[i] === shell || /\.(js|css|wasm)$/.test(paths[i]))
+          (paths[i] === shell ||
+            paths[i].endsWith("-first.bin") ||
+            /\.(js|css|wasm)$/.test(paths[i]))
         )
           throw result.reason;
       }
@@ -81,7 +85,16 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       (async () => {
         const cached = await caches.match(path, { cacheName });
-        return cached ?? download(null, path);
+        if (cached) return cached;
+        if (path.startsWith("/endless/")) {
+          try {
+            return await download(await caches.open(cacheName), path);
+          } catch {
+            // A missing optional chunk can fall back to the installed starter.
+            return new Response(null, { status: 204 });
+          }
+        }
+        return download(null, path);
       })(),
     );
   }

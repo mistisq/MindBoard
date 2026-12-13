@@ -7,6 +7,8 @@ import { causeOf, type LearnerMoves } from "../chess/insights";
 import type { SavedGame } from "./archive";
 import { MyGames } from "./MyGames";
 import { archiveMatch, restoreReview, reviewGame } from "./gameReview";
+import { useEndless, EndlessPanel } from "./Endless";
+import { themes } from "../chess/endless";
 import { SoundSettings } from "./SoundSettings";
 import { Setup, Languages } from "./Setup";
 import { boards, savedTheme, type Theme } from "./themes";
@@ -231,7 +233,27 @@ function App() {
   const tasks = mode === 2 ? lessonTasks(id) : [];
   const active = tasks[taskIndex];
   const source = active?.source ?? id;
-  const course = courses[source];
+  const endless = useEndless();
+  const puzzle = mode === 1 ? endless.puzzle : undefined;
+  const custom = puzzle
+    ? {
+        start: puzzle.start,
+        line: puzzle.line,
+        title: themes[puzzle.theme],
+        why: "",
+        steps: puzzle.line.map(() => "Find the best move."),
+      }
+    : undefined;
+  const course = custom ?? courses[source];
+  function nextEndless(options = endless.filter) {
+    clear();
+    void endless.next((p) => {
+      clear();
+      seek(undefined);
+      setFlip(p.start.split(" ")[1] === "b");
+      setPractice({ start: p.start, moves: [] });
+    }, options);
+  }
   const solved = progress[id]?.solved ?? [];
   const supplement = source !== id;
   const firstPly = supplement ? active.step * 2 : 0;
@@ -439,6 +461,7 @@ function App() {
     setClock(startClock(minutes, time));
     verify(undefined);
     clear();
+    endless.leave();
     setMode(0);
     setMatch(openMatch(g));
     seek(undefined);
@@ -463,6 +486,7 @@ function App() {
     viewClock(m === 0);
     clear();
     seek(undefined);
+    endless.leave();
     setMode(m);
     setId(index);
     setFlip(m === 0 && side === "b");
@@ -514,11 +538,13 @@ function App() {
                 action,
                 game: g,
                 stage,
-                course: learning ? source : undefined,
+                course: learning && !custom ? source : undefined,
                 question,
                 depth,
               },
               ctrl.signal,
+              undefined,
+              custom,
             );
       if (!ctrl.signal.aborted) respond(result);
     } catch {
@@ -622,10 +648,12 @@ function App() {
     try {
       const { next, result } = await runJob(
         "practice",
-        { game, id: source, san },
+        { game, id: source, san, custom },
         ctrl.signal,
       );
       if (ctrl.signal.aborted) return;
+      if (puzzle && (!next || next.moves.length === puzzle.line.length))
+        endless.finish(!!next);
       if (next) {
         if (mode === 2) {
           const record = solve(progress, id, tasks[taskNumber].key);
@@ -842,7 +870,7 @@ function App() {
             play={submitMove}
             locked={
               (explaining && !intent) ||
-              (learning && busy) ||
+              (learning && (busy || endless.loading)) ||
               over ||
               thinking ||
               mode === 3 ||
@@ -882,25 +910,35 @@ function App() {
         <aside>
           {learning && (
             <article>
-              <select
-                className="course"
-                aria-label={t("Exercise")}
-                value={id}
-                onChange={(e) => navigate(mode, +e.target.value)}
-              >
-                {mode === 1 ? (
-                  puzzleIds.map(courseOption)
-                ) : (
-                  <>
-                    <optgroup label={t("Openings")}>
-                      {openings.map(courseOption)}
-                    </optgroup>
-                    <optgroup label={t("Endgame drills")}>
-                      {endgames.map(courseOption)}
-                    </optgroup>
-                  </>
-                )}
-              </select>
+              {mode === 1 && (
+                <EndlessPanel
+                  session={endless}
+                  change={nextEndless}
+                  exit={() => navigate(1, id)}
+                  t={t}
+                />
+              )}
+              {!puzzle && (
+                <select
+                  className="course"
+                  aria-label={t("Exercise")}
+                  value={id}
+                  onChange={(e) => navigate(mode, +e.target.value)}
+                >
+                  {mode === 1 ? (
+                    puzzleIds.map(courseOption)
+                  ) : (
+                    <>
+                      <optgroup label={t("Openings")}>
+                        {openings.map(courseOption)}
+                      </optgroup>
+                      <optgroup label={t("Endgame drills")}>
+                        {endgames.map(courseOption)}
+                      </optgroup>
+                    </>
+                  )}
+                </select>
+              )}
               {mode === 2 && (
                 <>
                   <p>{t(courses[id].why)}</p>
@@ -940,7 +978,7 @@ function App() {
                   (mode === 2 && solved.length === 5
                     ? t("Completed")
                     : t("Well played!")) +
-                  (mode === 1 ? " " + t(course.why) : "")
+                  (mode === 1 && !puzzle ? " " + t(course.why) : "")
                 ) : (
                   <>
                     {t("Step")} {mode === 2 ? taskNumber + 1 : step + 1}{" "}
@@ -954,9 +992,18 @@ function App() {
               </p>
               <div className="row">
                 <button
-                  onClick={() =>
-                    navigate(mode, id, undefined, supplement ? taskIndex : 0)
-                  }
+                  onClick={() => {
+                    if (!puzzle)
+                      return navigate(
+                        mode,
+                        id,
+                        undefined,
+                        supplement ? taskIndex : 0,
+                      );
+                    clear();
+                    seek(undefined);
+                    setPractice({ start: puzzle.start, moves: [] });
+                  }}
                 >
                   {t("Retry")}
                 </button>
@@ -971,7 +1018,9 @@ function App() {
                 <button
                   className={done && following >= 0 ? "" : "primary"}
                   onClick={() =>
-                    navigate(mode, ids[(ids.indexOf(id) + 1) % ids.length])
+                    puzzle
+                      ? nextEndless()
+                      : navigate(mode, ids[(ids.indexOf(id) + 1) % ids.length])
                   }
                 >
                   {t(mode === 1 ? "Next puzzle" : "Next lesson")}
@@ -1496,6 +1545,18 @@ function App() {
                     />
                   </label>
                   <SoundSettings t={t} enabled={sound} />
+                  <details>
+                    <summary>{t("About")}</summary>
+                    <a
+                      href="https://database.lichess.org/#puzzles"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {t(
+                        "Endless puzzles from the Lichess puzzle database (CC0).",
+                      )}
+                    </a>
+                  </details>
                   <button onClick={() => void window.resetAppCache(true)}>
                     {t("Reset app cache")}
                   </button>

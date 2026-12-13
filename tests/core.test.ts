@@ -705,3 +705,41 @@ it("counts a task once and ignores stale or malformed progress", () => {
     vi.unstubAllGlobals();
   }
 });
+
+import {
+  initialStats,
+  recordResult,
+  selectPuzzle,
+  updateRating,
+} from "../chess/endless";
+it("adjusts puzzle rating by expectation and keeps it in the playable range", () => {
+  expect(updateRating(1200, 1200, true)).toBe(1216);
+  expect(updateRating(1200, 1200, false)).toBe(1184);
+  expect(updateRating(1200, 1800, true)).toBeGreaterThan(1216);
+  expect(updateRating(2000, 400, true)).toBe(2001);
+  expect(updateRating(400, 400, false)).toBe(400);
+  expect(updateRating(2699, 2699, true)).toBe(2699);
+});
+it("excludes recent solves and current puzzle even when the pool runs out", () => {
+  const p = { id: "one", rating: 1200, theme: 0, start: "", line: [] };
+  const other = { ...p, id: "two" };
+  expect(selectPuzzle([p, other], 1200, ["one"])).toBe(other);
+  expect(selectPuzzle([p, other], 1200, ["one"], "two")).toBeUndefined();
+  const failed = recordResult({ ...initialStats, streak: 3 }, p, false);
+  const retry = recordResult(failed, p, true, true);
+  expect(retry).toMatchObject({
+    streak: 0,
+    failed: 1,
+    solved: 0,
+    rating: 1184,
+    recent: ["one"],
+  });
+  const full = {
+    ...retry,
+    recent: Array.from({ length: 100 }, (_, i) => String(i)),
+  };
+  const solved = recordResult(full, other, true);
+  expect(solved.recent).toHaveLength(100);
+  expect(solved.recent[0]).toBe("1");
+  expect(solved.recent.at(-1)).toBe("two");
+});

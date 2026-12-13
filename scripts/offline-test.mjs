@@ -17,6 +17,24 @@ try {
   await page.waitForFunction(
     () => !!globalThis.navigator.serviceWorker.controller,
   );
+  const chunks = () =>
+    page.evaluate(async () => {
+      const names = await globalThis.caches.keys();
+      const cache = await globalThis.caches.open(
+        names.find((name) => name.startsWith("mistichess-")),
+      );
+      return (await cache.keys())
+        .map((r) => new globalThis.URL(r.url).pathname)
+        .filter((path) => path.startsWith("/endless/"));
+    });
+  expect((await chunks()).sort()).toEqual(
+    [0, 1, 2, 3].map((i) => `/endless/${i}-first.bin`),
+  );
+  await page.locator(".setup").getByTitle("Close").click();
+  await page.getByText("Puzzles").click();
+  await page.getByText("Endless", { exact: true }).click();
+  await expect(page.getByLabel("Puzzle theme")).toBeVisible();
+  expect(await chunks()).toHaveLength(5);
   await page.context().setOffline(true);
   await page.reload();
   await page.locator(".setup").getByTitle("Close").click();
@@ -38,6 +56,13 @@ try {
   await page.getByText("Lessons").click();
   await expect(selected).toHaveText("Italian Game · 1/5");
   await expect(page.getByText(/Step 2 of 5/)).toBeVisible();
+  await page.getByText("Puzzles").click();
+  await page.getByText("Endless", { exact: true }).click();
+  await page.getByLabel("Rating range").selectOption("3");
+  await expect(
+    page.locator("aside strong").filter({ hasText: / · (19|2[0-6])\d\d · #/ }),
+  ).toBeVisible();
+  expect(await chunks()).toHaveLength(5);
   expect(errors).toEqual([]);
 } finally {
   await browser.close();
