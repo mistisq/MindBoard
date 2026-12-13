@@ -1,3 +1,6 @@
+import type { Color } from "chess.js";
+import { MyGames } from "./MyGames";
+import { archiveMatch, restoreReview, reviewGame } from "./gameReview";
 import { SoundSettings } from "./SoundSettings";
 import { Setup, Languages } from "./Setup";
 import { boards, savedTheme, type Theme } from "./themes";
@@ -133,8 +136,25 @@ function App() {
   const match = liveMatch.game;
   const [level, setLevel] = useState(1),
     [flip, setFlip] = useState(false);
-  const [side, setSide] = useState("w"),
+  const [side, setSide] = useState<Color>("w"),
     [sound, setSound] = useState(true);
+  const [minutes, setMinutes] = useState(0);
+  const [archived, setArchived] = useState<Game>();
+  const [storageError, setStorageError] = useState(false);
+  const storageFailed = useCallback(() => setStorageError(true), []);
+  useEffect(() => {
+    if (
+      match.result ||
+      liveMatch.board.isGameOver() ||
+      match.moves.length >= maxPlies
+    )
+      archiveMatch(
+        match,
+        { color: side, level, minutes },
+        depth,
+        storageFailed,
+      );
+  }, [liveMatch, match, side, level, minutes, depth, storageFailed]);
   const [modal, show] = useState("Welcome!"),
     [input, edit] = useState(""),
     [error, fail] = useState("");
@@ -153,7 +173,7 @@ function App() {
       {t(courses[i].title)}
     </option>
   );
-  const game = learning ? practice : match;
+  const game = learning ? practice : mode === 3 && archived ? archived : match;
   const n = game.moves.length,
     pos = ply ?? n;
   const current = useMemo(
@@ -313,7 +333,10 @@ function App() {
     latestJump.current = jump;
   });
   const jumpTo = useCallback((p: number) => latestJump.current(p), []);
-  function start(g = initial, color = "w", minutes = 0) {
+  function start(g = initial, color: Color = "w", minutes = 0) {
+    setMinutes(minutes);
+    setArchived(undefined);
+    setStorageError(false);
     const time = performance.now();
     tick(time);
     setClock(startClock(minutes, time));
@@ -326,7 +349,8 @@ function App() {
     setFlip(color === "b");
     show("");
   }
-  function navigate(m: number, index = m === 2 ? 4 : 0) {
+  function navigate(m: number, index = m === 2 ? 4 : 0, saved?: Game) {
+    setArchived(saved);
     viewClock(m === 0);
     clear();
     seek(undefined);
@@ -335,7 +359,8 @@ function App() {
     setFlip(m === 0 && side === "b");
     if (m === 1 || m === 2)
       setPractice({ start: courses[index].start, moves: [] });
-    if (m === 3 && match.moves.length) void coach("review", undefined, match);
+    const target = saved ?? match;
+    if (m === 3 && target.moves.length) void coach("review", undefined, target);
   }
   async function coach(action: string, question?: string, g: Game = current) {
     pending.current?.abort();
@@ -347,17 +372,20 @@ function App() {
     if (question) ask("");
     respond({});
     try {
-      const result = await request(
-        {
-          action,
-          game: g,
-          stage,
-          course: learning && action !== "review" ? id : undefined,
-          question,
-          depth,
-        },
-        ctrl.signal,
-      );
+      const result =
+        action === "review"
+          ? await reviewGame(g, depth, ctrl.signal, storageFailed)
+          : await request(
+              {
+                action,
+                game: g,
+                stage,
+                course: learning ? id : undefined,
+                question,
+                depth,
+              },
+              ctrl.signal,
+            );
       if (!ctrl.signal.aborted) respond(result);
     } catch {
       if (!ctrl.signal.aborted)
@@ -604,6 +632,7 @@ function App() {
               flip={() => setFlip(!flip)}
               settings={() => show("Settings")}
               transfer={io}
+              myGames={() => show("My games")}
             />
           </div>
         </div>
@@ -640,6 +669,7 @@ function App() {
             }
           />
           {player(false)}
+          {storageError && <p role="alert">{t("Game storage unavailable.")}</p>}
           {error && !modal && (
             <button
               onClick={() => {
@@ -748,7 +778,11 @@ function App() {
                 (busy ? (
                   t("Analyzing the position…")
                 ) : mode === 3 ? (
-                  t("Play a game or import a PGN to review key moments.")
+                  game.result && !n ? (
+                    t("Result") + " " + game.result
+                  ) : (
+                    t("Play a game or import a PGN to review key moments.")
+                  )
                 ) : learning ? (
                   t("Ask for a hint or try a move on the board.")
                 ) : over ? (
@@ -1020,7 +1054,19 @@ function App() {
                   <X />
                 </button>
               </h2>
-              {modal === "Import / Export" ? (
+              {modal === "My games" ? (
+                <MyGames
+                  t={t}
+                  language={language}
+                  levels={levels}
+                  review={(record, saved) => {
+                    restoreReview(saved, record);
+                    navigate(3, 0, saved);
+                    setFlip(record.color === "b");
+                    show("");
+                  }}
+                />
+              ) : modal === "Import / Export" ? (
                 <>
                   <p>
                     {t(
@@ -1031,9 +1077,7 @@ function App() {
                     <button onClick={() => edit(board.fen())}>
                       {t("Export FEN")}
                     </button>
-                    <button onClick={exportPgn}>
-                      {t("Export PGN")}
-                    </button>
+                    <button onClick={exportPgn}>{t("Export PGN")}</button>
                   </div>
                   <textarea
                     aria-label={t("PGN or FEN")}

@@ -6,6 +6,7 @@ import {
   ArrowRightLeft,
   ArrowDownUp,
   Menu,
+  History,
   Plus,
   Settings,
   X,
@@ -22,6 +23,7 @@ export function GameMenu({
   flip,
   settings,
   transfer,
+  myGames,
 }: {
   t: (key: string) => string;
   style: PieceStyle;
@@ -32,11 +34,13 @@ export function GameMenu({
   flip: () => void;
   settings: () => void;
   transfer: () => void;
+  myGames: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const actions = [
     [Plus, "New game", newGame],
+    [History, "My games", myGames],
     [ArrowDownUp, "Flip board", flip],
     [ArrowRightLeft, "Import / Export", transfer],
     [Settings, "Settings", settings],
