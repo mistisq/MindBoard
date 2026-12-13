@@ -9,6 +9,16 @@ export const messages: Record<
   string,
   Partial<Record<"es" | "fr" | "de" | "pt", string>>
 > = {
+  "Daily puzzle": {},
+  "Best streak": {},
+  "New puzzle in": {},
+  "Solved today": {},
+  "Play today": {},
+  Calendar: {},
+  "Previous month": {},
+  "Next month": {},
+  "Past puzzles don’t change your streak.": {},
+  "Back to play": {},
   "Green arrows suggest a move. Red arrows show a threat. Dots show legal moves and rings mark captures.":
     {},
   "Cannot save sound. Try a short audio file or check browser storage.": {},
