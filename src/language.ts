@@ -5,7 +5,30 @@ export function isLanguage(value: string | null): value is Language {
   return !!value && Object.hasOwn(languages, value);
 }
 
-const messages: Record<string, Record<"es" | "fr" | "de" | "pt", string>> = {
+export const messages: Record<
+  string,
+  Partial<Record<"es" | "fr" | "de" | "pt", string>>
+> = {
+  "Green arrows suggest a move. Red arrows show a threat. Dots show legal moves and rings mark captures.":
+    {},
+  "Cannot save sound. Try a short audio file or check browser storage.": {},
+  "Sound event": {},
+  Openings: {},
+  "Endgame drills": {},
+  "Reset app cache": {},
+  "A standout move that offers a piece but keeps a good position.": {},
+  "A move clearly stronger than the next choice.": {},
+  "The engine’s first choice or an immediate checkmate.": {},
+  "A sound alternative that gives up very little.": {},
+  "A small slip that gives the opponent more options.": {},
+  "A clear setback, such as losing a pawn without compensation.": {},
+  Blue: {},
+  Green: {},
+  Red: {},
+  Gold: {},
+  "Explain position": {},
+  "FPS · ms": {},
+
   "Explain your move": {
     es: "Explica tu jugada",
     fr: "Explique ton coup",
@@ -1588,6 +1611,7 @@ export function useLanguage() {
 }
 
 const aliases: Record<string, string> = {
+  "Explain position": "Explain move",
   white: "White",
   black: "Black",
   Difficulty: "Opponent difficulty",
@@ -1601,7 +1625,10 @@ const aliases: Record<string, string> = {
   "Enable sound": "Sound on",
   "Game review": "Review game",
 };
-export function translate(language: Language, key: string): string {
+export function directTranslation(
+  language: Language,
+  key: string,
+): string | undefined {
   if (language === "en") return key;
   if (
     language === "es" ||
@@ -1609,7 +1636,14 @@ export function translate(language: Language, key: string): string {
     language === "de" ||
     language === "pt"
   )
-    return messages[key]?.[language] ?? key;
+    return messages[key]?.[language];
   const labels: Record<string, string> = interfaceText[language];
-  return labels[aliases[key] ?? key] ?? key;
+  return Object.hasOwn(labels, key) ? labels[key] : undefined;
+}
+
+export function translate(language: Language, key: string): string {
+  const direct = directTranslation(language, key);
+  if (direct !== undefined) return direct;
+  const alias = aliases[key];
+  return alias ? (directTranslation(language, alias) ?? key) : key;
 }

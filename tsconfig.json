@@ -10,5 +10,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src", "server", "chess", "tests", "*.ts"]
+  "include": ["src", "server", "chess", "tests", "scripts", "*.ts"]
 }

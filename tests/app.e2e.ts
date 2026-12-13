@@ -432,6 +432,14 @@ test("offers 25 languages and keeps exercises accessible on mobile", async ({
   await page.getByRole("button", { name: "Белые", exact: true }).click();
   await page.getByText("Задачи", { exact: true }).click();
   await expect(page.locator(".course option")).toHaveCount(42);
+  await expect(
+    page.getByText(/Одновременно дайте шах и нападите на ферзя/),
+  ).toBeVisible();
+  await expect(page.getByText("Следующая задача")).toBeVisible();
+  await expect(page.getByText("Объяснить позицию")).toBeVisible();
+  await page.getByTitle("Настройки").click();
+  await expect(page.getByText("Сбросить кеш приложения")).toBeVisible();
+  await page.getByTitle("Закрыть").click();
   await page.getByText("Уроки", { exact: true }).click();
   await expect(page.locator(".course option")).toHaveCount(43);
 });

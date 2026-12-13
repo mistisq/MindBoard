@@ -320,12 +320,36 @@ describe("computer decisions", () => {
 });
 
 import { interfaceText, languages } from "../src/locales";
-import { isLanguage, translate } from "../src/language";
+import { directTranslation, isLanguage, translate } from "../src/language";
+import { englishKeys, missingKeys } from "../scripts/localeCoverage";
+
+it("keeps Russian and English key sets identical without fallback", () => {
+  expect(new Set(Object.keys(interfaceText.ru))).toEqual(englishKeys);
+  expect(missingKeys("ru")).toEqual([]);
+  for (const [key, value] of Object.entries(interfaceText.ru)) {
+    expect(translate("ru", key), key).toBe(value);
+  }
+});
+
+it("reports missing direct translations in both catalog formats", () => {
+  expect(missingKeys("en")).toEqual([]);
+  for (const language of ["es", "it"] as const) {
+    expect(missingKeys(language)).not.toContain("Play");
+    const missing = new Set(missingKeys(language));
+    for (const key of englishKeys) {
+      expect(missing.has(key), key).toBe(
+        !directTranslation(language, key)?.trim(),
+      );
+    }
+  }
+});
+
 it("keeps new interface translations aligned and falls back for missing text", () => {
   expect(Object.keys(languages)).toHaveLength(25);
   expect(isLanguage("constructor")).toBe(false);
   for (const [code, pack] of Object.entries(interfaceText)) {
-    expect(Object.keys(pack)).toEqual(Object.keys(interfaceText.it));
+    if (code !== "ru")
+      expect(Object.keys(pack)).toEqual(Object.keys(interfaceText.it));
     expect(Object.values(pack).every(Boolean)).toBe(true);
     if (!isLanguage(code)) throw Error(code);
     expect(translate(code, "Play")).toBe(pack.Play);
