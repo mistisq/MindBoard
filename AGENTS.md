@@ -59,3 +59,7 @@ Implemented offline production reload, worker grading and tactics, multicolor to
 3. Calibrate ratings and grades with annotated positions, expand endgames and handle equivalent motif solutions. Geometry can overstate attacks by pinned pieces.
 4. Add review progress and persist exercise progress locally.
 5. Extract the history and coach panels. Improve keyboard navigation, dialog focus and screen-reader announcements.
+
+## Twin opponent
+
+`chess/twin.ts` builds a frequency table from finished games and estimates playing strength and tactical errors. Preserve the five preset indices in saved games. The twin uses the next index. Keep submittedPlies independent of optional timing insights. `src/useTwin.ts` rebuilds on archive changes and grade completion. Training uses a separate short-lived analysis worker to avoid blocking play. Only the current position's row and profile go to the twin move job. Keep the model local and out of coach requests. Exercise the threshold and engine fallback with `npx playwright test -g "unlocks the twin"`.

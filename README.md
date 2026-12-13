@@ -51,3 +51,11 @@ Enable **Settings → Experimental · My profile**, finish a game, then open **M
 The profile counts your own moves played with the feature enabled in the latest 100 saved games. Imported moves, bot replies and older games without player tracking are excluded. Keep the option on until the game ends to save insights. If analysis was interrupted, reopen the game in **My games** to finish grading. Turning the option off hides insights. **My games → Clear all** deletes the underlying games and their insights.
 
 Causes are estimates from local Stockfish lines and board patterns. A direct mate or capture of a hanging piece takes priority over other patterns. **Other** means the rules found no clear explanation. **Played too fast** is an additional flag for mistakes and blunders taking under 0.5 seconds in Bullet, 1 second in Blitz or 2 seconds in Rapid. Paused time is excluded. No chat provider is involved.
+
+## Play your twin
+
+In **New game → Opponent difficulty**, choose **My twin** after 30 finished games with at least one move of your own. The setup screen shows how many more games you need. The twin uses the latest 100 saved games on this device. Clearing My games resets it. Newly imported moves are excluded. Older games without move markers use the saved player color, which can include moves from old PGN imports.
+
+For familiar positions the twin samples your moves in proportion to how often you played them. Try playing Black to face your own White openings. Elsewhere it uses Stockfish with an approximate performance rating based on results against the five preset opponents. Below 1320 it varies shallow search choices. Without preset results it defaults to 900.
+
+The twin uses the same mistake categories as My profile across the archive, even when the experimental profile display is off. It divides the most common specific mistake count by your number of graded moves. At that probability in a new position, it looks for a Stockfish line that repeats that mistake. It keeps the ordinary engine choice if none matches. Pending reviews contribute moves immediately and update the mistake rate when grading finishes.

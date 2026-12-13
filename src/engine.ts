@@ -14,16 +14,20 @@ export async function runJob<K extends keyof Inputs>(
   signal: AbortSignal,
 ) {
   signal.throwIfAborted();
-  const worker = (service ??= new Worker(
-    new URL("./analysis.worker.ts", import.meta.url),
-    { type: "module" },
-  ));
+  // A full archive replay must not hold up live analysis or timed moves.
+  const createWorker = () =>
+    new Worker(new URL("./analysis.worker.ts", import.meta.url), {
+      type: "module",
+    });
+  const worker =
+    kind === "train" ? createWorker() : (service ??= createWorker());
   worker.onmessage = ({ data }) => {
     if (data === "engine-load-error") void window.resetAppCache();
   };
   const { port1, port2 } = new MessageChannel();
   return new Promise<Outputs[K]>((resolve, reject) => {
     function cleanup() {
+      if (kind === "train") worker.terminate();
       port1.close();
       signal.removeEventListener("abort", abort);
       worker.removeEventListener("error", fail);

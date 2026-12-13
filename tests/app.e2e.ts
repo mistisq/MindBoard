@@ -837,3 +837,50 @@ test("archives only the student's intent and shows the match rate after reload",
   await page.getByText("This month").click();
   await expect(page.locator(".intentStats")).toContainText("0/1 (0%)");
 });
+
+test("unlocks the twin at 30 games, plays from history, then uses Stockfish", async ({
+  page,
+}) => {
+  await page.getByText("New game").click();
+  const setup = page.locator(".setup");
+  const difficulty = setup.getByLabel("Difficulty");
+  await expect(setup.locator(".twinStatus")).toContainText(
+    "30 more games needed",
+  );
+  async function seed(count: number) {
+    await page.evaluate(async (count) => {
+      const path = "/src/archive.ts";
+      const { saveGame }: typeof import("../src/archive") = await import(path);
+      const gamePath = "/chess/game.ts";
+      const { initial }: typeof import("../chess/game") = await import(
+        gamePath
+      );
+      for (let i = 0; i < count; i++)
+        await saveGame(
+          { ...initial, moves: ["a3", "a6"], result: "1/2-1/2" },
+          { color: "w", minutes: 0, level: 2 },
+          8,
+        );
+    }, count);
+  }
+  await seed(29);
+  await expect(setup.locator(".twinStatus")).toContainText(
+    "1 more game needed",
+  );
+  await expect(difficulty.locator('[value="5"]')).toBeDisabled();
+  await seed(1);
+  await expect(setup.locator(".twinStatus")).toContainText("≈1400");
+  await difficulty.selectOption("5");
+  await setup.getByRole("button", { name: "Black", exact: true }).click();
+  await expect(page.locator(".moves button").first()).toHaveText("a3");
+  await move(page, "e7", "e5");
+  await expect(page.locator(".moves button")).toHaveCount(3, {
+    timeout: 10000,
+  });
+  await page.evaluate(async () => {
+    const path = "/src/archive.ts";
+    const { clearGames }: typeof import("../src/archive") = await import(path);
+    await clearGames();
+  });
+  await expect(page.locator(".player select").first()).toHaveValue("1");
+});

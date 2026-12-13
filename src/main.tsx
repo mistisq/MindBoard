@@ -80,6 +80,8 @@ import {
 } from "../chess/learning";
 import { marks, accuracy, type Candidate, type Grade } from "../chess/analysis";
 import { explainMotifs, purpose } from "../chess/explain";
+import { minimumGames, positionKey, twinLevel } from "../chess/twin";
+import { useTwin } from "./useTwin";
 import { bots } from "../chess/coach";
 import { usePosition, scoreText } from "./position";
 
@@ -108,6 +110,7 @@ const tabs = ["Play", "Puzzles", "Lessons", "Review"];
 function App() {
   const { language, setLanguage, t } = useLanguage();
   const levels = bots.map((b) => t(b.name) + " · " + b.elo);
+  levels.push(t("My twin"));
   const [pieceStyle, setPieceStyle] = useState(savedStyle);
   const [theme, setTheme] = useState<Theme>(savedTheme);
   useEffect(() => {
@@ -159,6 +162,17 @@ function App() {
   const match = liveMatch.game;
   const [level, setLevel] = useState(1),
     [flip, setFlip] = useState(false);
+  const { twin, unavailable } = useTwin(setLevel);
+  const needed = Math.max(0, minimumGames - (twin?.games ?? 0));
+  const twinStatus = unavailable
+    ? t("Game storage unavailable.")
+    : !twin
+      ? "…"
+      : needed
+        ? needed +
+          " " +
+          t(needed === 1 ? "more game needed" : "more games needed")
+        : "≈" + twin.elo;
   const [side, setSide] = useState<Color>("w"),
     [sound, setSound] = useState(true);
   const [minutes, setMinutes] = useState(0);
@@ -176,6 +190,7 @@ function App() {
         {
           color: side,
           level,
+          submittedPlies: Object.keys(learnerMoves.current).map(Number),
           minutes,
           intents: Object.keys(choices.current).length
             ? { ...choices.current }
@@ -310,7 +325,7 @@ function App() {
       flag(next);
       return false;
     }
-    if (experimental && clock.turn === side)
+    if (clock.turn === side)
       learnerMoves.current[n + 1] = Math.round(clock.turnBalance - next[side]);
     tick(time);
     setClock(next);
@@ -480,18 +495,31 @@ function App() {
     const ctrl = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const { move } = await request(
-          { action: "play", level, game: match },
-          ctrl.signal,
-          clock
-            ? Math.max(
-                25,
-                Math.floor(
-                  remaining(clock, clock.turn, performance.now()) / 50,
-                ),
+        const moveTimeMs = clock
+          ? Math.max(
+              25,
+              Math.floor(remaining(clock, clock.turn, performance.now()) / 50),
+            )
+          : undefined;
+        const fen = liveMatch.board.fen();
+        const { move } =
+          level === twinLevel && twin && twin.games >= minimumGames
+            ? await runJob(
+                "twin",
+                {
+                  fen,
+                  row: twin.table.get(positionKey(fen)),
+                  elo: twin.elo,
+                  weakness: twin.weakness,
+                  moveTimeMs,
+                },
+                ctrl.signal,
               )
-            : undefined,
-        );
+            : await request(
+                { action: "play", level, game: match },
+                ctrl.signal,
+                moveTimeMs,
+              );
         if (!ctrl.signal.aborted && move) {
           const next = advanceMatch(liveMatch, move);
           if (!switchClock()) return;
@@ -513,6 +541,7 @@ function App() {
     thinking,
     match,
     level,
+    twin,
     retry,
     checking,
     warn,
@@ -535,7 +564,7 @@ function App() {
     if (!learning) {
       const next = advanceMatch(liveMatch, san);
       if (!clock) {
-        if (experimental) learnerMoves.current[n + 1] = null;
+        learnerMoves.current[n + 1] = null;
         if (explaining && intent) {
           choices.current[n + 1] = intent;
           setPlan({ intent, ply: n + 1 });
@@ -603,7 +632,8 @@ function App() {
   const piece = (color: string) => <span className={"disc " + color} />;
   const difficulty = (
     <label className="level">
-      {levels[level]} <ChevronDown size={14} />
+      {levels[level]}
+      {level === twinLevel && " · " + twinStatus} <ChevronDown size={14} />
       <select
         aria-label={t("Difficulty")}
         value={level}
@@ -613,8 +643,8 @@ function App() {
         }}
       >
         {levels.map((l, i) => (
-          <option key={l} value={i}>
-            {l} · {t(bots[i].style)}
+          <option key={l} value={i} disabled={i === twinLevel && needed > 0}>
+            {l} · {i === twinLevel ? twinStatus : t(bots[i].style)}
           </option>
         ))}
       </select>
@@ -1197,7 +1227,18 @@ function App() {
           welcome={modal === "Welcome!"}
           t={t}
           languages={languages}
-          difficulty={difficulty}
+          difficulty={
+            <>
+              {difficulty}
+              <small className="twinStatus" role="status">
+                {t("My twin")} · {twinStatus}
+                {twin &&
+                  !needed &&
+                  twin.weakness &&
+                  " · " + t(twin.weakness.cause)}
+              </small>
+            </>
+          }
           theme={theme}
           chooseTheme={setTheme}
           style={pieceStyle}

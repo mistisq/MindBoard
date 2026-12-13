@@ -1514,3 +1514,9 @@ nav button,
   background: #fff3e7;
   border-radius: 12px;
 }
+
+.twinStatus {
+  flex-basis: 100%;
+  color: #695f57;
+  line-height: 1.4;
+}
