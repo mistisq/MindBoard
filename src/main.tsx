@@ -56,6 +56,9 @@ import { Board } from "./Board";
 import { Owl, reaction } from "./Owl";
 import {
   initial,
+  maxPlies,
+  openMatch,
+  advanceMatch,
   parseGame,
   replay,
   replayWithHistory,
@@ -125,8 +128,9 @@ function App() {
   }, []);
   const [mode, setMode] = useState(0),
     [id, setId] = useState(0);
-  const [match, setMatch] = useState(initial),
+  const [liveMatch, setMatch] = useState(() => openMatch(initial)),
     [practice, setPractice] = useState(initial);
+  const match = liveMatch.game;
   const [level, setLevel] = useState(1),
     [flip, setFlip] = useState(false);
   const [side, setSide] = useState("w"),
@@ -162,12 +166,13 @@ function App() {
   );
   const focus = answer.report?.[pos];
   const { board, history } = useMemo(() => {
+    if (game === match && pos === n && !variation) return liveMatch;
     const { board: b, history } = replayWithHistory(current);
     if (variation)
       for (const move of focus?.best.pv.slice(0, variation) ?? [])
         history.push(b.move(move));
     return { board: b, history };
-  }, [game, pos, variation, focus]);
+  }, [game, pos, variation, focus, liveMatch]);
   const live = usePosition(board, depth, history.at(-1));
   const badge = variation
     ? undefined
@@ -206,7 +211,10 @@ function App() {
   const done =
     learning &&
     (n === course.line.length || (pos === n && board.isCheckmate()));
-  const over = useMemo(() => board.isGameOver(), [board]) || !!current.result;
+  const over =
+    useMemo(() => board.isGameOver(), [board]) ||
+    !!current.result ||
+    pos >= maxPlies;
   const intro = !answerText && !busy && !mode && !n;
   const mood = answer.attempt
     ? answer.attempt.correct
@@ -218,7 +226,10 @@ function App() {
   function flag(timer: Clock) {
     clear();
     setClock(timer);
-    setMatch({ ...match, result: timer.turn === "w" ? "0-1" : "1-0" });
+    setMatch({
+      ...liveMatch,
+      game: { ...match, result: timer.turn === "w" ? "0-1" : "1-0" },
+    });
   }
   function switchClock() {
     if (!clock) return true;
@@ -309,7 +320,7 @@ function App() {
     verify(undefined);
     clear();
     setMode(0);
-    setMatch(g);
+    setMatch(openMatch(g));
     seek(undefined);
     setSide(color);
     setFlip(color === "b");
@@ -377,8 +388,7 @@ function App() {
             : undefined,
         );
         if (!ctrl.signal.aborted && move) {
-          const next = { ...match, moves: [...match.moves, move] };
-          replay(next);
+          const next = advanceMatch(liveMatch, move);
           if (!switchClock()) return;
           setMatch(next);
           clear();
@@ -405,8 +415,8 @@ function App() {
     if (!learning && !switchClock()) return;
     playMove(san, dropped);
     if (!learning) {
-      const next = { ...game, moves: [...game.moves, san] };
-      if (!clock) verify(next);
+      const next = advanceMatch(liveMatch, san);
+      if (!clock) verify(next.game);
       setMatch(next);
       return;
     }
@@ -457,7 +467,7 @@ function App() {
       result: undefined,
     };
     if (learning) setPractice(next);
-    else setMatch(next);
+    else setMatch(openMatch(next));
   }
   const piece = (color: string) => <span className={"disc " + color} />;
   const difficulty = (
@@ -538,6 +548,11 @@ function App() {
       </div>
     );
   };
+  function exportPgn() {
+    // The live board retains only the history needed for repetition.
+    const full = board === liveMatch.board ? replay(match) : board;
+    edit(full.pgn());
+  }
   const io = () => {
     edit("");
     fail("");
@@ -1016,7 +1031,7 @@ function App() {
                     <button onClick={() => edit(board.fen())}>
                       {t("Export FEN")}
                     </button>
-                    <button onClick={() => edit(board.pgn())}>
+                    <button onClick={exportPgn}>
                       {t("Export PGN")}
                     </button>
                   </div>

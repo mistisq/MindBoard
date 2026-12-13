@@ -67,6 +67,19 @@ test("imports mate and selects a turning point", async ({ page }) => {
   await page.getByText("Reset", { exact: true }).click();
   await expect(page.locator('[title="g2"] span')).toHaveCount(1);
 });
+test("exports the full game after a live move from an imported position", async ({
+  page,
+}) => {
+  await page.getByTitle("Import / Export").click();
+  await page.getByLabel("PGN or FEN").fill("1. e4 a6 2. e5 d5 *");
+  await page.getByRole("button", { name: "Import", exact: true }).click();
+  await move(page, "e5", "d6");
+  await page.getByTitle("Import / Export").click();
+  await page.getByText("Export PGN").click();
+  await expect(page.getByLabel("PGN or FEN")).toHaveValue(
+    /1\. e4 a6 2\. e5 d5 3\. exd6/,
+  );
+});
 test("rejects fabricated moves before analysis", async ({ request }) => {
   const res = await request.post("/api/chess", {
     data: {

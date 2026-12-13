@@ -1,11 +1,16 @@
 import { Chess, DEFAULT_POSITION, type Move } from "chess.js";
 export type Game = { start: string; moves: string[]; result?: string };
+export const maxPlies = 600;
 export const initial: Game = { start: DEFAULT_POSITION, moves: [] };
 export function replay(game: Game) {
   return replayWithHistory(game).board;
 }
 export function replayWithHistory({ start, moves, result }: Game) {
-  if (typeof start !== "string" || !Array.isArray(moves) || moves.length > 600)
+  if (
+    typeof start !== "string" ||
+    !Array.isArray(moves) ||
+    moves.length > maxPlies
+  )
     throw Error("Bad game");
   if (result !== undefined && !["1-0", "0-1", "1/2-1/2"].includes(result))
     throw Error("Bad result");
@@ -59,6 +64,33 @@ export function replayWithHistory({ start, moves, result }: Game) {
     b.setHeader("Result", ending);
   return { board: b, history };
 }
+export function openMatch(game: Game) {
+  return { game, ...replayWithHistory(game) };
+}
+
+export function advanceMatch(
+  { game, history }: ReturnType<typeof openMatch>,
+  san: string,
+) {
+  if (game.result || game.moves.length >= maxPlies)
+    throw Error("Game finished");
+
+  // A capture or pawn move makes every earlier position unreachable.
+  // Replaying from just after it preserves all possible repetitions and
+  // the FEN counters without mutating the board React is displaying.
+  const last = history.findLastIndex((m) => m.piece === "p" || m.captured);
+  const next = { ...game, moves: [...game.moves, san] };
+  const tail = replayWithHistory({
+    start: history[last]?.after ?? game.start,
+    moves: next.moves.slice(last + 1),
+  });
+  return {
+    game: next,
+    board: tail.board,
+    history: [...history, tail.history[tail.history.length - 1]],
+  };
+}
+
 export function parseGame(input: string): Game {
   const raw = input.trim();
   if (!raw) throw Error();

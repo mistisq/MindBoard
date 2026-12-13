@@ -1,6 +1,13 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { Chess } from "chess.js";
-import { initial, replay, replayWithHistory, parseGame } from "../chess/game";
+import {
+  openMatch,
+  advanceMatch,
+  initial,
+  replay,
+  replayWithHistory,
+  parseGame,
+} from "../chess/game";
 import {
   attempt,
   courses,
@@ -36,6 +43,36 @@ describe("position integrity", () => {
     const b = replay({ start: c.start, moves: c.line });
     expect(replay(parseGame(b.pgn())).fen()).toEqual(b.fen());
     expect(parseGame(b.fen()).start).toEqual(b.fen());
+  });
+  it("advances live matches without replaying irreversible history", () => {
+    const first = openMatch({ ...initial, moves: ["e4", "a6", "e5", "d5"] });
+    const next = advanceMatch(first, "exd6");
+    expect(next.board.history()).toEqual(["exd6"]);
+    expect(next.history.at(-1)?.isEnPassant()).toBe(true);
+    expect(next.history.map((move) => move.san)).toEqual(next.game.moves);
+    expect(next.board.fen()).toBe(replay(next.game).fen());
+    expect(first.board.history()).toEqual(first.game.moves);
+    expect(() => advanceMatch(first, "--")).toThrow();
+    expect(() => advanceMatch(first, "e5")).toThrow();
+    expect(() => advanceMatch(first, "exd6+")).toThrow();
+  });
+  it("keeps repetition from the exact position after a pawn move", () => {
+    let match = openMatch(initial);
+    for (const san of [
+      "e4",
+      "e5",
+      "Nf3",
+      "Nf6",
+      "Ng1",
+      "Ng8",
+      "Nf3",
+      "Nf6",
+      "Ng1",
+      "Ng8",
+    ])
+      match = advanceMatch(match, san);
+    expect(match.board.isThreefoldRepetition()).toBe(true);
+    expect(() => advanceMatch(match, "d4")).toThrow();
   });
   it("preserves draws by repetition", () => {
     expect(
