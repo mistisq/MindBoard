@@ -7,6 +7,7 @@ export type Details = {
   color: Color;
   level: number;
   minutes: number;
+  intents?: import("../chess/intent").Choices;
   learnerMoves?: import("../chess/insights").LearnerMoves;
 };
 export type SavedGame = Details & {

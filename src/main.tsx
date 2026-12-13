@@ -1,3 +1,4 @@
+import { intents, type Intent, type Choices } from "../chess/intent";
 import type { Color } from "chess.js";
 import { MyProfile } from "./MyProfile";
 import { causeOf, type LearnerMoves } from "../chess/insights";
@@ -78,7 +79,7 @@ import {
   orderedLessons,
 } from "../chess/learning";
 import { marks, accuracy, type Candidate, type Grade } from "../chess/analysis";
-import { explainMotifs } from "../chess/explain";
+import { explainMotifs, purpose } from "../chess/explain";
 import { bots } from "../chess/coach";
 import { usePosition, scoreText } from "./position";
 
@@ -124,6 +125,17 @@ function App() {
       return false;
     }
   });
+  const [explain, setExplain] = useState(() => {
+    try {
+      return localStorage.getItem("mistichess.explain") === "true";
+    } catch {
+      return false;
+    }
+  });
+  const choices = useRef<Choices>({});
+  const [intent, chooseIntent] = useState<Intent>();
+  const [plan, setPlan] = useState<{ intent: Intent; ply: number }>();
+  const profileEnabled = experimental || explain;
   const learnerMoves = useRef<LearnerMoves>({});
   const [clock, setClock] = useState<Clock>();
   const [now, tick] = useState(() => performance.now());
@@ -165,6 +177,9 @@ function App() {
           color: side,
           level,
           minutes,
+          intents: Object.keys(choices.current).length
+            ? { ...choices.current }
+            : undefined,
           learnerMoves: experimental ? { ...learnerMoves.current } : undefined,
         },
         depth,
@@ -224,11 +239,22 @@ function App() {
     : (answer.report?.[pos - 1] ?? live?.last);
   // Only play() can mark a game as a learner submission. Freeze that
   // response through the bot reply, even if the new position grades later.
+  const explaining = explain && !clock && !mode && pos === n;
   const submitted =
-    !mode && check === match && pos === n && feedback ? live?.last : undefined;
+    !mode && check === match && pos === n && (feedback || plan)
+      ? live?.last
+      : undefined;
   const learner = submitted ?? reviewed;
-  const warn = submitted?.label === "Blunder";
-  const checking = feedback && check === match && !live;
+  const plannedMove = plan && learner ? history[plan.ply - 1] : undefined;
+  const idea = useMemo(
+    () =>
+      plannedMove && learner && language === "en"
+        ? purpose(plannedMove, learner.motifs)
+        : undefined,
+    [plannedMove, learner, language],
+  );
+  const warn = feedback && submitted?.label === "Blunder";
+  const checking = !!(feedback || plan) && check === match && !live;
   const needsLegal = !!(
     (answer.guidance && language !== "en") ||
     (mode === 3 && (focus || badge?.reply)) ||
@@ -339,6 +365,8 @@ function App() {
                         ? "In check"
                         : "Your turn";
   function clear() {
+    chooseIntent(undefined);
+    setPlan(undefined);
     verify(undefined);
     setReviewed(undefined);
     preview(0);
@@ -361,6 +389,7 @@ function App() {
   });
   const jumpTo = useCallback((p: number) => latestJump.current(p), []);
   function start(g = initial, color: Color = "w", minutes = 0) {
+    choices.current = {};
     learnerMoves.current = {};
     setMinutes(minutes);
     setArchived(undefined);
@@ -468,7 +497,8 @@ function App() {
           if (!switchClock()) return;
           setMatch(next);
           clear();
-          setReviewed(submitted);
+          setReviewed(submitted ?? reviewed);
+          setPlan(plan);
           playMove(move);
         }
       } catch {
@@ -479,7 +509,18 @@ function App() {
       ctrl.abort();
       clearTimeout(timer);
     };
-  }, [thinking, match, level, retry, checking, warn, clock]);
+  }, [
+    thinking,
+    match,
+    level,
+    retry,
+    checking,
+    warn,
+    clock,
+    plan,
+    submitted,
+    reviewed,
+  ]);
   useEffect(() => {
     const el = document.querySelector<HTMLElement>(".moves .activeMove");
     const scroll = el?.closest(".scroll");
@@ -487,6 +528,7 @@ function App() {
   }, [pos, mode]);
   async function play(san: string, dropped = false) {
     if (thinking || over || mode === 3 || pos !== n || done) return;
+    if (explaining && !intent) return;
     clear();
     if (!learning && !switchClock()) return;
     playMove(san, dropped);
@@ -494,6 +536,10 @@ function App() {
       const next = advanceMatch(liveMatch, san);
       if (!clock) {
         if (experimental) learnerMoves.current[n + 1] = null;
+        if (explaining && intent) {
+          choices.current[n + 1] = intent;
+          setPlan({ intent, ply: n + 1 });
+        }
         verify(next.game);
       }
       setMatch(next);
@@ -547,8 +593,10 @@ function App() {
     };
     if (learning) setPractice(next);
     else {
-      for (let i = next.moves.length + 1; i <= n; i++)
+      for (let i = next.moves.length + 1; i <= n; i++) {
+        delete choices.current[i];
         delete learnerMoves.current[i];
+      }
       setMatch(openMatch(next));
     }
   }
@@ -687,7 +735,7 @@ function App() {
               flip={() => setFlip(!flip)}
               settings={() => show("Settings")}
               transfer={io}
-              profile={experimental ? () => show("My profile") : undefined}
+              profile={profileEnabled ? () => show("My profile") : undefined}
               myGames={() => show("My games")}
             />
           </div>
@@ -716,6 +764,7 @@ function App() {
             target={pos === n ? answer.target : undefined}
             play={submitMove}
             locked={
+              (explaining && !intent) ||
               (learning && busy) ||
               over ||
               thinking ||
@@ -725,6 +774,22 @@ function App() {
             }
           />
           {player(false)}
+          {explaining && !thinking && !over && (
+            <fieldset className="intentPicker">
+              <legend>
+                {t("Explain your move")} · {t("Choose your intent")}
+              </legend>
+              {intents.map((key) => (
+                <button
+                  key={key}
+                  aria-pressed={intent === key}
+                  onClick={() => chooseIntent(key)}
+                >
+                  {t(key)}
+                </button>
+              ))}
+            </fieldset>
+          )}
           {storageError && <p role="alert">{t("Game storage unavailable.")}</p>}
           {error && !modal && (
             <button
@@ -806,6 +871,28 @@ function App() {
               }
               aria-live="polite"
             >
+              {explaining && plan && learner && (
+                <div className="intentResult">
+                  <strong>
+                    {t(
+                      learner.ideas.includes(plan.intent)
+                        ? "Match"
+                        : "Different idea",
+                    )}
+                  </strong>
+                  {" · "}
+                  {t(plan.intent)} → {learner.ideas.map(t).join(", ")}
+                  <br />
+                  {learner.san} {idea && idea + "."} · {t(learner.label)}
+                  {learner.loss >= 50 && learner.reply && !warn && (
+                    <>
+                      {" "}
+                      · {t("Your opponent can play")} {learner.reply.san}
+                    </>
+                  )}
+                </div>
+              )}
+
               {warn ? (
                 <>
                   {t("That move is a blunder.")}{" "}
@@ -820,9 +907,17 @@ function App() {
                   {t("Try")} {submitted.best.san}
                   {language === "en" ? " instead." : "."}
                 </>
+              ) : plan && !answerText && !busy ? (
+                learner ? null : (
+                  t(
+                    checking
+                      ? "Analyzing the position…"
+                      : "Could not analyze this position. Please retry.",
+                  )
+                )
               ) : (
                 answerText ||
-                (!busy && learner && (
+                (!busy && feedback && learner && (
                   <span className="learnerGrade">
                     {learner.san} · {t(learner.label)} {marks[learner.label]}{" "}
                     {(language === "en" && explainMotifs(learner.motifs)) ||
@@ -864,7 +959,12 @@ function App() {
                 <button className="primary" onClick={undo}>
                   {t("Retry move")}
                 </button>
-                <button onClick={() => verify(undefined)}>
+                <button
+                  onClick={() => {
+                    if (plan) setReviewed(submitted);
+                    verify(undefined);
+                  }}
+                >
                   {t("Play on")}
                 </button>
               </div>
@@ -960,9 +1060,11 @@ function App() {
                   type="checkbox"
                   checked={feedback}
                   onChange={(e) => {
-                    setReviewed(undefined);
                     enable(e.target.checked);
-                    verify(undefined);
+                    if (!plan) {
+                      setReviewed(undefined);
+                      verify(undefined);
+                    }
                   }}
                 />
                 {t("Coach Feedback")}
@@ -1122,8 +1224,14 @@ function App() {
                   <X />
                 </button>
               </h2>
-              {modal === "My profile" && experimental ? (
-                <MyProfile t={t} language={language} review={openSaved} />
+              {modal === "My profile" && profileEnabled ? (
+                <MyProfile
+                  experimental={experimental}
+                  explain={explain}
+                  t={t}
+                  language={language}
+                  review={openSaved}
+                />
               ) : modal === "My games" ? (
                 <MyGames
                   t={t}
@@ -1204,6 +1312,28 @@ function App() {
                       type="checkbox"
                       checked={fps}
                       onChange={(e) => setFps(e.target.checked)}
+                    />
+                  </label>
+                  <label className="settings">
+                    {t("Explain your move")} · {t("Untimed games only")}
+                    <input
+                      type="checkbox"
+                      disabled={!!clock}
+                      checked={explain && !clock}
+                      onChange={(e) => {
+                        const enabled = e.target.checked;
+                        setExplain(enabled);
+                        chooseIntent(undefined);
+                        setPlan(undefined);
+                        try {
+                          localStorage.setItem(
+                            "mistichess.explain",
+                            String(enabled),
+                          );
+                        } catch {
+                          /* Session only */
+                        }
+                      }}
                     />
                   </label>
                   <label className="settings">

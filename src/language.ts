@@ -6,6 +6,59 @@ export function isLanguage(value: string | null): value is Language {
 }
 
 const messages: Record<string, Record<"es" | "fr" | "de" | "pt", string>> = {
+  "Explain your move": {
+    es: "Explica tu jugada",
+    fr: "Explique ton coup",
+    de: "Erkläre deinen Zug",
+    pt: "Explique sua jogada",
+  },
+  "Untimed games only": {
+    es: "Solo partidas sin reloj",
+    fr: "Parties sans pendule uniquement",
+    de: "Nur ohne Uhr",
+    pt: "Só partidas sem relógio",
+  },
+  "Choose your intent": {
+    es: "Elige tu intención",
+    fr: "Choisis ton intention",
+    de: "Wähle deine Absicht",
+    pt: "Escolha sua intenção",
+  },
+  Development: {
+    es: "Desarrollo",
+    fr: "Développement",
+    de: "Entwicklung",
+    pt: "Desenvolvimento",
+  },
+  Attack: { es: "Ataque", fr: "Attaque", de: "Angriff", pt: "Ataque" },
+  Defense: { es: "Defensa", fr: "Défense", de: "Verteidigung", pt: "Defesa" },
+  Trade: { es: "Cambio", fr: "Échange", de: "Abtausch", pt: "Troca" },
+  Threat: { es: "Amenaza", fr: "Menace", de: "Drohung", pt: "Ameaça" },
+  "Prepare castling": {
+    es: "Preparar el enroque",
+    fr: "Préparer le roque",
+    de: "Rochade vorbereiten",
+    pt: "Preparar o roque",
+  },
+  Match: { es: "Coincide", fr: "Ça correspond", de: "Passt", pt: "Combina" },
+  "Different idea": {
+    es: "Otra idea",
+    fr: "Autre idée",
+    de: "Andere Idee",
+    pt: "Outra ideia",
+  },
+  "Intent matches": {
+    es: "Intenciones cumplidas",
+    fr: "Intentions réalisées",
+    de: "Passende Absichten",
+    pt: "Intenções realizadas",
+  },
+  "Finish an untimed game and wait for analysis to see intent matches.": {
+    es: "Termina una partida sin reloj y espera el análisis para ver las coincidencias.",
+    fr: "Termine une partie sans pendule et attends l’analyse pour voir les résultats.",
+    de: "Beende eine Partie ohne Uhr und warte auf die Analyse, um die Ergebnisse zu sehen.",
+    pt: "Termine uma partida sem relógio e aguarde a análise para ver os resultados.",
+  },
   "My profile": {
     es: "Mi perfil",
     fr: "Mon profil",

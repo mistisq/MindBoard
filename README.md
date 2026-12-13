@@ -36,6 +36,10 @@ Repeat a mark to remove it, or use the eraser to clear your notes. Notes follow 
 
 With Coach Feedback enabled, the owl reacts to your untimed moves and keeps your feedback visible through the bot reply. Practice feedback also follows your attempt. The owl opens its beak in surprise for a blunder, looks concerned after smaller errors, and cheers for strong moves. These reactions are silent and respect reduced motion.
 
+Enable **Settings → Explain your move** in an untimed game to choose a plan before each move. The owl compares it with the ideas it detects and shows the Stockfish grade. Several plans can fit one move. A match means the move serves the plan, even if the opponent has a strong reply. The rules look for development, attacks, defensive moves, expected recaptures, threats and cleared castling paths. Other matches when none apply.
+
+After analysis finishes, **Menu → My profile** shows matches out of explained moves for this week or month across the latest 100 finished games. This works independently of Experimental insights. Taken-back moves, imported history and bot replies do not count.
+
 ## Piece sounds
 
 The six sounds in `src/pieces.wav` are trimmed, normalized excerpts from [chess pieces.wav by simone_ds](https://freesound.org/people/simone_ds/sounds/366065/), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The browser plays them locally. Use the speaker button or Settings to mute them. In Settings → Custom sounds, select a move, capture, castle, check or checkmate and choose a browser-supported audio file (up to 300 KB and 3 seconds). Clips stay in local browser storage. Preview plays the current event and Reset restores its stock sound. Checks and mates take priority over captures and castling.

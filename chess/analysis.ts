@@ -1,3 +1,4 @@
+import { moveIdeas } from "./intent";
 import { Chess, type Move, type Square } from "chess.js";
 import { describe } from "../chess/game";
 
@@ -243,6 +244,7 @@ export function grade(
     reply,
     motifs,
     after,
+    ideas: moveIdeas(m, reply),
     to: m.to,
   };
 }
