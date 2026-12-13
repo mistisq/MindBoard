@@ -7,6 +7,7 @@ import { causeOf, type LearnerMoves } from "../chess/insights";
 import type { SavedGame } from "./archive";
 import { MyGames } from "./MyGames";
 import { archiveMatch, restoreReview, reviewGame } from "./gameReview";
+import { DailyCard, useDaily } from "./Daily";
 import { useEndless, EndlessPanel } from "./Endless";
 import { themes } from "../chess/endless";
 import { SoundSettings } from "./SoundSettings";
@@ -233,6 +234,8 @@ function App() {
   const tasks = mode === 2 ? lessonTasks(id) : [];
   const active = tasks[taskIndex];
   const source = active?.source ?? id;
+  const boardSection = useRef<HTMLElement>(null);
+  const daily = useDaily();
   const endless = useEndless();
   const puzzle = mode === 1 ? endless.puzzle : undefined;
   const custom = puzzle
@@ -245,14 +248,20 @@ function App() {
       }
     : undefined;
   const course = custom ?? courses[source];
-  function nextEndless(options = endless.filter) {
+  function nextEndless(options = endless.filter, day?: string) {
+    if (day) navigate(1);
     clear();
-    void endless.next((p) => {
-      clear();
-      seek(undefined);
-      setFlip(p.start.split(" ")[1] === "b");
-      setPractice({ start: p.start, moves: [] });
-    }, options);
+    void endless.next(
+      (p) => {
+        clear();
+        seek(undefined);
+        setFlip(p.start.split(" ")[1] === "b");
+        setPractice({ start: p.start, moves: [] });
+        if (day) boardSection.current?.scrollIntoView({ block: "nearest" });
+      },
+      options,
+      day,
+    );
   }
   const solved = progress[id]?.solved ?? [];
   const supplement = source !== id;
@@ -652,8 +661,11 @@ function App() {
         ctrl.signal,
       );
       if (ctrl.signal.aborted) return;
-      if (puzzle && (!next || next.moves.length === puzzle.line.length))
-        endless.finish(!!next);
+      if (puzzle && (!next || next.moves.length === puzzle.line.length)) {
+        if (endless.daily) {
+          if (next) daily.finish(endless.daily);
+        } else endless.finish(!!next);
+      }
       if (next) {
         if (mode === 2) {
           const record = solve(progress, id, tasks[taskNumber].key);
@@ -848,7 +860,7 @@ function App() {
       </header>
       {fps && <FrameMeter />}
       <main>
-        <section>
+        <section ref={boardSection}>
           {player(true)}
           <Board
             key={[mode, id, taskIndex, game.start, game.result].join("-")}
@@ -1018,15 +1030,35 @@ function App() {
                 <button
                   className={done && following >= 0 ? "" : "primary"}
                   onClick={() =>
-                    puzzle
-                      ? nextEndless()
-                      : navigate(mode, ids[(ids.indexOf(id) + 1) % ids.length])
+                    endless.daily
+                      ? navigate(0)
+                      : puzzle
+                        ? nextEndless()
+                        : navigate(
+                            mode,
+                            ids[(ids.indexOf(id) + 1) % ids.length],
+                          )
                   }
                 >
-                  {t(mode === 1 ? "Next puzzle" : "Next lesson")}
+                  {t(
+                    endless.daily
+                      ? "Back to play"
+                      : mode === 1
+                        ? "Next puzzle"
+                        : "Next lesson",
+                  )}
                 </button>
               </div>
             </article>
+          )}
+          {(mode === 0 || mode === 1) && (
+            <DailyCard
+              progress={daily}
+              t={t}
+              language={language}
+              loading={endless.loading}
+              play={(day) => nextEndless(endless.filter, day)}
+            />
           )}
           <article className="coach">
             <h2>

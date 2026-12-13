@@ -306,6 +306,17 @@ export const interfaceText = {
       "Poważny błąd, np. strata hetmana lub dopuszczenie mata. W ćwiczeniach czerwony krzyżyk oznacza też ponowną próbę.",
   },
   ru: {
+    "Daily puzzle": "Задача дня",
+    "Best streak": "Лучшая серия",
+    "New puzzle in": "Новая задача через",
+    "Solved today": "Сегодня решено",
+    "Play today": "Решить сегодня",
+    Calendar: "Календарь",
+    "Previous month": "Предыдущий месяц",
+    "Next month": "Следующий месяц",
+    "Past puzzles don’t change your streak.":
+      "Задачи прошлых дней не влияют на серию.",
+    "Back to play": "Вернуться к игре",
     "Find the best move.": "Найдите лучший ход.",
     "Endless puzzles from the Lichess puzzle database (CC0).":
       "Задачи бесконечного режима взяты из базы задач Lichess (CC0).",

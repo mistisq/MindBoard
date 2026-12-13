@@ -8,6 +8,7 @@ import {
   themes,
   type Puzzle,
 } from "../chess/endless";
+import { dailyPick, localDay } from "../chess/daily";
 import { replay } from "../chess/game";
 
 const key = "mistichess.endless";
@@ -37,6 +38,31 @@ function readStats() {
   return initialStats;
 }
 type Filter = { band: number; theme: number };
+async function readChunk(
+  signal: AbortSignal,
+  band: number,
+  index: number,
+): Promise<Puzzle[]> {
+  signal.throwIfAborted();
+  try {
+    const response = await fetch(chunkPath(band, index), { signal });
+    if (!response.ok || !response.body) return [];
+    const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+    return await new Response(stream).json();
+  } catch {
+    signal.throwIfAborted();
+    return [];
+  }
+}
+
+async function loadDaily(day: string, signal: AbortSignal) {
+  const { band, index } = dailyPick(day);
+  const pool = await readChunk(signal, band, -1);
+  const pick = pool[index % pool.length];
+  if (!pick) throw Error();
+  replay({ start: pick.start, moves: pick.line });
+  return pick;
+}
 async function load(
   filter: Filter,
   stats: typeof initialStats,
@@ -49,18 +75,7 @@ async function load(
       : filter.band;
   const theme =
     filter.theme < 0 ? Math.floor(Math.random() * themes.length) : filter.theme;
-  async function chunk(index: number): Promise<Puzzle[]> {
-    signal.throwIfAborted();
-    try {
-      const response = await fetch(chunkPath(band, index), { signal });
-      if (!response.ok || !response.body) return [];
-      const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
-      return await new Response(stream).json();
-    } catch {
-      signal.throwIfAborted();
-      return [];
-    }
-  }
+  const chunk = (index: number) => readChunk(signal, band, index);
   const [starter, extra] = await Promise.all([chunk(-1), chunk(theme)]);
   const pool = [...starter, ...extra];
   let pick = selectPuzzle(
@@ -91,6 +106,7 @@ async function load(
 }
 
 export function useEndless() {
+  const [daily, setDaily] = useState<{ day: string; archive: boolean }>();
   const [stats, setStats] = useState(readStats);
   const [puzzle, setPuzzle] = useState<Puzzle>();
   const [filter, setFilter] = useState({ band: -1, theme: -1 });
@@ -102,19 +118,28 @@ export function useEndless() {
   function leave() {
     pending.current?.abort();
     setPuzzle(undefined);
+    setDaily(undefined);
     setLoading(false);
     setError(false);
   }
-  async function next(start: (p: Puzzle) => void, options = filter) {
+  async function next(
+    start: (p: Puzzle) => void,
+    options = filter,
+    day?: string,
+  ) {
+    const archive = day !== localDay(new Date());
     pending.current?.abort();
     const ctrl = new AbortController();
     pending.current = ctrl;
     setLoading(true);
     setError(false);
     try {
-      const p = await load(options, stats, ctrl.signal, puzzle?.id);
+      const p = day
+        ? await loadDaily(day, ctrl.signal)
+        : await load(options, stats, ctrl.signal, puzzle?.id);
       if (ctrl.signal.aborted) return;
       outcome.current = undefined;
+      setDaily(day ? { day, archive } : undefined);
       setPuzzle(p);
       setFilter(options);
       start(p);
@@ -148,6 +173,7 @@ export function useEndless() {
   }
   return {
     stats,
+    daily,
     puzzle,
     filter,
     loading,
@@ -179,7 +205,7 @@ export function EndlessPanel({
         </button>
         <button
           disabled={loading}
-          aria-pressed={!!puzzle}
+          aria-pressed={!!puzzle && !session.daily}
           onClick={() => change(filter)}
         >
           {t("Endless")}
@@ -191,7 +217,12 @@ export function EndlessPanel({
           {t("No fresh puzzles available. Connect or change filters.")}
         </small>
       )}
-      {puzzle && (
+      {session.daily && puzzle && (
+        <strong>
+          {t("Daily puzzle")} · {session.daily.day} · #{puzzle.id}
+        </strong>
+      )}
+      {puzzle && !session.daily && (
         <>
           <div className="row endless">
             <select

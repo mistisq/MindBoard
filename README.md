@@ -69,3 +69,11 @@ Adaptive starts at 1200 and samples among the ten closest eligible puzzles in a 
 Each of four bands contains 350 puzzles per theme. The service worker installs one mixed starter per band (200 puzzles each, 35,028 bytes total). It saves additional 300-puzzle theme chunks on demand. All 20 gzip files together occupy 235,881 bytes (764,035 bytes decoded). If an offline filter runs out, change filters or reconnect.
 
 Run `npx tsx scripts/endless.ts` to check all shipped positions, SAN lines, bands, IDs and the compressed budget. To curate again, extract the header and first 100,000 records from the [CSV export](https://database.lichess.org/lichess_db_puzzle.csv.zst) with `zstd -dc lichess_db_puzzle.csv.zst | head -n 100001 > /tmp/puzzles.csv`, then run `npx tsx scripts/endless.ts /tmp/puzzles.csv`. This set used the December 1, 2026 export. Later exports can change selection and sizes. The importer requires at least 100 plays, popularity ≥85 and rating deviation ≤100. It applies the opponent's first move, keeps up to seven solution plies, removes duplicate diagrams and assigns the first matching theme in fork, pin, mate, endgame order.
+
+## Daily puzzle
+
+Choose **Play today** on the Play or Puzzles tab. The countdown runs to local midnight. A fixed seed and the local YYYY-MM-DD date select one of the 800 puzzles in the installed Endless starters, independent of rating, language and network access. Keep starter ordering stable to preserve the mapping.
+
+The calendar shows every completed date. A solve counts once toward the streak when you open and finish the puzzle on its local date. Retries are allowed. Older puzzles are practice only, including a puzzle finished after midnight. Daily play leaves Endless stats unchanged.
+
+The browser stores one record per date in `mistichess.daily` with `id`, `updatedAt`, `counted` and the time zone at completion. A missed day ends the run. When travel advances the calendar, a solve from yesterday in the previous zone also keeps the run alive. Traveling back leaves recorded dates intact.

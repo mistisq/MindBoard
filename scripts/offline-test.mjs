@@ -63,6 +63,9 @@ try {
     page.locator("aside strong").filter({ hasText: / · (19|2[0-6])\d\d · #/ }),
   ).toBeVisible();
   expect(await chunks()).toHaveLength(5);
+  await page.locator(".daily").getByText("Play today").click();
+  await expect(page.locator("aside strong")).toContainText("Daily puzzle");
+  expect(await chunks()).toHaveLength(5);
   expect(errors).toEqual([]);
 } finally {
   await browser.close();

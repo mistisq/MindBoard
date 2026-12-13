@@ -1530,3 +1530,33 @@ nav button,
 .puzzleModes button[aria-pressed="true"] {
   background: #f5cd93;
 }
+
+.daily {
+  display: grid;
+  gap: 10px;
+}
+.daily [role="timer"] {
+  font-variant-numeric: tabular-nums;
+}
+.daily .month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.daily .days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  gap: 3px;
+}
+.daily .days button {
+  padding: 8px 0;
+  font-size: 13px;
+}
+.daily .days button[aria-current] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.daily .days button.solved {
+  color: #216243;
+  background: #e4f4e9;
+}

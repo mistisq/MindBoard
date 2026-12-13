@@ -988,3 +988,36 @@ test("filters Endless puzzles, keeps hints and returns to classic", async ({
   await expect(page.locator(".course option")).toHaveCount(42);
   expect(errors).toEqual([]);
 });
+
+test("solves today's daily puzzle, replays a past day and keeps the streak on reload", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+  await page.clock.setFixedTime(new Date(2026, 11, 12, 12));
+  const card = page.locator(".daily");
+  await card.getByText("Play today").click();
+  await expect(page.locator("aside strong")).toContainText("#00A9Q");
+  await move(page, "e4", "f2");
+  await expect(card).toContainText("Solved today");
+  await card.getByText("Calendar").click();
+  await card.getByRole("button", { name: "December 5, 2026" }).click();
+  await expect(page.locator("aside strong")).toContainText("#007HB");
+  await move(page, "e8", "e1");
+  await expect(card.locator(".solved")).toHaveCount(2);
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  await expect(card).toContainText("Streak 1 · Best streak 1");
+  await card.getByText("Calendar").click();
+  await expect(card.locator(".solved")).toHaveCount(2);
+  await expect(
+    card.getByRole("button", { name: "December 13, 2026" }),
+  ).toBeDisabled();
+  await page.clock.setFixedTime(new Date(2026, 11, 13));
+  await expect(card.getByText("Play today")).toBeVisible();
+  await expect(card).toContainText("Streak 1");
+  expect(errors).toEqual([]);
+});

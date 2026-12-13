@@ -743,3 +743,51 @@ it("excludes recent solves and current puzzle even when the pool runs out", () =
   expect(solved.recent[0]).toBe("1");
   expect(solved.recent.at(-1)).toBe("two");
 });
+
+import {
+  dailyPick,
+  dailySolve,
+  localDay,
+  secondsLeft,
+  streaks,
+} from "../chess/daily";
+
+describe("daily puzzles", () => {
+  const solve = (now: Date) => dailySolve(localDay(now), now, false);
+  it("keeps the seeded pick until local midnight and pins a known starter", () => {
+    const morning = new Date(2026, 11, 12);
+    const late = new Date(2026, 11, 12, 23, 59, 59, 999);
+    const next = new Date(+late + 1);
+    expect(localDay(late)).toBe("2026-12-12");
+    expect(dailyPick(localDay(morning))).toEqual({ band: 0, index: 411877530 });
+    expect(dailyPick(localDay(late))).toEqual(dailyPick(localDay(morning)));
+    expect(secondsLeft(late)).toBe(1);
+    expect(localDay(next)).toBe("2026-12-13");
+    expect(dailyPick(localDay(next))).not.toEqual(dailyPick(localDay(late)));
+    expect(dailySolve(localDay(late), next, false).counted).toBe(false);
+  });
+  it("keeps yesterday through today, resets after a missed date and excludes archive solves", () => {
+    const date = (day: number) => new Date(2024, 1, day, 12);
+    const records = [solve(date(28)), solve(date(29))];
+    expect(streaks(records, date(30))).toEqual({ current: 2, best: 2 });
+    records.push(dailySolve(localDay(date(30)), date(31), true));
+    expect(streaks(records, date(31))).toEqual({ current: 0, best: 2 });
+    records.push(solve(date(31)));
+    expect(streaks(records, date(31))).toEqual({ current: 1, best: 2 });
+  });
+  it("handles 23 and 25 hour days and an eastbound date jump followed by a return", () => {
+    vi.stubEnv("TZ", "America/Los_Angeles");
+    expect(secondsLeft(new Date(2026, 2, 8))).toBe(23 * 3600);
+    expect(secondsLeft(new Date(2026, 10, 1))).toBe(25 * 3600);
+    const first = solve(new Date("2026-12-02T06:00Z"));
+    const arrival = new Date("2026-12-02T16:00Z");
+    expect(first.id).toBe("2026-12-01");
+    vi.stubEnv("TZ", "Asia/Tokyo");
+    expect(localDay(arrival)).toBe("2026-12-03");
+    expect(streaks([first], arrival).current).toBe(1);
+    expect(streaks([first], new Date("2026-12-04T16:00Z")).current).toBe(0);
+    const second = solve(arrival);
+    vi.stubEnv("TZ", "America/Los_Angeles");
+    expect(streaks([first, second], arrival)).toEqual({ current: 2, best: 2 });
+  });
+});
