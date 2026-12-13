@@ -39,8 +39,8 @@ export function arrowPaths(
     const length = knight ? 1 : Math.hypot(dx, dy);
     const sign = Math.sign(bend);
     const d = bend
-      ? `M-.085 0 V${bend + sign * 0.085} H.55 l.04 ${sign * 0.145} L.975 ${bend} l-.385 ${-sign * 0.23} L.55 ${bend - sign * 0.085} H.085 V0 a.085 .085 0 0 0 -.17 0Z`
-      : `M0 -.085 H${length - 0.45} l.04 -.145 L${length - 0.025} 0 l-.385 .23 l-.04 -.145 H0 a.085 .085 0 0 1 0 -.17Z`;
+      ? `M-.085 0 V${bend + sign * 0.085} H.55 l0 ${sign * 0.145} L.975 ${bend} L.55 ${bend - sign * 0.23} L.55 ${bend - sign * 0.085} H.085 V0 a.085 .085 0 0 0 -.17 0Z`
+      : `M0 -.085 H${length - 0.45} v-.145 L${length - 0.025} 0 l-.425 .23 v-.145 H0 a.085 .085 0 0 1 0 -.17Z`;
     return { transform: `translate(${x} ${y + offset}) rotate(${angle})`, d };
   }
   if (!castle) return [path(x, y, dx, dy)];

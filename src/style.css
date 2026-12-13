@@ -259,6 +259,7 @@ main {
   cursor: grabbing;
 }
 .board span {
+  z-index: 1;
   position: absolute;
   inset: 5%;
   pointer-events: none;
@@ -640,12 +641,18 @@ textarea {
   background: white;
   height: 100%;
 }
-.arrows {
+/* Both overlays paint after the squares, below positioned pieces. */
+.arrows,
+.notes {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+.arrows path,
+.notes path {
+  opacity: 0.75;
 }
 .badge {
   display: inline-grid;
@@ -671,7 +678,7 @@ textarea {
   top: 2%;
   width: clamp(18px, 4.3cqw, 32px);
   height: clamp(18px, 4.3cqw, 32px);
-  z-index: 1;
+  z-index: 2;
   border: 1.5px solid #fff9;
 }
 .Brilliant {
@@ -1154,7 +1161,7 @@ dialog,
   max-height: 92dvh;
 }
 .board .sliding {
-  z-index: 2;
+  z-index: 3;
 }
 @media (prefers-reduced-motion: no-preference) {
   .meter div {
@@ -1163,7 +1170,6 @@ dialog,
   dialog[open],
   .veil article,
   .board .badge,
-  .arrows,
   aside > article {
     animation: appear 155ms ease-out;
   }
@@ -1259,14 +1265,6 @@ nav button,
 
 .noteSurface {
   position: relative;
-}
-.notes {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 3;
 }
 .drawing .board,
 .drawing .board button,
