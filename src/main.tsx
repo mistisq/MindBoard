@@ -1058,7 +1058,7 @@ function App() {
                     onClick={() => coach("coach")}
                   >
                     <MessageCircleQuestion />
-                    {language === "en" ? "Explain position" : t("Explain move")}
+                    {t("Explain position")}
                   </button>
                 </div>
                 {configured && (
@@ -1348,7 +1348,7 @@ function App() {
                     {t(sound ? "Sound on" : "Sound off")}
                   </button>
                   <label className="settings">
-                    FPS · ms
+                    {t("FPS · ms")}
                     <input
                       type="checkbox"
                       checked={fps}

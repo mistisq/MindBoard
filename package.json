@@ -8,6 +8,7 @@
     "dev": "tsx watch server/index.ts",
     "build": "vite build",
     "typecheck": "tsc --noEmit && tsc -p cloudflare",
+    "locales:report": "tsx scripts/reportLocales.ts",
     "lint": "eslint .",
     "start": "tsx server/index.ts --production",
     "cf:check": "npm run build && wrangler pages functions build --outdir .wrangler/pages-check",

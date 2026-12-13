@@ -396,6 +396,749 @@ export const interfaceText = {
     "That move is a blunder.": "Это зевок.",
     "A serious error, like losing a queen or allowing forced mate. A red cross in practice also means try again.":
       "Серьёзная ошибка, например потеря ферзя или неизбежный мат. В заданиях красный крестик также означает, что нужно попробовать ещё раз.",
+    "Explain your move": "Объясните свой ход",
+    "Untimed games only": "Только в партиях без часов",
+    "Choose your intent": "Выберите цель хода",
+    Development: "Развитие",
+    Attack: "Атака",
+    Defense: "Защита",
+    Trade: "Размен",
+    Threat: "Угроза",
+    "Prepare castling": "Подготовка рокировки",
+    Match: "Цель совпала",
+    "Different idea": "Другая идея",
+    "Intent matches": "Совпадения с планом",
+    "Finish an untimed game and wait for analysis to see intent matches.":
+      "Завершите партию без часов и дождитесь анализа, чтобы увидеть, какие ходы соответствовали вашему плану.",
+    "My twin": "Мой двойник",
+    "more game needed": "партия до открытия",
+    "more games needed": "парт. до открытия",
+    "My profile": "Мой профиль",
+    Experimental: "Экспериментальные функции",
+    "This week": "На этой неделе",
+    "This month": "В этом месяце",
+    Games: "Партии",
+    Mistakes: "Ошибки",
+    Blunders: "Зевки",
+    "Top causes": "Основные причины",
+    "Hung piece": "Фигура под боем",
+    "Missed check": "Упущенный шах",
+    "Missed capture": "Упущенное взятие",
+    Fork: "Вилка",
+    Pin: "Связка",
+    "Ignored reply": "Неучтённый ответ",
+    Other: "Другое",
+    "Played too fast": "Поспешный ход",
+    "Practice tip": "Совет для тренировки",
+    "View turning point": "Показать переломный момент",
+    "Loading…": "Загрузка…",
+    "Awaiting analysis": "В ожидании анализа",
+    "No mistakes or blunders in this period.":
+      "За этот период ошибок и зевков нет.",
+    "Finish a game with Experimental enabled to see your results.":
+      "Чтобы увидеть результаты, включите экспериментальные функции и завершите партию.",
+    "Before moving, check which pieces will lose their defender.":
+      "Перед ходом проверьте, какие фигуры останутся без защиты.",
+    "List your legal checks and calculate the strongest reply to each.":
+      "Найдите все возможные шахи и рассчитайте сильнейший ответ на каждый.",
+    "Look for captures and count the recaptures on that square.":
+      "Проверьте возможные взятия и посчитайте ответные взятия на том же поле.",
+    "Look for squares where one piece could attack two targets.":
+      "Ищите поля, с которых одна фигура может напасть на две цели.",
+    "Trace lines from bishops, rooks and queens through pieces to the king.":
+      "Проследите линии от слонов, ладей и ферзей через другие фигуры к королю.",
+    "Before committing, find your opponent’s strongest check or capture.":
+      "Прежде чем сделать ход, найдите сильнейший шах или взятие соперника.",
+    "When time allows, pause to look for a threat before you move.":
+      "Если время позволяет, поищите угрозы, прежде чем сделать ход.",
+    "Replay the best line and compare the resulting position with yours.":
+      "Разыграйте лучший вариант и сравните получившуюся позицию со своей.",
+    "Delete all saved games?": "Удалить все сохранённые партии?",
+    "Saved on this device": "Сохранено на этом устройстве",
+    "No finished games yet.": "Завершённых партий пока нет.",
+    "Game storage unavailable.": "Хранилище партий недоступно.",
+    Classic: "Классика",
+    Ivory: "Слоновая кость",
+    Lagoon: "Лагуна",
+    Mute: "Выключить звук",
+    "Enable sound": "Включить звук",
+    Difficulty: "Сложность",
+    "Stockfish runs locally. Ratings are estimates. Only submitted questions send the position to a configured coach.":
+      "Stockfish работает на вашем устройстве. Рейтинги приблизительные. Позиция передаётся подключённому тренеру только при отправке вопроса.",
+    white: "Белые",
+    black: "Чёрные",
+    "White evaluation": "Оценка за белых",
+    "Evaluation from White’s perspective":
+      "Оценка позиции с точки зрения белых",
+    "Checkmate · Black wins": "Мат · Чёрные победили",
+    "Checkmate · White wins": "Мат · Белые победили",
+    Result: "Результат",
+    Completed: "Завершено",
+    "Best line": "Лучший вариант",
+    Start: "Начало",
+    End: "Конец",
+    "Import / Export": "Импорт / экспорт",
+    "Export FEN": "Экспорт FEN",
+    "Export PGN": "Экспорт PGN",
+    "PGN or FEN": "PGN или FEN",
+    "Paste PGN or FEN": "Вставьте PGN или FEN",
+    Import: "Импорт",
+    "Export the displayed position or paste a game below. Import replaces the current match and you play the side to move.":
+      "Экспортируйте позицию на доске или вставьте партию ниже. Импорт заменит текущую партию. Вы будете играть за сторону, чей сейчас ход.",
+    "Invalid PGN or FEN. Check the position and moves.":
+      "Некорректная запись PGN или FEN. Проверьте позицию и ходы.",
+    "Promote pawn": "Превращение пешки",
+    Cancel: "Отмена",
+    Curious: "Любознательный",
+    Adventurous: "Рискованный",
+    Balanced: "Уравновешенный",
+    Precise: "Точный",
+    Relentless: "Неумолимый",
+    "Next hint": "Ещё подсказка",
+    "Ask your coach…": "Задайте вопрос тренеру…",
+    "Send question": "Отправить вопрос",
+    "Retry move": "Повторить ход",
+    "Play on": "Продолжить игру",
+    "Play a game or import a PGN to review key moments.":
+      "Сыграйте партию или импортируйте PGN, чтобы разобрать ключевые моменты.",
+    "Game over. Review the turning points and find improvements.":
+      "Партия окончена. Разберите переломные моменты и найдите более сильные ходы.",
+    "Let’s see how MistiChess responds.": "Посмотрим, как ответит MistiChess.",
+    "Use a hint to plan your next move, or explore why the last move works.":
+      "Возьмите подсказку, чтобы спланировать следующий ход, или узнайте, в чём смысл последнего хода.",
+    Exercise: "Упражнение",
+    "Next puzzle": "Следующая задача",
+    "Next lesson": "Следующий урок",
+    "Find the shortest forced mate.":
+      "Найдите кратчайший путь к форсированному мату.",
+    "Game review": "Разбор партии",
+    "Turning points": "Переломные моменты",
+    "Retry analysis": "Повторить анализ",
+    Accuracy: "Точность",
+    "Top moves · side to move": "Лучшие ходы в этой позиции",
+    "Mate swing": "Изменение матовой оценки",
+    "cp lost": "сотых пешки потеряно",
+    "Win chance lost": "Снижение шансов на победу",
+    "Opponent unavailable.": "Соперник недоступен.",
+    "Could not analyze this position. Please retry.":
+      "Не удалось проанализировать позицию. Попробуйте ещё раз.",
+    "Could not verify this move. Try again.":
+      "Не удалось проверить ход. Попробуйте ещё раз.",
+    "Your opponent can play": "Соперник может сыграть",
+    Try: "Попробуйте",
+    "The move played allows": "Сыгранный ход допускает",
+    "Start with the largest swings below. Select a move to see the position before it.":
+      "Начните с самых резких изменений оценки. Выберите ход, чтобы увидеть позицию перед ним.",
+    "No major swings found in this quick review.":
+      "Быстрый анализ не выявил резких изменений оценки.",
+    "Which passed pawn is closest to promotion?":
+      "Какая проходная пешка ближе всего к полю превращения?",
+    "The enemy king has very little room. Look for mate in one.":
+      "У короля соперника почти нет свободных полей. Найдите мат в один ход.",
+    "Look for a forcing check. What else could you attack at the same time?":
+      "Поищите шах, который вынудит соперника ответить. На что ещё можно напасть тем же ходом?",
+    "Check which enemy pieces you can take safely.":
+      "Проверьте, какие фигуры соперника можно безопасно взять.",
+    "Think about king safety and activating a rook.":
+      "Подумайте о безопасности короля и о том, как ввести в игру ладью.",
+    "Look for a piece lined up with a more valuable target behind it.":
+      "Найдите фигуру, за которой на той же линии стоит более ценная цель.",
+    "Look for a way to strengthen your control of the center.":
+      "Подумайте, как усилить контроль над центром.",
+    "Look for a way to improve your position on the queenside.":
+      "Поищите способ улучшить позицию на ферзевом фланге.",
+    "Look for a way to improve your position on the kingside.":
+      "Поищите способ улучшить позицию на королевском фланге.",
+    Consider: "Возможный ход делает",
+    on: "на",
+    Line: "Вариант",
+    "You found the target move.": "Вы нашли нужный ход.",
+    "misses the exercise goal.": "не решает задачу.",
+    "Try again.": "Попробуйте ещё раз.",
+    "Black can play": "Чёрные могут сыграть",
+    "The game is over.": "Партия окончена.",
+    "Coach is offline. Showing local analysis.":
+      "Тренер недоступен. Показан локальный анализ.",
+    endgame: "эндшпиль",
+    fork: "вилка",
+    "discovered attack": "вскрытое нападение",
+    pin: "связка",
+    skewer: "сквозное нападение",
+    hanging: "под боем на",
+    undefended: "без защиты на",
+    "exposed king": "открытый король",
+    "king still in the center": "король всё ещё в центре",
+    "center control": "контроль центра",
+    "back-rank check": "шах по последней горизонтали",
+    "missed forced mate": "упущен форсированный мат",
+    "missed capture": "упущено взятие",
+    "back-rank threat": "угроза мата по последней горизонтали",
+    "allows mate": "допускает мат",
+    "delivers checkmate": "ставит мат",
+    "sets up a skewer so a valuable target can be exposed":
+      "создаёт сквозное нападение на ценную фигуру",
+    "pins a piece in front of a more valuable target":
+      "связывает фигуру перед более ценной целью",
+    "uncovers an attack from another piece":
+      "открывает нападение другой фигуры",
+    "attacks two or more pieces at once":
+      "одновременно атакует несколько фигур",
+    "activates the king in the endgame": "активизирует короля в эндшпиле",
+    "shelters the king and activates a rook":
+      "укрывает короля и вводит в игру ладью",
+    "promotes a pawn": "превращает пешку",
+    "forces a response to check": "вынуждает ответить на шах",
+    "claims central space": "захватывает пространство в центре",
+    "repositions the king": "меняет позицию короля",
+    "adds pressure on": "усиливает давление на",
+    "develops the knight off the back rank":
+      "выводит коня с начальной горизонтали",
+    "develops the bishop off the back rank":
+      "выводит слона с начальной горизонтали",
+    capture: "взятие",
+    "with check": "с шахом",
+    and: "и",
+    "Royal fork": "Королевская вилка",
+    "Check the king and attack the queen at once.":
+      "Одновременно дайте шах и нападите на ферзя.",
+    "The king has moved. Collect the other target.":
+      "Король отошёл. Возьмите вторую фигуру.",
+    "A checking fork buys time because Black must answer the check first.":
+      "Вилка с шахом выигрывает темп, ведь чёрные обязаны сначала ответить на шах.",
+    "Absolute pin": "Абсолютная связка",
+    "Line up a bishop with the knight and king.":
+      "Поставьте слона на одну диагональ с конём и королём.",
+    "The knight cannot leave c6 because that would expose its king.":
+      "Конь не может уйти с c6, так как откроет шах своему королю.",
+    "Rook skewer": "Сквозное нападение ладьёй",
+    "Check along the rank occupied by the queen.":
+      "Дайте шах по горизонтали, на которой стоит ферзь.",
+    "Follow the open rank to take the queen.":
+      "Возьмите ферзя по открывшейся горизонтали.",
+    "Checking the king forces it to uncover the queen.":
+      "Шах вынуждает короля отойти и открыть ферзя для удара.",
+    "Discovered attack": "Вскрытое нападение",
+    "Move the knight to check the king and uncover the rook.":
+      "Дайте шах конём, открывая линию для ладьи.",
+    "Take the exposed queen.": "Возьмите открывшегося ферзя.",
+    "Moving the knight clears the e-file for the rook.":
+      "Ход конём освобождает вертикаль e для ладьи.",
+    "Kingside castling": "Короткая рокировка",
+    "Move your king two squares toward the h1 rook.":
+      "Передвиньте короля на два поля в сторону ладьи на h1.",
+    "The king shelters behind three pawns and the rook enters play on f1.":
+      "Король укрывается за тремя пешками, а ладья вступает в игру на f1.",
+    "En passant": "Взятие на проходе",
+    "Black just played d7–d5. Capture as if the pawn had stopped on d6.":
+      "Чёрные только что сыграли d7–d5. Возьмите пешку так, словно она остановилась на d6.",
+    "En passant is available only on the very next move after the double advance.":
+      "Взять пешку на проходе можно только сразу после её хода на два поля.",
+    "Knight promotion": "Превращение в коня",
+    "Promote with check and attack the queen on a7 at the same time.":
+      "Превратите пешку с шахом и одновременно нападите на ферзя на a7.",
+    "Complete the fork by taking the queen.": "Завершите вилку взятием ферзя.",
+    "Only a knight on c8 attacks both e7 and a7.":
+      "Только конь с c8 атакует одновременно e7 и a7.",
+    "Scotch Game": "Шотландская партия",
+    "Claim the center with e4.": "Займите центр ходом e4.",
+    "Challenge e5 with a two-square push of your d-pawn.":
+      "Атакуйте e5, продвинув пешку d на два поля.",
+    "Recapture on d4 with your knight.": "Возьмите на d4 в ответ конём.",
+    "Your knight occupies the center and both bishops have open diagonals.":
+      "Конь стоит в центре, а у обоих слонов открыты диагонали.",
+    "Kingside fianchetto": "Фианкетто на королевском фланге",
+    "Control e5 by developing the g1 knight toward the center.":
+      "Выведите коня с g1 к центру, чтобы взять под контроль e5.",
+    "Make room for the bishop by moving the g-pawn one square.":
+      "Освободите место для слона, продвинув пешку g на одно поле.",
+    "Place your bishop on the long diagonal from g2 to a8.":
+      "Поставьте слона на большую диагональ g2–a8.",
+    "Once the knight leaves f3, the bishop will put pressure on d5.":
+      "Когда конь уйдёт с f3, слон начнёт давить на d5.",
+    "Italian Game": "Итальянская партия",
+    "Occupy the center with your king’s pawn. Advance it two squares.":
+      "Займите центр, продвинув королевскую пешку на два поля.",
+    "Develop your kingside knight to attack e5.":
+      "Выведите королевского коня с нападением на e5.",
+    "Develop your bishop toward the vulnerable f7 pawn.":
+      "Направьте слона на уязвимую пешку f7.",
+    "Both minor pieces are active and the path to kingside castling is clear.":
+      "Обе лёгкие фигуры активны, путь для короткой рокировки свободен.",
+    "Queen’s Gambit": "Ферзевый гамбит",
+    "Advance the queen’s pawn two squares.":
+      "Продвиньте ферзевую пешку на два поля.",
+    "Offer the c-pawn to challenge Black’s central pawn.":
+      "Предложите пешку c в жертву, чтобы атаковать центральную пешку чёрных.",
+    "Develop the queenside knight toward d5.":
+      "Развейте ферзевого коня в сторону d5.",
+    "Pressure on d5 makes it harder for Black to hold the center.":
+      "Из-за давления на d5 чёрным труднее удерживать центр.",
+    "Pawn endgame": "Пешечный эндшпиль",
+    "Promote your passed pawn to the most powerful piece.":
+      "Превратите проходную пешку в самую сильную фигуру.",
+    "Check along the g-file from the fourth rank to bring the queen closer.":
+      "Приблизьте ферзя, дав шах по вертикали g с четвёртой горизонтали.",
+    "Checking from g4 gains time against the h-pawn’s promotion threat.":
+      "Шах с g4 выигрывает время, пока пешка h угрожает превращением.",
+    "Mate in 1 · Back rank": "Мат в 1 ход · Последняя горизонталь",
+    "Find a check the king cannot escape.":
+      "Найдите шах, от которого нет защиты.",
+    "The pawns block every escape from the back rank.":
+      "Пешки не дают королю уйти с последней горизонтали.",
+    "Mate in 2 · Rook endgame": "Мат в 2 хода · Ладейный эндшпиль",
+    "Use the king to take away the g-file.":
+      "Возьмите под контроль вертикаль g своим королём.",
+    "Deliver mate along the edge.": "Поставьте мат по краю доски.",
+    "The king covers the escape squares while the rook checks.":
+      "Король контролирует поля отхода, а ладья даёт шах.",
+    "Mate in 3 · Rook endgame": "Мат в 3 хода · Ладейный эндшпиль",
+    "Approach the corner on the diagonal.": "Приблизьтесь к углу по диагонали.",
+    "Cut off the h-file.": "Перекройте вертикаль h.",
+    "Finish on the eighth rank.": "Завершите атаку на восьмой горизонтали.",
+    "Restricting the king before checking keeps it on the edge.":
+      "Если сначала ограничить короля и лишь затем дать шах, он останется на краю доски.",
+    "Time out": "Время истекло",
+    Bullet: "Пуля",
+    Blitz: "Блиц",
+    Rapid: "Рапид",
+    Walnut: "Орех",
+    Sage: "Шалфей",
+    Marine: "Море",
+    Slate: "Сланец",
+    Rose: "Роза",
+    Dusk: "Сумерки",
+    Pine: "Сосна",
+    Amber: "Янтарь",
+    Glacier: "Ледник",
+    Mocha: "Мокко",
+    Coral: "Коралл",
+    Ink: "Чернила",
+    Moss: "Мох",
+    Plum: "Слива",
+    Graphite: "Графит",
+    Ruby: "Рубин",
+    Jade: "Нефрит",
+    Cobalt: "Кобальт",
+    Honey: "Мёд",
+    Orchid: "Орхидея",
+    Frost: "Иней",
+    Ember: "Угольки",
+    Onyx: "Оникс",
+    Mint: "Мята",
+    Sakura: "Сакура",
+    Solar: "Солнце",
+    Copper: "Медь",
+    "Green arrows suggest a move. Red arrows show a threat. Dots show legal moves and rings mark captures.":
+      "Зелёные стрелки подсказывают ход, красные показывают угрозу. Точки обозначают возможные ходы, а кольца — взятия.",
+    "Cannot save sound. Try a short audio file or check browser storage.":
+      "Не удалось сохранить звук. Выберите короткий аудиофайл или проверьте хранилище браузера.",
+    "Sound event": "Звуковое событие",
+    Openings: "Дебюты",
+    "Endgame drills": "Эндшпили",
+    "Reset app cache": "Сбросить кеш приложения",
+    "Double attack on c7": "Двойной удар на c7",
+    "Check with the knight and target the corner rook.":
+      "Дайте шах конём, одновременно напав на ладью в углу.",
+    "Take the rook.": "Возьмите ладью.",
+    "A knight on c7 attacks both e8 and a8.": "Конь на c7 атакует и e8, и a8.",
+    "Pawn fork": "Пешечная вилка",
+    "Attack two pieces with a pawn.": "Нападите пешкой на две фигуры.",
+    "Capture the more valuable target.": "Возьмите более ценную фигуру.",
+    "A pawn attacks both forward diagonals at once.":
+      "Пешка атакует сразу оба поля по диагонали впереди себя.",
+    "Bishop fork": "Вилка слоном",
+    "Give a diagonal check that also targets the rook.":
+      "Дайте шах по диагонали, одновременно напав на ладью.",
+    "Collect the rook.": "Заберите ладью.",
+    "The bishop attacks both ways from e6.":
+      "С поля e6 слон атакует в обоих направлениях.",
+    "Queen fork": "Вилка ферзём",
+    "Check along the e-file and attack an undefended rook.":
+      "Дайте шах по вертикали e и нападите на незащищённую ладью.",
+    "Win the rook.": "Выиграйте ладью.",
+    "A queen can combine a file check with a diagonal attack.":
+      "Ферзь может одновременно дать шах по вертикали и напасть по диагонали.",
+    "Pin the queen": "Свяжите ферзя",
+    "Pin the enemy queen against its king.":
+      "Свяжите ферзя соперника с его королём.",
+    "Moving sideways would expose the king to the rook.":
+      "Если ферзь отойдёт в сторону, ладья даст шах.",
+    "Break the pin": "Избавьтесь от связки",
+    "Step off the pin toward the second rank.":
+      "Уйдите из-под связки на вторую горизонталь.",
+    "The bishop can move freely once the king leaves the e-file.":
+      "Когда король покинет вертикаль e, слон сможет свободно ходить.",
+    "Remove the guard": "Устранение защитника",
+    "Take the knight that defends the queen.":
+      "Возьмите коня, защищающего ферзя.",
+    "Now take the queen with your knight.":
+      "Теперь возьмите ферзя своим конём.",
+    "The knight on c6 was the queen’s only defender.":
+      "Конь на c6 был единственным защитником ферзя.",
+    "Diagonal skewer": "Сквозное нападение по диагонали",
+    "Check on the long diagonal leading to the corner.":
+      "Дайте шах по большой диагонали, ведущей в угол.",
+    "Take the queen behind the king.": "Возьмите ферзя, стоявшего за королём.",
+    "The king must step off the diagonal.": "Король вынужден уйти с диагонали.",
+    "Unmask the bishop": "Откройте слона",
+    "Clear the long diagonal with check.":
+      "Освободите большую диагональ с шахом.",
+    "Take the newly exposed queen.":
+      "Возьмите ферзя, который оказался под ударом.",
+    "The knight forces a reply while opening the bishop’s path.":
+      "Конь вынуждает соперника ответить и открывает дорогу слону.",
+    "Knight windfall": "Выигрыш ферзя конём",
+    "Attack the queen while checking the king.": "Нападите на ферзя с шахом.",
+    "Claim the queen on the back rank.":
+      "Заберите ферзя на последней горизонтали.",
+    "The knight attacks two distant squares from e7.":
+      "С e7 конь атакует два удалённых друг от друга поля.",
+    "Promotion race": "Гонка пешек",
+    "Promote with check using the strongest piece.":
+      "Превратите пешку в сильнейшую фигуру с шахом.",
+    "Stop the enemy pawn immediately.":
+      "Немедленно остановите пешку соперника.",
+    "The queen on a8 controls the long diagonal all the way to g2.":
+      "Ферзь на a8 контролирует большую диагональ вплоть до g2.",
+    "Capture promotion": "Превращение со взятием",
+    "Promote with check while taking a rook.":
+      "Возьмите ладью и превратите пешку с шахом.",
+    "A pawn may capture diagonally on its final step.":
+      "Даже на последнем ходу перед превращением пешка может брать по диагонали.",
+    "Block the check": "Закройтесь от шаха",
+    "Stop the rook check with a bishop.": "Закройтесь слоном от шаха ладьёй.",
+    "Interposing a piece breaks the rook’s line to the king.":
+      "Фигура между ладьёй и королём перекрывает линию шаха.",
+    Countercheck: "Встречный шах",
+    "Block the check while checking the other king.":
+      "Закройтесь от шаха и одновременно дайте шах сопернику.",
+    "The rook on a4 guards the bishop as it steps into the e-file.":
+      "Ладья на a4 защищает слона, когда тот выходит на вертикаль e.",
+    "Mate in 2 · Deflection": "Мат в 2 хода · Отвлечение",
+    "Force the last defender onto the d-file.":
+      "Вынудите последнего защитника перейти на вертикаль d.",
+    "Recapture with the second rook.": "Ответьте взятием второй ладьёй.",
+    "Stacking two rooks on an open file lets the second finish the job.":
+      "Сдвоив ладьи на открытой вертикали, вы сможете завершить атаку второй ладьёй.",
+    "Mate in 1 · Ladder": "Мат в 1 ход · Линейный мат",
+    "Use both rooks to seal two ranks.":
+      "Перекройте две горизонтали двумя ладьями.",
+    "The rook on a7 covers every escape to the seventh rank.":
+      "Ладья на a7 отрезает все пути отхода на седьмую горизонталь.",
+    "Mate in 1 · Kiss of death": "Мат в 1 ход · Поцелуй смерти",
+    "Bring the queen right next to the king.":
+      "Подведите ферзя вплотную к королю соперника.",
+    "Your king protects the queen on g7.": "Ваш король защищает ферзя на g7.",
+    "Mate in 1 · Smothered": "Мат в 1 ход · Спёртый мат",
+    "Jump over the king’s defenders.": "Перепрыгните через защитников короля.",
+    "Black’s own rook and pawns fill every escape square.":
+      "Чёрному королю мешают отступить собственные ладья и пешки.",
+    "Mate in 1 · Arabian": "Мат в 1 ход · Арабский мат",
+    "Use the knight to guard the rook beside the king.":
+      "Поставьте ладью рядом с королём под защиту коня.",
+    "The knight guards h7 and g8 while the rook seals the h-file.":
+      "Конь контролирует h7 и g8, а ладья перекрывает вертикаль h.",
+    "Mate in 1 · Boden pattern": "Мат в 1 ход · Мат Бодена",
+    "Cross two bishop diagonals near the king.":
+      "Направьте двух слонов по пересекающимся диагоналям к королю.",
+    "Two bishops divide the escape squares between them.":
+      "Вместе слоны контролируют все поля отхода.",
+    "Mate in 1 · Scholar’s finish": "Мат в 1 ход · Детский мат",
+    "Attack the weakest pawn with two pieces.":
+      "Атакуйте самую слабую пешку двумя фигурами.",
+    "The bishop protects the queen on f7 and the queen covers e8.":
+      "Слон защищает ферзя на f7, а ферзь контролирует e8.",
+    "Mate in 1 · Open diagonal": "Мат в 1 ход · Открытая диагональ",
+    "Exploit the weakened kingside diagonal.":
+      "Воспользуйтесь ослаблением диагонали на королевском фланге.",
+    "Moving the f-pawn opened the route from h5 to e8.":
+      "Ход пешкой f открыл путь с h5 на e8.",
+    "Mate in 1 · Opera finish": "Мат в 1 ход · Финал оперной партии",
+    "Check with a rook supported by a bishop.":
+      "Дайте шах ладьёй под защитой слона.",
+    "The bishop on g5 protects d8 and covers e7.":
+      "Слон на g5 защищает d8 и контролирует e7.",
+    "Mate in 1 · Pawn power": "Мат в 1 ход · Сила пешки",
+    "Deliver check with the smallest piece.":
+      "Дайте шах самой маленькой фигурой.",
+    "Your king protects g7 and guards g8.":
+      "Ваш король защищает g7 и контролирует g8.",
+    "Mate in 1 · Anastasia": "Мат в 1 ход · Мат Анастасии",
+    "Check along the open edge file.":
+      "Дайте шах по открытой крайней вертикали.",
+    "The knight controls g8 and g6 while the pawn blocks g7.":
+      "Конь контролирует g8 и g6, а пешка занимает g7.",
+    "Mate in 1 · Hook": "Мат в 1 ход · Крючок",
+    "Place a rook under the knight’s protection.":
+      "Поставьте ладью под защиту коня.",
+    "The knight and pawn form a chain behind the rook.":
+      "За ладьёй выстраивается цепочка из коня и пешки.",
+    "Mate in 1 · Double bishop": "Мат в 1 ход · Два слона",
+    "Close both diagonals.": "Перекройте обе диагонали.",
+    "One bishop covers the flight square while the other checks.":
+      "Один слон контролирует поле отхода, а другой даёт шах.",
+    "Mate in 1 · Corner net": "Мат в 1 ход · Ловушка в углу",
+    "Check on the a-file.": "Дайте шах по вертикали a.",
+    "The white king controls b7 and b8.": "Белый король контролирует b7 и b8.",
+    "Mate in 1 · Back-rank capture":
+      "Мат в 1 ход · Взятие на последней горизонтали",
+    "Eliminate the last defender with check.":
+      "Возьмите последнего защитника с шахом.",
+    "After the rook falls the pawns prevent escape.":
+      "После потери ладьи собственные пешки не дают королю отступить.",
+    "Mate in 1 · Queen battery": "Мат в 1 ход · Батарея с ферзём",
+    "Bring the queen to the bishop’s target.":
+      "Поставьте ферзя на поле, которое атакует слон.",
+    "The queen controls the diagonal to g8 and the bishop guards the queen.":
+      "Ферзь контролирует диагональ до g8, а слон защищает ферзя.",
+    "Mate in 1 · Rook lift": "Мат в 1 ход · Подъём ладьи",
+    "Use your king to control the seventh rank.":
+      "Возьмите под контроль седьмую горизонталь своим королём.",
+    "The white king covers f7, g7 and h7 so the rook can finish along the rank.":
+      "Белый король контролирует f7, g7 и h7, поэтому ладья может поставить мат по горизонтали.",
+    "Mate in 1 · Bishop and rook": "Мат в 1 ход · Слон и ладья",
+    "Find a bishop check along the long diagonal.":
+      "Найдите шах слоном по большой диагонали.",
+    "The rook seals the g-file and the pawn blocks h7.":
+      "Ладья перекрывает вертикаль g, а пешка занимает h7.",
+    "Mate in 1 · Promotion": "Мат в 1 ход · Превращение",
+    "Turn the pawn into a long-range attacker.":
+      "Превратите пешку в дальнобойную фигуру.",
+    "The new queen checks across the back rank.":
+      "Новый ферзь даёт шах по последней горизонтали.",
+    "Mate in 1 · Edge file": "Мат в 1 ход · Крайняя вертикаль",
+    "Use the rook on the first rank to check.":
+      "Дайте шах ладьёй с первой горизонтали.",
+    "The other rook confines the king.":
+      "Вторая ладья отрезает королю путь к отступлению.",
+    "Mate in 1 · Boxed king": "Мат в 1 ход · Запертый король",
+    "Look for a long queen move on the a-file.":
+      "Поищите длинный ход ферзём по вертикали a.",
+    "The queen controls the eighth rank while three pawns block the seventh.":
+      "Ферзь контролирует восьмую горизонталь, а три пешки перекрывают седьмую.",
+    "Spanish pressure": "Давление в испанской партии",
+    "Attack the knight that guards e5.": "Нападите на коня, защищающего e5.",
+    "Retreat one square along the diagonal, keeping the pressure.":
+      "Отступите на одно поле по диагонали, сохраняя давление.",
+    "The bishop on a4 still looks through b5 toward c6.":
+      "Слон на a4 по-прежнему нацелен через b5 на c6.",
+    "Vienna Game": "Венская партия",
+    "Develop the knight that protects e4.":
+      "Выведите коня, который защитит e4.",
+    "Offer the f-pawn to challenge e5.":
+      "Предложите пешку f в жертву, чтобы атаковать e5.",
+    "The pawn break may open the f-file, but it also exposes your king.":
+      "Пешечный прорыв может открыть вертикаль f, но при этом ослабляет защиту вашего короля.",
+    "King’s Gambit": "Королевский гамбит",
+    "Offer the f-pawn immediately.": "Сразу предложите в жертву пешку f.",
+    "Develop a knight to stop a queen check on h4.":
+      "Выведите коня, чтобы не допустить шаха ферзём с h4.",
+    "The knight guards h4 while the missing f-pawn leaves room for a rook.":
+      "Конь контролирует h4, а уход пешки f открывает линию для ладьи.",
+    "Four Knights": "Дебют четырёх коней",
+    "Bring your other knight toward d5.": "Выведите второго коня в сторону d5.",
+    "Pressure the knight on c6 with a bishop.": "Нападите слоном на коня c6.",
+    "Both knights control central squares and castling is now available.":
+      "Оба коня контролируют центральные поля, и теперь можно рокировать.",
+    "Bishop’s Opening": "Дебют слона",
+    "Aim your king’s bishop at f7 before moving a knight.":
+      "Прежде чем выводить коня, направьте королевского слона на f7.",
+    "Defend e4 with a pawn.": "Защитите e4 пешкой.",
+    "The pawn on d3 frees your other bishop without obstructing the one on c4.":
+      "Пешка на d3 открывает дорогу второму слону, не мешая слону на c4.",
+    "Evans Gambit": "Гамбит Эванса",
+    "Offer the b-pawn to lure the bishop away.":
+      "Заманите слона в сторону, предложив ему пешку b.",
+    "Attack the bishop with your c-pawn.": "Нападите на слона пешкой c.",
+    "The bishop must move again while c3 prepares d4.":
+      "Слон вынужден снова ходить, а ход c3 готовит d4.",
+    "Giuoco Piano": "Тихая игра",
+    "Prepare d4 with the c-pawn.": "Подготовьте d4 ходом пешки c.",
+    "Push the d-pawn two squares to attack the bishop and e5.":
+      "Продвиньте пешку d на два поля, атакуя слона и e5.",
+    "If Black takes on d4, the c-pawn can recapture toward the center.":
+      "Если чёрные возьмут на d4, пешка c сможет взять в ответ, сместившись к центру.",
+    "Petrov retreat": "Русская партия · Отступление коня",
+    "Take the central pawn with your knight.":
+      "Возьмите центральную пешку конём.",
+    "Return the knight to its last square.": "Верните коня на предыдущее поле.",
+    "The retreat keeps the knight safe and helps prepare castling.":
+      "Отступление спасает коня и помогает подготовить рокировку.",
+    "Philidor center": "Защита Филидора · Центр",
+    "Challenge the defended e-pawn with a pawn.":
+      "Атакуйте защищённую пешку e своей пешкой.",
+    "Centralize the knight on the recapture.":
+      "Возьмите в ответ конём, поставив его в центр.",
+    "A knight on d4 controls four squares in Black’s half of the board.":
+      "Конь на d4 контролирует четыре поля на половине доски чёрных.",
+    "Open Sicilian": "Открытая сицилианская защита",
+    "Trade your d-pawn for the flank pawn.":
+      "Разменяйте пешку d на фланговую пешку.",
+    "Recapture with a knight.": "Возьмите в ответ конём.",
+    "The exchange opens the d-file for White and the c-file for Black.":
+      "Размен открывает белым вертикаль d, а чёрным — вертикаль c.",
+    "Closed Sicilian": "Закрытая сицилианская защита",
+    "Prepare a kingside fianchetto.":
+      "Подготовьте фианкетто на королевском фланге.",
+    "Place the bishop behind the g-pawn.": "Поставьте слона за пешкой g.",
+    "The bishop supports e4 while White keeps the d-pawn in reserve.":
+      "Слон поддерживает e4, а белые пока оставляют пешку d в резерве.",
+    "Alapin Variation": "Вариант Алапина",
+    "Prepare a two-pawn center with the c-pawn.":
+      "Ходом пешки c подготовьте создание пешечной пары в центре.",
+    "Advance the attacked pawn with tempo.":
+      "Продвиньте атакованную пешку с темпом.",
+    "The knight must react to the advance, buying White time to play d4.":
+      "Конь вынужден отреагировать на наступление пешки, что даёт белым время сыграть d4.",
+    "French Advance": "Французская защита · Вариант продвижения",
+    "Gain space by pushing past d5.":
+      "Захватите пространство, продвинув пешку e мимо пешки d5.",
+    "Reinforce d4 with the c-pawn.": "Укрепите d4 пешкой c.",
+    "The chain from c3 to e5 limits Black’s kingside knight.":
+      "Цепь пешек от c3 до e5 ограничивает королевского коня чёрных.",
+    "French Exchange": "Французская защита · Разменный вариант",
+    "Resolve the tension by taking on d5.":
+      "Снимите напряжение в центре взятием на d5.",
+    "Point a bishop at h7.": "Направьте слона на h7.",
+    "The center is symmetrical, so quick development matters.":
+      "Центр симметричен, поэтому особенно важно быстро развить фигуры.",
+    "Caro-Kann Advance": "Защита Каро — Канн · Вариант продвижения",
+    "Push the e-pawn to deny Black the f6 square.":
+      "Продвиньте пешку e, чтобы отнять у чёрных поле f6.",
+    "Develop the knight that supports both d4 and e5.":
+      "Выведите коня так, чтобы он поддерживал и d4, и e5.",
+    "Your knight defends the entire central pawn chain.":
+      "Ваш конь защищает всю центральную пешечную цепь.",
+    "Scandinavian tempo": "Скандинавская защита · Выигрыш темпа",
+    "Accept the pawn on d5.": "Возьмите пешку на d5.",
+    "Develop a knight with an attack on the queen.":
+      "Выведите коня с нападением на ферзя.",
+    "Your knight improves while the queen has to spend another move.":
+      "Вы улучшаете позицию коня, а сопернику приходится тратить ещё один ход ферзём.",
+    "Pirc center": "Защита Пирца · Центр",
+    "Defend e4 with your queenside knight.": "Защитите e4 ферзевым конём.",
+    "Develop the c1 bishop to support d4.":
+      "Выведите слона с c1 для поддержки d4.",
+    "The bishop on e3 can join a queen on d2 to challenge the long diagonal.":
+      "Слон на e3 вместе с ферзём на d2 может побороться за большую диагональ.",
+    "London System": "Лондонская система",
+    "Bring the c1 bishop outside the future pawn chain to f4.":
+      "Выведите слона с c1 на f4 за пределы будущей пешечной цепи.",
+    "Support d4 with the e-pawn.": "Поддержите d4 пешкой e.",
+    "Moving the bishop first avoids trapping it behind e3.":
+      "Если вывести слона заранее, пешка на e3 не запрёт его.",
+    "Catalan bishop": "Каталонское начало · Слон",
+    "Prepare a long diagonal on the kingside.":
+      "Подготовьте выход на большую диагональ с королевского фланга.",
+    "Fianchetto the light-squared bishop.":
+      "Фианкеттируйте белопольного слона.",
+    "The bishop on g2 and pawn on c4 both attack d5.":
+      "Слон на g2 и пешка на c4 одновременно атакуют d5.",
+    "King’s Indian center": "Староиндийская защита · Центр",
+    "Build a broad center by advancing the e-pawn two squares.":
+      "Создайте широкий пешечный центр, продвинув пешку e на два поля.",
+    "Develop the last knight toward e5.":
+      "Выведите оставшегося коня в сторону e5.",
+    "White has space, but must prepare for Black to challenge the center.":
+      "У белых больше пространства, но им нужно подготовиться к удару чёрных по центру.",
+    "Nimzo-Indian pin": "Защита Нимцовича · Связка",
+    "Free your light-squared bishop with a one-square pawn move.":
+      "Освободите белопольного слона ходом пешки на одно поле.",
+    "Aim that bishop at h7.": "Направьте этого слона на h7.",
+    "The bishop helps control e4 while the c3 knight is pinned.":
+      "Слон помогает контролировать e4, пока конь на c3 связан.",
+    "Slav development": "Славянская защита · Развитие",
+    "Support d4 with the g1 knight.": "Поддержите d4 конём с g1.",
+    "Add pressure to d5 with your other knight.":
+      "Усильте давление на d5 вторым конём.",
+    "Both knights are active without blocking the c-pawn.":
+      "Оба коня активны и не мешают пешке c.",
+    "English Opening": "Английское начало",
+    "Add a second attack on d5 with a knight.":
+      "Ещё раз атакуйте d5, на этот раз конём.",
+    "Prepare to fianchetto the f1 bishop.": "Подготовьте фианкетто слона с f1.",
+    "The c-pawn and knight control d5 from a distance.":
+      "Пешка c и конь контролируют d5 на расстоянии.",
+    "Réti challenge": "Дебют Рети · Удар по центру",
+    "Challenge d5 from the flank.": "Атакуйте d5 с фланга.",
+    "Open a path for the bishop to recover the pawn.":
+      "Откройте слону дорогу, чтобы отыграть пешку.",
+    "The f1 bishop now attacks c4 along the open diagonal.":
+      "Теперь слон с f1 атакует c4 по открытой диагонали.",
+    "Long castling": "Длинная рокировка",
+    "Move the king two files toward the a1 rook.":
+      "Передвиньте короля на два поля в сторону ладьи на a1.",
+    "The king reaches c1 and the rook takes the central d1 square in one turn.":
+      "За один ход король попадает на c1, а ладья занимает центральную вертикаль на d1.",
+    Opposition: "Оппозиция",
+    "Face the other king on the e-file with one empty square between you.":
+      "Поставьте короля напротив короля соперника на вертикали e, оставив между ними одно поле.",
+    "Black must yield ground or step aside because the kings cannot touch.":
+      "Короли не могут стоять рядом, поэтому чёрные вынуждены отступить или отойти в сторону.",
+    Shouldering: "Оттеснение короля",
+    "Keep the enemy king away from b7 while supporting the pawn from its right.":
+      "Не пускайте короля соперника на b7, поддерживая пешку справа.",
+    "Your king covers the promotion route and blocks the other king’s approach.":
+      "Ваш король контролирует путь пешки к полю превращения и мешает другому королю приблизиться.",
+    "Catch the passer": "Догоните проходную",
+    "Enter the pawn’s square by moving diagonally toward a1.":
+      "Войдите в квадрат пешки, двигаясь по диагонали к a1.",
+    "Stay on the diagonal toward the promotion square.":
+      "Продолжайте идти по диагонали к полю превращения.",
+    "The king can reach b1 in time to catch the pawn on a1.":
+      "Король успевает добраться до b1 и взять пешку после её превращения на a1.",
+    "Rook behind a passer": "Ладья позади проходной",
+    "Put the rook directly behind your passed pawn.":
+      "Поставьте ладью прямо за своей проходной пешкой.",
+    "The rook protects the pawn from behind all the way up the file.":
+      "Ладья защищает пешку сзади на всём её пути по вертикали.",
+    "Cut off the king": "Отрежьте короля",
+    "Use the rook to fence off the e-file.": "Перекройте вертикаль e ладьёй.",
+    "The black king cannot approach your king across a file controlled by the rook.":
+      "Чёрный король не может приблизиться к вашему королю через вертикаль, которую контролирует ладья.",
+    "Build a bridge": "Постройте мост",
+    "Lift your rook to the fourth rank to prepare a shield.":
+      "Поднимите ладью на четвёртую горизонталь, чтобы подготовить укрытие.",
+    "After the king steps out, the rook can block side checks so the b-pawn can promote.":
+      "Когда король выйдет, ладья сможет закрыть его от боковых шахов и дать пешке b пройти в ферзи.",
+    "Bishop blockade": "Блокада слоном",
+    "Stop the pawn by occupying the square in front of it.":
+      "Остановите пешку, заняв поле перед ней.",
+    "The pawn cannot capture straight ahead, so the bishop blocks its advance.":
+      "Пешка не может брать прямо перед собой, поэтому слон блокирует её продвижение.",
+    "Clear a file": "Освободите вертикаль",
+    "Advance your pawn two squares while keeping it protected by the rook.":
+      "Продвиньте пешку на два поля, оставив её под защитой ладьи.",
+    "The rook controls the squares behind the pawn and can follow it forward.":
+      "Ладья контролирует поля позади пешки и может следовать за ней.",
+    "Outside passer": "Отдалённая проходная",
+    "Advance the pawn farthest from the two kings.":
+      "Продвиньте пешку, которая находится дальше всего от обоих королей.",
+    "A distant passed pawn can draw the opposing king away from the other wing.":
+      "Отдалённая проходная может отвлечь короля соперника от другого фланга.",
+    "Connected passers": "Связанные проходные",
+    "Give check with the pawn protected by its neighbor.":
+      "Дайте шах пешкой, которую защищает соседняя пешка.",
+    "The f4 pawn guards e5, so the king cannot capture the checking pawn.":
+      "Пешка f4 защищает e5, поэтому король не может взять пешку, давшую шах.",
+    "A standout move that offers a piece but keeps a good position.":
+      "Выдающийся ход с жертвой фигуры, после которого позиция остаётся хорошей.",
+    "A move clearly stronger than the next choice.":
+      "Ход, который явно сильнее следующего по оценке варианта.",
+    "The engine’s first choice or an immediate checkmate.":
+      "Первый выбор движка или немедленный мат.",
+    "A sound alternative that gives up very little.":
+      "Надёжная альтернатива лучшему ходу с минимальной потерей в оценке.",
+    "A small slip that gives the opponent more options.":
+      "Небольшой промах, который даёт сопернику больше возможностей.",
+    "A clear setback, such as losing a pawn without compensation.":
+      "Заметное ухудшение позиции, например потеря пешки без компенсации.",
+    Blue: "Синий",
+    Green: "Зелёный",
+    Red: "Красный",
+    Gold: "Золотой",
+    "Explain position": "Объяснить позицию",
+    "FPS · ms": "Кадры/с · мс",
   },
   uk: {
     "Draw arrows": "Малювати",
