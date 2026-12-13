@@ -772,3 +772,68 @@ test("experimental profile links a learner blunder to the saved turning point", 
     "Ignored reply",
   );
 });
+
+async function explainMoves(page: Page) {
+  await page.getByTitle("Menu").click();
+  await page.locator(".gameMenu").getByText("Settings").click();
+  await page.getByLabel(/Explain your move/).check();
+  await page.locator(".veil").getByTitle("Close").click();
+}
+
+test("requires a fresh plan per learner move, even without coach feedback", async ({
+  page,
+}) => {
+  await explainMoves(page);
+  await page.getByLabel("Coach Feedback").uncheck();
+  await move(page, "g1", "f3");
+  await expect(page.locator(".moves button")).toHaveCount(0);
+  const picker = page.locator(".intentPicker");
+  await expect(picker.locator("button")).toHaveCount(7);
+  await picker.getByText("Development").click();
+  await move(page, "g1", "f3");
+  await expect(page.locator(".moves button")).toHaveCount(2);
+  await expect(page.locator(".intentResult")).toContainText(
+    "Match · Development",
+  );
+  await expect(picker.locator("[aria-pressed=true]")).toHaveCount(0);
+  await page.getByTitle("Take back").click();
+  await expect(page.locator(".intentResult")).toHaveCount(0);
+  await page.getByText("Puzzles", { exact: true }).click();
+  await expect(picker).toHaveCount(0);
+  await page.getByText("Play", { exact: true }).click();
+  await page.getByText("New game").click();
+  await page.locator(".setup").getByText("Blitz").click();
+  await page.locator(".setup").getByText("White", { exact: true }).click();
+  await expect(picker).toHaveCount(0);
+  await page.getByTitle("Menu").click();
+  await page.locator(".gameMenu").getByText("Settings").click();
+  await expect(page.getByLabel(/Explain your move/)).toBeDisabled();
+  await page.locator(".veil").getByTitle("Close").click();
+  await move(page, "e2", "e4");
+  await expect(page.locator(".moves button")).toHaveCount(2);
+});
+
+test("archives only the student's intent and shows the match rate after reload", async ({
+  page,
+}) => {
+  await explainMoves(page);
+  await page.getByTitle("Import / Export").click();
+  await page.getByLabel("PGN or FEN").fill("1. f3 e5 2. g4 *");
+  await page.getByRole("button", { name: "Import", exact: true }).click();
+  await page.locator(".intentPicker").getByText("Development").click();
+  await move(page, "d8", "h4");
+  await expect(page.locator(".intentResult")).toContainText(
+    "Different idea · Development → Attack",
+  );
+  await page.getByTitle("Menu").click();
+  await page.locator(".gameMenu").getByText("My profile").click();
+  await expect(page.locator(".intentStats")).toContainText("0/1 (0%)", {
+    timeout: 15000,
+  });
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  await page.getByTitle("Menu").click();
+  await page.locator(".gameMenu").getByText("My profile").click();
+  await page.getByText("This month").click();
+  await expect(page.locator(".intentStats")).toContainText("0/1 (0%)");
+});

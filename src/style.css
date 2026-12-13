@@ -1482,3 +1482,35 @@ nav button,
     padding: 10px;
   }
 }
+
+.intentPicker {
+  margin: 14px 0 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+}
+.intentPicker legend {
+  font-weight: 600;
+  font-size: 14px;
+}
+.intentPicker button {
+  display: inline-flex;
+  background: white;
+  margin: 3px;
+  padding: 8px 11px;
+  font-size: 14px;
+}
+.intentPicker button[aria-pressed="true"],
+.intentPicker button[aria-pressed="true"]:hover {
+  background: var(--accent);
+  color: white;
+}
+.intentResult {
+  margin-bottom: 8px;
+}
+.intentStats {
+  padding: 12px 16px;
+  background: #fff3e7;
+  border-radius: 12px;
+}

@@ -17,19 +17,24 @@ export function summarize(
     Cause | "Played too fast",
     { count: number; record: SavedGame; move: Grade }
   >();
+  let explained = 0,
+    matched = 0;
   let games = 0,
     mistakes = 0,
     blunders = 0,
     pending = 0;
   for (const record of records) {
     const { learnerMoves, grades, date } = record;
-    if (
-      !learnerMoves ||
-      !Object.keys(learnerMoves).length ||
-      date < +start ||
-      date > +now
-    )
-      continue;
+    if (date < +start || date > +now) continue;
+    if (!record.minutes && record.intents) {
+      for (const move of grades) {
+        const intent = record.intents[move.ply];
+        if (!intent || move.color !== record.color || !move.ideas) continue;
+        explained++;
+        if (move.ideas.includes(intent)) matched++;
+      }
+    }
+    if (!learnerMoves || !Object.keys(learnerMoves).length) continue;
     if (!grades.length) {
       pending++;
       continue;
@@ -58,5 +63,5 @@ export function summarize(
   groups.delete("Played too fast");
   const rows = [...groups].sort((a, b) => b[1].count - a[1].count);
   if (speed) rows.push(["Played too fast", speed]);
-  return { games, mistakes, blunders, pending, rows };
+  return { explained, matched, games, mistakes, blunders, pending, rows };
 }

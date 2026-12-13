@@ -25,9 +25,13 @@ export function MyProfile({
   t,
   language,
   review,
+  experimental,
+  explain,
 }: {
   t: (key: string) => string;
   language: string;
+  experimental: boolean;
+  explain: boolean;
   review: (record: SavedGame, game: Game, pos: number) => void;
 }) {
   const [period, setPeriod] = useState<Period>("This week");
@@ -52,6 +56,8 @@ export function MyProfile({
   }, []);
   const {
     rows,
+    explained,
+    matched,
     mistakes,
     blunders,
     games: count,
@@ -76,18 +82,34 @@ export function MyProfile({
       </div>
       {error && <p role="alert">{t(error)}</p>}
       {!games && !error && <p>{t("Loading…")}</p>}
-      {games && (
+      {games && (explain || explained > 0) && (
+        <p className="intentStats">
+          <strong>{t("Explain your move")}</strong>
+          <br />
+          {explained ? (
+            <>
+              {t("Intent matches")} · {matched}/{explained} (
+              {Math.round((100 * matched) / explained)}%)
+            </>
+          ) : (
+            t(
+              "Finish an untimed game and wait for analysis to see intent matches.",
+            )
+          )}
+        </p>
+      )}
+      {experimental && games && (
         <p>
           {t("Games")} {count} · {t("Mistakes")} {mistakes} · {t("Blunders")}{" "}
           {blunders}
         </p>
       )}
-      {!!pending && (
+      {experimental && !!pending && (
         <p>
           {t("Awaiting analysis")} · {pending}
         </p>
       )}
-      {games && !current && (
+      {experimental && games && !current && (
         <p>
           {t(
             count
@@ -96,7 +118,7 @@ export function MyProfile({
           )}
         </p>
       )}
-      {current && (
+      {experimental && current && (
         <div className="profileGrid">
           <section>
             <h3>{t("Top causes")}</h3>

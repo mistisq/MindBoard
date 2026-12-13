@@ -492,6 +492,24 @@ describe("experimental insights", () => {
       { ...record, date: record.date - 1 },
       { ...record, date: +new Date(2026, 10, 30) },
     ];
+    const planned: SavedGame = {
+      ...record,
+      minutes: 0,
+      learnerMoves: undefined,
+      intents: { 1: "Development", 2: "Development", 3: "Trade" },
+    };
+    expect(
+      summarize(
+        [
+          planned,
+          { ...planned, minutes: 1 },
+          { ...planned, date: record.date - 1 },
+          record,
+        ],
+        "This week",
+        now,
+      ),
+    ).toMatchObject({ explained: 2, matched: 1 });
     const week = summarize(games, "This week", now);
     expect(week).toMatchObject({
       games: 1,
@@ -504,5 +522,38 @@ describe("experimental insights", () => {
       ["Played too fast", 1],
     ]);
     expect(summarize(games, "This month", now).blunders).toBe(2);
+  });
+});
+
+import { moveIdeas } from "../chess/intent";
+
+describe("move plans", () => {
+  it("allows multiple plans and respects lost castling rights", () => {
+    const board = new Chess();
+    expect(moveIdeas(board.move("Nf3"))).toEqual([
+      "Development",
+      "Prepare castling",
+    ]);
+    expect(moveIdeas(board.move("Nf6"))).toEqual([
+      "Development",
+      "Prepare castling",
+    ]);
+    const noRights = new Chess(new Chess().fen().replace("KQkq", "-"));
+    expect(moveIdeas(noRights.move("Nf3"))).toEqual(["Development"]);
+    expect(moveIdeas(new Chess().move("a3"))).toEqual(["Other"]);
+  });
+  it("distinguishes a Stockfish recapture from a free capture", () => {
+    const board = new Chess();
+    board.move("e4");
+    board.move("d5");
+    const capture = board.move("exd5");
+    expect(moveIdeas(capture, candidate("Qxd5", 0))).toContain("Trade");
+    expect(moveIdeas(capture, candidate("Nf6", 0))).not.toContain("Trade");
+  });
+  it("recognizes an escape and a threat against the queen", () => {
+    const board = new Chess();
+    for (const san of ["e4", "d5", "exd5", "Qxd5"]) board.move(san);
+    expect(moveIdeas(board.move("Nc3"))).toContain("Threat");
+    expect(moveIdeas(board.move("Qa5"))).toContain("Defense");
   });
 });

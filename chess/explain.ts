@@ -2,8 +2,7 @@ import { Chess, type Move } from "chess.js";
 import { describe, names } from "../chess/game";
 import { tactics } from "./analysis";
 
-export function purpose(m: Move) {
-  const motifs = tactics(m);
+export function purpose(m: Move, motifs = tactics(m)) {
   if (m.san.endsWith("#")) return "delivers checkmate";
   if (motifs.includes("skewer"))
     return "sets up a skewer so a valuable target can be exposed";
