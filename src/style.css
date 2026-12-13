@@ -1523,3 +1523,10 @@ nav button,
   color: var(--accent);
   background: #fff5eb;
 }
+.endless select {
+  flex: 1;
+  min-width: 0;
+}
+.puzzleModes button[aria-pressed="true"] {
+  background: #f5cd93;
+}

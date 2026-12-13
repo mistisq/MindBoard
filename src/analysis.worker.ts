@@ -110,19 +110,29 @@ async function run(
     }
     case "practice": {
       const { game, id, san } = job.data;
-      return verifyAttempt(game, id, san, browserSearch(signal));
+      return verifyAttempt(
+        game,
+        id,
+        san,
+        browserSearch(signal),
+        job.data.custom,
+      );
     }
     case "analyze": {
       const search = browserSearch(signal, job.data.moveTimeMs);
       let scores: Outputs["analyze"]["scores"] = [];
-      const result = await analyze(job.data.input, async (...args) => {
-        const rows = await search(...args);
-        if (job.data.input.question)
-          scores = rows.map((row) =>
-            row.map(({ san, score }) => ({ san, score })),
-          );
-        return rows;
-      });
+      const result = await analyze(
+        job.data.input,
+        async (...args) => {
+          const rows = await search(...args);
+          if (job.data.input.question)
+            scores = rows.map((row) =>
+              row.map(({ san, score }) => ({ san, score })),
+            );
+          return rows;
+        },
+        job.data.custom,
+      );
       return { result, scores };
     }
   }

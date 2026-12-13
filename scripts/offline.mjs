@@ -16,7 +16,9 @@ for (const entry of readdirSync("dist", {
   const bytes = readFileSync(file);
   hash.update(url).update(bytes);
   assets[url] =
-    url.startsWith("/stockfish/") || url.endsWith(".js")
+    url.startsWith("/stockfish/") ||
+    url.endsWith(".js") ||
+    url.startsWith("/endless/")
       ? "sha256-" + createHash("sha256").update(bytes).digest("base64")
       : "";
 }

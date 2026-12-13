@@ -59,11 +59,12 @@ export async function request(
   input: Task,
   signal: AbortSignal,
   moveTimeMs?: number,
+  custom?: import("../chess/learning").Course,
 ) {
   const {
     result: { context, ...local },
     scores,
-  } = await runJob("analyze", { input, moveTimeMs }, signal);
+  } = await runJob("analyze", { input, moveTimeMs, custom }, signal);
   if (!context || !input.question?.trim() || input.action !== "coach")
     return {
       ...local,

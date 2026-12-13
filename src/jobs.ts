@@ -2,7 +2,7 @@ import type { Move } from "chess.js";
 import type { Grade } from "../chess/analysis";
 import type { Task, analyze } from "../chess/coach";
 import type { Game } from "../chess/game";
-import type { verifyAttempt } from "../chess/learning";
+import type { Course, verifyAttempt } from "../chess/learning";
 
 import type { Twin, TwinTurn } from "../chess/twin";
 export type Inputs = {
@@ -14,8 +14,8 @@ export type Inputs = {
     depth: number;
     move?: Pick<Move, "before" | "san">;
   };
-  practice: { game: Game; id: number; san: string };
-  analyze: { input: Task; moveTimeMs?: number };
+  practice: { game: Game; id: number; custom?: Course; san: string };
+  analyze: { input: Task; custom?: Course; moveTimeMs?: number };
 };
 export type Outputs = {
   train: Twin;

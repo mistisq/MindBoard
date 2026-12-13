@@ -182,8 +182,13 @@ export const endgames = lessonIds.filter(
 export const openings = lessonIds.filter((id) => !endgames.includes(id));
 export const orderedLessons = [...openings, ...endgames];
 
-export function attempt(game: Game, id: number, san: string) {
-  const { line } = courses[id];
+export type Course = (typeof courses)[number];
+export function attempt(
+  game: Game,
+  id: number,
+  san: string,
+  { line } = courses[id],
+) {
   const n = game.moves.length;
   if (line[n] !== san) return null;
   const next = { ...game, moves: [...game.moves, ...line.slice(n, n + 2)] };
@@ -198,13 +203,14 @@ export async function verifyAttempt(
   id: number,
   san: string,
   search: import("./analysis").Search,
+  custom?: Course,
 ) {
-  const course = courses[id];
+  const course = custom ?? courses[id];
   const n = game.moves.length;
   const position = replay(game);
   const move = position.move(san, { strict: true });
   const mate = course.title.startsWith("Mate in");
-  const scripted = attempt(game, id, san);
+  const scripted = attempt(game, id, san, course);
   const [before, after] = await search(
     [move.before, move.after],
     mate ? 10 : 6,
