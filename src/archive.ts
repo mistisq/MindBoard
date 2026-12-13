@@ -7,6 +7,7 @@ export type Details = {
   color: Color;
   level: number;
   minutes: number;
+  submittedPlies?: number[];
   intents?: import("../chess/intent").Choices;
   learnerMoves?: import("../chess/insights").LearnerMoves;
 };
@@ -63,6 +64,9 @@ export function saveGame(game: Game, details: Details, depth: number) {
       for (const key of keys.result.slice(0, -gameLimit)) store.delete(key);
     };
     return add;
+  }).then((id) => {
+    window.dispatchEvent(new Event("mistichess:history"));
+    return id;
   });
 }
 
@@ -85,5 +89,7 @@ export async function listGames() {
 }
 
 export function clearGames() {
-  return transaction("readwrite", (store) => store.clear());
+  return transaction("readwrite", (store) => store.clear()).then(() => {
+    window.dispatchEvent(new Event("mistichess:history"));
+  });
 }

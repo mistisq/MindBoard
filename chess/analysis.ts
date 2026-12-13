@@ -102,6 +102,7 @@ export async function searchPositions(
   nextLine: () => Promise<string>,
   elo?: number,
   moveTimeMs?: number,
+  onCandidates?: (options: Candidate[]) => void,
 ) {
   const result: Candidate[][] = [];
   send("uci");
@@ -156,6 +157,7 @@ export async function searchPositions(
         pv: moves.map((x) => x.san),
       });
     }
+    onCandidates?.(options.slice());
     // Limited strength may select a move outside the displayed MultiPV.
     if (elo && elo >= 1320) {
       const m = b.move(played);

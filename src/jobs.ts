@@ -4,7 +4,10 @@ import type { Task, analyze } from "../chess/coach";
 import type { Game } from "../chess/game";
 import type { verifyAttempt } from "../chess/learning";
 
+import type { Twin, TwinTurn } from "../chess/twin";
 export type Inputs = {
+  train: null;
+  twin: TwinTurn & { moveTimeMs?: number };
   position: {
     fen: string;
     draw: boolean;
@@ -15,6 +18,8 @@ export type Inputs = {
   analyze: { input: Task; moveTimeMs?: number };
 };
 export type Outputs = {
+  train: Twin;
+  twin: { move: string };
   position: { score: number; last?: Grade };
   practice: Awaited<ReturnType<typeof verifyAttempt>>;
   analyze: {

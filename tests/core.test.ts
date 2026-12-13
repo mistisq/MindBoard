@@ -557,3 +557,91 @@ describe("move plans", () => {
     expect(moveIdeas(board.move("Qa5"))).toContain("Defense");
   });
 });
+
+import { positionKey, trainTwin, twinMove } from "../chess/twin";
+
+describe("history twin", () => {
+  const record = {
+    color: "w" as const,
+    pgn: "1. e4 e5 1/2-1/2",
+    result: "1/2-1/2",
+    level: 2,
+    grades: [],
+  };
+  it("counts learner moves only and samples their frequencies without searching", async () => {
+    const twin = trainTwin([
+      record,
+      record,
+      { ...record, pgn: "1. d4 d5 1/2-1/2" },
+      { ...record, submittedPlies: [] },
+      { ...record, pgn: "broken" },
+      { ...record, result: "*" },
+    ]);
+    expect(twin.games).toBe(3);
+    expect(twin.elo).toBe(1400);
+    expect(twin.table.size).toBe(1);
+    const fen = initial.start.replace("0 1", "4 3");
+    const row = twin.table.get(positionKey(fen));
+    expect(row?.get("e4")).toBe(2);
+    expect(positionKey(fen.replace("KQkq", "-"))).not.toBe(positionKey(fen));
+    const search = vi.fn();
+    const turn = { fen, row, elo: twin.elo };
+    expect(await twinMove(turn, search, () => 0.32)).toBe("d4");
+    expect(await twinMove(turn, search, () => 0.34)).toBe("e4");
+    expect(search).not.toHaveBeenCalled();
+  });
+  it("uses only marked black plies and estimates performance from the player's side", () => {
+    const twin = trainTwin([
+      {
+        ...record,
+        color: "b",
+        learnerMoves: { 2: null },
+        result: "0-1",
+        pgn: "1. e4 e5 2. Nf3 Nc6 0-1",
+      },
+    ]);
+    expect(twin.elo).toBeGreaterThan(1400);
+    expect([...twin.table.values()]).toEqual([new Map([["e5", 1]])]);
+  });
+  it("recreates the leading cause only on matching lines at the observed rate", async () => {
+    const board = new Chess();
+    board.move("e4");
+    board.move("d5");
+    const fen = board.fen();
+    const best = {
+      san: "exd5",
+      score: 100,
+      motifs: [],
+      pv: ["exd5"],
+      idea: "",
+    };
+    const other = { ...best, san: "h3", score: -100, pv: ["h3", "e6"] };
+    const missed = grade(board.move("h3"), [best], { ...best, san: "e6" }, 3);
+    const correct = grade(new Chess(fen).move("exd5"), [best], undefined, 3);
+    const records = [missed, correct].map((g) => ({
+      ...record,
+      pgn: "1. e4 d5 2. " + g.san + " 1/2-1/2",
+      submittedPlies: [3],
+      grades: [g, g, g],
+    }));
+    const { weakness, elo } = trainTwin(records);
+    expect(weakness).toEqual({ cause: "Missed capture", probability: 0.5 });
+    const search = vi.fn(async () => ({
+      selected: best,
+      options: [best, other],
+    }));
+    expect(await twinMove({ fen, weakness, elo }, search, () => 0.49)).toBe(
+      "h3",
+    );
+    expect(search).toHaveBeenCalledWith(8, 8, 1400);
+    expect(await twinMove({ fen, weakness, elo }, search, () => 0.5)).toBe(
+      "exd5",
+    );
+    expect(
+      await twinMove(
+        { fen, weakness: { cause: "Pin", probability: 1 }, elo },
+        search,
+      ),
+    ).toBe("exd5");
+  });
+});

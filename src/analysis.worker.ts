@@ -1,13 +1,24 @@
+import { trainTwin, twinMove } from "../chess/twin";
+import { listGames } from "./archive";
 import { Chess } from "chess.js";
 import { verifyAttempt } from "../chess/learning";
 import { createEvaluations } from "./evaluations";
 import type { Job, Outputs } from "./jobs";
 
-import { grade, searchPositions, type Search } from "../chess/analysis";
+import {
+  grade,
+  searchPositions,
+  type Candidate,
+  type Search,
+} from "../chess/analysis";
 import { analyze } from "../chess/coach";
 
 // Each request owns its worker so a takeback can interrupt an active search.
-function browserSearch(signal: AbortSignal, moveTimeMs?: number): Search {
+function browserSearch(
+  signal: AbortSignal,
+  moveTimeMs?: number,
+  onCandidates?: (options: Candidate[]) => void,
+): Search {
   return async (fens, depth = 6, count = 3, elo?: number) => {
     signal.throwIfAborted();
     const worker = new Worker("/stockfish/stockfish-19-lite-single.js");
@@ -49,6 +60,7 @@ function browserSearch(signal: AbortSignal, moveTimeMs?: number): Search {
         },
         elo,
         moveTimeMs,
+        onCandidates,
       );
     } finally {
       clearTimeout(timer);
@@ -64,6 +76,19 @@ async function run(
   signal: AbortSignal,
 ): Promise<Outputs[keyof Outputs]> {
   switch (job.kind) {
+    case "train":
+      return trainTwin(await listGames());
+    case "twin": {
+      const move = await twinMove(job.data, async (depth, count, elo) => {
+        let options: Candidate[] = [];
+        const search = browserSearch(signal, job.data.moveTimeMs, (rows) => {
+          options = rows;
+        });
+        const [[selected]] = await search([job.data.fen], depth, count, elo);
+        return { selected, options };
+      });
+      return { move };
+    }
     case "position": {
       const { fen, depth, move, draw } = job.data;
       const board = new Chess(fen);

@@ -59,6 +59,24 @@ const messages: Record<string, Record<"es" | "fr" | "de" | "pt", string>> = {
     de: "Beende eine Partie ohne Uhr und warte auf die Analyse, um die Ergebnisse zu sehen.",
     pt: "Termine uma partida sem relógio e aguarde a análise para ver os resultados.",
   },
+  "My twin": {
+    es: "Mi doble",
+    fr: "Mon double",
+    de: "Mein Zwilling",
+    pt: "Meu gêmeo",
+  },
+  "more game needed": {
+    es: "partida más para desbloquear",
+    fr: "partie restante",
+    de: "weitere Partie nötig",
+    pt: "partida restante",
+  },
+  "more games needed": {
+    es: "partidas más para desbloquear",
+    fr: "parties restantes",
+    de: "weitere Partien nötig",
+    pt: "partidas restantes",
+  },
   "My profile": {
     es: "Mi perfil",
     fr: "Mon profil",
