@@ -17,6 +17,7 @@ test("plays, browses, flips, takes back and asks for progressive hints", async (
   await page.getByText("Next hint").click();
   await expect(page.locator(".picked")).toHaveCount(1);
   await expect(page.locator(".arrows path")).toHaveCount(1);
+  await expect(page.locator(".arrows")).toHaveCSS("animation-name", "none");
   await move(page, "e2", "e5");
   await expect(page.locator(".moves button")).toHaveCount(0);
   await move(page, "e2", "e4");
@@ -484,8 +485,41 @@ test("pins and arrows follow the board without moving pieces", async ({
   await square("e2").hover();
   await page.mouse.down({ button: "right" });
   await square("e4").hover();
+  await expect(arrow).toHaveCSS("opacity", "0.75");
   await page.mouse.up({ button: "right" });
-  await expect(arrow).toHaveCount(1);
+  await expect(arrow).toHaveCSS("stroke", "none");
+  await expect(arrow).toHaveCSS("opacity", "0.75");
+  const overlays = page.locator(".notes, .arrows");
+  expect(
+    await overlays.evaluateAll(
+      (layers) =>
+        layers.flatMap((layer) =>
+          [layer, ...layer.querySelectorAll("*")].filter((node) => {
+            const style = getComputedStyle(node);
+            return (
+              style.animationName !== "none" ||
+              style.transitionDuration !== "0s"
+            );
+          }),
+        ).length,
+    ),
+  ).toBe(0);
+
+  // Enable hit testing briefly to check the actual paint order at the pawn.
+  const style = await page.addStyleTag({
+    content: ".notes, .arrows { pointer-events: all }",
+  });
+  const order = await square("e2").evaluate((cell) => {
+    const { x, y, width, height } = cell.getBoundingClientRect();
+    return document
+      .elementsFromPoint(x + width / 2, y + height / 2)
+      .filter((node) =>
+        node.matches(".movable, .notes, .arrows, .board > button"),
+      )
+      .map((node) => (node === cell ? "square" : node.getAttribute("class")));
+  });
+  await style.evaluate((node) => node.parentNode?.removeChild(node));
+  expect(order).toEqual(["movable", "notes", "arrows", "square"]);
   await page.getByTitle("Flip board").click();
   await expect(pin).toHaveAttribute("transform", "translate(3.5 1.5)");
   await expect(arrow).toHaveAttribute("transform", /translate\(3.5 1.5\)/);

@@ -72,10 +72,6 @@ const Shape = memo(function Shape({
             data-arrow={i ? undefined : mark.from + mark.to}
             {...path}
             fill={colors[mark.color ?? "Blue"]}
-            stroke="#ffffff"
-            strokeWidth=".018"
-            strokeLinejoin="round"
-            opacity=".79"
           />
         ),
       )}
@@ -256,11 +252,7 @@ export function BoardNotes({
               flip={flip}
             />
           ))}
-          {preview && (
-            <g opacity=".65">
-              <Shape board={board} mark={preview} flip={flip} />
-            </g>
-          )}
+          {preview && <Shape board={board} mark={preview} flip={flip} />}
         </svg>
       </div>
       <div className="noteTools">

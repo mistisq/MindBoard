@@ -154,7 +154,7 @@ export const Board = memo(function Board({
               const from = SQUARES.find((s) => s === lan.slice(0, 2));
               if (!from) return null;
               return (
-                <g key={i} fill={i ? "#cb4327" : "#15835c"} opacity=".83">
+                <g key={i} fill={i ? "#cb4327" : "#15835c"}>
                   {arrowPaths(
                     from,
                     lan.slice(2, 4),
