@@ -3,6 +3,47 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script>
+      // Runs even if the application module cannot be fetched.
+      let resetting = false;
+      window.resetAppCache = async (manual = false) => {
+        if (resetting || !navigator.onLine) return;
+        const key = "mistichess:recovery";
+        const build = document.querySelector('script[type="module"]').src;
+        try {
+          if (!manual && sessionStorage.getItem(key) === build) return;
+          sessionStorage.setItem(key, build);
+        } catch {
+          if (!manual) return;
+        }
+        resetting = true;
+        try {
+          const registration =
+            await navigator.serviceWorker?.getRegistration("/");
+          if (registration?.active?.scriptURL === location.origin + "/sw.js")
+            await registration.unregister();
+          const names = await caches.keys();
+          await Promise.all(
+            names
+              .filter((name) => name.startsWith("mistichess-"))
+              .map((name) => caches.delete(name)),
+          );
+        } finally {
+          location.reload();
+        }
+      };
+      window.addEventListener(
+        "error",
+        (event) => {
+          if (
+            event.target instanceof HTMLScriptElement &&
+            event.target.type === "module"
+          )
+            void window.resetAppCache();
+        },
+        true,
+      );
+    </script>
     <title>MistiChess · Chess Studio</title>
   </head>
   <body style="margin: 0">

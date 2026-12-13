@@ -4,7 +4,7 @@ Play chess against Stockfish, practice tactical patterns and opening or endgame 
 
 Use Node.js 24. Run `npm ci` and `npm run dev`, then open http://localhost:3000.
 
-For offline reload, run `npm run build` and `npm start`. Visit the production site once on localhost or HTTPS and let the service worker install. It saves the board, exercises, fonts, sounds and engine on the device. Clearing site data removes that copy. You can also run the local server without internet after installing the dependencies.
+For offline reload, run `npm run build` and `npm start`. Visit the production site once on localhost or HTTPS and let the service worker install. It saves the board, exercises, fonts, sounds and engine on the device. While online, use **Settings → Reset app cache** to rebuild that copy. This reloads the page and ends the live session. Saved games, settings and custom sounds stay on the device. You can also run the local server without internet after installing the dependencies.
 
 The welcome menu previews 15 boards and 15 piece styles. Choose from 25 languages. The 20 newer translations cover the main controls and common prompts. Some coaching, exercise and settings text falls back to English. These preferences stay in local storage. Select White or Black to start, or close the menu to explore the classroom.
 

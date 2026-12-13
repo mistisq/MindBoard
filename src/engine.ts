@@ -1,6 +1,12 @@
 import type { Task } from "../chess/coach";
 import type { Inputs, Outputs } from "./jobs";
 
+declare global {
+  interface Window {
+    resetAppCache(manual?: boolean): Promise<void>;
+  }
+}
+
 let service: Worker | undefined;
 export async function runJob<K extends keyof Inputs>(
   kind: K,
@@ -12,6 +18,9 @@ export async function runJob<K extends keyof Inputs>(
     new URL("./analysis.worker.ts", import.meta.url),
     { type: "module" },
   ));
+  worker.onmessage = ({ data }) => {
+    if (data === "engine-load-error") void window.resetAppCache();
+  };
   const { port1, port2 } = new MessageChannel();
   return new Promise<Outputs[K]>((resolve, reject) => {
     function cleanup() {
@@ -25,7 +34,10 @@ export async function runJob<K extends keyof Inputs>(
       reject(signal.reason);
     }
     function fail() {
-      if (service === worker) service = undefined;
+      if (service === worker) {
+        service = undefined;
+        void window.resetAppCache();
+      }
       cleanup();
       reject(Error("Analysis worker unavailable"));
     }

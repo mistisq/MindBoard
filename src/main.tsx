@@ -1226,6 +1226,9 @@ function App() {
                     />
                   </label>
                   <SoundSettings t={t} enabled={sound} />
+                  <button onClick={() => void window.resetAppCache(true)}>
+                    {t("Reset app cache")}
+                  </button>
                   <button onClick={io}>{t("Import / Export")}</button>
                   <p>
                     {t(
@@ -1280,7 +1283,9 @@ const HistoryMove = memo(function HistoryMove({
 });
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js").catch(() => {
-    // Browsers with storage disabled can still use the local server.
-  });
+  navigator.serviceWorker
+    .register("/sw.js", { updateViaCache: "none" })
+    .catch(() => {
+      // Browsers with storage disabled can still use the local server.
+    });
 }
