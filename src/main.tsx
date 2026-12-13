@@ -1,4 +1,7 @@
 import type { Color } from "chess.js";
+import { MyProfile } from "./MyProfile";
+import { causeOf, type LearnerMoves } from "../chess/insights";
+import type { SavedGame } from "./archive";
 import { MyGames } from "./MyGames";
 import { archiveMatch, restoreReview, reviewGame } from "./gameReview";
 import { SoundSettings } from "./SoundSettings";
@@ -114,6 +117,14 @@ function App() {
       /* Session-only when storage is blocked. */
     }
   }, [theme, pieceStyle]);
+  const [experimental, setExperimental] = useState(() => {
+    try {
+      return localStorage.getItem("mistichess.insights") === "true";
+    } catch {
+      return false;
+    }
+  });
+  const learnerMoves = useRef<LearnerMoves>({});
   const [clock, setClock] = useState<Clock>();
   const [now, tick] = useState(() => performance.now());
   const [depth, setDepth] = useState(8);
@@ -150,11 +161,25 @@ function App() {
     )
       archiveMatch(
         match,
-        { color: side, level, minutes },
+        {
+          color: side,
+          level,
+          minutes,
+          learnerMoves: experimental ? { ...learnerMoves.current } : undefined,
+        },
         depth,
         storageFailed,
       );
-  }, [liveMatch, match, side, level, minutes, depth, storageFailed]);
+  }, [
+    liveMatch,
+    match,
+    side,
+    level,
+    minutes,
+    depth,
+    storageFailed,
+    experimental,
+  ]);
   const [modal, show] = useState("Welcome!"),
     [input, edit] = useState(""),
     [error, fail] = useState("");
@@ -259,6 +284,8 @@ function App() {
       flag(next);
       return false;
     }
+    if (experimental && clock.turn === side)
+      learnerMoves.current[n + 1] = Math.round(clock.turnBalance - next[side]);
     tick(time);
     setClock(next);
     return true;
@@ -334,6 +361,7 @@ function App() {
   });
   const jumpTo = useCallback((p: number) => latestJump.current(p), []);
   function start(g = initial, color: Color = "w", minutes = 0) {
+    learnerMoves.current = {};
     setMinutes(minutes);
     setArchived(undefined);
     setStorageError(false);
@@ -347,6 +375,13 @@ function App() {
     seek(undefined);
     setSide(color);
     setFlip(color === "b");
+    show("");
+  }
+  function openSaved(record: SavedGame, saved: Game, position?: number) {
+    restoreReview(saved, record);
+    navigate(3, 0, saved);
+    seek(position);
+    setFlip(record.color === "b");
     show("");
   }
   function navigate(m: number, index = m === 2 ? 4 : 0, saved?: Game) {
@@ -374,7 +409,20 @@ function App() {
     try {
       const result =
         action === "review"
-          ? await reviewGame(g, depth, ctrl.signal, storageFailed)
+          ? await reviewGame(
+              g,
+              depth,
+              ctrl.signal,
+              storageFailed,
+              experimental && g === match
+                ? {
+                    color: side,
+                    level,
+                    minutes,
+                    learnerMoves: { ...learnerMoves.current },
+                  }
+                : undefined,
+            )
           : await request(
               {
                 action,
@@ -444,7 +492,10 @@ function App() {
     playMove(san, dropped);
     if (!learning) {
       const next = advanceMatch(liveMatch, san);
-      if (!clock) verify(next.game);
+      if (!clock) {
+        if (experimental) learnerMoves.current[n + 1] = null;
+        verify(next.game);
+      }
       setMatch(next);
       return;
     }
@@ -495,7 +546,11 @@ function App() {
       result: undefined,
     };
     if (learning) setPractice(next);
-    else setMatch(openMatch(next));
+    else {
+      for (let i = next.moves.length + 1; i <= n; i++)
+        delete learnerMoves.current[i];
+      setMatch(openMatch(next));
+    }
   }
   const piece = (color: string) => <span className={"disc " + color} />;
   const difficulty = (
@@ -632,6 +687,7 @@ function App() {
               flip={() => setFlip(!flip)}
               settings={() => show("Settings")}
               transfer={io}
+              profile={experimental ? () => show("My profile") : undefined}
               myGames={() => show("My games")}
             />
           </div>
@@ -958,6 +1014,15 @@ function App() {
                           {turn.san} · {t(turn.label)} {marks[turn.label]}{" "}
                           <MoveIcon label={turn.label} title={t(turn.label)} />
                         </b>
+                        {experimental &&
+                          (turn.label === "Mistake" ||
+                            turn.label === "Blunder") && (
+                            <span className="insight">
+                              {t(turn.cause ?? causeOf(turn) ?? "Other")}
+                              {turn.playedTooFast &&
+                                " · " + t("Played too fast")}
+                            </span>
+                          )}
                         {turn.san === turn.best.san || turn.label === "Good"
                           ? language === "en"
                             ? turn.motifs.join(", ")
@@ -1046,7 +1111,10 @@ function App() {
               if (e.target === e.currentTarget) show("");
             }}
           >
-            <article role="dialog">
+            <article
+              role="dialog"
+              className={modal === "My profile" ? "profile" : undefined}
+            >
               <h2>
                 {t(modal)}
                 <span className="spacer" />
@@ -1054,17 +1122,14 @@ function App() {
                   <X />
                 </button>
               </h2>
-              {modal === "My games" ? (
+              {modal === "My profile" && experimental ? (
+                <MyProfile t={t} language={language} review={openSaved} />
+              ) : modal === "My games" ? (
                 <MyGames
                   t={t}
                   language={language}
                   levels={levels}
-                  review={(record, saved) => {
-                    restoreReview(saved, record);
-                    navigate(3, 0, saved);
-                    setFlip(record.color === "b");
-                    show("");
-                  }}
+                  review={openSaved}
                 />
               ) : modal === "Import / Export" ? (
                 <>
@@ -1139,6 +1204,25 @@ function App() {
                       type="checkbox"
                       checked={fps}
                       onChange={(e) => setFps(e.target.checked)}
+                    />
+                  </label>
+                  <label className="settings">
+                    {t("Experimental")} · {t("My profile")}
+                    <input
+                      type="checkbox"
+                      checked={experimental}
+                      onChange={(e) => {
+                        const enabled = e.target.checked;
+                        setExperimental(enabled);
+                        try {
+                          localStorage.setItem(
+                            "mistichess.insights",
+                            String(enabled),
+                          );
+                        } catch {
+                          /* Session only */
+                        }
+                      }}
                     />
                   </label>
                   <SoundSettings t={t} enabled={sound} />

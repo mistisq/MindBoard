@@ -3,7 +3,12 @@ import type { Grade } from "../chess/analysis";
 import { replay, type Game } from "../chess/game";
 
 export const gameLimit = 100;
-export type Details = { color: Color; level: number; minutes: number };
+export type Details = {
+  color: Color;
+  level: number;
+  minutes: number;
+  learnerMoves?: import("../chess/insights").LearnerMoves;
+};
 export type SavedGame = Details & {
   id: number;
   date: number;

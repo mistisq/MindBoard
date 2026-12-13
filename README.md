@@ -39,3 +39,11 @@ With Coach Feedback enabled, the owl reacts to your untimed moves and keeps your
 ## Piece sounds
 
 The six sounds in `src/pieces.wav` are trimmed, normalized excerpts from [chess pieces.wav by simone_ds](https://freesound.org/people/simone_ds/sounds/366065/), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The browser plays them locally. Use the speaker button or Settings to mute them. In Settings → Custom sounds, select a move, capture, castle, check or checkmate and choose a browser-supported audio file (up to 300 KB and 3 seconds). Clips stay in local browser storage. Preview plays the current event and Reset restores its stock sound. Checks and mates take priority over captures and castling.
+
+## Experimental move insights
+
+Enable **Settings → Experimental · My profile**, finish a game, then open **Menu → My profile**. Select a cause to see a practice tip and jump to a recent example in Review. Weeks start on Monday. Both periods use local time and the date you finished the game.
+
+The profile counts your own moves played with the feature enabled in the latest 100 saved games. Imported moves, bot replies and older games without player tracking are excluded. Keep the option on until the game ends to save insights. If analysis was interrupted, reopen the game in **My games** to finish grading. Turning the option off hides insights. **My games → Clear all** deletes the underlying games and their insights.
+
+Causes are estimates from local Stockfish lines and board patterns. A direct mate or capture of a hanging piece takes priority over other patterns. **Other** means the rules found no clear explanation. **Played too fast** is an additional flag for mistakes and blunders taking under 0.5 seconds in Bullet, 1 second in Blitz or 2 seconds in Rapid. Paused time is excluded. No chat provider is involved.
