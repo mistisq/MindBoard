@@ -18,7 +18,10 @@ function browserSearch(signal: AbortSignal, moveTimeMs?: number): Search {
       failed = true;
       wake?.();
     };
-    worker.onerror = stop;
+    worker.onerror = () => {
+      if (!signal.aborted) self.postMessage("engine-load-error");
+      stop();
+    };
     let timer = setTimeout(stop, 45000);
     worker.onmessage = ({ data }) => {
       if (data.startsWith("bestmove")) {

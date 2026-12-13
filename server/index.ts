@@ -2,8 +2,13 @@ import { config } from "dotenv";
 import express from "express";
 import { app } from "./api";
 config({ path: [".env.local", ".env"], quiet: true });
-if (process.argv.includes("--production")) app.use(express.static("dist"));
-else {
+if (process.argv.includes("--production")) {
+  app.use("/sw.js", (_req, res, next) => {
+    res.set("Cache-Control", "no-cache");
+    next();
+  });
+  app.use(express.static("dist"));
+} else {
   const { createServer } = await import("vite");
   app.use(
     (
