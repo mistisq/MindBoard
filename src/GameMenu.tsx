@@ -6,6 +6,7 @@ import {
   ArrowRightLeft,
   ArrowDownUp,
   Menu,
+  ScanEye,
   History,
   ChartColumn,
   Plus,
@@ -25,6 +26,7 @@ export function GameMenu({
   settings,
   transfer,
   myGames,
+  vision,
   profile,
 }: {
   t: (key: string) => string;
@@ -36,6 +38,7 @@ export function GameMenu({
   flip: () => void;
   settings: () => void;
   transfer: () => void;
+  vision: () => void;
   myGames: () => void;
   profile?: () => void;
 }) {
@@ -43,6 +46,7 @@ export function GameMenu({
   const dialog = useRef<HTMLDialogElement>(null);
   const actions = [
     [Plus, "New game", newGame],
+    [ScanEye, "Board vision", vision],
     [History, "My games", myGames],
     ...(profile ? [[ChartColumn, "My profile", profile] as const] : []),
     [ArrowDownUp, "Flip board", flip],

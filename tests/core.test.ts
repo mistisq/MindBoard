@@ -791,3 +791,58 @@ describe("daily puzzles", () => {
     expect(streaks([first, second], arrival)).toEqual({ current: 2, best: 2 });
   });
 });
+
+import * as vision from "../chess/vision";
+
+describe("board vision", () => {
+  it("uses matching prompts, distinct choices and standard square colors", () => {
+    const first = () => 0;
+    expect(vision.question("Find the square", "n", first).answers).toEqual([
+      "a8",
+    ]);
+    const name = vision.question("Name the square", "n", first);
+    expect(new Set(name.choices).size).toBe(4);
+    expect(name.choices).toContain(name.square);
+    expect(vision.question("Square color", "n", first).answers).toEqual([
+      "Light",
+    ]);
+    expect(vision.question("Square color", "n", () => 56 / 64).answers).toEqual(
+      ["Dark"],
+    );
+  });
+  it("generates exact destinations for each piece on a bare board", () => {
+    for (const piece of vision.pieces) {
+      const q = vision.question("Piece moves", piece, () => 0);
+      expect(q.board.get("a8")?.type).toBe(piece);
+      expect(q.answers).toHaveLength({ n: 2, b: 7, r: 14, q: 21 }[piece]);
+      expect(q.answers).not.toContain(q.square);
+      if (piece === "n") expect(q.answers.sort()).toEqual(["b6", "c7"]);
+    }
+  });
+  it("asks about the visible queen and both attacked and safe empty squares", () => {
+    const memory = vision.question("Blindfold-lite", "n", () => 0);
+    expect(memory.board.get(memory.square)).toEqual({ type: "q", color: "w" });
+    expect(memory.answers).toEqual([memory.square]);
+    for (const attacked of [true, false]) {
+      const values = [0.3, 0.4, 0.8, attacked ? 0 : 0.9];
+      const q = vision.question(
+        "Blindfold-lite",
+        "n",
+        () => values.shift() ?? 0,
+      );
+      expect(q.board.get(q.square)).toBeUndefined();
+      expect(q.board.isAttacked(q.square, "w")).toBe(attacked);
+      expect(q.answers).toEqual([attacked ? "Yes" : "No"]);
+    }
+  });
+  it("scores complete unordered answers once and rounds accuracy", () => {
+    const start = { correct: 0, attempts: 0 };
+    expect(vision.accuracy(start)).toBe(0);
+    const expected: vision.Answer[] = ["a1", "b2"];
+    const good = vision.scoreAnswer(start, expected, ["b2", "a1"]);
+    const partial = vision.scoreAnswer(good, expected, ["a1"]);
+    const extra = vision.scoreAnswer(partial, expected, [...expected, "c3"]);
+    expect(extra).toEqual({ correct: 1, attempts: 3 });
+    expect(vision.accuracy(extra)).toBe(33);
+  });
+});
