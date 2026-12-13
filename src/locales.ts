@@ -509,6 +509,9 @@ export const interfaceText = {
     Exercise: "Упражнение",
     "Next puzzle": "Следующая задача",
     "Next lesson": "Следующий урок",
+    "Available tasks": "Доступно заданий",
+    "Step solved": "Задание решено",
+    "Next task": "Следующее задание",
     "Find the shortest forced mate.":
       "Найдите кратчайший путь к форсированному мату.",
     "Game review": "Разбор партии",

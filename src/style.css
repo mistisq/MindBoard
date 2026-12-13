@@ -1518,3 +1518,8 @@ nav button,
   color: #695f57;
   line-height: 1.4;
 }
+.lessonTasks button[aria-current="step"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #fff5eb;
+}
