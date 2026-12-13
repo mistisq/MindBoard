@@ -1,3 +1,4 @@
+import { ScanEye } from "lucide-react";
 import type { Grade } from "../chess/analysis";
 
 const paths = {
@@ -53,6 +54,16 @@ export function MoveGuide({ t }: { t: (s: string) => string }) {
   return (
     <details className="guide">
       <summary>{t("Icon guide")}</summary>
+      <div>
+        <ScanEye aria-hidden="true" />
+        <span>
+          <strong>{t("Board vision")}</strong>
+          <br />
+          {t(
+            "Train with timed rounds. Gold marks the target or your selections.",
+          )}
+        </span>
+      </div>
       {guide.map(([label, text]) => (
         <div key={label}>
           <MoveIcon label={label} title={t(label)} />

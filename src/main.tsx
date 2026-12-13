@@ -1,3 +1,4 @@
+import { Vision } from "./Vision";
 import { lessonTasks } from "../chess/lessonTasks";
 import { readProgress, saveProgress, solve } from "./lessonProgress";
 import { intents, type Intent, type Choices } from "../chess/intent";
@@ -403,7 +404,9 @@ function App() {
     if (!live && clock.since !== null) setClock(settle(clock, time, false));
     tick(time);
   }
-  const thinking = !mode && pos === n && !over && side !== board.turn();
+  const vision = modal === "Board vision";
+  const thinking =
+    !vision && !mode && pos === n && !over && side !== board.turn();
   const step = Math.floor(n / 2);
   const taskNumber = supplement
     ? taskIndex
@@ -853,6 +856,10 @@ function App() {
               settings={() => show("Settings")}
               transfer={io}
               profile={profileEnabled ? () => show("My profile") : undefined}
+              vision={() => {
+                viewClock(false);
+                show("Board vision");
+              }}
               myGames={() => show("My games")}
             />
           </div>
@@ -1402,7 +1409,16 @@ function App() {
           )}
         </aside>
       </main>
-      {modal === "Welcome!" || modal === "New game" ? (
+      {vision ? (
+        <Vision
+          t={t}
+          pieceStyle={pieceStyle}
+          close={() => {
+            show("");
+            viewClock(!mode && pos === n);
+          }}
+        />
+      ) : modal === "Welcome!" || modal === "New game" ? (
         <Setup
           welcome={modal === "Welcome!"}
           t={t}

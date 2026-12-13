@@ -1560,3 +1560,86 @@ nav button,
   color: #216243;
   background: #e4f4e9;
 }
+
+dialog.vision {
+  width: min(94vw, max(350px, 92dvh - 245px), 540px);
+}
+.vision article {
+  padding: 16px;
+}
+.vision label {
+  margin-top: 16px;
+}
+.visionStats,
+.visionAnswers,
+.visionPrompt {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.visionStats {
+  text-align: center;
+  background: #f8f7f3;
+  font-size: 13px;
+  padding: 8px;
+  border-radius: 12px;
+  margin-top: 8px;
+}
+.visionStats div,
+.visionAnswers button {
+  flex: 1;
+}
+.visionStats strong {
+  display: block;
+  font-size: 18px;
+}
+.visionPrompt {
+  min-height: 58px;
+}
+.visionPrompt b {
+  white-space: nowrap;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.visionAnswers {
+  min-height: 44px;
+  margin: 12px 0 4px;
+  justify-content: center;
+}
+.visionAnswers button:not(.primary) {
+  background: #f8f7f3;
+  min-height: 44px;
+  border: 1px solid var(--line);
+}
+.visionAnswers button[aria-pressed="true"],
+.visionAnswers button:not(.primary):hover {
+  background: #fbe2cd;
+  border-color: var(--accent);
+}
+.vision [role="status"] {
+  min-height: 22px;
+  text-align: center;
+  color: #33735b;
+}
+.vision .miss[role="status"] {
+  color: #af3924;
+}
+.vision .picked::after {
+  content: "";
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  background: #613b1c;
+  border: 2px solid white;
+}
+.vision label:has(input) {
+  display: flex;
+  align-items: center;
+}
+.vision input {
+  flex: none;
+  accent-color: var(--accent);
+  width: 20px;
+  height: 20px;
+}

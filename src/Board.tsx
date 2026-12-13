@@ -23,6 +23,7 @@ export const Board = memo(function Board({
   target,
   play,
   locked,
+  training,
 }: {
   t: (key: string) => string;
   score?: number;
@@ -37,6 +38,11 @@ export const Board = memo(function Board({
   target?: string;
   play: (san: string, dropped?: boolean) => void;
   locked: boolean;
+  training?: {
+    coordinates: boolean;
+    marked: Square[];
+    tap: (square: Square) => void;
+  };
 }) {
   const [from, select] = useState<Square>();
   const [promotion, promote] = useState<Move[]>();
@@ -85,6 +91,7 @@ export const Board = memo(function Board({
     play(move.san, drag);
   }
   function click(square: Square, drag = false) {
+    if (training) return training.tap(square);
     if (locked) return;
     const choices = moves.filter((m) => m.to === square);
     if (choices.length > 1) promote(choices);
@@ -106,6 +113,99 @@ export const Board = memo(function Board({
   const { handlers, ...dragEvents } = usePieceDrag(select, (s) =>
     click(s, true),
   );
+  const field = (
+    <div className="field">
+      {!training && <Meter t={t} score={score} flip={flip} />}
+      <div className="board" ref={grid} {...dragEvents}>
+        {(flip ? [...SQUARES].reverse() : SQUARES).map((s, i) => {
+          const p = display.get(s);
+          const check =
+            p?.type === "k" && p.color === display.turn() && display.inCheck();
+          const legal = moves.some((m) => m.to === s);
+          return (
+            <Cell
+              key={s}
+              s={s}
+              i={i}
+              coordinates={training?.coordinates ?? true}
+              display={display}
+              events={events}
+              handlers={handlers}
+              t={t}
+              pieceStyle={pieceStyle}
+              badge={badge?.to === s ? badge : undefined}
+              wrong={wrong === s}
+              movable={!locked && p?.color === board.turn()}
+              className={[
+                (i + Math.floor(i / 8)) % 2 ? "dark" : "light",
+                last && (s === last.to || s === last.from) ? "last" : "",
+                check ? "check" : "",
+                wrong === s ? "wrong" : "",
+                training?.marked.includes(s) || from === s || target === s
+                  ? "picked"
+                  : "",
+                legal ? (p ? "capture" : "legal") : "",
+              ].join(" ")}
+            />
+          );
+        })}
+        <svg className="arrows" viewBox="0 0 8 8" aria-hidden="true">
+          {[arrow, threat].map((lan, i) => {
+            if (!lan) return null;
+            const from = SQUARES.find((s) => s === lan.slice(0, 2));
+            if (!from) return null;
+            return (
+              <g key={i} fill={i ? "#cb4327" : "#15835c"}>
+                {arrowPaths(
+                  from,
+                  lan.slice(2, 4),
+                  flip,
+                  display.get(from)?.type,
+                ).map((path, j) => (
+                  <path key={j} {...path} />
+                ))}
+              </g>
+            );
+          })}
+        </svg>
+        {promotion && (
+          <div
+            className="veil promotion"
+            role="dialog"
+            aria-label={t("Promote pawn")}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") promote(undefined);
+            }}
+          >
+            <article>
+              <h3>{t("Promote pawn")}</h3>
+              <div className="choices">
+                {[...promotion].reverse().map((m, i) => (
+                  <button
+                    autoFocus={i === 0}
+                    key={m.san}
+                    aria-label={t(names[m.promotion!])}
+                    onClick={() => {
+                      promote(undefined);
+                      commit(m);
+                    }}
+                  >
+                    <Piece
+                      style={pieceStyle}
+                      color={m.color}
+                      type={m.promotion!}
+                    />
+                  </button>
+                ))}
+              </div>
+              <button onClick={() => promote(undefined)}>{t("Cancel")}</button>
+            </article>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+  if (training) return field;
   return (
     <BoardNotes
       board={display}
@@ -114,97 +214,7 @@ export const Board = memo(function Board({
       t={t}
       disabled={!!promotion}
     >
-      <div className="field">
-        <Meter t={t} score={score} flip={flip} />
-        <div className="board" ref={grid} {...dragEvents}>
-          {(flip ? [...SQUARES].reverse() : SQUARES).map((s, i) => {
-            const p = display.get(s);
-            const check =
-              p?.type === "k" &&
-              p.color === display.turn() &&
-              display.inCheck();
-            const legal = moves.some((m) => m.to === s);
-            return (
-              <Cell
-                key={s}
-                s={s}
-                i={i}
-                display={display}
-                events={events}
-                handlers={handlers}
-                t={t}
-                pieceStyle={pieceStyle}
-                badge={badge?.to === s ? badge : undefined}
-                wrong={wrong === s}
-                movable={!locked && p?.color === board.turn()}
-                className={[
-                  (i + Math.floor(i / 8)) % 2 ? "dark" : "light",
-                  last && (s === last.to || s === last.from) ? "last" : "",
-                  check ? "check" : "",
-                  wrong === s ? "wrong" : "",
-                  from === s || target === s ? "picked" : "",
-                  legal ? (p ? "capture" : "legal") : "",
-                ].join(" ")}
-              />
-            );
-          })}
-          <svg className="arrows" viewBox="0 0 8 8" aria-hidden="true">
-            {[arrow, threat].map((lan, i) => {
-              if (!lan) return null;
-              const from = SQUARES.find((s) => s === lan.slice(0, 2));
-              if (!from) return null;
-              return (
-                <g key={i} fill={i ? "#cb4327" : "#15835c"}>
-                  {arrowPaths(
-                    from,
-                    lan.slice(2, 4),
-                    flip,
-                    display.get(from)?.type,
-                  ).map((path, j) => (
-                    <path key={j} {...path} />
-                  ))}
-                </g>
-              );
-            })}
-          </svg>
-          {promotion && (
-            <div
-              className="veil promotion"
-              role="dialog"
-              aria-label={t("Promote pawn")}
-              onKeyDown={(e) => {
-                if (e.key === "Escape") promote(undefined);
-              }}
-            >
-              <article>
-                <h3>{t("Promote pawn")}</h3>
-                <div className="choices">
-                  {[...promotion].reverse().map((m, i) => (
-                    <button
-                      autoFocus={i === 0}
-                      key={m.san}
-                      aria-label={t(names[m.promotion!])}
-                      onClick={() => {
-                        promote(undefined);
-                        commit(m);
-                      }}
-                    >
-                      <Piece
-                        style={pieceStyle}
-                        color={m.color}
-                        type={m.promotion!}
-                      />
-                    </button>
-                  ))}
-                </div>
-                <button onClick={() => promote(undefined)}>
-                  {t("Cancel")}
-                </button>
-              </article>
-            </div>
-          )}
-        </div>
-      </div>
+      {field}
     </BoardNotes>
   );
 });
@@ -240,6 +250,7 @@ type DragHandlers = ReturnType<typeof usePieceDrag>["handlers"];
 const Cell = memo(function Cell({
   s,
   i,
+  coordinates,
   display,
   events,
   handlers,
@@ -252,6 +263,7 @@ const Cell = memo(function Cell({
 }: {
   s: Square;
   i: number;
+  coordinates: boolean;
   display: Chess;
   className: string;
   t: Translate;
@@ -266,14 +278,14 @@ const Cell = memo(function Cell({
   return (
     <button
       aria-label={s + (p ? " " + t(names[p.type]) : "")}
-      title={s}
+      title={coordinates ? s : undefined}
       className={className}
       onClick={() => events.current(s)}
     >
       {badge && <MoveIcon label={badge.label} title={t(badge.label)} />}
       {wrong && <MoveIcon label="Blunder" title={t("Retry")} />}
-      {i % 8 === 0 && <small>{s[1]}</small>}
-      {i >= 56 && <small className="file">{s[0]}</small>}
+      {coordinates && i % 8 === 0 && <small>{s[1]}</small>}
+      {coordinates && i >= 56 && <small className="file">{s[0]}</small>}
       {p && (
         <span
           className={movable ? "movable" : undefined}

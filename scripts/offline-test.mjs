@@ -66,6 +66,15 @@ try {
   await page.locator(".daily").getByText("Play today").click();
   await expect(page.locator("aside strong")).toContainText("Daily puzzle");
   expect(await chunks()).toHaveLength(5);
+  await page.getByTitle("Menu").click();
+  await page.getByRole("button", { name: "Board vision" }).click();
+  const trainer = page.locator(".vision");
+  await trainer.getByText("Start round").click();
+  const square = (
+    await trainer.locator(".visionPrompt strong").innerText()
+  ).slice(-2);
+  await trainer.getByTitle(square, { exact: true }).click();
+  await expect(trainer.getByRole("status")).toHaveText("Correct!");
   expect(errors).toEqual([]);
 } finally {
   await browser.close();
