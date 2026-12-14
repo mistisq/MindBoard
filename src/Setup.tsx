@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChessKnight, X } from "lucide-react";
+import { X } from "lucide-react";
+import { BotIcon } from "./BotIcon";
 import { controls } from "../chess/clock";
 import { Piece, styles, type PieceStyle } from "./Piece";
 import { boards, themes, type Theme } from "./themes";
@@ -54,6 +55,7 @@ export function BoardPicker({
 }
 
 export function Setup({
+  navigation,
   welcome,
   t,
   difficulty,
@@ -65,6 +67,7 @@ export function Setup({
   close,
   start,
 }: {
+  navigation: ReactNode;
   welcome: boolean;
   t: (key: string) => string;
   difficulty: ReactNode;
@@ -91,13 +94,14 @@ export function Setup({
     >
       <div className="setupBar">
         <div className="brand">
-          <ChessKnight />
+          <BotIcon elo={2400} />
           MistiChess
         </div>
         {languages}
         <button title={t("Close")} onClick={close}>
           <X />
         </button>
+        {navigation}
       </div>
       <div className="setupBody">
         <div className="appearance">
