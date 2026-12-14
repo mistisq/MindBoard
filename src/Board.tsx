@@ -283,7 +283,7 @@ const Cell = memo(function Cell({
       onClick={() => events.current(s)}
     >
       {badge && <MoveIcon label={badge.label} title={t(badge.label)} />}
-      {wrong && <MoveIcon label="Blunder" title={t("Retry")} />}
+      {wrong && <MoveIcon retry label="Blunder" title={t("Retry")} />}
       {coordinates && i % 8 === 0 && <small>{s[1]}</small>}
       {coordinates && i >= 56 && <small className="file">{s[0]}</small>}
       {p && (

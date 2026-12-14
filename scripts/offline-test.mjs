@@ -49,7 +49,10 @@ try {
     });
     const picker = page.locator(".mentorPicker select");
     await picker.selectOption("Luna");
-    await page.getByTitle("Coach voice").click();
+    await expect(page.getByTitle("Coach voice")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await page.getByText("Test voice", { exact: true }).click();
     await expect(page.locator(".voiceCaption")).toBeVisible();
     expect(requests).toEqual([]);

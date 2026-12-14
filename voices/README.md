@@ -1,8 +1,8 @@
 # Offline coach clips
 
-The repository includes the full English and Russian clip library. Normal development, tests and Cloudflare Pages builds only need Node 24 and the usual locked npm dependencies. Run `npm ci`, then `npm run dev` or `npm run build`. No Python, API account, keys, paid service or browser speech engine is needed for these five coaches. Misti retains the existing owl implementation.
+The repository includes the full English and Russian clip library. Normal development, tests and Cloudflare Pages builds only need Node 24 and the usual locked npm dependencies. Run `npm ci`, then `npm run dev` or `npm run build`. No Python, API account, keys, paid service or browser speech engine is needed for any of the six coaches.
 
-Select a coach below the message, enable **Coach voice** and press **Test voice**. Automatic uses that coach's recordings. A different coach's timbre can be saved separately for each coach and language. Speed, volume and enablement are local. The default is off. Unsupported languages and empty installs hide these controls.
+Select a coach below the message, use **Coach voice** to mute or unmute, and press **Test voice**. Automatic uses that coach's recordings. A different coach's timbre can be saved separately for each coach and language. Speed, volume and enablement are local. Speech starts enabled for new users. A saved mute takes priority. The header speaker also silences the pieces. Unsupported languages and empty installs hide these controls.
 
 ## Regenerate recordings
 
@@ -77,6 +77,6 @@ python voices/test_generate.py
 
 ## Offline delivery
 
-The Node preparation step verifies the committed recordings and writes ten content-addressed binary packs and an index under ignored `public/voice-packs/`. Each pack contains a newline-terminated UTF-8 JSON table of captions and byte offsets followed by encoded clips. No audio is embedded in the application JavaScript.
+The Node preparation step verifies the committed recordings and writes twelve content-addressed binary packs and an index under ignored `public/voice-packs/`. Each pack contains a newline-terminated UTF-8 JSON table of captions and byte offsets followed by encoded clips. No audio is embedded in the application JavaScript.
 
-The service worker installs these optional static packs with integrity checks and the existing content-versioned cache. This adds about 8.74 MB on installation. Production playback reads only Cache Storage. The selected pack loads on demand and Web Audio decodes just one clip, with MP3 fallback. Vite development reads the same static files from the local dev server. A missing audio folder gives an empty index and a working text-only build. If running standalone Playwright after checkout, run `node scripts/stockfish.mjs` and `node scripts/voicePacks.mjs` first. The npm scripts already do both.
+The service worker installs these optional static packs with integrity checks and the existing content-versioned cache. This adds about 13.17 MB on installation. Production playback reads only Cache Storage. The selected pack loads on demand and Web Audio decodes just one clip, with MP3 fallback. Vite development reads the same static files from the local dev server. A missing audio folder gives an empty index and a working text-only build. If running standalone Playwright after checkout, run `node scripts/stockfish.mjs` and `node scripts/voicePacks.mjs` first. The npm scripts already do both.

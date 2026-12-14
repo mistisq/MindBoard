@@ -24,8 +24,20 @@
     "ru": ["Ошибка. Проверь ответ.", "Здесь ошибка. Посмотрим ещё раз.", "Здесь есть ход сильнее.", "Ошибка. Как ответит соперник?"]
   },
   "Blunder": {
-    "en": ["That's a blunder. Look at the reply.", "A blunder. Let's see what changed.", "That move costs a lot. Look again.", "A serious mistake. Check their threat."],
-    "ru": ["Это зевок. Посмотри на ответ.", "Зевок. Посмотрим, что изменилось.", "Этот ход дорого стоит. Проверь ещё раз.", "Серьёзная ошибка. Проверь угрозу."]
+    "en": ["That's a blunder. What can they play now?", "A big swing. Let's check the reply.", "Blunder. Look for their strongest move.", "That changes the game. Check their threats."],
+    "ru": ["Зевок. Как теперь ответит соперник?", "Серьёзная ошибка. Проверь ответ.", "Зевок. Найди сильнейший ответ.", "Позиция резко изменилась. Проверь угрозы."]
+  },
+  "AllowsMate": {
+    "en": ["Careful. They can force mate.", "That leaves a forced mate.", "Watch your king. They have a mating line.", "They can force checkmate now."],
+    "ru": ["Осторожно. Соперник может поставить мат.", "Теперь у соперника есть мат.", "Король в опасности. У соперника есть мат.", "Этот ход допускает мат."]
+  },
+  "Hanging": {
+    "en": ["That's a blunder. Something's hanging.", "Check what they can take for free.", "Look for the undefended piece.", "They can take an unprotected piece."],
+    "ru": ["Зевок. Посмотри, что под боем.", "Что соперник может забрать бесплатно?", "Найди фигуру без защиты.", "Соперник может забрать фигуру без защиты."]
+  },
+  "MissedWin": {
+    "en": ["A win slipped away. Look again.", "There was a winning move here.", "That lets them escape. Look for the win.", "You had a win. Can you find it?"],
+    "ru": ["Победа ускользнула. Посмотри ещё раз.", "Здесь был выигрышный ход.", "Соперник ускользнул. Найди выигрыш.", "Можно было выиграть. Видишь как?"]
   },
   "Retry": {
     "en": ["Try again.", "Almost! Give it another go.", "Look again. What's the goal?", "Take your time. Try another move."],

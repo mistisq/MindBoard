@@ -314,13 +314,26 @@ export const interfaceText = {
   ru: {
     "Coach voice": "Голос тренера",
     "Voice unavailable": "Озвучивание недоступно",
-    "Coach recordings made with Piper. Adapted from": "Голоса тренеров созданы с помощью Piper. Источники",
-    "Synthesized, edited and normalized for MistiChess.": "Речь синтезирована и обработана для MistiChess, громкость выровнена.",
+    "Coach recordings made with Piper. Adapted from":
+      "Голоса тренеров созданы с помощью Piper. Источники",
+    "Synthesized, edited and normalized for MistiChess.":
+      "Речь синтезирована и обработана для MistiChess, громкость выровнена.",
+    "A blunder gives away a clear win or turns a playable position into a losing one. Higher difficulty uses a stricter threshold.":
+      "Зевок упускает явный выигрыш или превращает игровую позицию в проигранную. На высоких уровнях оценка строже.",
+    "Your opponent can force checkmate.":
+      "Соперник может поставить мат при любой защите.",
+    "Your opponent can take an undefended piece.":
+      "Соперник может забрать незащищённую фигуру.",
+    "This lets your opponent escape a losing position.":
+      "Этот ход позволяет сопернику спастись в проигранной позиции.",
+    "percentage points": "п. п.",
+    "Look for the tactic in the reply.":
+      "Найдите тактический приём в ответном ходе.",
     "Test voice": "Проверить голос",
-    "Voice": "Голос",
-    "Volume": "Громкость",
-    "Speed": "Скорость",
-    "Automatic": "Автоматически",
+    Voice: "Голос",
+    Volume: "Громкость",
+    Speed: "Скорость",
+    Automatic: "Автоматически",
     "Board vision": "Видение доски",
     "Find the square": "Найдите поле",
     "Name the square": "Назовите поле",

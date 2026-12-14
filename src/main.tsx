@@ -68,7 +68,7 @@ import { FrameMeter } from "./FrameMeter";
 import { Board } from "./Board";
 import { VoiceSettings } from "./VoiceSettings";
 import { explanation, isSpeaker, type Reaction } from "./voices";
-import { CoachVoice } from "./CoachVoice";
+import { useGameGrades } from "./gameGrades";
 import { BotIcon } from "./BotIcon";
 import { Owl, reaction, coaches, savedCoach } from "./Owl";
 import {
@@ -88,7 +88,14 @@ import {
   endgames,
   orderedLessons,
 } from "../chess/learning";
-import { marks, accuracy, type Candidate, type Grade } from "../chess/analysis";
+import {
+  marks,
+  accuracy,
+  blunderReason,
+  gameGrade,
+  type Candidate,
+  type Grade,
+} from "../chess/analysis";
 import { explainMotifs, purpose } from "../chess/explain";
 import { minimumGames, positionKey, twinLevel } from "../chess/twin";
 import { useTwin } from "./useTwin";
@@ -97,6 +104,7 @@ import { usePosition, scoreText } from "./position";
 
 import { useLanguage } from "./language";
 import {
+  blunderText,
   guidanceText,
   motifText,
   practiceText,
@@ -123,7 +131,7 @@ const tabs = ["Play", "Puzzles", "Lessons", "Review"];
 
 function App() {
   const { language, setLanguage, t } = useLanguage();
-  const message = useRef<HTMLDivElement>(null);
+  const [spokenPly, setSpokenPly] = useState<number>();
   const [mentor, setMentor] = useState(savedCoach);
   const levels = bots.map((b) => t(b.name) + " · " + b.elo);
   levels.push(t("My twin"));
@@ -313,16 +321,29 @@ function App() {
     return { board: b, history };
   }, [game, pos, variation, focus, liveMatch]);
   const live = usePosition(board, depth, history.at(-1));
+  const grades = useGameGrades(
+    liveMatch.history,
+    depth,
+    level,
+    !mode,
+    pos,
+    !mode ? live?.last : undefined,
+  );
   const badge = variation
     ? undefined
-    : (answer.report?.[pos - 1] ?? live?.last);
+    : !mode
+      ? grades[pos - 1]
+      : (answer.report?.[pos - 1] ?? live?.last);
   // Only play() can mark a game as a learner submission. Freeze that
   // response through the bot reply, even if the new position grades later.
   const explaining = explain && !clock && !mode && pos === n;
-  const submitted =
-    !mode && check === match && pos === n && (feedback || plan)
-      ? live?.last
-      : undefined;
+  const submitted = useMemo(
+    () =>
+      !mode && check === match && pos === n && (feedback || plan) && live?.last
+        ? gameGrade(live.last, level)
+        : undefined,
+    [mode, check, match, pos, n, feedback, plan, live, level],
+  );
   const learner = submitted ?? reviewed;
   const plannedMove = plan && learner ? history[plan.ply - 1] : undefined;
   const idea = useMemo(
@@ -423,18 +444,25 @@ function App() {
   const thinking =
     !vision && !mode && pos === n && !over && side !== board.turn();
   const speaker = isSpeaker(mentor.name) ? mentor.name : undefined;
+  const companion = mentor.animal !== "owl";
   function spokenLine(): Reaction | undefined {
     if (busy || variation) return;
-    if (warn) return "Blunder";
+    if (warn) return blunderReason(submitted);
     if (answer.attempt)
       return answer.attempt.correct ? answer.attempt.result.label : "Retry";
     if (answer.guidance) {
       if (answer.guidance.action === "hint") return "Hint";
       return explanation(history.at(-1)?.san ?? "", answer.guidance.lastMotifs);
     }
-    if (mode === 3) return focus?.label;
-    // Wait for the bot, then speak only the retained learner grade.
-    if (!thinking && !answerText && (feedback || plan)) return learner?.label;
+    // Only play() marks a move for speech. Let timed replies proceed while
+    // the worker catches up, and never announce a bot move as the learner's.
+    const row =
+      mode === 3
+        ? focus
+        : !mode && spokenPly && !thinking && !answerText
+          ? grades[spokenPly - 1]
+          : undefined;
+    return row?.label === "Blunder" ? blunderReason(row) : row?.label;
   }
   const step = Math.floor(n / 2);
   const taskNumber = supplement
@@ -467,7 +495,8 @@ function App() {
                         : board.inCheck()
                           ? "In check"
                           : "Your turn";
-  function clear() {
+  function clear(keepVoice = false) {
+    if (!keepVoice) setSpokenPly(undefined);
     chooseIntent(undefined);
     setPlan(undefined);
     verify(undefined);
@@ -570,12 +599,14 @@ function App() {
               depth,
               ctrl.signal,
               storageFailed,
-              experimental && g === match
+              g === match
                 ? {
                     color: side,
                     level,
                     minutes,
-                    learnerMoves: { ...learnerMoves.current },
+                    learnerMoves: experimental
+                      ? { ...learnerMoves.current }
+                      : undefined,
                   }
                 : undefined,
             )
@@ -638,7 +669,7 @@ function App() {
           const next = advanceMatch(liveMatch, move);
           if (!switchClock()) return;
           setMatch(next);
-          clear();
+          clear(true);
           setReviewed(submitted ?? reviewed);
           setPlan(plan);
           playMove(move);
@@ -677,6 +708,7 @@ function App() {
     playMove(san, dropped);
     if (!learning) {
       const next = advanceMatch(liveMatch, san);
+      setSpokenPly(n + 1);
       if (!clock) {
         learnerMoves.current[n + 1] = null;
         if (explaining && intent) {
@@ -943,7 +975,7 @@ function App() {
                 ? answer.attempt.result.to
                 : undefined
             }
-            badge={mode === 3 ? badge : submitted}
+            badge={learning ? undefined : badge}
             arrow={bestArrow}
             threat={threat}
             flip={flip}
@@ -1129,20 +1161,19 @@ function App() {
               play={(day) => nextEndless(endless.filter, day)}
             />
           )}
-          <article className={speaker ? "coach companion" : "coach"}>
+          <article className={companion ? "coach companion" : "coach"}>
             <h2>
               <Sparkles />
               {t(mode === 3 ? "Game review" : "AI Coach")}
-              {speaker && <span className="coachName">{speaker}</span>}
-              {(!intro || speaker) && (
+              {companion && <span className="coachName">{speaker}</span>}
+              {(!intro || companion) && (
                 <span className="coachFace">
                   <Owl coach={mentor} mood={mood} />
                 </span>
               )}
             </h2>
-            {intro && !speaker && <Owl coach={mentor} />}
+            {intro && !companion && <Owl coach={mentor} />}
             <div
-              ref={message}
               className={
                 answer.attempt?.correct === false
                   ? "miss"
@@ -1176,7 +1207,12 @@ function App() {
 
               {warn ? (
                 <>
-                  {t("That move is a blunder.")}{" "}
+                  <strong>{t("That move is a blunder.")}</strong>{" "}
+                  {blunderText(submitted, t)}{" "}
+                  <small>
+                    {t("Win chance lost")} · {submitted.swing.toFixed(1)}{" "}
+                    {t("percentage points")}
+                  </small>
                   {language === "en"
                     ? explainMotifs(submitted.motifs)
                     : motifText(submitted.motifs, t) + " "}
@@ -1242,6 +1278,7 @@ function App() {
                 </button>
                 <button
                   onClick={() => {
+                    setSpokenPly(undefined);
                     if (plan) setReviewed(submitted);
                     verify(undefined);
                   }}
@@ -1263,7 +1300,8 @@ function App() {
                       {focus.loss > 9000
                         ? t("Mate swing")
                         : focus.loss + " " + t("cp lost")}{" "}
-                      · {t("Win chance lost")} {focus.swing.toFixed(1)} pp
+                      · {t("Win chance lost")} {focus.swing.toFixed(1)}{" "}
+                      {t("percentage points")}
                       <br />
                       {(language === "en" && explainMotifs(focus.motifs)) ||
                         motifText(focus.motifs, t)}
@@ -1370,15 +1408,6 @@ function App() {
                   ))}
                 </select>
               </label>
-              {!speaker && (
-                <CoachVoice
-                  message={message}
-                  language={language}
-                  pitch={mentor.pitch}
-                  paused={!!modal || busy || !!vision}
-                  t={t}
-                />
-              )}
             </div>
             {speaker && (
               <VoiceSettings
@@ -1466,6 +1495,8 @@ function App() {
                         black={origin.turn() === "b"}
                         first={origin.moveNumber()}
                         active={pos === i + 1}
+                        label={!mode ? grades[i]?.label : undefined}
+                        t={t}
                         jump={jumpTo}
                       />
                     );
@@ -1764,6 +1795,8 @@ const HistoryMove = memo(function HistoryMove({
   black,
   first,
   active,
+  label,
+  t,
   jump,
 }: {
   san: string;
@@ -1771,6 +1804,8 @@ const HistoryMove = memo(function HistoryMove({
   black: boolean;
   first: number;
   active: boolean;
+  label?: Grade["label"];
+  t: (key: string) => string;
   jump: (p: number) => void;
 }) {
   const index = i + Number(black),
@@ -1784,6 +1819,7 @@ const HistoryMove = memo(function HistoryMove({
         className={active ? "activeMove" : ""}
       >
         {san}
+        {label && <MoveIcon label={label} title={t(label)} />}
       </button>
     </>
   );
