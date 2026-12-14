@@ -1086,9 +1086,153 @@ test("opens puzzles from setup and speaks only on request", async ({
     );
   }
   await expect(page.locator("body")).not.toHaveAttribute("data-spoken", /.+/);
+  await expect(page.getByTitle("Coach voice")).toHaveCount(0);
+  await picker.selectOption("Misti");
   const voice = page.getByTitle("Coach voice");
   await voice.click();
   await expect(page.locator("body")).toHaveAttribute("data-spoken", /.+/);
   await voice.click();
   await expect(page.locator("body")).toHaveAttribute("data-stopped", "yes");
+});
+
+test("local coach voices load late, respect mute and leave Misti unchanged", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    class MockLine {
+      constructor(public text: string) {}
+      voice?: { name: string };
+      onstart?: () => void;
+      onend?: () => void;
+    }
+    Object.defineProperty(window, "SpeechSynthesisUtterance", {
+      value: MockLine,
+    });
+    const synth = Object.assign(new EventTarget(), {
+      getVoices: () =>
+        document.body?.dataset.ready
+          ? [
+              {
+                name: "Daniel",
+                voiceURI: "one",
+                lang: "en-US",
+                localService: true,
+              },
+              {
+                name: "Milena",
+                voiceURI: "two",
+                lang: "ru-RU",
+                localService: true,
+              },
+              {
+                name: "Cloud",
+                voiceURI: "three",
+                lang: "en-US",
+                localService: false,
+              },
+            ]
+          : [],
+      cancel: () => {
+        delete document.body.dataset.said;
+      },
+      speak: (line: MockLine) => {
+        document.body.dataset.said = line.text;
+        document.body.dataset.voice = line.voice?.name;
+        line.onstart?.();
+        window.addEventListener("finish", () => line.onend?.(), { once: true });
+      },
+    });
+    Object.defineProperty(window, "speechSynthesis", { value: synth });
+  });
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  const picker = page.locator(".mentorPicker select");
+  const owl = page.locator(".coach .owl");
+  const original = await owl.evaluate((el) => el.outerHTML);
+  const layout = () =>
+    owl.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const parent = el.closest("article")!.getBoundingClientRect();
+      return [rect.width, rect.height, rect.x - parent.x, rect.y - parent.y];
+    });
+  const bounds = await layout();
+  await picker.selectOption("Luna");
+  const toggle = page.getByTitle("Coach voice");
+  await expect(toggle).toHaveCount(0);
+  await page.evaluate(() => {
+    document.body.dataset.ready = "yes";
+    speechSynthesis.dispatchEvent(new Event("voiceschanged"));
+  });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.click();
+  const panel = page.locator(".voiceSettings");
+  const select = panel.locator("select");
+  await expect(select.locator("option")).toHaveCount(3);
+  await select.selectOption("two");
+  await picker.selectOption("Atlas");
+  await expect(select).toHaveValue("");
+  await picker.selectOption("Luna");
+  await expect(select).toHaveValue("two");
+  const controls = panel.locator("button,select,input");
+  await expect(controls).toHaveCount(5);
+  for (const control of await controls.all()) {
+    const box = await control.boundingBox();
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+    expect(box?.width).toBeGreaterThanOrEqual(44);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+  }
+  const ratios = await panel
+    .locator("label,button,select")
+    .evaluateAll((nodes) => {
+      function luminance(rgb: string) {
+        const [r, g, b] = (rgb.match(/\d+/g) ?? []).map((channel) => {
+          const c = Number(channel) / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+      return nodes.map((node) => {
+        const style = getComputedStyle(node);
+        // Transparent labels sit on the cream gradient. Use its darker stop.
+        const bg =
+          style.backgroundColor === "rgba(0, 0, 0, 0)"
+            ? "rgb(255,243,231)"
+            : style.backgroundColor;
+        return (luminance(bg) + 0.05) / (luminance(style.color) + 0.05);
+      });
+    });
+  expect(Math.min(...ratios)).toBeGreaterThanOrEqual(4.5);
+  const preview = page.getByText("Test voice", { exact: true });
+  await preview.click();
+  await expect(page.locator("body")).toHaveAttribute("data-voice", "Milena");
+  await expect(panel).toHaveAttribute("data-speaking", "true");
+  await page.evaluate(() => window.dispatchEvent(new Event("finish")));
+  await expect(panel).toHaveAttribute("data-speaking", "false");
+  await page.getByText("Get a hint").click();
+  await expect(panel).toHaveAttribute("data-speaking", "true");
+  await expect(page.locator("body")).toHaveAttribute("data-said", /.+/);
+  await page.getByTitle("Mute", { exact: true }).click();
+  await expect(panel).toHaveAttribute("data-speaking", "false");
+  await expect(preview).toBeDisabled();
+  await page.getByTitle("Enable sound").click();
+  await preview.click();
+  await move(page, "e2", "e4");
+  await expect(panel).toHaveAttribute("data-speaking", "false");
+  await expect(page.locator(".moves button")).toHaveCount(2);
+  await expect(panel).toHaveAttribute("data-speaking", "true");
+  await page.getByTitle("Take back").click();
+  await expect(panel).toHaveAttribute("data-speaking", "false");
+  await picker.selectOption("Misti");
+  await expect(panel).toHaveCount(0);
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  expect(await owl.evaluate((el) => el.outerHTML)).toBe(original);
+  expect(await layout()).toEqual(bounds);
+  expect(errors).toEqual([]);
 });

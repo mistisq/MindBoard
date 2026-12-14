@@ -1,3 +1,4 @@
+import { localVoices, selectVoice, shortLine } from "../src/voices";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { Chess } from "chess.js";
 import {
@@ -844,5 +845,49 @@ describe("board vision", () => {
     const extra = vision.scoreAnswer(partial, expected, [...expected, "c3"]);
     expect(extra).toEqual({ correct: 1, attempts: 3 });
     expect(vision.accuracy(extra)).toBe(33);
+  });
+});
+
+describe("offline coach speech", () => {
+  function voice(
+    name: string,
+    lang: string,
+    isDefault = false,
+    localService = true,
+  ) {
+    return { name, lang, default: isDefault, localService, voiceURI: name };
+  }
+  const russian = voice("Milena", "ru_RU", true);
+  const english = voice("Daniel Enhanced", "en-GB");
+  const cloud = voice("Samantha Premium", "en-US", false, false);
+  const synth = {
+    getVoices: vi.fn(() => [
+      cloud,
+      voice("eSpeak", "en-US"),
+      russian,
+      english,
+      voice("Samantha Enhanced", "en-US"),
+    ]),
+  };
+  it("prefers local quality and character, then the device default", () => {
+    const available = localVoices(synth);
+    expect(selectVoice(available, "en", "Atlas")).toBe(english);
+    expect(selectVoice(available, "en", "Luna")?.name).toBe(
+      "Samantha Enhanced",
+    );
+    expect(selectVoice(available, "ru", "Atlas")).toBe(russian);
+    expect(selectVoice(available, "fr", "Luna", "missing")).toBe(russian);
+    expect(selectVoice(available, "ru", "Pip", english.voiceURI)).toBe(english);
+  });
+  it("stays silent with an empty or online-only inventory", () => {
+    for (const list of [[], [cloud]]) {
+      synth.getVoices.mockReturnValueOnce(list);
+      expect(selectVoice(localVoices(synth), "en", "Sunny")).toBeUndefined();
+    }
+  });
+  it("omits continuations and bounds long analysis", () => {
+    expect(shortLine("Try Nf3. Then d5.")).toBe("Try Nf3.");
+    expect(shortLine("Хорошо! Ещё ход.")).toBe("Хорошо!");
+    expect(shortLine("idea ".repeat(100)).length).toBeLessThanOrEqual(91);
   });
 });

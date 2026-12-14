@@ -314,6 +314,11 @@ export const interfaceText = {
   ru: {
     "Coach voice": "Голос тренера",
     "Voice unavailable": "Озвучивание недоступно",
+    "Test voice": "Проверить голос",
+    "Voice": "Голос",
+    "Volume": "Громкость",
+    "Speed": "Скорость",
+    "Automatic": "Автоматически",
     "Board vision": "Видение доски",
     "Find the square": "Найдите поле",
     "Name the square": "Назовите поле",

@@ -9,6 +9,11 @@ export const messages: Record<
   string,
   Partial<Record<"es" | "fr" | "de" | "pt", string>>
 > = {
+  "Test voice": {},
+  Voice: {},
+  Volume: {},
+  Speed: {},
+  Automatic: {},
   "Coach voice": {
     es: "Voz del entrenador",
     fr: "Voix du coach",
