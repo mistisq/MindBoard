@@ -170,3 +170,8 @@ export async function playMove(san: string, dropped = false) {
   if (san.endsWith("#")) place(5, landing + 0.23, 0.68);
   if (san.startsWith("O-O")) place(3 - variant, landing + 0.105, 0.73);
 }
+
+// Reuse the context unlocked by the board's pointer and keyboard handlers.
+export function coachAudio() {
+  return enabled ? context : undefined;
+}

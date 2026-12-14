@@ -1873,3 +1873,100 @@ dialog.vision {
     padding-block: 2px;
   }
 }
+
+.setup .setupBot > :is(svg, img),
+.avatar:not(.human),
+.companion .coachFace {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 13px;
+  background: #fffefa;
+  box-shadow: 0 0 0 1px #e1c9ab;
+  padding: 2px;
+  object-fit: contain;
+}
+.companion .coachFace .owl {
+  position: static;
+  display: block;
+  height: 100%;
+}
+.companion .coachName {
+  margin-left: auto;
+  color: #774025;
+  font-size: 15px;
+}
+.companion .coachFace {
+  margin-left: 0;
+}
+.companion:has(.voiceSettings[data-speaking="true"]) .coachFace {
+  box-shadow: 0 0 0 3px #337375;
+}
+.companion > div[aria-live] {
+  position: relative;
+  background: #fffefa;
+  border: 1px solid #ebd7bf;
+  padding: 12px 15px;
+  border-radius: 16px 4px 16px 16px;
+  width: 100%;
+  min-height: 0;
+}
+.companion > div[aria-live]::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 17px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border: solid #ebd7bf;
+  border-width: 1px 0 0 1px;
+  transform: rotate(45deg);
+}
+.voiceSettings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  color: #483627;
+  font-size: 14px;
+  font-weight: 600;
+}
+.voiceSettings label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+.voiceSettings :is(button, select, input),
+.companion .mentorPicker select {
+  min-height: 44px;
+  margin: 0;
+  accent-color: #933d1e;
+}
+.voiceSettings :is(button, select) {
+  background: #fffefa;
+  border: 1px solid #ad8264;
+  color: #483627;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.voiceSettings button[aria-pressed="true"] {
+  background: #ffe1be;
+  color: #823316;
+}
+@media (max-width: 720px) {
+  .setup .setupBot > :is(svg, img),
+  .avatar:not(.human),
+  .companion .coachFace {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+}
+.voiceCaption {
+  width: 100%;
+  border-left: 3px solid #337375;
+  padding: 4px 10px;
+  line-height: 1.5;
+}

@@ -314,6 +314,13 @@ export const interfaceText = {
   ru: {
     "Coach voice": "Голос тренера",
     "Voice unavailable": "Озвучивание недоступно",
+    "Coach recordings made with Piper. Adapted from": "Голоса тренеров созданы с помощью Piper. Источники",
+    "Synthesized, edited and normalized for MistiChess.": "Речь синтезирована и обработана для MistiChess, громкость выровнена.",
+    "Test voice": "Проверить голос",
+    "Voice": "Голос",
+    "Volume": "Громкость",
+    "Speed": "Скорость",
+    "Automatic": "Автоматически",
     "Board vision": "Видение доски",
     "Find the square": "Найдите поле",
     "Name the square": "Назовите поле",

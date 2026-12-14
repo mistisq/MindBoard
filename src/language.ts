@@ -9,6 +9,13 @@ export const messages: Record<
   string,
   Partial<Record<"es" | "fr" | "de" | "pt", string>>
 > = {
+  "Coach recordings made with Piper. Adapted from": {},
+  "Synthesized, edited and normalized for MistiChess.": {},
+  "Test voice": {},
+  Voice: {},
+  Volume: {},
+  Speed: {},
+  Automatic: {},
   "Coach voice": {
     es: "Voz del entrenador",
     fr: "Voix du coach",

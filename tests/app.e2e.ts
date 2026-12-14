@@ -1086,9 +1086,126 @@ test("opens puzzles from setup and speaks only on request", async ({
     );
   }
   await expect(page.locator("body")).not.toHaveAttribute("data-spoken", /.+/);
+  await picker.selectOption("Misti");
   const voice = page.getByTitle("Coach voice");
   await voice.click();
   await expect(page.locator("body")).toHaveAttribute("data-spoken", /.+/);
   await voice.click();
   await expect(page.locator("body")).toHaveAttribute("data-stopped", "yes");
+});
+
+test("hides non-owl controls without installed clips", async ({ page }) => {
+  await page.route("**/voice-packs/index.json", (route) =>
+    route.fulfill({ json: { en: {} } }),
+  );
+  const loaded = page.waitForResponse("**/voice-packs/index.json");
+  await page.locator(".mentorPicker select").selectOption("Pip");
+  await loaded;
+  await expect(page.locator(".coachName")).toHaveText("Pip");
+  await expect(page.getByTitle("Coach voice")).toHaveCount(0);
+});
+
+test("local clips load on demand, respect mute and leave Misti unchanged", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("/voice-packs/") &&
+      request.url().endsWith(".bin")
+    )
+      requests.push(request.url());
+  });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.evaluate(
+    () =>
+      Object.defineProperty(window, "speechSynthesis", { value: undefined }) &&
+      true,
+  );
+  const picker = page.locator(".mentorPicker select");
+  const owl = page.locator(".coach .owl");
+  const original = await owl.evaluate((el) => el.outerHTML);
+  const layout = () =>
+    owl.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const parent = el.closest("article")!.getBoundingClientRect();
+      return [rect.width, rect.height, rect.x - parent.x, rect.y - parent.y];
+    });
+  const bounds = await layout();
+  await picker.selectOption("Luna");
+  const toggle = page.getByTitle("Coach voice");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.click();
+  const panel = page.locator(".voiceSettings");
+  const select = panel.locator("select");
+  await expect(select.locator("option")).toHaveCount(6);
+  await select.selectOption("Sunny");
+  await picker.selectOption("Atlas");
+  await expect(select).toHaveValue("");
+  await picker.selectOption("Luna");
+  await expect(select).toHaveValue("Sunny");
+  const controls = panel.locator("button,select,input");
+  await expect(controls).toHaveCount(5);
+  for (const control of await controls.all()) {
+    const box = await control.boundingBox();
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+    expect(box?.width).toBeGreaterThanOrEqual(44);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+  }
+  const ratios = await panel
+    .locator("label,button,select")
+    .evaluateAll((nodes) => {
+      function luminance(rgb: string) {
+        const [r, g, b] = (rgb.match(/\d+/g) ?? []).map((channel) => {
+          const c = Number(channel) / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+      return nodes.map((node) => {
+        const style = getComputedStyle(node);
+        // Transparent labels sit on the cream gradient. Use its darker stop.
+        const bg =
+          style.backgroundColor === "rgba(0, 0, 0, 0)"
+            ? "rgb(255,243,231)"
+            : style.backgroundColor;
+        return (luminance(bg) + 0.05) / (luminance(style.color) + 0.05);
+      });
+    });
+  expect(Math.min(...ratios)).toBeGreaterThanOrEqual(4.5);
+  const preview = page.getByText("Test voice", { exact: true });
+  expect(requests).toEqual([]);
+  await preview.click();
+  await expect(panel.locator(".voiceCaption")).toBeVisible();
+  expect(requests).toHaveLength(1);
+  expect(requests[0]).toContain("/en-Sunny-");
+  await expect(panel).toHaveAttribute("data-speaking", "true");
+
+  await expect(panel).toHaveAttribute("data-speaking", "false");
+  await page.getByText("Get a hint").click();
+  await expect(panel).toHaveAttribute("data-speaking", "true");
+  expect(requests).toHaveLength(1);
+  await page.getByTitle("Mute", { exact: true }).click();
+  await expect(panel).toHaveAttribute("data-speaking", "false");
+  await expect(preview).toBeDisabled();
+  await page.getByTitle("Enable sound").click();
+  await preview.click();
+  await move(page, "e2", "e4");
+  await expect(panel).toHaveAttribute("data-speaking", "false");
+  await expect(page.locator(".moves button")).toHaveCount(2);
+  await expect(panel).toHaveAttribute("data-speaking", "true");
+  await page.getByTitle("Take back").click();
+  await expect(panel).toHaveAttribute("data-speaking", "false");
+  await picker.selectOption("Misti");
+  await expect(panel).toHaveCount(0);
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  expect(await owl.evaluate((el) => el.outerHTML)).toBe(original);
+  expect(await layout()).toEqual(bounds);
+  expect(errors).toEqual([]);
 });

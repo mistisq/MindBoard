@@ -66,6 +66,8 @@ import { GameMenu } from "./GameMenu";
 import { ClassicFinishes, savedStyle } from "./Piece";
 import { FrameMeter } from "./FrameMeter";
 import { Board } from "./Board";
+import { VoiceSettings } from "./VoiceSettings";
+import { explanation, isSpeaker, type Reaction } from "./voices";
 import { CoachVoice } from "./CoachVoice";
 import { BotIcon } from "./BotIcon";
 import { Owl, reaction, coaches, savedCoach } from "./Owl";
@@ -100,6 +102,10 @@ import {
   practiceText,
   type Guidance,
 } from "./coachText";
+
+type ArchivedReview = Pick<SavedGame, "color" | "level" | "submittedPlies"> & {
+  game: Game;
+};
 
 type Answer = {
   guidance?: Guidance;
@@ -191,7 +197,7 @@ function App() {
   const [side, setSide] = useState<Color>("w"),
     [sound, setSound] = useState(true);
   const [minutes, setMinutes] = useState(0);
-  const [archived, setArchived] = useState<Game>();
+  const [archived, setArchived] = useState<ArchivedReview>();
   const [storageError, setStorageError] = useState(false);
   const storageFailed = useCallback(() => setStorageError(true), []);
   useEffect(() => {
@@ -282,7 +288,11 @@ function App() {
       {mode === 2 && " · " + progressText(i)}
     </option>
   );
-  const game = learning ? practice : mode === 3 && archived ? archived : match;
+  const game = learning
+    ? practice
+    : mode === 3 && archived
+      ? archived.game
+      : match;
   const n = game.moves.length,
     pos = ply ?? n;
   const current = useMemo(
@@ -412,6 +422,20 @@ function App() {
   const vision = modal === "Board vision";
   const thinking =
     !vision && !mode && pos === n && !over && side !== board.turn();
+  const speaker = isSpeaker(mentor.name) ? mentor.name : undefined;
+  function spokenLine(): Reaction | undefined {
+    if (busy || variation) return;
+    if (warn) return "Blunder";
+    if (answer.attempt)
+      return answer.attempt.correct ? answer.attempt.result.label : "Retry";
+    if (answer.guidance) {
+      if (answer.guidance.action === "hint") return "Hint";
+      return explanation(history.at(-1)?.san ?? "", answer.guidance.lastMotifs);
+    }
+    if (mode === 3) return focus?.label;
+    // Wait for the bot, then speak only the retained learner grade.
+    if (!thinking && !answerText && (feedback || plan)) return learner?.label;
+  }
   const step = Math.floor(n / 2);
   const taskNumber = supplement
     ? taskIndex
@@ -488,7 +512,12 @@ function App() {
   }
   function openSaved(record: SavedGame, saved: Game, position?: number) {
     restoreReview(saved, record);
-    navigate(3, 0, saved);
+    navigate(3, 0, {
+      game: saved,
+      color: record.color,
+      level: record.level,
+      submittedPlies: record.submittedPlies,
+    });
     seek(position);
     setFlip(record.color === "b");
     show("");
@@ -496,7 +525,7 @@ function App() {
   function navigate(
     m: number,
     index = m === 2 ? 4 : 0,
-    saved?: Game,
+    saved?: ArchivedReview,
     requested?: number,
   ) {
     setArchived(saved);
@@ -521,7 +550,7 @@ function App() {
         moves: original.line.slice(0, task.step * 2),
       });
     } else if (m === 1) setPractice({ start: courses[index].start, moves: [] });
-    const target = saved ?? match;
+    const target = saved?.game ?? match;
     if (m === 3 && target.moves.length) void coach("review", undefined, target);
   }
   async function coach(action: string, question?: string, g: Game = current) {
@@ -745,8 +774,17 @@ function App() {
       </select>
     </label>
   );
+  // Imported PGNs can have no local player. Keep their neutral color labels.
+  const opponent = mode === 3 ? archived : undefined;
+  const playedHere =
+    mode !== 3 ||
+    (opponent
+      ? opponent.submittedPlies?.length !== 0
+      : Object.keys(learnerMoves.current).length > 0);
+  const opponentLevel = opponent?.level ?? level;
   const player = (top: boolean) => {
-    const human = flip === (!learning && side === "b") ? !top : top;
+    const human =
+      flip === (!learning && (opponent?.color ?? side) === "b") ? !top : top;
     const color = flip === top ? "white" : "black";
     return (
       <div className={timed ? "player timed" : "player"}>
@@ -754,12 +792,18 @@ function App() {
           {human ? (
             <UserRound />
           ) : (
-            <BotIcon elo={mode ? undefined : bots[level]?.elo} />
+            <BotIcon
+              elo={
+                learning || !playedHere ? undefined : bots[opponentLevel]?.elo
+              }
+            />
           )}
         </div>
         <strong>
           {mode === 3
-            ? t(color)
+            ? human || !playedHere
+              ? t(color)
+              : t(color) + " · " + levels[opponentLevel]
             : human
               ? t("You")
               : learning
@@ -1085,17 +1129,18 @@ function App() {
               play={(day) => nextEndless(endless.filter, day)}
             />
           )}
-          <article className="coach">
+          <article className={speaker ? "coach companion" : "coach"}>
             <h2>
               <Sparkles />
               {t(mode === 3 ? "Game review" : "AI Coach")}
-              {!intro && (
+              {speaker && <span className="coachName">{speaker}</span>}
+              {(!intro || speaker) && (
                 <span className="coachFace">
                   <Owl coach={mentor} mood={mood} />
                 </span>
               )}
             </h2>
-            {intro && <Owl coach={mentor} />}
+            {intro && !speaker && <Owl coach={mentor} />}
             <div
               ref={message}
               className={
@@ -1325,14 +1370,27 @@ function App() {
                   ))}
                 </select>
               </label>
-              <CoachVoice
-                message={message}
+              {!speaker && (
+                <CoachVoice
+                  message={message}
+                  language={language}
+                  pitch={mentor.pitch}
+                  paused={!!modal || busy || !!vision}
+                  t={t}
+                />
+              )}
+            </div>
+            {speaker && (
+              <VoiceSettings
+                key={speaker + language}
+                speaker={speaker}
                 language={language}
-                pitch={mentor.pitch}
-                paused={!!modal || busy || !!vision}
+                line={spokenLine()}
+                position={[mode, id, pos, variation].join("/")}
+                paused={!sound || !!modal || busy || !!vision}
                 t={t}
               />
-            </div>
+            )}
           </article>
           <article className="history">
             <h2>
@@ -1641,6 +1699,30 @@ function App() {
                   <SoundSettings t={t} enabled={sound} />
                   <details>
                     <summary>{t("About")}</summary>
+                    <p>
+                      {t("Coach recordings made with Piper. Adapted from")}{" "}
+                      <a href="https://github.com/OHF-Voice/voice-datasets">
+                        Nabu Casa (CC0)
+                      </a>
+                      ,{" "}
+                      <a href="https://github.com/r-dh/dutch-vl-tts">
+                        rdh (CC0)
+                      </a>
+                      ,{" "}
+                      <a href="https://brycebeattie.com/files/tts/">
+                        Bryce Beattie · LJ Speech · LibriVox
+                      </a>
+                      ,{" "}
+                      <a href="https://www.openslr.org/109/">
+                        Hi-Fi TTS · NVIDIA Corporation · Cori Samuel (92)
+                      </a>{" "}
+                      (
+                      <a href="https://creativecommons.org/licenses/by/4.0/">
+                        CC BY 4.0
+                      </a>
+                      ).{" "}
+                      {t("Synthesized, edited and normalized for MistiChess.")}
+                    </p>
                     <a
                       href="https://database.lichess.org/#puzzles"
                       target="_blank"
