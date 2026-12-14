@@ -66,6 +66,7 @@ import { GameMenu } from "./GameMenu";
 import { ClassicFinishes, savedStyle } from "./Piece";
 import { FrameMeter } from "./FrameMeter";
 import { Board } from "./Board";
+import { CoachVoice } from "./CoachVoice";
 import { BotIcon } from "./BotIcon";
 import { Owl, reaction, coaches, savedCoach } from "./Owl";
 import {
@@ -116,6 +117,7 @@ const tabs = ["Play", "Puzzles", "Lessons", "Review"];
 
 function App() {
   const { language, setLanguage, t } = useLanguage();
+  const message = useRef<HTMLDivElement>(null);
   const [mentor, setMentor] = useState(savedCoach);
   const levels = bots.map((b) => t(b.name) + " · " + b.elo);
   levels.push(t("My twin"));
@@ -817,6 +819,26 @@ function App() {
     show("Import / Export");
   };
   const languages = <Languages value={language} change={setLanguage} t={t} />;
+  const navigation = (setup: boolean) => (
+    <nav>
+      {[Swords, Puzzle, BookOpen, ChartNoAxesColumn].map((Icon, i) => (
+        <button
+          key={i}
+          className={(setup ? 0 : mode) === i ? "active" : ""}
+          onClick={() => {
+            if (setup) {
+              if (i === 0) return;
+              show("");
+            }
+            navigate(i);
+          }}
+        >
+          <Icon />
+          {t(tabs[i])}
+        </button>
+      ))}
+    </nav>
+  );
   const [light, dark] = boards[theme];
   return (
     <div
@@ -830,18 +852,7 @@ function App() {
             <ChessKnight />
             MistiChess
           </div>
-          <nav>
-            {[Swords, Puzzle, BookOpen, ChartNoAxesColumn].map((Icon, i) => (
-              <button
-                key={i}
-                className={mode === i ? "active" : ""}
-                onClick={() => navigate(i)}
-              >
-                <Icon />
-                {t(tabs[i])}
-              </button>
-            ))}
-          </nav>
+          {navigation(false)}
           <div className="actions">
             <button
               title={t(sound ? "Mute" : "Enable sound")}
@@ -1086,6 +1097,7 @@ function App() {
             </h2>
             {intro && <Owl coach={mentor} />}
             <div
+              ref={message}
               className={
                 answer.attempt?.correct === false
                   ? "miss"
@@ -1299,17 +1311,28 @@ function App() {
                 {t("Retry analysis")}
               </button>
             )}
-            <label className="mentorPicker">
-              {t("AI Coach")}
-              <select
-                value={mentor.name}
-                onChange={(e) => setMentor(coaches[e.target.selectedIndex])}
-              >
-                {coaches.map((c) => (
-                  <option key={c.name}>{c.name}</option>
-                ))}
-              </select>
-            </label>
+            <div className="mentorPicker">
+              <label>
+                {t("AI Coach")}
+                <select
+                  value={mentor.name}
+                  onChange={(e) => setMentor(coaches[e.target.selectedIndex])}
+                >
+                  {coaches.map((c) => (
+                    <option key={c.name} value={c.name}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <CoachVoice
+                message={message}
+                language={language}
+                pitch={mentor.pitch}
+                paused={!!modal || busy || !!vision}
+                t={t}
+              />
+            </div>
           </article>
           <article className="history">
             <h2>
@@ -1438,6 +1461,7 @@ function App() {
         />
       ) : modal === "Welcome!" || modal === "New game" ? (
         <Setup
+          navigation={navigation(true)}
           welcome={modal === "Welcome!"}
           t={t}
           languages={languages}

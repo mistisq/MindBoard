@@ -1050,3 +1050,45 @@ test("matches bot art to ratings and remembers the coach", async ({ page }) => {
     "Atlas",
   );
 });
+
+test("opens puzzles from setup and speaks only on request", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "speechSynthesis", {
+      value: {
+        getVoices: () => [],
+        cancel: () => {
+          document.body.dataset.stopped = "yes";
+        },
+        speak: (line: SpeechSynthesisUtterance) => {
+          document.body.dataset.spoken = line.text;
+        },
+      },
+    });
+  });
+  await page.reload();
+  await page.locator(".setup nav").getByText("Puzzles").click();
+  await expect(page.locator(".course")).toBeVisible();
+  const picker = page.locator(".mentorPicker select");
+  for (const [index, animal] of [
+    "owl",
+    "cat",
+    "frog",
+    "fox",
+    "bear",
+    "rabbit",
+  ].entries()) {
+    await picker.selectOption({ index });
+    await expect(page.locator(".coach .owl")).toHaveAttribute(
+      "data-animal",
+      animal,
+    );
+  }
+  await expect(page.locator("body")).not.toHaveAttribute("data-spoken", /.+/);
+  const voice = page.getByTitle("Coach voice");
+  await voice.click();
+  await expect(page.locator("body")).toHaveAttribute("data-spoken", /.+/);
+  await voice.click();
+  await expect(page.locator("body")).toHaveAttribute("data-stopped", "yes");
+});
