@@ -8,12 +8,15 @@ const paths = {
   Good: "m4 12 5 5L20 6",
   Inaccuracy: "M3 9q2-5 7-1l4 3q5 4 7-1M3 15q2-5 7-1l4 3q5 4 7-1",
   Mistake: "M12 3 22 21H2z M12 10v4m0 3v.1",
-  Blunder: "M6 6l12 12M6 18 18 6",
+  Blunder:
+    "M2.5 8a3.8 3.8 0 1 1 6 3q-2.2 1.5-2.2 3.5M6.3 19v.15M14 8a3.8 3.8 0 1 1 6 3q-2.2 1.5-2.2 3.5M17.8 19v.15",
 };
 export function MoveIcon({
   label,
   title,
+  retry = false,
 }: {
+  retry?: boolean;
   label: Grade["label"];
   title: string;
 }) {
@@ -23,12 +26,14 @@ export function MoveIcon({
         viewBox="0 0 24 24"
         fill={label === "Best" || label === "Great" ? "currentColor" : "none"}
         stroke="currentColor"
-        strokeWidth={label === "Blunder" || label === "Good" ? 4 : 2}
+        strokeWidth={
+          retry || label === "Good" ? 4 : label === "Blunder" ? 3.1 : 2
+        }
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        <path d={paths[label]} />
+        <path d={retry ? "M6 6l12 12M6 18 18 6" : paths[label]} />
       </svg>
     </b>
   );
@@ -74,6 +79,11 @@ export function MoveGuide({ t }: { t: (s: string) => string }) {
           </span>
         </div>
       ))}
+      <p>
+        {t(
+          "A blunder gives away a clear win or turns a playable position into a losing one. Higher difficulty uses a stricter threshold.",
+        )}
+      </p>
       <p>
         {t(
           "Green arrows suggest a move. Red arrows show a threat. Dots show legal moves and rings mark captures.",

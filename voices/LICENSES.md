@@ -12,13 +12,13 @@ All models below are medium quality. Each name links to the pinned model directo
 
 | Model | Used by | Model terms | Direct dataset | Base and its data |
 | --- | --- | --- | --- | --- |
-| [en_US-kristin](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/en/en_US/kristin/medium) | Luna | Public domain, Bryce Beattie | [LibriVox](https://librivox.org/pages/public-domain/), public domain | From scratch |
+| [en_US-kristin](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/en/en_US/kristin/medium) | Luna, Sunny | Public domain, Bryce Beattie | [LibriVox](https://librivox.org/pages/public-domain/), public domain | From scratch |
 | [en_US-joe](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/en/en_US/joe/medium) | Pip | MIT, publisher release | [Nabu Casa Joe][nc], CC0 | rdh, CC0 |
 | [en_US-ljspeech](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/en/en_US/ljspeech/medium) | Maple | Public domain, Bryce Beattie | [LJ Speech, Keith Ito and Linda Johnson](https://keithito.com/LJ-Speech-Dataset/), public domain | From scratch |
 | [en_US-mike](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/en/en_US/mike/medium) | Atlas | MIT, publisher release | [Nabu Casa Mike][nc], CC0 | rdh, CC0 |
-| [en_US-kathleen](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/en/en_US/kathleen/medium) | Sunny | MIT, publisher release | [Nabu Casa Kathleen][nc], CC0 | Hi-Fi TTS 92, CC BY 4.0 |
-| [ru_RU-denis](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/ru/ru_RU/denis/medium) | Pip, Maple | MIT, publisher release | [Nabu Casa Denis][nc], CC0 | rdh, CC0 |
-| [ru_RU-dmitri](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/ru/ru_RU/dmitri/medium) | Luna, Atlas, Sunny | MIT, publisher release | [Nabu Casa Dmitri][nc], CC0 | Hi-Fi TTS 92, CC BY 4.0 |
+| [en_US-kathleen](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/en/en_US/kathleen/medium) | Misti | MIT, publisher release | [Nabu Casa Kathleen][nc], CC0 | Hi-Fi TTS 92, CC BY 4.0 |
+| [ru_RU-denis](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/ru/ru_RU/denis/medium) | Pip, Maple, Sunny | MIT, publisher release | [Nabu Casa Denis][nc], CC0 | rdh, CC0 |
+| [ru_RU-dmitri](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/ru/ru_RU/dmitri/medium) | Misti, Luna, Atlas | MIT, publisher release | [Nabu Casa Dmitri][nc], CC0 | Hi-Fi TTS 92, CC BY 4.0 |
 
 [nc]: https://github.com/OHF-Voice/voice-datasets
 

@@ -1,3 +1,4 @@
+import { gameGrade } from "../chess/analysis";
 import { withInsights } from "../chess/insights";
 import { reviewText } from "../chess/coach";
 import type { Game } from "../chess/game";
@@ -45,7 +46,7 @@ export function restoreReview(game: Game, record: SavedGame) {
   ) {
     entry.review = Promise.resolve({
       text: reviewText(grades),
-      report: grades,
+      report: grades.map((row) => gameGrade(row, record.level)),
     });
   }
   entries.set(game, entry);
@@ -64,6 +65,7 @@ export async function reviewGame(
     ({ text, report }) => {
       if (!report) throw Error("Missing review");
       const details = entry?.details ?? live;
+      if (details) report = report.map((row) => gameGrade(row, details.level));
       if (details?.learnerMoves)
         return {
           text,

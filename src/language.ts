@@ -11,6 +11,13 @@ export const messages: Record<
 > = {
   "Coach recordings made with Piper. Adapted from": {},
   "Synthesized, edited and normalized for MistiChess.": {},
+  "A blunder gives away a clear win or turns a playable position into a losing one. Higher difficulty uses a stricter threshold.":
+    {},
+  "Your opponent can force checkmate.": {},
+  "Your opponent can take an undefended piece.": {},
+  "This lets your opponent escape a losing position.": {},
+  "percentage points": {},
+  "Look for the tactic in the reply.": {},
   "Test voice": {},
   Voice: {},
   Volume: {},

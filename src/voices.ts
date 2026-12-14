@@ -1,12 +1,15 @@
 import type { Grade } from "../chess/analysis";
 
-const speakers = ["Luna", "Pip", "Maple", "Atlas", "Sunny"] as const;
+const speakers = ["Misti", "Luna", "Pip", "Maple", "Atlas", "Sunny"] as const;
 export type Speaker = (typeof speakers)[number];
 export function isSpeaker(name: string): name is Speaker {
   return speakers.some((s) => s === name);
 }
 export type Reaction =
   | Grade["label"]
+  | "AllowsMate"
+  | "Hanging"
+  | "MissedWin"
   | "Retry"
   | "Explain"
   | "Hint"
@@ -98,7 +101,7 @@ export type Preferences = {
 };
 export const storageKey = "mistichess.voices";
 export function preferences(): Preferences {
-  const initial = { enabled: false, volume: 0.8, speed: 1, choices: {} };
+  const initial = { enabled: true, volume: 0.8, speed: 1, choices: {} };
   try {
     const value = JSON.parse(localStorage.getItem(storageKey) ?? "null");
     if (

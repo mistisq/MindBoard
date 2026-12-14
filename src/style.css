@@ -1970,3 +1970,18 @@ dialog.vision {
   padding: 4px 10px;
   line-height: 1.5;
 }
+
+.moves button {
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.moves .badge {
+  flex: none;
+  pointer-events: auto;
+}
+.coach:not(.companion):has(.voiceSettings[data-speaking="true"]) .coachFace {
+  border-radius: 14px;
+  outline: 2px solid #337375;
+}

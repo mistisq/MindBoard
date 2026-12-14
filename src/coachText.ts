@@ -1,7 +1,7 @@
 import type { Move } from "chess.js";
 import type { analyze } from "../chess/coach";
 import { names } from "../chess/game";
-import type { Grade } from "../chess/analysis";
+import { blunderReason, type Grade } from "../chess/analysis";
 
 type Translate = (key: string) => string;
 export type Guidance = NonNullable<
@@ -121,4 +121,23 @@ export function guidanceText(
       : t("The game is over."),
   );
   return notes.join(" ");
+}
+
+export function blunderText(row: Grade, t: Translate) {
+  switch (blunderReason(row)) {
+    case "AllowsMate":
+      return t("Your opponent can force checkmate.");
+    case "Hanging":
+      return t("Your opponent can take an undefended piece.");
+    case "MissedWin":
+      return t("This lets your opponent escape a losing position.");
+    default: {
+      const tactic = row.reply?.motifs.find((m) =>
+        ["fork", "pin", "skewer", "discovered attack"].includes(m),
+      );
+      return tactic
+        ? t("Look for the tactic in the reply.") + " " + t(tactic) + "."
+        : "";
+    }
+  }
 }

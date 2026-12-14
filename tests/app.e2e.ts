@@ -99,7 +99,8 @@ test("chooses black, changes difficulty, exports and plays a promotion", async (
   await expect(page.locator(".moves button")).toHaveCount(1);
   await expect(page.locator(".meter")).not.toHaveAttribute("aria-label", /…/);
   await expect(page.locator(".owl")).toHaveAttribute("data-mood", "calm");
-  await expect(page.locator(".board .badge,.learnerGrade")).toHaveCount(0);
+  await expect(page.locator(".board .badge")).toHaveCount(1);
+  await expect(page.locator(".learnerGrade")).toHaveCount(0);
   await page.getByTitle("Import / Export").click();
   await page.getByText("Export PGN").click();
   await expect(page.getByLabel("PGN or FEN")).toHaveValue(/1\./);
@@ -132,7 +133,11 @@ test("pauses for a blunder and restores the position on retry", async ({
   await page.getByLabel("PGN or FEN").fill("1. f3 e5 *");
   await page.getByRole("button", { name: "Import", exact: true }).click();
   await move(page, "g2", "g4");
-  await expect(page.locator(".badge.Blunder")).toBeVisible();
+  await expect(page.locator(".board .badge.Blunder")).toBeVisible();
+  await expect(page.locator(".coach")).toContainText(
+    "Your opponent can force checkmate.",
+  );
+  await expect(page.locator(".moves .badge.Blunder")).toBeVisible();
   await expect(page.locator(".owl[data-mood=shocked] .gasp")).toBeVisible();
   await expect(page.locator(".arrows path")).toHaveCount(1);
   await page.getByText("Retry move").click();
@@ -565,7 +570,8 @@ test("keeps only learner feedback after a reply and clears it on history navigat
   });
   await expect(page.locator(".meter")).not.toHaveAttribute("aria-label", /…/);
   await expect(page.locator(".learnerGrade")).toContainText("e4 ·");
-  await expect(page.locator(".board .badge")).toHaveCount(0);
+  await expect(page.locator(".board .badge")).toHaveCount(1);
+  await expect(page.locator(".moves .badge")).toHaveCount(2);
   await page.getByTitle("Previous").click();
   await expect(page.locator(".meter")).not.toHaveAttribute("aria-label", /…/);
   await expect(page.locator(".learnerGrade")).toHaveCount(0);
@@ -1051,21 +1057,13 @@ test("matches bot art to ratings and remembers the coach", async ({ page }) => {
   );
 });
 
-test("opens puzzles from setup and speaks only on request", async ({
+test("keeps game grades out of practice and uses Misti clips with persistent mute", async ({
   page,
 }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(window, "speechSynthesis", {
-      value: {
-        getVoices: () => [],
-        cancel: () => {
-          document.body.dataset.stopped = "yes";
-        },
-        speak: (line: SpeechSynthesisUtterance) => {
-          document.body.dataset.spoken = line.text;
-        },
-      },
-    });
+  const clips: string[] = [];
+  page.on("request", (req) => {
+    if (req.url().includes("/voice-packs/") && req.url().endsWith(".bin"))
+      clips.push(req.url());
   });
   await page.reload();
   await page.locator(".setup nav").getByText("Puzzles").click();
@@ -1085,14 +1083,49 @@ test("opens puzzles from setup and speaks only on request", async ({
       animal,
     );
   }
-  await expect(page.locator("body")).not.toHaveAttribute("data-spoken", /.+/);
   await picker.selectOption("Misti");
   const voice = page.getByTitle("Coach voice");
+  await expect(voice).toHaveAttribute("aria-pressed", "true");
+  await page.getByText("Test voice", { exact: true }).click();
+  await expect(page.locator(".voiceCaption")).toBeVisible();
+  expect(clips[0]).toContain("/en-Misti-");
   await voice.click();
-  await expect(page.locator("body")).toHaveAttribute("data-spoken", /.+/);
-  await voice.click();
-  await expect(page.locator("body")).toHaveAttribute("data-stopped", "yes");
+  await expect(page.locator(".voiceCaption")).toHaveCount(0);
+  await move(page, "e4", "f6");
+  await expect(page.getByText(/Step 2/)).toBeVisible();
+  await expect(page.locator(".moves .badge,.board .badge")).toHaveCount(0);
+  await page.getByText("Lessons").click();
+  await move(page, "e2", "e4");
+  await expect(page.getByText(/Step 2/)).toBeVisible();
+  await expect(page.locator(".moves .badge,.board .badge")).toHaveCount(0);
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  await expect(voice).toHaveAttribute("aria-pressed", "false");
 });
+
+for (const type of ["Bullet", "Blitz", "Rapid", "Unlimited"]) {
+  test(
+    "retains grades and speaks the player's move in " + type,
+    async ({ page }) => {
+      await page.getByText("New game").click();
+      const setup = page.locator(".setup");
+      await setup.locator(".times").getByText(type).click();
+      await setup.getByText("White", { exact: true }).click();
+      if (type === "Unlimited")
+        await page.getByLabel("Coach Feedback").uncheck();
+      await move(page, "e2", "e4");
+      await expect(page.locator(".moves .badge")).toHaveCount(2, {
+        timeout: 15000,
+      });
+      await expect(page.locator(".board .badge")).toHaveCount(1);
+      await expect(page.locator(".voiceCaption")).toBeVisible();
+      await page.getByTitle("Previous").click();
+      await expect(page.locator(".voiceCaption")).toHaveCount(0);
+      await expect(page.locator('.board [title="e4"] .badge')).toHaveCount(1);
+      await expect(page.locator(".moves .badge")).toHaveCount(2);
+    },
+  );
+}
 
 test("hides non-owl controls without installed clips", async ({ page }) => {
   await page.route("**/voice-packs/index.json", (route) =>
@@ -1140,11 +1173,10 @@ test("local clips load on demand, respect mute and leave Misti unchanged", async
   const bounds = await layout();
   await picker.selectOption("Luna");
   const toggle = page.getByTitle("Coach voice");
-  await expect(toggle).toHaveAttribute("aria-pressed", "false");
-  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
   const panel = page.locator(".voiceSettings");
   const select = panel.locator("select");
-  await expect(select.locator("option")).toHaveCount(6);
+  await expect(select.locator("option")).toHaveCount(7);
   await select.selectOption("Sunny");
   await picker.selectOption("Atlas");
   await expect(select).toHaveValue("");
@@ -1203,8 +1235,8 @@ test("local clips load on demand, respect mute and leave Misti unchanged", async
   await page.getByTitle("Take back").click();
   await expect(panel).toHaveAttribute("data-speaking", "false");
   await picker.selectOption("Misti");
-  await expect(panel).toHaveCount(0);
-  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(panel).toHaveCount(1);
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
   expect(await owl.evaluate((el) => el.outerHTML)).toBe(original);
   expect(await layout()).toEqual(bounds);
   expect(errors).toEqual([]);

@@ -110,7 +110,7 @@ it("grades losses and detects a missed mate threat", async () => {
     "Good",
     "Inaccuracy",
     "Mistake",
-    "Blunder",
+    "Mistake",
   ]);
   const report = await review(replay(parseGame("1. f3 e5 2. g4 Qh4# 0-1")));
   expect(report[2].label).toBe("Blunder");
@@ -442,7 +442,7 @@ import type { SavedGame } from "../src/archive";
 describe("experimental insights", () => {
   const candidate = (san: string, motifs: string[] = []) => ({
     san,
-    score: 150,
+    score: 300,
     idea: "",
     pv: [san],
     motifs,
@@ -849,8 +849,8 @@ describe("board vision", () => {
 });
 
 describe("offline coach clips", () => {
-  it("keeps the owl out and explains only matching moves", () => {
-    expect(isSpeaker("Misti")).toBe(false);
+  it("includes Misti and explains only matching moves", () => {
+    expect(isSpeaker("Misti")).toBe(true);
     expect(isSpeaker("Luna")).toBe(true);
     expect(explanation("Qh4#", [])).toBe("Mate");
     expect(explanation("O-O", [])).toBe("Castle");
@@ -891,5 +891,36 @@ describe("offline coach clips", () => {
     await expect(
       decodeClip({ decodeAudioData }, { bytes, events: {} }, "Best"),
     ).rejects.toThrow("Missing reaction");
+  });
+});
+
+import { gameGrade, blunderReason } from "../chess/analysis";
+describe("consequence-based game grades", () => {
+  const move = new Chess().move("e4");
+  const score = (before: number, after: number) =>
+    grade(move, [candidate("d4", before)], candidate("e5", -after));
+  it("requires a real change in the outcome, including a lost win", () => {
+    expect(score(1000, 700).label).not.toBe("Blunder");
+    expect(score(-700, -1200).label).not.toBe("Blunder");
+    expect(score(9999, 700).label).not.toBe("Blunder");
+    expect(score(0, -350).label).toBe("Blunder");
+    expect(score(400, 0).label).toBe("Blunder");
+    expect(blunderReason(score(400, 0))).toBe("MissedWin");
+    expect(blunderReason(score(0, -9998))).toBe("AllowsMate");
+  });
+  it("adjusts close calls by skill without changing engine scores", () => {
+    const row = score(0, -230);
+    expect(gameGrade(row, 0).label).toBe("Mistake");
+    expect(gameGrade(row, 4).label).toBe("Blunder");
+    expect(gameGrade(row, 4).swing).toBe(row.swing);
+    expect(gameGrade(score(0, -9999), 0).label).toBe("Blunder");
+  });
+  it("requires a matching capture before announcing a hanging piece", () => {
+    const row = score(0, -500);
+    const hanging = { ...row, motifs: ["hanging e4"] };
+    expect(blunderReason(hanging)).toBe("Blunder");
+    expect(blunderReason({ ...hanging, reply: candidate("Nxe4", 500) })).toBe(
+      "Hanging",
+    );
   });
 });

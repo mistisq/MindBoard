@@ -189,8 +189,24 @@ export const marks = {
   Mistake: "?",
   Blunder: "??",
 };
-export function classify(loss: number, swing = 0) {
-  if (loss >= 200 || swing >= 25) return "Blunder";
+// Use the selected opponent as a rough skill proxy. The twin and unranked
+// analysis use the middle threshold. A centipawn drop alone cannot prove a
+// blunder when both lines are winning (or both are already lost).
+export function classify(
+  loss: number,
+  swing = 0,
+  level = 2,
+  before?: number,
+  after?: number,
+) {
+  const threshold = [25, 23, 21, 19, 17][level] ?? 21;
+  const changesOutcome =
+    before === undefined ||
+    after === undefined ||
+    after < -9000 ||
+    (before >= -120 && after <= -160) ||
+    (before >= 200 && after <= 60);
+  if (changesOutcome && swing >= threshold) return "Blunder";
   if (loss >= 100 || swing >= 12) return "Mistake";
   if (loss >= 50 || swing >= 6) return "Inaccuracy";
   return "Good";
@@ -214,7 +230,7 @@ export function grade(
     ? 0
     : Math.max(0, probability(best.score) - probability(after));
   const motifs = tactics(m);
-  let label: keyof typeof marks = classify(loss, swing);
+  let label: keyof typeof marks = classify(loss, swing, 2, best.score, after);
   if (optimal) {
     const unique = before.length > 1 && best.score - before[1].score >= 150;
     const sacrifice =
@@ -251,6 +267,21 @@ export function grade(
   };
 }
 export type Grade = ReturnType<typeof grade> & import("./insights").Insight;
+// Reuse the unrestricted search when the player changes difficulty.
+export function gameGrade(row: Grade, level: number): Grade {
+  if (!row.loss) return row;
+  const label = classify(row.loss, row.swing, level, row.best.score, row.after);
+  return label === row.label ? row : { ...row, label };
+}
+
+export function blunderReason(row: Grade) {
+  if (row.after < -9000) return "AllowsMate";
+  const captured = row.reply?.san.match(/x([a-h][1-8])/)?.[1];
+  if (captured && row.motifs.includes("hanging " + captured)) return "Hanging";
+  if (row.best.score >= 300 && row.after <= 60) return "MissedWin";
+  return "Blunder";
+}
+
 export function accuracy(report: Grade[], color: string) {
   const rows = report.filter((r) => r.color === color);
   return rows.length
