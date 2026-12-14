@@ -1,0 +1,58 @@
+{
+  "Brilliant": {
+    "en": ["Brilliant sacrifice!", "What a combination! Brilliant.", "Brilliant! You saw past the sacrifice.", "A brilliant move. Beautiful calculation!"],
+    "ru": ["Блестящая жертва!", "Какая комбинация! Блестяще.", "Блестяще! Ты видишь дальше жертвы.", "Блестящий ход. Точный расчёт!"]
+  },
+  "Great": {
+    "en": ["Great move!", "You found the key move!", "Great find. That was hard to spot.", "Excellent! That move stands out."],
+    "ru": ["Отличный ход!", "Вот он, ключевой ход!", "Отличная находка. Такое трудно заметить.", "Здорово! Этот ход выделяется."]
+  },
+  "Best": {
+    "en": ["Best move!", "Exactly right. That's the best move.", "Right on target!", "That's the strongest choice."],
+    "ru": ["Лучший ход!", "Именно так. Это лучший ход.", "Точно в цель!", "Это самый сильный вариант."]
+  },
+  "Good": {
+    "en": ["Good move.", "Nicely played!", "That's a good choice.", "Well played. Keep going!"],
+    "ru": ["Хороший ход.", "Красиво сыграно!", "Хороший выбор.", "Хорошо сыграно. Продолжай!"]
+  },
+  "Inaccuracy": {
+    "en": ["A small inaccuracy.", "Almost. There's a sharper move.", "Close! Look for a small improvement.", "A little imprecise. Compare the moves."],
+    "ru": ["Небольшая неточность.", "Почти. Есть ход поточнее.", "Близко! Поищи небольшое улучшение.", "Немного неточно. Сравни ходы."]
+  },
+  "Mistake": {
+    "en": ["A mistake. Check the reply.", "That move slips up. Let's look again.", "There's a better move here.", "A mistake. What can they do next?"],
+    "ru": ["Ошибка. Проверь ответ.", "Здесь ошибка. Посмотрим ещё раз.", "Здесь есть ход сильнее.", "Ошибка. Как ответит соперник?"]
+  },
+  "Blunder": {
+    "en": ["That's a blunder. Look at the reply.", "A blunder. Let's see what changed.", "That move costs a lot. Look again.", "A serious mistake. Check their threat."],
+    "ru": ["Это зевок. Посмотри на ответ.", "Зевок. Посмотрим, что изменилось.", "Этот ход дорого стоит. Проверь ещё раз.", "Серьёзная ошибка. Проверь угрозу."]
+  },
+  "Retry": {
+    "en": ["Try again.", "Almost! Give it another go.", "Look again. What's the goal?", "Take your time. Try another move."],
+    "ru": ["Попробуй ещё раз.", "Почти! Ещё одна попытка.", "Посмотри ещё раз. Какая цель?", "Не спеши. Попробуй другой ход."]
+  },
+  "Hint": {
+    "en": ["Here's a hint. Look closely.", "Let's look for a clue.", "A little hint. What do you see?", "Take a look at this hint."],
+    "ru": ["Вот подсказка. Посмотри внимательно.", "Давай поищем подсказку.", "Маленькая подсказка. Что ты видишь?", "Взгляни на эту подсказку."]
+  },
+  "Explain": {
+    "en": ["Let's look at the position.", "Compare the moves on the board.", "Which squares matter most here?", "Let's work through the idea."],
+    "ru": ["Разберём позицию.", "Сравни ходы на доске.", "Какие поля здесь важнее всего?", "Давай разберём идею."]
+  },
+  "Fork": {
+    "en": ["A fork attacks two targets at once.", "That's a fork. Look at both targets.", "One piece, two threats. A fork!", "Notice the double attack."],
+    "ru": ["Вилка атакует сразу две цели.", "Это вилка. Посмотри на обе цели.", "Одна фигура, 2 угрозы. Вилка!", "Обрати внимание на двойной удар."]
+  },
+  "Check": {
+    "en": ["Check! The king is under attack.", "That's check. The king needs protection.", "Check! How can they respond?", "A check demands an immediate answer."],
+    "ru": ["Шах! Король под ударом.", "Это шах. Королю нужна защита.", "Шах! Как можно ответить?", "Шах требует немедленного ответа."]
+  },
+  "Castle": {
+    "en": ["Castling moves the king and rook.", "Castling helps shelter the king.", "After castling, look at the rook.", "Castling moves two pieces in one turn."],
+    "ru": ["При рокировке ходят король и ладья.", "Рокировка помогает укрыть короля.", "После рокировки взгляни на ладью.", "Рокировка двигает сразу две фигуры."]
+  },
+  "Mate": {
+    "en": ["Checkmate! There's no escape.", "That's mate. No legal reply.", "Checkmate. The game is over.", "Mate! The king can't escape."],
+    "ru": ["Мат! Спасения нет.", "Это мат. Ответа нет.", "Мат. Партия окончена.", "Мат! Королю не спастись."]
+  }
+}

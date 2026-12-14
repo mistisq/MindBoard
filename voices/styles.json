@@ -1,0 +1,7 @@
+{
+  "Luna": {"en":"kristin","ru":"dmitri","length_scale":1.05,"noise_scale":0.46,"sentence_silence":0.19,"pitch":1.035},
+  "Pip": {"en":"joe","ru":"denis","length_scale":0.93,"noise_scale":0.55,"sentence_silence":0.105,"pitch":1.085},
+  "Maple": {"en":"ljspeech","ru":"denis","length_scale":1,"noise_scale":0.49,"sentence_silence":0.15,"pitch":1},
+  "Atlas": {"en":"mike","ru":"dmitri","length_scale":1.09,"noise_scale":0.43,"sentence_silence":0.22,"pitch":0.94},
+  "Sunny": {"en":"kathleen","ru":"dmitri","length_scale":0.96,"noise_scale":0.52,"sentence_silence":0.13,"pitch":1.09}
+}

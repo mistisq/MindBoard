@@ -1964,3 +1964,9 @@ dialog.vision {
     border-radius: 10px;
   }
 }
+.voiceCaption {
+  width: 100%;
+  border-left: 3px solid #337375;
+  padding: 4px 10px;
+  line-height: 1.5;
+}

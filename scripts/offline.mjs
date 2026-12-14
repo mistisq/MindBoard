@@ -17,6 +17,7 @@ for (const entry of readdirSync("dist", {
   hash.update(url).update(bytes);
   assets[url] =
     url.startsWith("/stockfish/") ||
+    url.startsWith("/voice-packs/") ||
     url.endsWith(".js") ||
     url.startsWith("/endless/")
       ? "sha256-" + createHash("sha256").update(bytes).digest("base64")

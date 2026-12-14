@@ -1,19 +1,21 @@
 import { memo, useEffect, useEffectEvent, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
+import { coachAudio } from "./sound";
 import {
-  localVoices,
+  decodeClip,
+  inventory,
+  isSpeaker,
+  loadPack,
   preferences,
-  profiles,
-  selectVoice,
-  shortLine,
   storageKey,
+  type Inventory,
   type Preferences,
+  type Reaction,
   type Speaker,
 } from "./voices";
 
 export const VoiceSettings = memo(function VoiceSettings({
   speaker,
-  pitch,
   language,
   line,
   position,
@@ -21,124 +23,134 @@ export const VoiceSettings = memo(function VoiceSettings({
   t,
 }: {
   speaker: Speaker;
-  pitch: number;
   language: string;
-  line: string;
+  line: Reaction | undefined;
   position: string;
   paused: boolean;
   t: (key: string) => string;
 }) {
   const [settings, setSettings] = useState(preferences);
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [speaking, setSpeaking] = useState(false);
+  const [options, setOptions] = useState<Inventory>({});
+  const [caption, setCaption] = useState("");
   const [failed, setFailed] = useState(false);
-  const current = useRef<SpeechSynthesisUtterance | null>(null);
   const timer = useRef<number | undefined>(undefined);
-  const synth = window.speechSynthesis;
+  const generation = useRef(0);
+  const current = useRef<AudioBufferSourceNode | null>(null);
+  const last = useRef<Partial<Record<Reaction, number>>>({});
+  const pack = useRef<
+    { file: string; data: ReturnType<typeof loadPack> } | undefined
+  >(undefined);
   const key = speaker + "." + language;
-  const choice = settings.choices[key];
-  const voice = selectVoice(voices, language, speaker, choice);
-  const active = settings.enabled && !paused && settings.volume > 0 && !!voice;
+  const saved = settings.choices[key];
+  const choice = isSpeaker(saved) && options[saved] ? saved : "";
+  const file = options[choice || speaker] ?? Object.values(options)[0];
+  const active = settings.enabled && !paused && settings.volume > 0 && !!file;
 
   function stop() {
+    generation.current++;
     clearTimeout(timer.current);
     if (current.current) {
+      current.current.stop();
       current.current = null;
-      synth.cancel();
-      setSpeaking(false);
     }
+    setCaption("");
   }
   useEffect(() => {
-    if (!synth || !window.SpeechSynthesisUtterance) return;
-    function refresh() {
-      try {
-        setVoices(localVoices(synth));
-      } catch {
-        setVoices([]);
-      }
-    }
-    refresh();
-    synth.addEventListener?.("voiceschanged", refresh);
+    if (!window.AudioContext) return;
+    let mounted = true;
+    inventory(language)
+      .then((items) => {
+        if (mounted) setOptions(items);
+      })
+      .catch(() => {});
     window.addEventListener("pagehide", stop);
     document.addEventListener("visibilitychange", stop);
     return () => {
+      mounted = false;
       stop();
-      synth.removeEventListener?.("voiceschanged", refresh);
       window.removeEventListener("pagehide", stop);
       document.removeEventListener("visibilitychange", stop);
     };
-  }, [synth]);
+  }, [language]);
 
   function update(patch: Partial<Preferences>) {
     stop();
+    setFailed(false);
     const next = { ...settings, ...patch };
     setSettings(next);
     try {
       localStorage.setItem(storageKey, JSON.stringify(next));
     } catch {
-      /* Keep the session settings when storage is blocked. */
+      /* Session-only when storage is blocked. */
     }
   }
 
-  function speak(text: string) {
-    if (!active || document.hidden) return;
-    const profile = profiles[speaker];
+  async function speak(reaction: Reaction) {
+    if (!active || document.hidden || !file) return;
+    stop();
+    const token = generation.current;
     setFailed(false);
     try {
-      if (current.current) stop();
-      else synth.cancel();
-      clearTimeout(timer.current);
-      const utterance = new SpeechSynthesisUtterance(shortLine(text));
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-      utterance.pitch = pitch;
-      utterance.rate = settings.speed * profile.rate;
-      utterance.volume = settings.volume * profile.volume;
-      current.current = utterance;
-      utterance.onstart = () => {
-        if (current.current === utterance) setSpeaking(true);
+      const audio = coachAudio();
+      if (!audio) throw Error("Audio locked");
+      if (audio.state === "suspended") await audio.resume();
+      if (token !== generation.current) return;
+      if (pack.current?.file !== file)
+        pack.current = { file, data: loadPack(file) };
+      const data = await pack.current.data;
+      if (token !== generation.current) return;
+      const clip = await decodeClip(
+        audio,
+        data,
+        reaction,
+        last.current[reaction],
+      );
+      if (token !== generation.current || audio.state !== "running") return;
+      last.current[reaction] = clip.index;
+      const source = audio.createBufferSource();
+      const gain = audio.createGain();
+      gain.gain.value = settings.volume;
+      source.buffer = clip.buffer;
+      source.playbackRate.value = settings.speed;
+      source.connect(gain).connect(audio.destination);
+      source.onended = () => {
+        source.disconnect();
+        gain.disconnect();
+        if (current.current === source) {
+          current.current = null;
+          setCaption("");
+        }
       };
-      const finish = (error: boolean) => {
-        if (current.current !== utterance) return;
-        clearTimeout(timer.current);
-        current.current = null;
-        setSpeaking(false);
-        setFailed(error);
-      };
-      utterance.onend = () => finish(false);
-      utterance.onerror = () => finish(true);
-      // Some engines drop the end event on interruption.
-      timer.current = window.setTimeout(stop, 15000);
-      synth.speak(utterance);
+      source.start();
+      current.current = source;
+      setCaption(clip.text);
     } catch {
-      stop();
-      setFailed(true);
+      if (token === generation.current) {
+        pack.current = undefined;
+        setFailed(true);
+      }
     }
   }
 
   const play = useEffectEvent(speak);
-  const previous = useRef(line);
+  const previous = useRef({ line, position });
   useEffect(() => {
     stop();
-    const changed = previous.current !== line;
-    previous.current = line;
-    if (
-      !changed ||
-      !active ||
-      !line ||
-      navigator.userActivation?.hasBeenActive === false
-    )
-      return;
+    const changed =
+      previous.current.line !== line || previous.current.position !== position;
+    previous.current = { line, position };
+    if (!active || !changed || !line) return;
     // Leave room for the final piece impact. Fast moves cancel this timer.
-    timer.current = window.setTimeout(() => play(line), 560);
+    timer.current = window.setTimeout(() => void play(line), 560);
     return stop;
   }, [line, position, active]);
 
-  if (!voice) return null;
+  if (!file) return null;
+
   return (
     <section
       className="voiceSettings"
-      data-speaking={speaking}
+      data-speaking={!!caption}
       aria-label={t("Coach voice")}
     >
       <button
@@ -155,16 +167,15 @@ export const VoiceSettings = memo(function VoiceSettings({
           <button
             type="button"
             disabled={!active}
-            onClick={() =>
-              speak(line || t("Ask for a hint or try a move on the board."))
-            }
+            onClick={() => void speak(line ?? "Great")}
           >
             {t("Test voice")}
           </button>
+          {caption && <span className="voiceCaption">{caption}</span>}
           <label>
             {t("Voice")} · {speaker}
             <select
-              value={voice.voiceURI === choice ? choice : ""}
+              value={choice}
               onChange={(e) =>
                 update({
                   choices: { ...settings.choices, [key]: e.target.value },
@@ -172,9 +183,9 @@ export const VoiceSettings = memo(function VoiceSettings({
               }
             >
               <option value="">{t("Automatic")}</option>
-              {voices.map((v, i) => (
-                <option key={i} value={v.voiceURI}>
-                  {v.name} · {v.lang}
+              {Object.keys(options).map((name) => (
+                <option key={name} value={name}>
+                  {name}
                 </option>
               ))}
             </select>

@@ -1086,7 +1086,6 @@ test("opens puzzles from setup and speaks only on request", async ({
     );
   }
   await expect(page.locator("body")).not.toHaveAttribute("data-spoken", /.+/);
-  await expect(page.getByTitle("Coach voice")).toHaveCount(0);
   await picker.selectOption("Misti");
   const voice = page.getByTitle("Coach voice");
   await voice.click();
@@ -1095,9 +1094,28 @@ test("opens puzzles from setup and speaks only on request", async ({
   await expect(page.locator("body")).toHaveAttribute("data-stopped", "yes");
 });
 
-test("local coach voices load late, respect mute and leave Misti unchanged", async ({
+test("hides non-owl controls without installed clips", async ({ page }) => {
+  await page.route("**/voice-packs/index.json", (route) =>
+    route.fulfill({ json: { en: {} } }),
+  );
+  const loaded = page.waitForResponse("**/voice-packs/index.json");
+  await page.locator(".mentorPicker select").selectOption("Pip");
+  await loaded;
+  await expect(page.locator(".coachName")).toHaveText("Pip");
+  await expect(page.getByTitle("Coach voice")).toHaveCount(0);
+});
+
+test("local clips load on demand, respect mute and leave Misti unchanged", async ({
   page,
 }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("/voice-packs/") &&
+      request.url().endsWith(".bin")
+    )
+      requests.push(request.url());
+  });
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
@@ -1105,54 +1123,11 @@ test("local coach voices load late, respect mute and leave Misti unchanged", asy
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.addInitScript(() => {
-    class MockLine {
-      constructor(public text: string) {}
-      voice?: { name: string };
-      onstart?: () => void;
-      onend?: () => void;
-    }
-    Object.defineProperty(window, "SpeechSynthesisUtterance", {
-      value: MockLine,
-    });
-    const synth = Object.assign(new EventTarget(), {
-      getVoices: () =>
-        document.body?.dataset.ready
-          ? [
-              {
-                name: "Daniel",
-                voiceURI: "one",
-                lang: "en-US",
-                localService: true,
-              },
-              {
-                name: "Milena",
-                voiceURI: "two",
-                lang: "ru-RU",
-                localService: true,
-              },
-              {
-                name: "Cloud",
-                voiceURI: "three",
-                lang: "en-US",
-                localService: false,
-              },
-            ]
-          : [],
-      cancel: () => {
-        delete document.body.dataset.said;
-      },
-      speak: (line: MockLine) => {
-        document.body.dataset.said = line.text;
-        document.body.dataset.voice = line.voice?.name;
-        line.onstart?.();
-        window.addEventListener("finish", () => line.onend?.(), { once: true });
-      },
-    });
-    Object.defineProperty(window, "speechSynthesis", { value: synth });
-  });
-  await page.reload();
-  await page.locator(".setup").getByTitle("Close").click();
+  await page.evaluate(
+    () =>
+      Object.defineProperty(window, "speechSynthesis", { value: undefined }) &&
+      true,
+  );
   const picker = page.locator(".mentorPicker select");
   const owl = page.locator(".coach .owl");
   const original = await owl.evaluate((el) => el.outerHTML);
@@ -1165,21 +1140,16 @@ test("local coach voices load late, respect mute and leave Misti unchanged", asy
   const bounds = await layout();
   await picker.selectOption("Luna");
   const toggle = page.getByTitle("Coach voice");
-  await expect(toggle).toHaveCount(0);
-  await page.evaluate(() => {
-    document.body.dataset.ready = "yes";
-    speechSynthesis.dispatchEvent(new Event("voiceschanged"));
-  });
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   await toggle.click();
   const panel = page.locator(".voiceSettings");
   const select = panel.locator("select");
-  await expect(select.locator("option")).toHaveCount(3);
-  await select.selectOption("two");
+  await expect(select.locator("option")).toHaveCount(6);
+  await select.selectOption("Sunny");
   await picker.selectOption("Atlas");
   await expect(select).toHaveValue("");
   await picker.selectOption("Luna");
-  await expect(select).toHaveValue("two");
+  await expect(select).toHaveValue("Sunny");
   const controls = panel.locator("button,select,input");
   await expect(controls).toHaveCount(5);
   for (const control of await controls.all()) {
@@ -1210,14 +1180,17 @@ test("local coach voices load late, respect mute and leave Misti unchanged", asy
     });
   expect(Math.min(...ratios)).toBeGreaterThanOrEqual(4.5);
   const preview = page.getByText("Test voice", { exact: true });
+  expect(requests).toEqual([]);
   await preview.click();
-  await expect(page.locator("body")).toHaveAttribute("data-voice", "Milena");
+  await expect(panel.locator(".voiceCaption")).toBeVisible();
+  expect(requests).toHaveLength(1);
+  expect(requests[0]).toContain("/en-Sunny-");
   await expect(panel).toHaveAttribute("data-speaking", "true");
-  await page.evaluate(() => window.dispatchEvent(new Event("finish")));
+
   await expect(panel).toHaveAttribute("data-speaking", "false");
   await page.getByText("Get a hint").click();
   await expect(panel).toHaveAttribute("data-speaking", "true");
-  await expect(page.locator("body")).toHaveAttribute("data-said", /.+/);
+  expect(requests).toHaveLength(1);
   await page.getByTitle("Mute", { exact: true }).click();
   await expect(panel).toHaveAttribute("data-speaking", "false");
   await expect(preview).toBeDisabled();

@@ -1,4 +1,4 @@
-import { localVoices, selectVoice, shortLine } from "../src/voices";
+import { decodeClip, explanation, isSpeaker, variant } from "../src/voices";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { Chess } from "chess.js";
 import {
@@ -848,46 +848,48 @@ describe("board vision", () => {
   });
 });
 
-describe("offline coach speech", () => {
-  function voice(
-    name: string,
-    lang: string,
-    isDefault = false,
-    localService = true,
-  ) {
-    return { name, lang, default: isDefault, localService, voiceURI: name };
-  }
-  const russian = voice("Milena", "ru_RU", true);
-  const english = voice("Daniel Enhanced", "en-GB");
-  const cloud = voice("Samantha Premium", "en-US", false, false);
-  const synth = {
-    getVoices: vi.fn(() => [
-      cloud,
-      voice("eSpeak", "en-US"),
-      russian,
-      english,
-      voice("Samantha Enhanced", "en-US"),
-    ]),
-  };
-  it("prefers local quality and character, then the device default", () => {
-    const available = localVoices(synth);
-    expect(selectVoice(available, "en", "Atlas")).toBe(english);
-    expect(selectVoice(available, "en", "Luna")?.name).toBe(
-      "Samantha Enhanced",
-    );
-    expect(selectVoice(available, "ru", "Atlas")).toBe(russian);
-    expect(selectVoice(available, "fr", "Luna", "missing")).toBe(russian);
-    expect(selectVoice(available, "ru", "Pip", english.voiceURI)).toBe(english);
+describe("offline coach clips", () => {
+  it("keeps the owl out and explains only matching moves", () => {
+    expect(isSpeaker("Misti")).toBe(false);
+    expect(isSpeaker("Luna")).toBe(true);
+    expect(explanation("Qh4#", [])).toBe("Mate");
+    expect(explanation("O-O", [])).toBe("Castle");
+    expect(explanation("Nd6+", ["fork"])).toBe("Fork");
+    expect(explanation("Qh5+", [])).toBe("Check");
+    expect(explanation("e4", [])).toBe("Explain");
   });
-  it("stays silent with an empty or online-only inventory", () => {
-    for (const list of [[], [cloud]]) {
-      synth.getVoices.mockReturnValueOnce(list);
-      expect(selectVoice(localVoices(synth), "en", "Sunny")).toBeUndefined();
+  it("avoids repeating a variant even for small packs", () => {
+    expect(variant(1, 0)).toBe(0);
+    for (let i = 0; i < 4; i++) {
+      const next = variant(4, i);
+      expect(next).not.toBe(i);
+      expect(next).toBeGreaterThanOrEqual(0);
+      expect(next).toBeLessThan(4);
     }
   });
-  it("omits continuations and bounds long analysis", () => {
-    expect(shortLine("Try Nf3. Then d5.")).toBe("Try Nf3.");
-    expect(shortLine("Хорошо! Ещё ход.")).toBe("Хорошо!");
-    expect(shortLine("idea ".repeat(100)).length).toBeLessThanOrEqual(91);
+  it("decodes only the requested clip and falls back to MP3", async () => {
+    const decodeAudioData = vi
+      .fn()
+      .mockRejectedValueOnce(Error("no Opus"))
+      .mockResolvedValueOnce({});
+    const bytes = Uint8Array.of(0, 1, 2, 3, 4).buffer;
+    const result = await decodeClip(
+      { decodeAudioData },
+      {
+        bytes,
+        events: { Best: [{ text: "Best move!", ogg: [1, 3], mp3: [3, 5] }] },
+      },
+      "Best",
+    );
+    expect(result.text).toBe("Best move!");
+    expect(
+      decodeAudioData.mock.calls.map(([data]) => [...new Uint8Array(data)]),
+    ).toEqual([
+      [1, 2],
+      [3, 4],
+    ]);
+    await expect(
+      decodeClip({ decodeAudioData }, { bytes, events: {} }, "Best"),
+    ).rejects.toThrow("Missing reaction");
   });
 });

@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "A chess classroom with Stockfish analysis and optional conversational coaching.",
   "scripts": {
-    "pretest": "node scripts/stockfish.mjs",
+    "voices:setup": "python voices/generate.py setup",
+    "voices:sample": "python voices/generate.py sample",
+    "voices:generate": "python voices/generate.py generate",
+    "pretest": "node scripts/stockfish.mjs && node scripts/voicePacks.mjs",
     "test": "vitest run tests/core.test.ts && playwright test",
     "dev": "tsx watch server/index.ts",
     "build": "vite build",
@@ -12,8 +15,8 @@
     "lint": "eslint .",
     "start": "tsx server/index.ts --production",
     "cf:check": "npm run build && wrangler pages functions build --outdir .wrangler/pages-check",
-    "prebuild": "node scripts/stockfish.mjs",
-    "predev": "node scripts/stockfish.mjs",
+    "prebuild": "node scripts/stockfish.mjs && node scripts/voicePacks.mjs",
+    "predev": "node scripts/stockfish.mjs && node scripts/voicePacks.mjs",
     "postbuild": "node scripts/offline.mjs"
   },
   "repository": {

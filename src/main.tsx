@@ -67,7 +67,7 @@ import { ClassicFinishes, savedStyle } from "./Piece";
 import { FrameMeter } from "./FrameMeter";
 import { Board } from "./Board";
 import { VoiceSettings } from "./VoiceSettings";
-import { isSpeaker } from "./voices";
+import { explanation, isSpeaker, type Reaction } from "./voices";
 import { CoachVoice } from "./CoachVoice";
 import { BotIcon } from "./BotIcon";
 import { Owl, reaction, coaches, savedCoach } from "./Owl";
@@ -423,24 +423,18 @@ function App() {
   const thinking =
     !vision && !mode && pos === n && !over && side !== board.turn();
   const speaker = isSpeaker(mentor.name) ? mentor.name : undefined;
-  function spokenLine() {
-    if (busy) return "";
-    if (warn) return t("That move is a blunder.");
-    if (answer.attempt || answer.guidance) return answerText ?? "";
-    // Speak the retained learner grade once the reply has landed. Review
-    // uses its own visible focus and never changes the live reaction.
-    const grade = mode === 3 ? focus : learner;
-    if (
-      !grade ||
-      variation ||
-      thinking ||
-      (mode !== 3 && (answerText || !(feedback || plan)))
-    )
-      return "";
-    const reason =
-      (language === "en" && explainMotifs(grade.motifs)) ||
-      motifText(grade.motifs, t);
-    return [t(grade.label), reason].filter(Boolean).join(" · ");
+  function spokenLine(): Reaction | undefined {
+    if (busy || variation) return;
+    if (warn) return "Blunder";
+    if (answer.attempt)
+      return answer.attempt.correct ? answer.attempt.result.label : "Retry";
+    if (answer.guidance) {
+      if (answer.guidance.action === "hint") return "Hint";
+      return explanation(history.at(-1)?.san ?? "", answer.guidance.lastMotifs);
+    }
+    if (mode === 3) return focus?.label;
+    // Wait for the bot, then speak only the retained learner grade.
+    if (!thinking && !answerText && (feedback || plan)) return learner?.label;
   }
   const step = Math.floor(n / 2);
   const taskNumber = supplement
@@ -1390,7 +1384,6 @@ function App() {
               <VoiceSettings
                 key={speaker + language}
                 speaker={speaker}
-                pitch={mentor.pitch}
                 language={language}
                 line={spokenLine()}
                 position={[mode, id, pos, variation].join("/")}
@@ -1706,6 +1699,30 @@ function App() {
                   <SoundSettings t={t} enabled={sound} />
                   <details>
                     <summary>{t("About")}</summary>
+                    <p>
+                      {t("Coach recordings made with Piper. Adapted from")}{" "}
+                      <a href="https://github.com/OHF-Voice/voice-datasets">
+                        Nabu Casa (CC0)
+                      </a>
+                      ,{" "}
+                      <a href="https://github.com/r-dh/dutch-vl-tts">
+                        rdh (CC0)
+                      </a>
+                      ,{" "}
+                      <a href="https://brycebeattie.com/files/tts/">
+                        Bryce Beattie · LJ Speech · LibriVox
+                      </a>
+                      ,{" "}
+                      <a href="https://www.openslr.org/109/">
+                        Hi-Fi TTS · NVIDIA Corporation · Cori Samuel (92)
+                      </a>{" "}
+                      (
+                      <a href="https://creativecommons.org/licenses/by/4.0/">
+                        CC BY 4.0
+                      </a>
+                      ).{" "}
+                      {t("Synthesized, edited and normalized for MistiChess.")}
+                    </p>
                     <a
                       href="https://database.lichess.org/#puzzles"
                       target="_blank"

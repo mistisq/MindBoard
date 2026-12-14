@@ -1,57 +1,93 @@
-// The coach model already supplies pitch. Prefer familiar installed voices
-// for each register, with quality taking precedence over a name match.
-export const profiles = {
-  Luna: { prefer: /samantha|milena|zira/i, rate: 0.94, volume: 0.88 },
-  Pip: { prefer: /fred|pavel|eddy/i, rate: 1.12, volume: 0.8 },
-  Maple: { prefer: /karen|irina|victoria/i, rate: 1, volume: 0.95 },
-  Atlas: { prefer: /daniel|david|yuri/i, rate: 0.87, volume: 1 },
-  Sunny: { prefer: /ava|katya|tessa/i, rate: 1.06, volume: 0.9 },
-};
-export type Speaker = keyof typeof profiles;
+import type { Grade } from "../chess/analysis";
 
+const speakers = ["Luna", "Pip", "Maple", "Atlas", "Sunny"] as const;
+export type Speaker = (typeof speakers)[number];
 export function isSpeaker(name: string): name is Speaker {
-  return Object.hasOwn(profiles, name);
+  return speakers.some((s) => s === name);
+}
+export type Reaction =
+  | Grade["label"]
+  | "Retry"
+  | "Explain"
+  | "Hint"
+  | "Fork"
+  | "Castle"
+  | "Check"
+  | "Mate";
+export function explanation(san: string, motifs: string[]): Reaction {
+  if (san.endsWith("#")) return "Mate";
+  if (motifs.includes("fork")) return "Fork";
+  if (san.endsWith("+")) return "Check";
+  if (san.startsWith("O-O")) return "Castle";
+  return "Explain";
 }
 
-export function localVoices(synth: Pick<SpeechSynthesis, "getVoices">) {
-  return synth.getVoices().filter((v) => v.localService && v.name && v.lang);
+export type Inventory = Partial<Record<Speaker, string>>;
+const root = "/voice-packs/";
+
+// Production voices must already be installed. Never go to the network on
+// a cache miss. Development uses Vite's local files without a service worker.
+async function asset(name: string) {
+  const path = root + name;
+  const response = import.meta.env.DEV
+    ? await fetch(path)
+    : await caches.match(path);
+  if (!response?.ok) throw Error("Missing voice pack");
+  return response;
 }
 
-export function selectVoice(
-  voices: SpeechSynthesisVoice[],
-  language: string,
-  speaker: Speaker,
-  uri?: string,
-) {
-  const local = voices.filter((v) => v.localService);
-  const base = (lang: string) => lang.toLowerCase().split(/[-_]/)[0];
-  const matches = local.filter((v) => base(v.lang) === base(language));
-  function score(v: SpeechSynthesisVoice) {
-    return (
-      (/enhanced|premium|natural|neural/i.test(v.name) ? 8 : 0) -
-      (/espeak|compact|robot/i.test(v.name) ? 8 : 0) +
-      (profiles[speaker].prefer.test(v.name) ? 4 : 0) +
-      Number(v.default)
-    );
+export async function inventory(language: string): Promise<Inventory> {
+  if (language !== "en" && language !== "ru") return {};
+  if (!import.meta.env.DEV) {
+    if (!navigator.serviceWorker || !window.caches) return {};
+    await navigator.serviceWorker.ready;
   }
-  return (
-    local.find((v) => uri && v.voiceURI === uri) ??
-    matches.sort((a, b) => score(b) - score(a))[0] ??
-    local.find((v) => v.default) ??
-    local[0]
-  );
+  const index = await (await asset("index.json")).json();
+  const options: Inventory = {};
+  for (const speaker of speakers) {
+    const file = index[language]?.[speaker];
+    if (
+      typeof file === "string" &&
+      /^[a-zA-Z0-9-]+\.bin$/.test(file) &&
+      (import.meta.env.DEV || (await caches.match(root + file)))
+    )
+      options[speaker] = file;
+  }
+  return options;
 }
 
-// One short sentence keeps even slow voices under Chrome's usual cutoff.
-export function shortLine(text: string) {
-  const first = text.trim().split(/(?<=[.!?。！？])\s+/u)[0];
-  if (first.length <= 90) return first;
-  return (
-    first
-      .slice(0, 90)
-      .replace(/\s+\S*$/, "")
-      .trimEnd() + "…"
-  );
+type Clip = { text: string; ogg: [number, number]; mp3: [number, number] };
+type Pack = { bytes: ArrayBuffer; events: Partial<Record<Reaction, Clip[]>> };
+export async function loadPack(file: string): Promise<Pack> {
+  const bytes = await (await asset(file)).arrayBuffer();
+  const end = new Uint8Array(bytes).indexOf(10);
+  if (end < 0) throw Error("Invalid voice pack");
+  return {
+    events: JSON.parse(new TextDecoder().decode(bytes.slice(0, end))),
+    bytes: bytes.slice(end + 1),
+  };
+}
+
+export function variant(count: number, previous: number | undefined) {
+  if (previous === undefined || previous >= count || count <= 1)
+    return Math.floor(Math.random() * count);
+  return (previous + 1 + Math.floor(Math.random() * (count - 1))) % count;
+}
+
+export async function decodeClip(
+  audio: Pick<AudioContext, "decodeAudioData">,
+  pack: Pack,
+  reaction: Reaction,
+  previous?: number,
+) {
+  const clips = pack.events[reaction];
+  if (!clips?.length) throw Error("Missing reaction");
+  const index = variant(clips.length, previous);
+  const { text, ogg, mp3 } = clips[index];
+  const buffer = await audio
+    .decodeAudioData(pack.bytes.slice(...ogg))
+    .catch(() => audio.decodeAudioData(pack.bytes.slice(...mp3)));
+  return { buffer, text, index };
 }
 
 export type Preferences = {

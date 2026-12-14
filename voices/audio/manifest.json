@@ -1,0 +1,2802 @@
+{
+  "en/Atlas/Best-0": {
+    ".mp3": "dd28604eae62f5bc583d38d91077dd2ad1cd2cb7de65843282100593b037a45c",
+    ".ogg": "9f216fe9ed091514030a390af0060935628a4b02afe03f0a0cde44bc262bc9bf",
+    "input": "2a00315b0e6adc95befe8505418896fea00073e0ca04afc26f721e0d33ba87f1"
+  },
+  "en/Atlas/Best-1": {
+    ".mp3": "2864d7e4e3d7ac4041f8dfa8a3c165fe818a226a5499d4d52b1928afd52b2be4",
+    ".ogg": "e82d64da1287b03027f5d1675152a05ba067496026ebc13f1244aec821258010",
+    "input": "31d7ece92081fee493c89c0e1e9e4c2691e51a0f510a3138b97323954451cc25"
+  },
+  "en/Atlas/Best-2": {
+    ".mp3": "056b524ab12155611639184f73c3d59f4f3f045a31537cec8a157b27148367b3",
+    ".ogg": "2116f4f74c4eff4ccfbfb2b4afb7bdc558ba39c6e94f5dd723cec8315f5662c9",
+    "input": "6daf1912b6b64f77acd50ff47302f0ca7374e06c5106379137ee9bb6873f81b9"
+  },
+  "en/Atlas/Best-3": {
+    ".mp3": "e4d7ee811e81f43f2aaf3401b069f2c838540fee8203cb216e1ae520cbe8f9af",
+    ".ogg": "e7c8ec66b2f12454781015d7e3fbad00cfb5e3f567838ece1ec25f4099ed4557",
+    "input": "248bf70dfc7b39f2f50da2e62b01bf6a712068e39657953bbf2ec8d1adfc8fb2"
+  },
+  "en/Atlas/Blunder-0": {
+    ".mp3": "f95d26ee37a08bdee95148353629b9f50c9d98248f019cfdcd6a6f482c873c24",
+    ".ogg": "7986a09387e631063080316d8f3d8802243a10960a263125018ab3c0320cff61",
+    "input": "5765ac99fb7acdbf13bed535eacbf4f19a34a8a1db69585e59e8ae9b07e5cac4"
+  },
+  "en/Atlas/Blunder-1": {
+    ".mp3": "90f69f46e87c7320c261e7711b998fbe4bf36939370b3648166be226ce7f922c",
+    ".ogg": "5b5473340ce77939ee3ace95fee765b180c6404024c21a06e88ac3120171ceec",
+    "input": "d95ee2afe5cca9f93dffbdb363f92f5f34e1a6f147186e0887c0912d9e8a10cc"
+  },
+  "en/Atlas/Blunder-2": {
+    ".mp3": "a12f975961af57ae7e18308456e2fe64d6c8d9a9fd9c8d8751a8bffd7f822675",
+    ".ogg": "9d0bbed59940e714fca36f35e6f43f1ed7a67e7a5585c3bedcbc2f1b27fdbece",
+    "input": "b5bf3d8fc916a0f69926f289fe41b7560f47bea9bb5da437c3dc8495808a42a1"
+  },
+  "en/Atlas/Blunder-3": {
+    ".mp3": "ba67f694d44210adf8542225a2472bc7e6abbf41d7615c63d42e06ef53dac1a2",
+    ".ogg": "96c317bfcbf419ea73f848ceca2b02675f429f4bcb44c33dcc293395c7da4860",
+    "input": "fa325b86dfdd8449c7b1610caf1efaf573fe59e9413ee3f28d7d6cb4fa497264"
+  },
+  "en/Atlas/Brilliant-0": {
+    ".mp3": "3bff5b332b5cfe5e4494e8f9df2c783c44d6e857b63eb88a456fe101e420d231",
+    ".ogg": "54468da6ed05e50557fa53a1668c925e2907bc5ca917b4ddad8135ad3dc64412",
+    "input": "ac1e202eb035e21e4bc6931ffed6120da6106a653ea559df3432374ae5950f74"
+  },
+  "en/Atlas/Brilliant-1": {
+    ".mp3": "e52f0089ee2b11beff3491dca3366d3c848568e47a50f67dab6bcf0113fa38c2",
+    ".ogg": "2f7e9704adbd5c88b07cd11c33c9f4a2c8f435a929341371f72e848a5cf159d2",
+    "input": "bc1aa16e1f0469df0d6d119b1acbc92ec9bf57d2fe44a28be6f564822111d806"
+  },
+  "en/Atlas/Brilliant-2": {
+    ".mp3": "cdfd222f64e0bc07cab8f932b16feb8e32000f809c305b98b984dce792751360",
+    ".ogg": "5a0741beef587d7f5963b90ed1442f059d1d51ccc400f394651e6560eeec3ad3",
+    "input": "e77394be448e610b3e41a42050c627b6205b0bbb1e0fe24556f8c75659c563f3"
+  },
+  "en/Atlas/Brilliant-3": {
+    ".mp3": "78a0cc83122fa938bf08ed2d57c973a7b2a6beaacfcc857c058255e96dfc2e6f",
+    ".ogg": "bc7446498e7ad201d484b497f4e8e4b33287d96c6767c78a99e5eb2d0ec60f5c",
+    "input": "cd362d1576bef43f95c66f2d01c972d6588a6d9655e814b46fbbaf4133fd40c7"
+  },
+  "en/Atlas/Castle-0": {
+    ".mp3": "75363656925e6dc19e9897a5b7c2f62f0c1d9c2c41bcd2eeb6035894174f88a0",
+    ".ogg": "034b4b981a6495c383baa41950b66f495b413ef2024bc93d8a6c3576250abb61",
+    "input": "f30b87d432e255ad085d8391357b0aa7b4b3665fd599ecdc42518f8e9fcb59cd"
+  },
+  "en/Atlas/Castle-1": {
+    ".mp3": "1d31d90c6ef3410a11970e214590d572380085d2869771d83ea9a57dadf15e48",
+    ".ogg": "0d4cda857b4625ca23d19a581583761f16759e7c6dac2d98c6a83ed23a0c155f",
+    "input": "09aa5bf1157750da0181682ba909467c24164de1e4a8a1a96a234be27f1e1786"
+  },
+  "en/Atlas/Castle-2": {
+    ".mp3": "8d853ef529b00a4a997d8116e156879b73c0640a70ffd984e0e44809e7b3e862",
+    ".ogg": "568fd88fa464c14dfbc93ca9151b3b009f2a1bf7b494e102116cfdbec1a26ec5",
+    "input": "4fe0a5c7b8be4079ae3f0f2ed35a2afe38b5cefeee0fa7d2fec18eafc262dc5a"
+  },
+  "en/Atlas/Castle-3": {
+    ".mp3": "b29a34c0d56aac1e2408388c7e37ed9b182d66286604372b31d4ec4d68372e9e",
+    ".ogg": "5fd07ef7b892743b2becdd31fdc02b1bcde6ffb67a11fcd5cae45905e8aea61a",
+    "input": "52e024ca9c7f96d5738702bc92369a4518881fb6ffc5325d0d66f4e8f8036cf1"
+  },
+  "en/Atlas/Check-0": {
+    ".mp3": "f63e8c514b57b84bceca537249d5592d0b6ddc56f59ed53d020193034c94e45d",
+    ".ogg": "b4ce4fff52d2330c3408994db76d03f2752f691dad974eace38c080773bc3717",
+    "input": "0e563b635f455e8d89e08a5d7e7403042a0b06a867e21a9be0f82021e7c577ef"
+  },
+  "en/Atlas/Check-1": {
+    ".mp3": "863f4bbf2f3e7a5e4932fb4299677bbd1f9afb7dc291836a95ca421316c7aee1",
+    ".ogg": "298af9f088a18a9f928700ccd30be0bf931e224b4701796beb565f3ccf58e955",
+    "input": "13519f7f2977b628e31313636bd77da26b13e34089672cf35f5e89d9fc221ab5"
+  },
+  "en/Atlas/Check-2": {
+    ".mp3": "febd29dba9b0f834f5a3c8382f62f7ac1c5621f19a5945bab879a9588adc51d7",
+    ".ogg": "e5aaf85fb9d5e321b6f13c406fd0053a7eb1cdf972bdf38a2b3d24e36991c428",
+    "input": "d5f4a3c07f8ae64317b6ff0deacbe80b139c90426c5e01a1ffbfb76e096117b6"
+  },
+  "en/Atlas/Check-3": {
+    ".mp3": "6a7acd2906a0d62df2e7c5ae5fb62a08aabcb2a0233cc6962de80d36a62197d3",
+    ".ogg": "a0c79b0e31a2e74d58deb1a083e12dfe62fb06e3a22c85ab52ac021b8afa53d0",
+    "input": "4f0b80429f9d0791140074de6f426101115ac9e757419a799d65e9f12fff2236"
+  },
+  "en/Atlas/Explain-0": {
+    ".mp3": "c4e05fe0139530f4d9caf58da6805d1d1bf0d53b7bdb10f5a7ec9551ca8e7b46",
+    ".ogg": "55688294d538c53f8de1a859ce4d54e71d0f8eaf44ea70ffd8900d601cd9b274",
+    "input": "113bbaa4462e911366fa0a315b018b40d86f254040403c919321ec9b63649514"
+  },
+  "en/Atlas/Explain-1": {
+    ".mp3": "2e6e505b55dfa472984f25d84617d905af8219ee4965db4856a9ed642384b2e2",
+    ".ogg": "4d029adc8be4a48e1f19686643f3c7142493f88f82fa5c7fc65de3d9e0720639",
+    "input": "6cd5610ff4531fc3bdf0affa1dacbc1e6739da3811ecfdea8be31c4f104fae11"
+  },
+  "en/Atlas/Explain-2": {
+    ".mp3": "90b5b9019568186a01d1ec6ba0ffb18acf1be36bf2d7f1aa547671f4e1502d02",
+    ".ogg": "7482ac9508a3c40e0d7942f499cbe46ebf6363f4fec5df931566884ba08b84bf",
+    "input": "ebf4c34f798efddef729aec03dd1056254dd7014e83a409e244a745bb035989f"
+  },
+  "en/Atlas/Explain-3": {
+    ".mp3": "711b4541b6c82588dd7b44eb2ebd1addc0d78e5bc5b5bb940e54669ecbaa3ba8",
+    ".ogg": "a9598ae5b1f0799f228a852e6a886b1ee9a6c87fd7912063a186adf528d6b915",
+    "input": "2505f069cf0208c4ba2c873482b2af53c1e905e55af1fe1f5efa8648d5501f8b"
+  },
+  "en/Atlas/Fork-0": {
+    ".mp3": "a0cc3a32e004cea12cc5a32d95e7c5f8fa705ab857fc05f87bf17f7ada29631b",
+    ".ogg": "7058960eada277a9256584864e9abd6f507e4535ff2aa44efb9a797860d0214f",
+    "input": "0bf33382373c36b5d8d6f48884210f5beea84d48dad874fa6af0bdd8f11c2e62"
+  },
+  "en/Atlas/Fork-1": {
+    ".mp3": "e3537bfbd3e00afd1026b5a00984f138a43fc2459f4b4bef06414e6716656bd5",
+    ".ogg": "2c8020809176ab316b749e25ca0577961e7d7a86f12c892e13951e271e5940e9",
+    "input": "c6722dcf89ce529692db61ed805e5f5451a1f617d913604bf27fff74b0a0c782"
+  },
+  "en/Atlas/Fork-2": {
+    ".mp3": "f1edd7845bbfe0d57fbd88ee18281ee7eaa1af85575359d6a4565d1d3674dc2a",
+    ".ogg": "f021f0eb4195310032e907fff90d26a4964be7123f9e8f3270e20c55d766d57f",
+    "input": "dcd65cc853ad12b2de71973cbff09f17066deb6fd40b04535a3249cafd67b1fd"
+  },
+  "en/Atlas/Fork-3": {
+    ".mp3": "ac36a0a7bb14a4feed74c80c0404e97c004eeb8b3b045ca9a42fbc3d2a4734f6",
+    ".ogg": "65837e88e517f63eb230786cdaaec006bfc2c00c3c06a7541d511ea349241757",
+    "input": "e706e53406a924dbbf40480cc54f50fa22d04308616cca2173fddf814077e6f7"
+  },
+  "en/Atlas/Good-0": {
+    ".mp3": "803a7648ab5412be23d0a74d7998a0f7bd221e0a2af7f1c993e713757bdc0d19",
+    ".ogg": "91cc170a97ecf335b72d2fe292aae347f25a25bcaf1bd88691366b80e889f8fa",
+    "input": "91c4f288505014da0978d70683efb0fe8696f9504d72197ddde07b5de8df97f9"
+  },
+  "en/Atlas/Good-1": {
+    ".mp3": "bfbef1b452ff2af749b7286f50ad40282be35e87b9fb1a0093f8114abb6ae96c",
+    ".ogg": "05ded2474e224c591ae7273e14496e897c23e7bca0965e87df602320aecbe660",
+    "input": "c580fae2342e3055dc4c2e346ee2876f747839322b7b87170f51095a1bd64b50"
+  },
+  "en/Atlas/Good-2": {
+    ".mp3": "3a91ed8c6f6ebeff5c76b4b02a097ed3362fc9ec5611e39d7e447ce6a3423b03",
+    ".ogg": "bea52b5222fd97e16fa4c30f03f679c2541e6b3f64ec0ba4bad148c82b131b75",
+    "input": "c27cc4e70f6bbf507004df0a04dbf99b52dfd31600f53dff7ee8e77db435252e"
+  },
+  "en/Atlas/Good-3": {
+    ".mp3": "92fc49aa560b7c29fcba08be073fa115da2fb4e38e1c1fcc8bb15995864c33e4",
+    ".ogg": "e642aedaca8ad88e051fc9ecd42a92efd55e6540ac7bb59f11b4b4a647aa31e3",
+    "input": "c0839550db79ae11af72d5ec3d80f7d3efb3af8b8e59b83377d293cf83de33dd"
+  },
+  "en/Atlas/Great-0": {
+    ".mp3": "61ec13feeaa3edde3ee4defdda356dd13e3dc451b4591ebe7ce23046758f8198",
+    ".ogg": "6cd88e6a25c6de717f2cb94dfbe3387bfc67ad104ba8a42af8b48c2cccbc0428",
+    "input": "aff75abd56d25f0d0a2abd5d852b78e3b94008d4d8b9c286dcc57d095cd071b8"
+  },
+  "en/Atlas/Great-1": {
+    ".mp3": "f865f451ac1c913b657d7ea53c07cbf88743a4c5d876dee693d02a3071a78929",
+    ".ogg": "0733b5d03a1bdf22e5a96033dbe3e300e6dc4669e89dc1b5e2f8666fab43fb14",
+    "input": "14860c0221d61ab5ed65c179f2e30efbfc7dc719c4cdf8b2e23b7df680af26b5"
+  },
+  "en/Atlas/Great-2": {
+    ".mp3": "7fe9d4aefb1fa4f4ca941824f38d039232e91658c034ccd183b0f65d6eb3f3ce",
+    ".ogg": "dd87e1da027c3e4d6cb6eefd4f1d0a2ba5abf9ca1d9fb2f6ca70566d71d2108d",
+    "input": "dde0ee0eacc779a25185caf875fe1a9f25f4ad15efff68f93a1ec935d217b9fc"
+  },
+  "en/Atlas/Great-3": {
+    ".mp3": "0d37b618cd753bbb78112a534b4ba54ab4a2e100ba475693625cee3e2f6317a7",
+    ".ogg": "80f6811cdb08a8a65ed3cdd39d616fd5225f52c75773f46dda5c60c64a5bb013",
+    "input": "048bdaa6eacf4504fda7f02ec921a9928d7b763d04396b5fa73bf3559c77221a"
+  },
+  "en/Atlas/Hint-0": {
+    ".mp3": "6a58f3d87b5e29128d8f2e71077b38efc99cfe7f2d0f1c540be5058d9eb51479",
+    ".ogg": "41dd0cb923ba5fbf8e9095c0f6e1064533d35a87a783189a0cdfe908a9f09be0",
+    "input": "4a7e9660cd6261700a88ca55cfe66b448742236981e4ef86ed23c1db17591aae"
+  },
+  "en/Atlas/Hint-1": {
+    ".mp3": "5e22875a0ccf3a98b81b98b8af508ad8b05121943241d059cb163d3dcbaa9a5d",
+    ".ogg": "038ef010b9d0c9a2563212435fa65062bdea0140e5d119491324576f16388edb",
+    "input": "70a781fa95ae75aa1f8ae63dc940e20c788e93bb8a9220cde4fa8bfbd1dd3340"
+  },
+  "en/Atlas/Hint-2": {
+    ".mp3": "c130424017a662e39c23be86c34a69400f59b3fd6a7f60d1512c67d3207e775e",
+    ".ogg": "404a80c0e534410db2ee548e255d116aad81c26d22927b4eaeabc69636877573",
+    "input": "5b99f3acfb7cf946e9a046769a11f1ba951ae8ab530cb43163db74773d529254"
+  },
+  "en/Atlas/Hint-3": {
+    ".mp3": "c5bea45e7cf128d3ac2c6e5147897bc229b0d329ba2352ecfb477632bd118218",
+    ".ogg": "ededb6e06b63e666091f7dacffd3c37fa57f647ef57d5c2840bf02a52eaeb53f",
+    "input": "50555944931568fe0f17322870bfa45e927370216ed45fca023abf52576309c5"
+  },
+  "en/Atlas/Inaccuracy-0": {
+    ".mp3": "f23ff77e55950f563a44faff4dc513f468643b9e24e2706afa830d504418cd75",
+    ".ogg": "d9606ff91dcdbb39fe93eda15933f889c2d6cf97756414c6d167425da4b92cec",
+    "input": "b0d144192a57c5eca4d3ae14b5f98be554375defa6132242160c2bed88c33c1f"
+  },
+  "en/Atlas/Inaccuracy-1": {
+    ".mp3": "9f0f9d02824b943a5049591298b6f3d4895b6698d206eed79ecda3881792c687",
+    ".ogg": "97b42329a9697d7d9cf5853010d8727a6af63c9bdaf80531e520d4a39be2e5f3",
+    "input": "342fb0e3fc29525bac147b498ddeb4fb551683b661fc860668b3cde7d6ce34aa"
+  },
+  "en/Atlas/Inaccuracy-2": {
+    ".mp3": "9cba5c864857bffea262d4e26f96d317489a15381d04d442603c6f25cea697aa",
+    ".ogg": "a62162f80059ad7afc3b8f42cca39baa0e465af29435faea2d539eabac3af30b",
+    "input": "c4aebbe348574130434aa8aaeb2c19852d7fa730e67e8069971a01ae6c6ffb87"
+  },
+  "en/Atlas/Inaccuracy-3": {
+    ".mp3": "c5627d522990dc9856574dcd8ff0bcdd55d3d4a53ab2a9ef7baee657c04810ea",
+    ".ogg": "0deff90c8a15d01138ce72b019dcde06290a3b53c88032ac730286b4f06f32eb",
+    "input": "e3a103d7c9eea00ab4f1c77109a210d35000d48a0a2017029b3dc782ebdcf97a"
+  },
+  "en/Atlas/Mate-0": {
+    ".mp3": "1df34120cdb0d605f18aad8ed04c310fca6399609fa2e46b0aa5d989668b96cb",
+    ".ogg": "344c28816aec92384a0900fa38e46777e8f9ce796dee9733500e74f0b274093d",
+    "input": "664bab5ea20b466d17c6d80b402e79cfca89a9494057df4840bc962086ba03f7"
+  },
+  "en/Atlas/Mate-1": {
+    ".mp3": "6796a73de1a56e6fc2a402dbaafe0c1b88debdd9a2fcb0ddb8dd3b164e397080",
+    ".ogg": "ef196289ce7eedc8609ee88c9852f810fa63dde14a7837a6af390d0cc37b4af1",
+    "input": "4da7cefd720a951d3627cd0b022a903d8862796dff42e201c1ac888050d619a9"
+  },
+  "en/Atlas/Mate-2": {
+    ".mp3": "994e7429a1acec80e362187df4b195d8fb9fac54c6a58c9ab1cdef416c208e86",
+    ".ogg": "9d392b5bdcc73ad606ab7514560c8fc158dea080e6cb12bd0e464600f69f78e9",
+    "input": "fe873d1b6285811508e31b61dfad4cdd1a381b6fe45fd8e8f1ce624ebe6a9751"
+  },
+  "en/Atlas/Mate-3": {
+    ".mp3": "ca8b9a96841beab659d723ec986a0bfbe6baa820963be5b247fc0bf74b474834",
+    ".ogg": "ad9619fd9fd3384a1a4e04b27e7a922349892aa371e3aff8ae6e9edde96c8aa1",
+    "input": "f0a900e76eb9a780d9345deb1d7c76d04109bdaae4a9eb0110441bb36c890d97"
+  },
+  "en/Atlas/Mistake-0": {
+    ".mp3": "3c6db1164f646901ca4664cf8cb4e149e2e96c9a3013cef25954d15a5ecbbb1d",
+    ".ogg": "8446076c64461dff2f6ffd8a0fa7f99964bb2f54e16966c451880a596d30080d",
+    "input": "09296860bba789ca9b24a480f72f97aaccb74d91b2df806168c3030626b12867"
+  },
+  "en/Atlas/Mistake-1": {
+    ".mp3": "46e022689de8e20b1e3d55976277ce24e3f660d76bc9afef44dca379c44cde1f",
+    ".ogg": "3f48d70ce8881899811f5037461d524d59256ec4aea97b9317fa0d444d33767f",
+    "input": "02764b0a999e6893cf691952c34719dd4fb78d15b70cef3b6a8ea4e12622cfa4"
+  },
+  "en/Atlas/Mistake-2": {
+    ".mp3": "820c4178454f19ffa2c24092654b57556a896eab588fecb593b3bd7dd3c9c513",
+    ".ogg": "b2e9de3d17f46414c50efd39a9f4a82a091cc1ad137d4a809a2c4745a8ea0b29",
+    "input": "786a48684456c33ad673bd6b75dc3bbed898dd805a5f69a46052a5c7784c687c"
+  },
+  "en/Atlas/Mistake-3": {
+    ".mp3": "d06fdfe221dfa523f3c1de3bd1bfae975d2ec20fbcc7d00c8340192b2e016abb",
+    ".ogg": "0efbc448aa6b0a8a6c2996103c1402cf883d67d4c7c70b34258ee42abab7ee58",
+    "input": "79c9328da03d0ac1a8dacacccd10a1a22b5ac422c4008a590f18483e381a0079"
+  },
+  "en/Atlas/Retry-0": {
+    ".mp3": "fa1332af4cf4d5e98ba07b6ed606c8b066b648c495d072b9b21930ef361e5a8b",
+    ".ogg": "cc56c4097fb69065f5627341af0e416f0188afcad82c40960323440f663b7cd8",
+    "input": "cec61df865d5ab32b589fd77fd2be249ded19ffebeea72c71698f798bf43f91a"
+  },
+  "en/Atlas/Retry-1": {
+    ".mp3": "719ba40265131878b437e7a47fdd10b7adacbfba58408722f393b17a4939e323",
+    ".ogg": "6cc4b9569abaded71a91764f5214d4e2ea0504d33e57fbf83b8be08cbe308ea2",
+    "input": "2d8b0d72ced817427d602cfc4144802dc00d131346c5ea45e61121da84f47f6a"
+  },
+  "en/Atlas/Retry-2": {
+    ".mp3": "05e149da5a3e75fb44b2b6bc6f89b6f9dfc18b52c22744c559b20ba5b0409e52",
+    ".ogg": "efaaa5f61bc7af45e9306773810d58df8e820c00f0f556f54de81597cd2dcb0e",
+    "input": "32bc04422f6454aabeb13f4c7158104aa59f8520fa451a2d2ec801a06158f803"
+  },
+  "en/Atlas/Retry-3": {
+    ".mp3": "ba7ee152f96e7614de74a2a9b200347d2894fb07d95340cc33dc38d698248627",
+    ".ogg": "2be35904f9c9ac5c222e4e8b8a8df5c3cb9b4c3610e55e633b422387e266e99f",
+    "input": "959688d8754279626a021b2d1bd051f33e27ce2951d4d777920298cb4d2e91aa"
+  },
+  "en/Luna/Best-0": {
+    ".mp3": "a250e25df453f4f2fa0299f12b444448c516d3a304ec9c22aebb874c9f53c952",
+    ".ogg": "4aec7ef79eab18123bd1cd419c91f28aaaeb73d66b9e8b8a7855bbddf083d884",
+    "input": "04c7937b1d3acd7194b1c57bc2461954c9f72bc6f81fdeb8dfe93e4fc431cf82"
+  },
+  "en/Luna/Best-1": {
+    ".mp3": "99c51c182259006634a253505e6187ad11a3a28e7fd09c121493e89ac0efcaf9",
+    ".ogg": "b5fbe8284f806c5050f36db15322e47fc16b66b01f1650530fa12e74eb7ebaf7",
+    "input": "05c46881830d4987dec31a9f5d387f9da68b9c8242f30eb10d2a3527ebb0d8b0"
+  },
+  "en/Luna/Best-2": {
+    ".mp3": "d54815b6e88e659474a80f8c0c961833fac7ccafd3e9ad3cbbf60c46e64ff034",
+    ".ogg": "47f68551858bf9f9be545d9a7ba68094498b7f6f0f0c3b23823dc94181cb8c98",
+    "input": "94270c77763ec295e95a6c334b6c141082e04a6708de08a8e8f7a451e7a0d624"
+  },
+  "en/Luna/Best-3": {
+    ".mp3": "253dbb2f9a6501cbc76c9ced69c66dc02f43110dbd8a9f7f83c444e0b6ea7dd8",
+    ".ogg": "a0b69c452c9867554fbf1721d7499d0abe8622e7db4996bfa1897ed22a90db60",
+    "input": "dabd62a38dfb18a9b025835f7103cf0edfad6f49e8e6f6a3e5cabc0670461191"
+  },
+  "en/Luna/Blunder-0": {
+    ".mp3": "75f7de0a0cd8c0230d958a251fecd14ca4e50884e781347923d6554aa41978cc",
+    ".ogg": "11e23f9163533c8034e23e010e0c34c2142f3615620164615adbb45f2199500f",
+    "input": "6d984784157092bd1a3196a1625de6a41906d7d200fca82985f4dc18ad433a31"
+  },
+  "en/Luna/Blunder-1": {
+    ".mp3": "ec1b9a7a8bdd66cbcc45efaae4b44fc60872d2a1ec83ffe4b19e34bfa05113ae",
+    ".ogg": "906d1408179e817a8092982d9d7d54fbbe6f5f09eb34fd97c0e4ba1fa1293a5b",
+    "input": "eebaef7dbcf403445ff496bdd62e4de8ebf786ae57a3fd495d4655d66bf71e4b"
+  },
+  "en/Luna/Blunder-2": {
+    ".mp3": "2ad9ae2822d52880f4ad1b2e913f7cb571d7fcbc2f979567f043cfee0f82c598",
+    ".ogg": "a7b9b89827665b8071b03711364d97ae0ff1f0307eb324e2abd9feb19b5e4d81",
+    "input": "6ff767571d1be56e483f522cf47df43ba8ccede4506b007977f0cf5519b0003a"
+  },
+  "en/Luna/Blunder-3": {
+    ".mp3": "c5a8a95573bff313a7f7944a810b12580e169529e41f930227b24d86052d40c4",
+    ".ogg": "6ee9d896344082231ca0a6f42eb4f1ff2fe178dd18327918e3e1644c9ae1121b",
+    "input": "2ab6bbb79e50d8a89c7f087b08c0c46fa1710ba65d105ebdf765b503947b4a56"
+  },
+  "en/Luna/Brilliant-0": {
+    ".mp3": "040622f5dd6288df8eab4314679be406f0caf993c32b0d56af58324f46c29453",
+    ".ogg": "97bedf2878e9f8498f18abcb5720a817577ad5cface82f2a99a3e4724fa79aac",
+    "input": "159bc07e1d599245d77a636ae14087b7151bf1d92a5186e7e8b21eeec62d4fb2"
+  },
+  "en/Luna/Brilliant-1": {
+    ".mp3": "24df6e814bd20e822dbeeeb63d781aa7b226549e9d649943356807191e0ed7f6",
+    ".ogg": "7b3368fdc48f42205ae837eca2583c0ef5b360785c29ac83d2c259a3529f58b4",
+    "input": "c1064c9bb11467975c36f16f212651d5a1ced70b18e5c763e05f392eca6f764f"
+  },
+  "en/Luna/Brilliant-2": {
+    ".mp3": "7075b317c93bb7574b7f5424052b903729fb349fb72bef6d97186efeaaee726b",
+    ".ogg": "0045adba07b88bb5220db8e62d8739fac22743df65c24a623aac70136b975b3b",
+    "input": "8cd7a6224831eb483dffa4ced3c2caf203b68e5d66f0fcbca1677d92fd9f5ec9"
+  },
+  "en/Luna/Brilliant-3": {
+    ".mp3": "f04f52613ef76e2213b6280754329ad344fddd780c86abcfb6f66218417f46ca",
+    ".ogg": "05136e7518719d51cd57e976dc71d0d01f0e15c0c62c1965f04f249d6bb93fd5",
+    "input": "3f124aca9e2189dcc2fb32599eb9ec41dad950d2e1c04d139d91789ac0cb1370"
+  },
+  "en/Luna/Castle-0": {
+    ".mp3": "85190614912d661abb02048e4b9d6c9ac9d3b811484b02ddc4bce96d58987d65",
+    ".ogg": "6c7beb526ddecbe3fbad91877303368b5614c6feae6e6ffc8aa8a9bcb6ca38c1",
+    "input": "e9f32c751317bc61b37060c61f6d0b9301530d7db9d754c7139052d9da9600cc"
+  },
+  "en/Luna/Castle-1": {
+    ".mp3": "2d77997971a11240bf548822d5fcef7045a021dfbd6e906082b5f04520cbcf88",
+    ".ogg": "c7d382b69cec02bb38bc9c32cb60562c0f071ae27168bf671adcccac1612c4e5",
+    "input": "eddd670dc34bac0f150fde7961451339f2a69e397db1dd02bfb8c52a2c6fb7b4"
+  },
+  "en/Luna/Castle-2": {
+    ".mp3": "802a359be30300f9de1a19797784a9bd9b141904ec0b07fb90705948954c4ed9",
+    ".ogg": "1b21e1849000d57ec8aad7d027de4b2119ee9966dff3112c315a1838df5da61b",
+    "input": "f677fa41f8df21ee1fa2355d3d2df229a518ac8f1c91f1acfaf0e6f4b33e9c37"
+  },
+  "en/Luna/Castle-3": {
+    ".mp3": "e492e31c861921a8044640579a08fed07a415f55599f1e1ec644c464bb34066f",
+    ".ogg": "20a78c8e4c695e6d3cddea10c89a476cd96da292cb7b90c43fad5c4940d8003c",
+    "input": "49c452fb2fe9f8f16450a708fd0a27a0e42a4940e97af0c9e9c1527e797579e7"
+  },
+  "en/Luna/Check-0": {
+    ".mp3": "481d1b9b80dcc5f013ef462579faa4653845fe09afc9d1939fd337e00f0d9a73",
+    ".ogg": "123a6ee797dc6f977bd96c1c756aa0eddd16f154731c1df72721d5936d98ad9e",
+    "input": "d488ce9b0e0cd68f7cab7474d7f1dca77f9d1cdb2f8e2b42ef884d8a5e26da26"
+  },
+  "en/Luna/Check-1": {
+    ".mp3": "7dcf5be5655a97a4e14042c30bd99f9fdd286265542bcb82c04ca5cc6d65905a",
+    ".ogg": "dfe47c26b347910adbe7b73c5a50a3d96d684d6421d4e14f9fa193550cf79d04",
+    "input": "d8dc104295b497169521648fd44cd43bd64f01e5223264ee6e69355a9e9154c3"
+  },
+  "en/Luna/Check-2": {
+    ".mp3": "f74ec9d7cce8d5497fe518b1183033ff1df30336078e5cc0f69a709ca06d0eeb",
+    ".ogg": "dc8a93ac6afaa56c3181aacd370a5ab0821eba7097036e0ab66e3afd624404bc",
+    "input": "2d918f57c8ec36c28f8fab182cf0f2175b5a0389b4ccb73c1ccc72ca16e81238"
+  },
+  "en/Luna/Check-3": {
+    ".mp3": "f6b7e105bd9a6caf76e2fc5856d91f2e9260a430b4f741d8fc09955f06ae9fbd",
+    ".ogg": "efcbd638cb7707719a8fca20cda3b801cfc6cfdfc68ad62c53ea6064cbcf9ff0",
+    "input": "734f46ccccfc51f105b0aeca9a271099e533e5818f75b13d2f71de41aab6c46e"
+  },
+  "en/Luna/Explain-0": {
+    ".mp3": "4527f6a41b716a1c320ef103a5479c4428d0e12ebb093bc0c692b27e52551d5d",
+    ".ogg": "ba2b4392909a60ec2303a54855ed0e0fb0b89496a9f2fad5529c4fd93bc7ac68",
+    "input": "1cb8427a1b561153d87ee45c53035c90527ba2e8899ba30588d25694f1434abb"
+  },
+  "en/Luna/Explain-1": {
+    ".mp3": "d7f91bed41f2aa9a47bbe17ccbd8198441ce2ac7e7e089052f6a6a046c50ea54",
+    ".ogg": "9ef5ddd15e1c9de3c5959db63877557a995fd27447b94fdba286259b0b0b0a80",
+    "input": "d44b68a2da938906f8bd723c630fffdb1769ab8df2c49f4af354982ad4dd8d47"
+  },
+  "en/Luna/Explain-2": {
+    ".mp3": "62e4c29d7e16fcb0d31f1c977dc105f0f9b90ab1645dd8058fde90a6bf6d4712",
+    ".ogg": "1f6fd5a03de4c989309549830916cbd387f4bd4c58660f0f4be71258712c7b40",
+    "input": "5d3adc756cc423783097eac1a944775939b2d539f600f9e3098d7b333c16f052"
+  },
+  "en/Luna/Explain-3": {
+    ".mp3": "4c99c1343dc95c1562390d3deb144205031eeaf856cb9382e10c53e69e8edb8c",
+    ".ogg": "bdfc8baf9440dca2e1d73543734a515b416d9bdbe9cbe18ba89751abcf6cdbd9",
+    "input": "bc2d3d93653998d2b5a43a9f7698abf12c070b460c54938c9297cbd82aac5f8a"
+  },
+  "en/Luna/Fork-0": {
+    ".mp3": "e967ce9f9900cc52e1e28c69c89dd8ae935bf1c4e43f79ba54d73e06eddd9588",
+    ".ogg": "71facfbf59737c86f94bf04ecc2b48e71ebbf12d8b1e4449e249ccdf763874ef",
+    "input": "096fb6efef82943d0b1fb0aaa25703b7d082d3a433e4a2fa3fecea145397f0e7"
+  },
+  "en/Luna/Fork-1": {
+    ".mp3": "d1b0dc8923648ca9111d13e09a7e6d2da6276a1db5e15509e791b93b3e827096",
+    ".ogg": "b5d7308dd62456986c2ef02ec89444c12fbe610224acd0ccaa1fcb0843cc4852",
+    "input": "df9b2ac00bb61f6226627b4efdb7106774509756507337fa3bca64d19afda578"
+  },
+  "en/Luna/Fork-2": {
+    ".mp3": "a1b6ce8ab3b10f688f97448cfa308bf638b72590df8f1f44aea8fe3a7aaae80a",
+    ".ogg": "7fba6aca62a6e0deac9fa9f7824418134749e95aef988c26db2a27a127b00958",
+    "input": "1a47ee85889a43781d3a9ec28832f1c9cf25069cc4ac342eace2ac95912f8c6b"
+  },
+  "en/Luna/Fork-3": {
+    ".mp3": "88dc6aaa88518746ef3a0cb2b704a5ef50fb0dd65a21abf9c8354c47c551227c",
+    ".ogg": "665d70e9e18de53c999fa2fce5283be1cf4d793d672b6708009d2e1373ba485c",
+    "input": "9b7cf6861383d13aca9967c2f19755ac95a439c0d1a18bd5214be38f54f31d4d"
+  },
+  "en/Luna/Good-0": {
+    ".mp3": "cb5e0bf0a4c63a7bea93178157251fad0916764d888298a2682205102e653805",
+    ".ogg": "708cb15cbcb3ad0efd006e8bb678f710b146ee2830ab12302027cf879c172966",
+    "input": "63f03f6288bba258c7a4e7343e6b18c3f35f40802b707052c45fde932108988c"
+  },
+  "en/Luna/Good-1": {
+    ".mp3": "4ee2a9a2f4a457a32300b0257054b07e3328fbe0124607b2f5d14a122bc56b15",
+    ".ogg": "7a6dd09b0c4e7c07387832b11147a58d1047eefba35f81c79f5fed437efe0fd0",
+    "input": "6b3e60171bd3ce16663d241cc4bea0ea4b57fe50d3b10567ac129ba7b3369cd8"
+  },
+  "en/Luna/Good-2": {
+    ".mp3": "ea6c7601fb20195a7f8b55250805bd9c5aa6d1890d7b1127c6c944a21d664684",
+    ".ogg": "6e4a9e2500714915c5841c4693977b4fe0bac6a5046cfe5f901d936229401b47",
+    "input": "e3c85a6d8a5761a13b921f34e26a137283560c2aaf23373dff846eb435b7fda4"
+  },
+  "en/Luna/Good-3": {
+    ".mp3": "577a1b3d565147e67ac5154a9960f1ad4fe560f6eff4b98310fa2e8c6f1839ba",
+    ".ogg": "ec83a89d8fa4007c3caed558c3380d2c94298b39096ba9a0cba5f0b8a95fcff1",
+    "input": "74d5f6d7d31423b264d7320fadd375358119c91c57e4667b796e784b9633ae38"
+  },
+  "en/Luna/Great-0": {
+    ".mp3": "4157eea94967e00ac64331b6548443101de054258e15032b6d08815e9f52d5b9",
+    ".ogg": "30deeff9d53abcde409a394ec23dbbd30db8ff11650f5bf4d2d3df1d0530663e",
+    "input": "76e7b131337262e9160ca9ba070fd8a46efc935ce32f7d748e4c0046ea547c80"
+  },
+  "en/Luna/Great-1": {
+    ".mp3": "d84fa204ee3a39a4aaf7899275c8febf03dc7dc6f231b6c0926183b1b9cf1477",
+    ".ogg": "c2ab38ca0c26c226c804e004c076067978753286c9e72f33fdb858d33b7a677d",
+    "input": "547497b53afd8c7668f556512a8d117fea6603ff354cd50e514a59c18a1fdec7"
+  },
+  "en/Luna/Great-2": {
+    ".mp3": "e686279d097c1e5bbaccf3eaa4d9cf833535074527f63b10e7b2537509dddc1d",
+    ".ogg": "79f07c6d6c90f621a665f72b384519549d631078ec569acf86f970cb6e2a03d6",
+    "input": "c78b45e38793bcf7db6561d9324bce37f40395442af0b16b88984153e0eda16f"
+  },
+  "en/Luna/Great-3": {
+    ".mp3": "89f99acd23dce8b2e12f503836e49c758b816f22062f85894aea48bc6fdbf618",
+    ".ogg": "7994548afaa7b7ab229b783dbad932283749b6847f8f3299107e79ac38f01ede",
+    "input": "2934862ce01ee73dd0fc89dc8d273351bcb8c155e3b33e5b258fe502e9314e71"
+  },
+  "en/Luna/Hint-0": {
+    ".mp3": "20e094c4c3b878b3e5917f51f747e0a43fc7a91ec4cbd35eb66a1c5dc19c20bd",
+    ".ogg": "a39efd5945fe54dd8e1978ac9d5578e80f32e0aed9a33c1ac2711680caeccbb9",
+    "input": "bbaa6113fd4a9de258b2d68d449d3722f80aee985fd16f09e3c41d44ce193a8b"
+  },
+  "en/Luna/Hint-1": {
+    ".mp3": "481e780c6fa194d80b0bb9793d91085d1af8561c4ae17b4cb109e7c39250b313",
+    ".ogg": "4f126d274101f07f4897b4d75a232b3030944b16c78693ad039aa92b04b7a6f6",
+    "input": "8715e69b9af92071c8d479baa8a113b573388841ba421513f5ef368dba6ae646"
+  },
+  "en/Luna/Hint-2": {
+    ".mp3": "bae26522ae9660721f9f584757c5f3927778db7950b50f55584119ac931fa3b0",
+    ".ogg": "4a96ff449e64fdac0307b4cbe0de0e705d30ec886339c24f135f1f7693aefee7",
+    "input": "419d4ac0f5203d71406ab438732cc7cdc0f97e719c8206d6dd431d40a8b2e3ff"
+  },
+  "en/Luna/Hint-3": {
+    ".mp3": "a2af8c009f07c6491283351df9b787bbdba0caaf0363c71229564b820cbd137f",
+    ".ogg": "a5329e6aa3221931c8536c71d309c2d4c357c297ad446c6b193222a43415632b",
+    "input": "8e3714bd6cd5fd10fb8897eda57f8cd9991ea07f35790f771f5c3fb3dfa82f52"
+  },
+  "en/Luna/Inaccuracy-0": {
+    ".mp3": "3eeb83bdbe973d40f2076f64d4aeea2be5d024d1ea69c63797e7ca02326ee8ff",
+    ".ogg": "749c8649eb3b1dd8019f63324df0bf976d1aaf73607744429b12a9b8d3277fc9",
+    "input": "f98a22e5fec5fb7bee13e24ef17fe1cf54d4d8dbc1051148e845d29eaf826ae5"
+  },
+  "en/Luna/Inaccuracy-1": {
+    ".mp3": "f96f37f66f91ffa839614311e7489c607d0332cd6070dd0e271c207384d92d50",
+    ".ogg": "d0c76da607b2d8fc785014696ab10de193325319be38d01660d21014ca5a7d1d",
+    "input": "d82f32d12cfaa347f4e08d8c776819c92b12129ddc618332e4f31dae6e9d14f3"
+  },
+  "en/Luna/Inaccuracy-2": {
+    ".mp3": "c16ad6cc8cf61f7254542258d2ab920829138bd9707bf75d8b4328b4976f033f",
+    ".ogg": "41fc79eb232b5c87b9bc0719d8a1f9a450741078f1a4cc0a21ef763286e79d65",
+    "input": "788c8426d20e88a826f10f89245c5123e6247d6526d8b1c62fca6f966907cc0f"
+  },
+  "en/Luna/Inaccuracy-3": {
+    ".mp3": "221527e1d5f793d1c5774c83255ba78c6d810a14da7a631ee35a4023134cbad2",
+    ".ogg": "cd7a304f7d9f14de1f7647d5a36785021639bf91fade9c7d185879fc42cd2527",
+    "input": "d52dbd6763c78eb37a3767899bf3afd60db286d003d28015bb84f0c8b9c79af8"
+  },
+  "en/Luna/Mate-0": {
+    ".mp3": "109c610ad1daa6838fe5c4dbf1cd6cc1bc2b5ca4d0614e574a0cb7857f2603a0",
+    ".ogg": "2b37f956f8eac9f121e41f2125074e7e75c7ff5eb8933762b8a8ba90a2f5ad26",
+    "input": "daa39799d8fd1ab893af52cc926e36d98a5675b94daaa1ec93dbc03ee172ca5a"
+  },
+  "en/Luna/Mate-1": {
+    ".mp3": "d18a6625ed61319b0ce0dc92387c60aa6643603f8befdad91c9ae1a60d2ee8e4",
+    ".ogg": "a31dde7e026fab5a169fd5ed43211f7769bf6e8d2ba21862141d69491b8c15c8",
+    "input": "9327c8b825829ae83800c78e17100b0efdc1ef37db7c05aa2cbf0b0d9db6bf77"
+  },
+  "en/Luna/Mate-2": {
+    ".mp3": "3149c2bc0d8dee8a1bcf23016af3673fa08d458d3e33329cdd3e87e8b55b3cab",
+    ".ogg": "ce9e40a3eb92d38f7611b988a574d902f3a29ebd213e356965483555273198c5",
+    "input": "364c65bbfec10168a139f6d42e0b96b39b2b545fd64df26e26607b53ff72d111"
+  },
+  "en/Luna/Mate-3": {
+    ".mp3": "ccc504d27e6622608b9d36fc88d4e969d7e6b10f2bca5531807856d1fbcc8b00",
+    ".ogg": "617168597192636e2fae6c1d94246f360302f1e721bb8492ab3ae7bf0a193549",
+    "input": "ae2f1c320beacd00d3979cd5f31d7a7000bf8b2d94dd8d230353bd6ccffd37fb"
+  },
+  "en/Luna/Mistake-0": {
+    ".mp3": "eba24df46bfe6d4aa8ec835ab2758d11ad389feb157fbcbd47365e931975b0ee",
+    ".ogg": "a4f3d4f2e55f62db17f371286caba5ab92f78b787baecd6df2758fdf4b41fd38",
+    "input": "68fb9ef387459009c3763e04f7ecddc1249eb496c84dbca66e132f8e4eb00505"
+  },
+  "en/Luna/Mistake-1": {
+    ".mp3": "6369ad44455ba651fba7baa0f1a296060897a944fe217117e3dfc0342809bdad",
+    ".ogg": "c23d1080a78efd7f95e2fa83121264224fe287b2cd9b61828e860c76165b68de",
+    "input": "f90a7af2b9961a903d3f3adec038da49e31b0134069cfddbd87fbb4a21cd1675"
+  },
+  "en/Luna/Mistake-2": {
+    ".mp3": "35074de0c9d84f4ab5a3afc38c8068bb8d03ff79f3847f3ad39963cd60bfed41",
+    ".ogg": "e99f195a96a6dabe0eaf637727563b46ded8f98b786110c94625ef0e12a2a3d9",
+    "input": "774eea2ce39fbf3d66f2d4400a2309f5d89271974934929d4bf23150afb5a6c0"
+  },
+  "en/Luna/Mistake-3": {
+    ".mp3": "38b7977b16481aa97f0a8afbae2c8a2f38b0af584487e933ec8a8028fcf8b6f5",
+    ".ogg": "bfe00a91a7e80cd3a3cb1add1dbec4334c170e6aaf62bd96f47ddabd17227976",
+    "input": "0bf53cf63318b36edb93ba14b129f316e9be51de665c6643881e3b82df51eca0"
+  },
+  "en/Luna/Retry-0": {
+    ".mp3": "210f91b6905c5ca3276072388dcf6c141694cc392b1e9b48decb3b80ccdf5f7b",
+    ".ogg": "e82398719d68f682be55ca8458a8142270f04a1f167d7ed9846a7ef417633dbf",
+    "input": "7061bc0cdb3338edc57f8df88b2afa248e1581825d32dfb2b856091b89d75b10"
+  },
+  "en/Luna/Retry-1": {
+    ".mp3": "755b57787908b9020fd8433c6fd306e155ecb5f8f9764b8ee103c2f7ad434e5b",
+    ".ogg": "43153a6885c7de9ca875e6e139c0d8e6a9f0a5adfbee764d26d3bcf26e4ec9dd",
+    "input": "c511fc46abcae314637e70122a67cef7f68b1bb20fca7c1eb3b0220f6c330ee0"
+  },
+  "en/Luna/Retry-2": {
+    ".mp3": "24f1f446a40fdb61d82f49fe5383d0737ca56a06abbd3c1fd319c44c639b5509",
+    ".ogg": "9764d830c95e4d6bcb78c391c6b716e98f5eb4f1038008ccd0c313b64fb723ab",
+    "input": "bf1faef55e27ec049802d515f644b98936ff92276ae1b757dd82e5185f23d9bc"
+  },
+  "en/Luna/Retry-3": {
+    ".mp3": "4c4425844be749e146affe8150a4175ad60dc0199bfbedbcecb1a3c7c86eecf6",
+    ".ogg": "3b6a69487907570c59a1e19b890ac7297e6f5d1e42962472797c9df3f11bdb47",
+    "input": "6b4c6ecf48c9395eeda64759d60261c27defef493ee282b151b5bc2214e863a3"
+  },
+  "en/Maple/Best-0": {
+    ".mp3": "14f27657ee0381bd6554d62e9c3254657abeca76e3c0c373d0697a7670115d3b",
+    ".ogg": "7299f0ed8ac73576ad1ab4d20c085758e3f7654892772546e2e3a86173b8a809",
+    "input": "949e892658d666e1afaab3ae59ea02bb43a605106108b5c446e2f69419ad36a0"
+  },
+  "en/Maple/Best-1": {
+    ".mp3": "96013a955a42fa0742697118d783f9cce15db91d384e78c10e5134a48fdd13ac",
+    ".ogg": "3ab93d5ed6fa2963687cf8aedbd5d225d4f5a50397e921125a70c28eddbcc6da",
+    "input": "f1d8de8649f27c5f9b778f3ef72dd7162b836d1928d913ed4c218c86388b47b6"
+  },
+  "en/Maple/Best-2": {
+    ".mp3": "60cff12459b0ba1b3d16ba6020161ab415425ab18f37b5d6faa2e1b5143a7c8c",
+    ".ogg": "81ce08ef61df21becefc9d4dfab207363eba824f2496127c6edcfa4a8b78f5b6",
+    "input": "f498507acf0981edcb1bbed26e1a60c0c052c9e1decb21fb613f2f209967d856"
+  },
+  "en/Maple/Best-3": {
+    ".mp3": "e55b1814d57f7934a6541a1fc749c3953606335f1c79a0ef9c44c23307a08be4",
+    ".ogg": "d428b3482dc72ad8f17eb315055c1a6b74aec493ab5c91af0d97170a795ba51f",
+    "input": "85e6d64317576c7628139eabe2f78d9e88a5932d5cd57706df4f7c13c824bd77"
+  },
+  "en/Maple/Blunder-0": {
+    ".mp3": "6959a8337898cad5179cd912ca6231efb07137ea598ea97988b2e686960458f9",
+    ".ogg": "839abea59253a72165576b4c186d1614b971882aa5afcc0d5726a6129444c74c",
+    "input": "35b294fbbaff660e07e0062030e7fff7b9984e44da520d18b9ba4c06f2b57f83"
+  },
+  "en/Maple/Blunder-1": {
+    ".mp3": "2076064b646928db4b71aecb35b5eec99be1c0f8580d9179c60ceacf8da4b398",
+    ".ogg": "5e8b13f97b04f815d9fece0cf8ac3dae325e3595942e78d5fb9bde0d78a0c18b",
+    "input": "0f6b588f0b8ecb9d2676bccf1720e9c77a792e8a2215c0881c8e2ecc6cecf724"
+  },
+  "en/Maple/Blunder-2": {
+    ".mp3": "26faac2d5d3426d6c5c498b3f6622e1e2f4c7ebec4b50d7dc9ccb8e9a359ad27",
+    ".ogg": "9344eb61e4e5374fb8abb2c104a906aad673b0731a13bc97993bdbfa3e7f953c",
+    "input": "8a99a8d161560c13a837d6893a295cf3c6ab6ac6f11b128756cb46deb6e7b28c"
+  },
+  "en/Maple/Blunder-3": {
+    ".mp3": "b946341bc681d06c626f131712e3d2495e2d1eba76abc0a7e08ca2b503549b54",
+    ".ogg": "06d9cdd75f57f7a2db0e3b7e22779f1eb6d25aee974edf8091c6826326b3118d",
+    "input": "8f39e4159d5c4a8495e8093c02ec3cb8f0d6d71ae42874c26790f65b8c0a2381"
+  },
+  "en/Maple/Brilliant-0": {
+    ".mp3": "1c7160fe6de3f62883e0b473c57f73c8b79c6e8d2f37453090ba25b5479b41d7",
+    ".ogg": "db07f9d30a6dd95459fbf1102121a1ee8458063d9f500350d73ff88cab13c5cf",
+    "input": "682cb46b6e9c84c3a80b44c6c61aef19fae29b7d6f93f93eccdb472909af96be"
+  },
+  "en/Maple/Brilliant-1": {
+    ".mp3": "4426538552dfc8436ff58896edfb6127be54954645e2d75fba3be3c6aee30f00",
+    ".ogg": "4418fd77c3fbf50ac33b7d2fea24ea8409c77414a0b153b8a3eafcb49e46b72a",
+    "input": "79efd1226473de4101d045c546ef4b42d55c2553db1c68d290921566aa3656b5"
+  },
+  "en/Maple/Brilliant-2": {
+    ".mp3": "32970039ae2d14e4185d8e84e30fc84409003ddcc24707d69aae81e75635a3b4",
+    ".ogg": "544a45b4f7aad608b7a0669ef434d3ed025b678d9e9530ef23e3f4fa8dcf0506",
+    "input": "5e2916690b3c0d328b86b4ee74650938169f824990a250bee7e8a86968b58245"
+  },
+  "en/Maple/Brilliant-3": {
+    ".mp3": "ef20cc475da40edd45bd3cd991dbed08beb6ff27ab9583ad0b3877557f7fc08d",
+    ".ogg": "916d57fc79da4d398e1853bc7b914ecb60f5658a8383f047dbe15ba6d49181df",
+    "input": "290d4a73219c182d8a70861fc66bd02797faaebeb5d7eabaa1d424b440f162be"
+  },
+  "en/Maple/Castle-0": {
+    ".mp3": "23697502d1cee09e7bd1e13464f8eaa0fa9ca82ca7cfecd552ad98bbeb0db756",
+    ".ogg": "c600f661526499a6d25a06ba3216775d5825547509cefc27dca9e9c0919c7205",
+    "input": "471aaee98186292fcd578ab7244dbcc6975e07e6b3e4e8efd3dcbc543c92616a"
+  },
+  "en/Maple/Castle-1": {
+    ".mp3": "acb04eb85f6c49b0ae3dc29e8ab7d61310072caf99993ea60caa53ad29a5b448",
+    ".ogg": "dd46d35ce97ec7680d5d5ba0c050296d32ee8fe7b645a528ad29074baf663a0e",
+    "input": "2148ce256d5a00535acfc520fcf1c341054bf7cf17509febdc87535885203a76"
+  },
+  "en/Maple/Castle-2": {
+    ".mp3": "1e0185cf6b8a02e2c46a9124d9699e476931a041b61fa644c83acef92949cb8f",
+    ".ogg": "e3f64bb4b8fb7a0bdcc6ab6d005688acf6236802cd3f5d81ffcf7196fd2527d8",
+    "input": "95b60a592f5da0952a784031b3c9038ccddaccc5c5206157c2cd60fa02535967"
+  },
+  "en/Maple/Castle-3": {
+    ".mp3": "01385d64e64be4545860a3e7c9b32fbe4e6abcd9a59e558320bc567bd63d57aa",
+    ".ogg": "75dd67243ea9f02a17623498f42ad8bb2898d0a14eef6dd2910e6015a7a717fc",
+    "input": "5064932eb831f93225beaf2cb70de51927196f961df15b0d16c2046ccea9de71"
+  },
+  "en/Maple/Check-0": {
+    ".mp3": "3af97ef12c3dd6eacecc2da254e8e9ec6c47d0173d86f967c1813b402958ca12",
+    ".ogg": "7e75af8eb827f574eade9e13c2ff92ef46aa2ff7a293c56e2b2731147a4283fb",
+    "input": "3aca8b3a927a3b939a43c3009c836edd632cb97e991b1a8c6e4f1391c08e4a80"
+  },
+  "en/Maple/Check-1": {
+    ".mp3": "9e57e11754680c9a9ec468dd3b5b0ec66c984e12f336d78adfc530efcb349798",
+    ".ogg": "0db61f97b0da658d9cc3bf236b579dee1d3cfc19eb84b4397fe4d5223b357352",
+    "input": "c66d1acb54f5119b009c3dcb7ce838d1d543e40eff55195afabf20dc51803c10"
+  },
+  "en/Maple/Check-2": {
+    ".mp3": "ca6e7a689b33ddb8506a8819a3ab40cc35705738356e5df8e6c2641e0c29b332",
+    ".ogg": "b315216b0099ec0b5cfc611b3258767f86980cef9fbf30cdf7306f40e4b736b5",
+    "input": "210698081eb17210fea4e531b67153d4ec6b48894398e91ef63969a54a9b5cdf"
+  },
+  "en/Maple/Check-3": {
+    ".mp3": "151127dd4763c9954d614e5599ef7554fee3925b613563d40fa6c8998fc7051f",
+    ".ogg": "efe2d6fa8a11073a08e56cf01541bf0f6a088a3e70bc18a713f284e723027bfd",
+    "input": "10e69241b4c89456d9de50af22f408cb2a5c3df9b15c5bef7987fdbb280f6035"
+  },
+  "en/Maple/Explain-0": {
+    ".mp3": "c6d0c06a0e644dac9e85caa63e65a5548887aaafbaa7572cd8605b3d14a34e8e",
+    ".ogg": "7b6e032fe9c9d96dbe3b74c6aae34f91ebfb04cf145c205b8ff4e13d16b59c80",
+    "input": "1d8a950d93e45e97584229d6da9238ed246b4dd93a7d1ba2104e6c8426363d4e"
+  },
+  "en/Maple/Explain-1": {
+    ".mp3": "8f2e6682faf0295d618ed6c5a195aa6288e46afd40d44a78319758c9f5deda2b",
+    ".ogg": "d0ac45035cb33835451d34e7cbeff4f134e0a1f1c21fa3d459efdd789386e459",
+    "input": "8d4c3f9c96cb56eb7ce8988cb54d43b489b0d42dc96812772b1afdfa7f627613"
+  },
+  "en/Maple/Explain-2": {
+    ".mp3": "b030e69185606945cb4aed6af878f98635ebec0a4e0cf44cf3e207093c004b37",
+    ".ogg": "126c949eab479812b4e7be4b7f20b05d2514a7fa80f2516d60860f899def1ad8",
+    "input": "492f04a4db2a6aa75408de7a18e71b7c0c953d8db7e0b8ad2705fc111e67dced"
+  },
+  "en/Maple/Explain-3": {
+    ".mp3": "0d6fdcd0d79cc5315055b76280b4aa5e5fba8933ff8b3f5ed3040cd89354e783",
+    ".ogg": "fd3193a3e76738858c20d6e8ee5972b4d21f92d4f279fd15b38bc7ae49be6d20",
+    "input": "25c966ab3c2d6edd5372b24d1354e8a5b50da3b8f59d32900f0f43fd33676107"
+  },
+  "en/Maple/Fork-0": {
+    ".mp3": "d74393c9aec8b452c8d4f026b7515a7ff827c7352b92b08eca4a1ba00ca5640b",
+    ".ogg": "ff2f129176cd669fb129983decaafddc860278012a16f5fbd54a08ccee62980f",
+    "input": "611faed5ece576db5b6eca54088ee971dff443d60074bf295a8857d29756b298"
+  },
+  "en/Maple/Fork-1": {
+    ".mp3": "5fe2b4863deeede81397c9bafb63447715907bf459e1413e4b05e5bc2a4eb64a",
+    ".ogg": "6f3574c2b4ed5a492326409ed80faba8feea248a2dbfddad2b7df8d5196d96dc",
+    "input": "58553ebaf87cd793e81d2aab4a0aef240942f42704bec4be1d5fe6aa2ac38e9e"
+  },
+  "en/Maple/Fork-2": {
+    ".mp3": "586cdcd05b77e1d3fc3e48d87165c3136fa6f61e9f6fea5a27cf943294aa3969",
+    ".ogg": "6f74c8d16eb70bffbbc544abb1623b624438f11640f814bde2e1c78dce4da144",
+    "input": "e205dba315ec06a6fb88ba64488903afac6414f3aa2c8ddf15676efb7285f83f"
+  },
+  "en/Maple/Fork-3": {
+    ".mp3": "e8d0bacd7306305815b3601316716cf40f4d62d3a43fdaf3eceadf55917f42fe",
+    ".ogg": "01f8adad0930e1ad4a491a001af9341c87059106e126a2456bbe1e1582867421",
+    "input": "16bc3be4cad26ae88d8ce9c93c96a1e4da515d92c39ccbc257c7c776ca574e4b"
+  },
+  "en/Maple/Good-0": {
+    ".mp3": "fbd994e5a3f12e2d33a74c8cd3d62905bf4b869873cbef28f256724faa71bf70",
+    ".ogg": "69dab9c6ad63260cc6db91cc62340e1f6c6157211fa4f53718aadfb24b73f85c",
+    "input": "53f01f47778a4fe39b95e730cb1a3f059231698046165d4d545d6dd9458ec4bb"
+  },
+  "en/Maple/Good-1": {
+    ".mp3": "bdf79c6c4b4d1684b07082ffd2d518f468f757760a590dd7723234c46e9bbbcc",
+    ".ogg": "e0d0850b17fd4d4d1a0d2d105f275df26dccae797bfea51bba36b19506799182",
+    "input": "04c74bbb9840103451102e912c6bdb3a8ec431206120f12aa9aca8168ebbb735"
+  },
+  "en/Maple/Good-2": {
+    ".mp3": "8397a889313e1cd2e8626fb5ec47bb0b891eb85c6fc4a81ff1d4226dd52dd25d",
+    ".ogg": "d4ff873f054a27983457b6fc8ca8f949cc2dc1015cfe08b0c4b9fd159fa4d940",
+    "input": "76907b5b4b61b293359a99cb50dc944bd7477e9bfcd648062662e869d46df96b"
+  },
+  "en/Maple/Good-3": {
+    ".mp3": "9a88cb062241b224192d214c2020f05fd650e83e85891fbdc7c554bcfd0438b6",
+    ".ogg": "68ae1e815509eee32646a3a71d3e202e6c481febbfb23180f5a6551da61ac4b1",
+    "input": "2cc4c3e6ca6794214dc42e1a74970151080b0c669ad9ab0c6098c07efbbfac16"
+  },
+  "en/Maple/Great-0": {
+    ".mp3": "738ecc11fa37e24d991535119dd3c76c772a1949501a56fe53b0fde7ee5aca96",
+    ".ogg": "788135029c1965749eedbe73dfc4f561544cff82489e90d0c764e6e3194a2363",
+    "input": "95f9a0973899e9516e6ee2c31dc6d4d1e615219448b8b7f15a3b856b6e815125"
+  },
+  "en/Maple/Great-1": {
+    ".mp3": "896d836d7dc7664c51f5d7b5903e776bd376dac832297ebd04dc9ca423cc5fb3",
+    ".ogg": "1a483c72a119cdabe7274391df12099e5261bd53c59d4656f6c1d38cc1b52c12",
+    "input": "c6778a1cfa1cb7de3a34b5a1d1ac1120917592be1a873d4a4d18089468e5f476"
+  },
+  "en/Maple/Great-2": {
+    ".mp3": "694b34ec5f456b84bed00e8dcb2a8e4f4ed508dae768fcf75a2acb249afce33f",
+    ".ogg": "e471f7d58aaf4fac3a8b9a2956b01de8707011d14fb8f121b17cc2d3f2ce979a",
+    "input": "ef989029a709d9553051d08fc49227a1a6b8e8cdd1f329238058564889420062"
+  },
+  "en/Maple/Great-3": {
+    ".mp3": "6db412e440e6112ce83a23f79af83afeadb0c35ccb888170d479a0d7c0f22746",
+    ".ogg": "8fd78342a31d119f72e6d760d1127c0082057134e0a48f14760b128a792bce9e",
+    "input": "9ff43f93f4e1d9437486ba66b5fbafb948e3b107a442194fc59f142f12d11a29"
+  },
+  "en/Maple/Hint-0": {
+    ".mp3": "3ec13c03547d07d019a5340d367312753a7766dcf66d0aea271fcd36bcd21794",
+    ".ogg": "c48f96cbd63adb5c3d29a1325f04d87ace7e57137091da938a729daa0567332a",
+    "input": "4208a498f943c70fc87ee41c2eb71cc3c3021ce1667cec2cc09d1554849d8964"
+  },
+  "en/Maple/Hint-1": {
+    ".mp3": "78ff5d12ab69c82b4e5b0d6b2ab9623757053dbf535efa34091f434168250aa7",
+    ".ogg": "226e053d8472cf77e6c570397382ba0bfa90b52a0a98d5853fa8cd2119d60caa",
+    "input": "8f73a06fe5d3c3254d00a5c2a3974d8415876c93fc8c1040efbf3634b8cb9de4"
+  },
+  "en/Maple/Hint-2": {
+    ".mp3": "8f8a6e8203b190191cc2fb1481d2b6bfab8cfa00f327f2e4621c1d6bc3d20f6a",
+    ".ogg": "d1fac24cb3917dba5e010497320dc5816d0447007dd61f64fa838e17214bc56b",
+    "input": "66c72901f49772ed55c314c05ac6f038a5275d54fc391a077ea846e5fabd65a4"
+  },
+  "en/Maple/Hint-3": {
+    ".mp3": "e42cb6af7915066c21a7772082a3118483a64ff714c4e706a2cf4c8a33320018",
+    ".ogg": "bb4c30fbbbb2d826fd3e371f55e064d919ca7c471f392fb9bacd45ff9dd122b6",
+    "input": "b83bc69c473df9c904b5fa6620dd3f853f7188005441693a0e4e5ed66055f1e7"
+  },
+  "en/Maple/Inaccuracy-0": {
+    ".mp3": "625719958e434a29dbe6b9907365664d18d121f49419cf91c697e37ac429e63d",
+    ".ogg": "6fd6a5f320fa6a2fef2236ab0abe8f45c971cfe1580c0c24208072641a96c328",
+    "input": "72aef1f524edab6347fbab152ee4a495f7811175f0bf30bd2f6c17e4981cee14"
+  },
+  "en/Maple/Inaccuracy-1": {
+    ".mp3": "535d9bfa0ced89f22ea89e58010c1ca15c88544a7e2188ff92ad84664991a5e4",
+    ".ogg": "fcbc50cd855b650d47beb966583a7eb8e84e874ac79b08b9728b24f433fd99ca",
+    "input": "b4d0c4be41bf73fd458a5c09426dc722d517bedea6e7641b8d3847ed5a7e3f47"
+  },
+  "en/Maple/Inaccuracy-2": {
+    ".mp3": "50ef7a1ea07930d68c5c2b8556fa6be4e3a172781824edb35609ea94e582a25a",
+    ".ogg": "c9c447ae7efbb07fbbdb2a7ced7aadfc3d01e3e717e83575997426f41c5f4e6d",
+    "input": "f9d9cb427af6718a12ae3e63a1174adcd3ba156362870af9c489186fce5ded42"
+  },
+  "en/Maple/Inaccuracy-3": {
+    ".mp3": "be8f9c39f34281ef26742053d9de94a453be9ac8561e399e48eebe6537ab6ad1",
+    ".ogg": "6c27d728d7c2370897200c47431c09ccc8c2b710828b8c65431d7dc1f545ae7f",
+    "input": "3a1464c76a06ad3cac8cdac9cddfcac9099d2b980831e8989f713f9abd45739d"
+  },
+  "en/Maple/Mate-0": {
+    ".mp3": "f10d5dd8d031bfd6865875c02f54d953504b5add98b832b9f198fcc2513880b6",
+    ".ogg": "4bd2afe65d28db6b96653feb9ccee31b0981adf5eb8f3bfa6c50c434e9911c2c",
+    "input": "5ed96114ab8c7077c4e11cb01a708eee5c3c24d82fa57760a290fa3256a59a67"
+  },
+  "en/Maple/Mate-1": {
+    ".mp3": "8c7be0856e8e3a7d2a83209de190c1c2a2b36fa1fd3590fe1d363bc64b87f8e6",
+    ".ogg": "209f6983c35564b641f95ce056aa342370a9f287d3938735173f93ea875abfa5",
+    "input": "11b7bb362fbb8a5e9479a98abb96fd31ebbed85da53386871209247cbfaf4432"
+  },
+  "en/Maple/Mate-2": {
+    ".mp3": "6471245571ca7a2ce491a1a60003442ff14f7237c9ba53a05c4a9b617c60d0ba",
+    ".ogg": "c3d44276458b6d0c59d356568a8ac71ce5cd8fcd2a98fb3f6cb35a22c20326b2",
+    "input": "578f4455715129ca047ccb45bcf593c99c628d4628901213d418f5d7b4a15df7"
+  },
+  "en/Maple/Mate-3": {
+    ".mp3": "8f36c4a1ddd28216c22bfa53ac901506aea244619b7798d587bde37efb51ec5b",
+    ".ogg": "4a30ff03de299d3ed0ee59956b4f3dce2d0e7a22a702173f09871c0998de69d4",
+    "input": "5be3d6a2019f5c904c4c0c5c7e767da0150d6ab164799d41f8c8e50a85a44060"
+  },
+  "en/Maple/Mistake-0": {
+    ".mp3": "5700b06a39033516564d08c1d73d49ef55d28bf784e880c9d682e621cd21d846",
+    ".ogg": "2c100e41ebd6fdb018b58b03b23050267c2ff8e8830cb995719ec179e4fead9a",
+    "input": "c31c6dbd3e8a61665f8cf34e43e117965a12f80acaa3ff487fd20fd1389ae129"
+  },
+  "en/Maple/Mistake-1": {
+    ".mp3": "3a7725eeeaad80ed54fb7f4971a42e34f31bb5261f42b99a24174648b0b7f882",
+    ".ogg": "4f3a77e8c8c47f9dcec136322bba219666412d6a50c33bdcdbe3ef6239bfc870",
+    "input": "6ea3d3e75cb7f7bb3872599b25da79a78aac04bcd5fef0982d66e955fcc33948"
+  },
+  "en/Maple/Mistake-2": {
+    ".mp3": "7bd44bab20f34d93d0ee0aa8e33f1b5aace891388a92d3b7f27248bf0f71f731",
+    ".ogg": "d35f58dbde20c8e3714c99a5a630d4fe4055dfa90fb9120d96ff6e90a4081bb0",
+    "input": "d800a1b3ffb90dba097ec3b07528603b88b7729cb6e8edcb9a4c9530c0d75a56"
+  },
+  "en/Maple/Mistake-3": {
+    ".mp3": "fbf6b3527635c4b6c7b33f79f0e0e672bf194e7e08b29645ac31bb4815f9081c",
+    ".ogg": "ab8680452df304649f19185ad1c567f77339567f4a2f110c5da76aa65287113e",
+    "input": "27e2eb018cb450822c83608c646bef862802e66448f11cd024abf7170d3a48a0"
+  },
+  "en/Maple/Retry-0": {
+    ".mp3": "bc9c9b56899fd7481fcf3e976a9fd4b1747d9977504614a86666304104cac78a",
+    ".ogg": "5b79f68fe7eefbb22e5700ae1bbae975f7e424cdaacb775f48edbd2ad7736741",
+    "input": "11277536d85eba5f8e71f011338b25eb959e5eeb2cb7c5ccd4ca555bbdece03d"
+  },
+  "en/Maple/Retry-1": {
+    ".mp3": "5962d244516f7f144e3ed90f0435ede4ae5b5952d716b3f82bed19a3750ae808",
+    ".ogg": "c1833b126f6a50baa6f35ae64243a07b2fbf81f0243d7391d94476266a581914",
+    "input": "97f5eb9e27c847b965a729d34f18e0876d77ea420bdc3bbc91dff3a8c4e3230b"
+  },
+  "en/Maple/Retry-2": {
+    ".mp3": "1f1e0ac6b916829f21d69ed170df681d2e8216ddfd2d26c446bc09d140b1916c",
+    ".ogg": "47f938cb0fe4557e2428dfaef13a0ed18772fc9d9308c9364d4c812daa03a2c7",
+    "input": "03778d6cbeedf400586db99d1f548422eb2395b0a7a76bcad0ebe7ecf2e25726"
+  },
+  "en/Maple/Retry-3": {
+    ".mp3": "0cc27a326f899093569e8e5991fa0a5387664fd8a7b784b38e8fff024c11d5fa",
+    ".ogg": "71d011498365ccf362cfd36a8b6b1b09d74fc1602832f7d29a22e18ee035b730",
+    "input": "166104b9ff03887db5387bbe266a1bf8faa6621366ba968ee06461e0608583cb"
+  },
+  "en/Pip/Best-0": {
+    ".mp3": "1166e5335cbe698c90a4476c0c844df1e994768b06188fd55d19f83420a32aab",
+    ".ogg": "907d09a5dcf3571427e30f81f1d7a91808ec37fbb7ba69426a2371a972c30b7a",
+    "input": "0aa6893331ed6c2fbdcc2d50f97141203bcab0529c1b3fa1ad4243be04fd4304"
+  },
+  "en/Pip/Best-1": {
+    ".mp3": "96864baa30dd581277406d427d9e8feb21636e81dc2902623ab7026cb6370007",
+    ".ogg": "ce6506222dd875f81b55e8ecef60d64e104aa861925cabe19f3851b5e6a98427",
+    "input": "46652a3d5c980a4de0f2e82c267ff09b27843aff0046553d062f1279798b9bc9"
+  },
+  "en/Pip/Best-2": {
+    ".mp3": "afad237e69c708cc406a5cd756f66143719a5b9e836e9cac4ced0f117e5518b8",
+    ".ogg": "4c9ca78c47f5c1ac548808ccf64b650a292839df565858437d8689303bf7c9ca",
+    "input": "d77bf68673147b1a44068da8417b7807729bc6d0b6fa0c2bb97f5fb13d441a5b"
+  },
+  "en/Pip/Best-3": {
+    ".mp3": "cc0a04c65cb8be78fa1535d83e6ddefe062d877421b3032178bdedf8e356d561",
+    ".ogg": "31937530bee2276e49920d26204dbdc2e0978a8381d4620c0fe36a6bf6f172c2",
+    "input": "42cbfc08241dcc180e79b92e17331bc913874c18291b3c51416d528166d5a49a"
+  },
+  "en/Pip/Blunder-0": {
+    ".mp3": "ce186b887c751be1e019f70700d30c2f2c048df8b112e529a45cd9541003e633",
+    ".ogg": "d370be74a7d1774023141ceb67af779dbf2187f62e0f6483990128132f76683d",
+    "input": "ac05d4499331dd92680d0624e5acd2906432036b8141c5e901aa7ef20cf0249c"
+  },
+  "en/Pip/Blunder-1": {
+    ".mp3": "368630b53e14e37819694014e87ccb06214a15d62a53e534c96b8015cc514cda",
+    ".ogg": "ec749530ab7833ceed9d018f6532b1e1b49c2a936e4ee01add7b7bbe99867792",
+    "input": "b1118f4ead33bdbae71a30dd6a505cd59236da28dbcdf20a63ac5a0a25c1a762"
+  },
+  "en/Pip/Blunder-2": {
+    ".mp3": "9a993c577ea679ed12a98b031d1452a0bf3d2f2f2320978457ed63b327528044",
+    ".ogg": "c0c4134dd8db4fed28885dc59debf1238cc8499c825ddd9d5fe4d6497482e2d9",
+    "input": "9a5cd367fbed5700d6a06cebbd2a9372ec5e6de9e530f1ad504dd4e4fb77a4cb"
+  },
+  "en/Pip/Blunder-3": {
+    ".mp3": "4800270f9b77cf9e414884d50dbab3c40855e99bce259e5accd3b1e28f0f7c45",
+    ".ogg": "e63fa438bd6589afd22e8daa31179a1455f4a1c7428d90ec87bb4d3327aa4323",
+    "input": "9afed3f1930fb4e860257ee674e204eac6c6cd4f89e6a6c87f7a0bdc0d3a9365"
+  },
+  "en/Pip/Brilliant-0": {
+    ".mp3": "8ff4223aa3717145f61799ccb402583dda2eba13473f2e82a1cd704c1dbe5bcc",
+    ".ogg": "3300c23a20152521c3ffb99c20cc70dd692190c0e325286cdfe55a11e369520c",
+    "input": "23917fe4cad84f5519a8aaa0fc47ddaef810580b0a051fdba5c488e7e3ee51d0"
+  },
+  "en/Pip/Brilliant-1": {
+    ".mp3": "6533528fb549ca3066f2a88b0887808290f0273a0758d3c9e696f0686c4091da",
+    ".ogg": "1a3311716e80e2873603f1869cca097cc42022e85af310532ebf3334813f7864",
+    "input": "c9507dae072e5ae66b4497a0c5e28ccf10e07cdbe25accd497489fe175e42514"
+  },
+  "en/Pip/Brilliant-2": {
+    ".mp3": "394d40527f91e51f64803016abd56a40d6f9e783a85b82a04dc5422ebe03b241",
+    ".ogg": "85222359a9bf5e84a79fda7062a31b763831865ac78e9e94e4debb13630d2bb6",
+    "input": "e5ab2e1fa03bc9efde5083a14f516352998be5222e886b5bcab9883176006726"
+  },
+  "en/Pip/Brilliant-3": {
+    ".mp3": "a1f9405c527b11e3d55396d7cbcfd9b2209722f4f3e948a30abbe02d2bb4c69a",
+    ".ogg": "e25b8f96dcfcc73c5ae98ccb54be0234a3d433fa247baf22c83e7065b9533c16",
+    "input": "db897e710ff98ba13b35e072dd6ea36b135edbc6431dccf88af3e004300c4801"
+  },
+  "en/Pip/Castle-0": {
+    ".mp3": "a48f9a220bdc70777d088e8d1546ffc77d03a277e9a3367b558d41cf4f5c51fe",
+    ".ogg": "7831b414001b945f218a748ee381db3b5179aaa0cd0cb7a1e3e38d69459e54f3",
+    "input": "4a08f5f14c4fc43c54af21a923adc08c043bf5e244c0213937b5198cca749f4b"
+  },
+  "en/Pip/Castle-1": {
+    ".mp3": "6ee127d0f3e329c27a804d7f5aca0880d39073c83229fbfde6d07042cc60baf8",
+    ".ogg": "f320746bc3869dbcd9c35bb2a119ce13d9e5ad5dec5873cdab81a5444dc7c349",
+    "input": "6eb30f0736de643c4bbae82299f914bfe916d999f387c2df4536c72c58cd63cb"
+  },
+  "en/Pip/Castle-2": {
+    ".mp3": "0b242872a27610ac22f4325cb41541aaefad8fd79404e5a50e75ac5b811a50d1",
+    ".ogg": "936658f7cb78ce871aa0c062d472422d355428a1d05e64c7269dc66a3de46fb2",
+    "input": "d0ba67df9f5549fa84c7d0b0ce163d72b6a5e3fb9d0a1b924a7231b7d654257f"
+  },
+  "en/Pip/Castle-3": {
+    ".mp3": "33f09c6cf15ebe67a87fdc067904ae8e16ab6d56f90a0d7e52fd74c8e0de8979",
+    ".ogg": "19bd39a46e19cd9f3df71c95db84197b01d7be04aea4137bb7d27ab442dbe6e3",
+    "input": "764d9d0010b59848d9366132d2b394585db376025fed149b503998424a609d45"
+  },
+  "en/Pip/Check-0": {
+    ".mp3": "355abec5263189d8fafbaefa5add6f13b7041a8c26eee30af413788af78232e0",
+    ".ogg": "441b077dc8ed53c82d00362773ad998bef60c490af2e4e3723df7a60006f9496",
+    "input": "3fb92f22a52f623b7297200712aaea732cd302e16a78394da45aafc3a362b9c5"
+  },
+  "en/Pip/Check-1": {
+    ".mp3": "48ee4fab6fd7bf9b920aefa879fd0ac07e0575209e44e0154be283a922f45609",
+    ".ogg": "3179e70d0e4f663355ec825f60b0801194981cc9955e629b856500b418c027b5",
+    "input": "3519fbc54f9cbe6737f4e3fc9e75e48e809a2d7db9808f2d4cba0fb802ee7c50"
+  },
+  "en/Pip/Check-2": {
+    ".mp3": "aa385ff440ec2d81c9f44ff40605b8a5b0a25e58f312882881a71b2b7b159356",
+    ".ogg": "569a292e2b92c6748669577baa4d85a3c1ca54ef51d4570b28929f71ed134294",
+    "input": "6aea450ba412861454ffb0cd846534fadb834e279fb4e4d7feb50aad18f5a04e"
+  },
+  "en/Pip/Check-3": {
+    ".mp3": "295ad0b72863c9cb865ae8c99f7c640eb482b331e39b45563f1454fcdda76c7e",
+    ".ogg": "b0c3142aff045ef204dcca3e84a6c0bf0e57de7dc0023c5b390f24bda89e5499",
+    "input": "d3c5cdcb354413181c872472b63b61e8292ac98c304c7afbd39e04fe8597dcf0"
+  },
+  "en/Pip/Explain-0": {
+    ".mp3": "5fb4bd9220b2b01fb4df299c498335883e9afb7552fb2c8b016c9c3fd6a8ec4f",
+    ".ogg": "ec964d55c9872656c02fa1c3f930ea8ce252484a3b86d4c7950e95170ba074d7",
+    "input": "e62f5097917a75b53d85c2c6e5001a534c0918e97ec40f5805722664921f5f36"
+  },
+  "en/Pip/Explain-1": {
+    ".mp3": "e884781c4890ae4588372cfe55010d8a71720648344664c02bf59d18474f8094",
+    ".ogg": "5eb5439b99948c9ed839126fadf8357352fe0e5cfcf21b5d15b2758b58be240c",
+    "input": "5c1a63067cedd4908bcbb2655fac74653f82e116862e0b42f86baa50c293cc5f"
+  },
+  "en/Pip/Explain-2": {
+    ".mp3": "700256fb16b058316e027005f50764fb7b113f0c02d547a94ca21ab45711d5aa",
+    ".ogg": "4497387d4d4b3ed569a132d9a098e4d27692a5424bbcb53cf3662d1ab1491df3",
+    "input": "ce32e2a099fe539c626a65680512dc0995ec0274672115ec81faa79bef1e3d06"
+  },
+  "en/Pip/Explain-3": {
+    ".mp3": "4d04e43f16c34b964133d0a93215ffd0d874236a067de6d761da8c0b1bb41990",
+    ".ogg": "a0904e40d08c52c880545f7db41478a36352c825537fcd8d6990186e793e2a83",
+    "input": "f8bfe7a54c67fd9b26b9ddda1080e03d42c532d712117bb99b75c2b906764f2f"
+  },
+  "en/Pip/Fork-0": {
+    ".mp3": "346d3d8233d6b0768b6a66f98e7e34a552979efea419cf90ba197907c6e1c9d3",
+    ".ogg": "22c0979161e2b6ac2e57e179d0012bdf61f0f15bc6b9d5a8c849bf1f46420342",
+    "input": "236b0852e852ef3278c76f13ee77a69ac063ff0c2eb5757afa3607bcddab9238"
+  },
+  "en/Pip/Fork-1": {
+    ".mp3": "0b0c07324a1049b76ee837dd2ea9ec9771117945fcead432aeffeb495d537ef5",
+    ".ogg": "a3c253463f04458c6ee3f81c4534e275a1c87f1172a458b16bf84fa16f51ec11",
+    "input": "b4dfed2edd7e1eae0049064c4f297061bb62f11f88377611f10b16a235544864"
+  },
+  "en/Pip/Fork-2": {
+    ".mp3": "6c98bd4bbc5393e03c4ac1da77b4529a560d8ced493a25551828d41b88c4c1f2",
+    ".ogg": "18c676f824da4ed278c72b484fef530a5271b1687cd5584181b2bc0bde7e626e",
+    "input": "4dc8846093f0ae683c2c742f7726dc273b8f359894f9b25817158cf402c1e274"
+  },
+  "en/Pip/Fork-3": {
+    ".mp3": "6b8a868c2a5a19478c3553bc8b987f4104f593f831f26dd4dc63aa4bb606a017",
+    ".ogg": "c7f3c2767dd03dd66a978c90dda0d5ecdfc80495e38574121a7e540181b4200f",
+    "input": "adddbe4514b0c4c140ffd8e2e6c7204e84a97a74c81dae46850274f35c99cc54"
+  },
+  "en/Pip/Good-0": {
+    ".mp3": "066a8c363d0e4991180dd70d187a6d21d3cc735b8ac218cec183c295121794ea",
+    ".ogg": "9851431147ca347b9d341d26c06acf46b2be5b977abdd42b73433e3fa74ac1b8",
+    "input": "22adeb4508d2ed6c8c7045e56f1f8a4dd7994f66c2096b3c6a06b43d2f84ece1"
+  },
+  "en/Pip/Good-1": {
+    ".mp3": "807902a20d6c45ddebb3dc95af1c77b30ec22d9196bd5cae702d2639154340c0",
+    ".ogg": "b90a70607184f0a95f540fca997675d67094c2aa94bfa0e2a90c6fbcf0c44df5",
+    "input": "c68b041904a668b43ab7d7cdad955e5372cd630d3a050abe79313d81f91cc353"
+  },
+  "en/Pip/Good-2": {
+    ".mp3": "15ee644e026082db9991cc9b72e52cb00a6d48bab79c509126a6c31241fc0710",
+    ".ogg": "0723a5e328db0c74f7530fb2d337d2bc41b5f4a371cc9919c85ff471797f1f96",
+    "input": "2ba63a80ce3790f0094fc6fb35cddf0a40e101f26ad85e17d6458d293591dd4d"
+  },
+  "en/Pip/Good-3": {
+    ".mp3": "598fa2229fbdc799d47336cfafdca72dda19d8109026b3b443d1db794870938c",
+    ".ogg": "d5db61cb353be3695d85e8cb685f479a6a732d67b5bca59ed48b90465f349692",
+    "input": "47e79949b3e8ed94fb86ee5965171536af1400a926b0434d0d1e71db61684c88"
+  },
+  "en/Pip/Great-0": {
+    ".mp3": "87f1a17545da63fa2ddf779d3b2770a1059e0a77072e01356a0ab930b29b1860",
+    ".ogg": "4974f418be23deeba7f56717d09c01200377d01193b5e8ee59eff5f115d6ff94",
+    "input": "b973efb975a555015cb6e1fde9a5fe2a4f0771fcd4946f3471fe0a2397d02eb7"
+  },
+  "en/Pip/Great-1": {
+    ".mp3": "16879abe84d0316317e74aee43f320a05c58f882ecf21ce53db7fe105ae5c8ab",
+    ".ogg": "6f8cc73d8482d18ca9dd1437ab2333aeb737c78325ee4ccc97b93a2a8336622a",
+    "input": "5bf063758e061003a00b3ecdf7683e6da1419cc0a05750df00832f070e74c37c"
+  },
+  "en/Pip/Great-2": {
+    ".mp3": "0ff35a1078d4dc9e5da0fc822dc1c8291c022c112c501f997e5cedbc0101ded3",
+    ".ogg": "7b6764e55db8942f322466e7723f3aa9cfdef30f12180471bdcbfd499ddc3dce",
+    "input": "9f539b9f78262fca676be2c559addeb3683f5f4741c3952bda4ef22de3430890"
+  },
+  "en/Pip/Great-3": {
+    ".mp3": "b89ccb006c12242681f807e403e4784d27577bfe60bb0337602893fdb78168a6",
+    ".ogg": "651ceace78eabda7b60b56b3d227563cbfcbdbdbbfe4116efc95e4ed281d32d2",
+    "input": "bd9a315984948a4c326d748e735b701d30df8687d0bccd366bdc433ae780915d"
+  },
+  "en/Pip/Hint-0": {
+    ".mp3": "ff0942f4f848ca3561cb69b1ef6e7b64f0fffb6050a5733f50bd0c20b849fba7",
+    ".ogg": "ddfe74236de653d4db1427f652cccad6a4976571e2d199ec4c9de4a87385d325",
+    "input": "d1762a2a5fc7cce14ef7aaa43c906bafe80e2217b44dd8f8a3e55818df9426b2"
+  },
+  "en/Pip/Hint-1": {
+    ".mp3": "9544b94e7ae62a1ba7b7098d1c5e823b988e69fb2e74a9bebb15c7524d73078e",
+    ".ogg": "6fb65865d45b1dbc38d8b2e2d2c44aa0b03640609a9d9ed68ca041f614c73ac6",
+    "input": "60c5046c819f3de670788a690eb47f9a4710fb734a722bec76dbd1a47705bd6c"
+  },
+  "en/Pip/Hint-2": {
+    ".mp3": "37272fe9d7de317419573c9bd62c811b294be9c3580dc265807eb9b865bae27a",
+    ".ogg": "3e930725f83e9ee1c1872afa9e46f945c605ce456202a5f7f053567f4d3d7df9",
+    "input": "4a97ff19288595aec3a565e29778762cbf4b043fb329d874a2128a32daf9635f"
+  },
+  "en/Pip/Hint-3": {
+    ".mp3": "65aaa42d8c2af10419f34f1b2118f5c9baedd3e43a2aea90571667dc59038821",
+    ".ogg": "18657f248b1388e5b4b0a11941213ec5604768f7165dec2ca72a8a72b572c058",
+    "input": "a5b801066c3ad33c0c659fc4db86d678a7eb2938c2caab5608f291cbbdcc970d"
+  },
+  "en/Pip/Inaccuracy-0": {
+    ".mp3": "ce21259a4dca5b2de08e690d7127cf81b92d924b5be52a5e7c1d01b86d46d1fd",
+    ".ogg": "6cf590b6f2df3061b8e75962c128eef44962ca56d38767c3369c4968377e4ee4",
+    "input": "f432e839824ef2e2716dee88ae7347ef9a3e35b2571645c395ac766107929eaf"
+  },
+  "en/Pip/Inaccuracy-1": {
+    ".mp3": "22ab424c9a8157756f8e1b8205297a8a9cdccaa392cbb58079260992e63540e4",
+    ".ogg": "7e215a17ad7fac7da73bab1ddf83fa220188a7a20a7ea8c9325beb372b12f53f",
+    "input": "64c1be0b71f5d1d7bc250b20d5b18e443f10ba1182b40529ea41b1a171dc9e35"
+  },
+  "en/Pip/Inaccuracy-2": {
+    ".mp3": "d82e1a75b6b1beb5b89190c3c7e21333103a6b819aa0a002bc6ada0ca4023e3d",
+    ".ogg": "b4b44d259211b6205da7e4b3ee827cc92b4dfb8e41b42607882b2760c98ff36d",
+    "input": "8e19ec1a8c9a42497359b4cb3123313b7b7405c65c309a4c859c6467afc8e7a3"
+  },
+  "en/Pip/Inaccuracy-3": {
+    ".mp3": "19fe6f818521a57449205fe9d7920585219d566f1fc05fab6e2905a0ef0e7994",
+    ".ogg": "a7451e63383bb9093e758117cc4bd82dcfed153c4589275d23f9da2051227557",
+    "input": "4186c28b3f850099dc2f705f9c1dc6f6cc388658300a6355023ac67e58261ed4"
+  },
+  "en/Pip/Mate-0": {
+    ".mp3": "e4269a45c453e440938b40cb92ccb1765ac1ccb392897766d894e51cba741406",
+    ".ogg": "12d0c70d24591a61fca1abbc8635ce30859487ae48b09e1404cdb9d87b73c29e",
+    "input": "6d285ba59b53aaedaf28e2a16da3f545dd022d26af91786a10cf7336f95c97f9"
+  },
+  "en/Pip/Mate-1": {
+    ".mp3": "c5c47154d75c6f4e8da4d669199267446b0f1f98855fe6f30abba7ed101f1efa",
+    ".ogg": "b301f11c32aa9b2e1e119fa68104652ae701b41bffc66c38cda83ade36202417",
+    "input": "c31529a24db86f2128c9e1ca1432da2b2879deaab4d3ad4c883ed3c86deaa9fe"
+  },
+  "en/Pip/Mate-2": {
+    ".mp3": "add326abc3239d444cacc45bd95ed855d14cf40497d22b19973aea046ef2653d",
+    ".ogg": "c51cde1caf40b850ac696b0fc7a2a346490edc1edfcdf9888bd217a28385c5a4",
+    "input": "27aae7c130f8397a5eb7e1779b4525e4b53e0e96fc3b0307b79874705d6e129a"
+  },
+  "en/Pip/Mate-3": {
+    ".mp3": "5beaae940a707738fbf0942018db71d486f7a2115aca72da51845a95f8098f20",
+    ".ogg": "161bddebfc4e004cfaae7c8e34babe8eca965baf0abb446ec631a35da91ebeab",
+    "input": "81b3c558858d715412f02e09c5502e41ba1011657632a44580a8373f40dca7d8"
+  },
+  "en/Pip/Mistake-0": {
+    ".mp3": "60b7726c877aa35a1ab554a7240e7af6dc6ddd51b7f02116d739dbf65fbaf502",
+    ".ogg": "3674de05096e198af093afc797a5c3350ed983132e6a496271b0766f6330fd9d",
+    "input": "2dd425eaa0a0d5061d33eb956c08e34b5d318da501b35c13fd7bb3d1c89a5f3b"
+  },
+  "en/Pip/Mistake-1": {
+    ".mp3": "e894250e06f3e9a9c447820396775639d631c4cf39da75dca609e27e8970e277",
+    ".ogg": "3020b8e15b31132c859a2dd74c4464ffc037c46214c39f84d86280813486c74a",
+    "input": "ee84cce35671827c4066427529e40c530af820c65c5c73cdbc7cb3805c2bc1f0"
+  },
+  "en/Pip/Mistake-2": {
+    ".mp3": "a90b66fa71e37ac10b255238ff8e7ede78b6174fb1c0c2e496166363d1971612",
+    ".ogg": "31f17ccbe88784ef234dd2c76a12c8696aa15188c8a3fed298d102c9f697c19c",
+    "input": "594ac1386746c4bb000c01f39ceccd927f41936f327132581c27ac695c3a8896"
+  },
+  "en/Pip/Mistake-3": {
+    ".mp3": "ef9279bd01da46be5659e5d5062359a0667317f02d15acd27bf7d601f04a1f12",
+    ".ogg": "5136c7c3fc61518aa7609ab2853301f1ae17c8bc48d1969b68a80f8b1a4dfce4",
+    "input": "054c9e3b1fac90809f4af6d41590621713d0f3f1ca8b645bb46219d041d3c2ea"
+  },
+  "en/Pip/Retry-0": {
+    ".mp3": "687a25eb1adaeed5c91e6a5b66be8dfac4f87bbfb48b4689d462078461e1ac31",
+    ".ogg": "a5e5fc693180666fb30c9d80f945596ad0430e9f19b3b4a8679b360a078d0ac5",
+    "input": "f57bfa66a971495aad5f2f8ce4789d2c6e5d5f6818fda2260d50bc9a4134a798"
+  },
+  "en/Pip/Retry-1": {
+    ".mp3": "9ca4daeb1ac7b0dd62b500eb9ac5aca55717eefc997a5a5c003c92358ac91151",
+    ".ogg": "03118519314c0f0ea7e7835047fe16cdf823f6156202762de1d1f3cb91063107",
+    "input": "d820ae52ad42d4838af782c8de6b43e3593edda1269f4eb2be45990521653420"
+  },
+  "en/Pip/Retry-2": {
+    ".mp3": "ba662833588798c139e80a655f8bb1ab4f4058d693cb9e6892585a27ce99b176",
+    ".ogg": "3ca70ee2092631efe852f302cc942e243a4fe6e0218dc234dd42a0945348b4dc",
+    "input": "69fab78c59409834737e78265b9d85b6875374d2c494f9cd5403a9911578e024"
+  },
+  "en/Pip/Retry-3": {
+    ".mp3": "f0d4da422afdb9fe2cf79b99e1514e0695d5bb934ee318f7e4b791f960007ca5",
+    ".ogg": "d86ab31838abdc5f674524e0440b741acce64f506af916f48dfd0f9aa811b304",
+    "input": "dea19f8e8b63efa9f7d215fd1b9732009ea2b5fcea7f6ab2149171a4fa6c4d5c"
+  },
+  "en/Sunny/Best-0": {
+    ".mp3": "c31d2a60181eaa5dd11a960f803dd0422270f91f9e50d4d7002553dcdcc59fab",
+    ".ogg": "8dad751d38ad848d5477aa6ef43ccf10485d10ea77323d98edf9ed530cd92df3",
+    "input": "42e10ba392bada4b5ff36fae6a1aabdb9b07399d0eeb3c96e46289eb18954fb0"
+  },
+  "en/Sunny/Best-1": {
+    ".mp3": "fbac0c062c51940ede46bff029b00c93b311ef6a323b1d0f03fbfaa27c979344",
+    ".ogg": "1c49d2b8465dcefdb037f5836c36f2c66308df489eea57cc347f815e79497601",
+    "input": "7c6e6e4f51725ebd7336765fe6da732fc2190ed48c81a1c1399c7674a81109f0"
+  },
+  "en/Sunny/Best-2": {
+    ".mp3": "1c454b75a1011323e7b21cf8ded429cc60de3de3ab091720f6efc7dfbdf66109",
+    ".ogg": "a073db4847a89354cc81159c73d1948a98ff76886eb67f2c40e9db8469f050ce",
+    "input": "0e9e7de9f58d551623c28aaa5b30229053a7876ee5adce4a57a15a8c103b3a39"
+  },
+  "en/Sunny/Best-3": {
+    ".mp3": "6ee9dd8438c99965cf78400c27fd854d6fe82e9270286ea9a530cf52f5a1068a",
+    ".ogg": "75f466e4d1073221123e648d4f45632f00f224fcadf98fe63107c19c70970aac",
+    "input": "309d2b9a28f6c98b975d9604ad047cdf284a2df0113ba6865796d55172086e34"
+  },
+  "en/Sunny/Blunder-0": {
+    ".mp3": "0e1a5184fd9c03eeb4eb6b42d6691a08e9c8b4c4df14c565e00382745094d771",
+    ".ogg": "cbc04128d585cdbff281a85838e3967600de7981c090b4e48f3398539f771c2a",
+    "input": "58f741a92bd8748e6e719d80c3b562e37885cb7c7ff860727fb0c4565c3b1558"
+  },
+  "en/Sunny/Blunder-1": {
+    ".mp3": "2b333afab34042fe8acc6bf3426f3b379e5c0092546628a23192cccb5a3b3b45",
+    ".ogg": "1837813c44208618f382dba86bbed9979777ee522268cc5efcf03219dc90ef00",
+    "input": "93613fe37fb1cee5a684e60b696d94b9315b173567188a15b0e99a16b28dc4d9"
+  },
+  "en/Sunny/Blunder-2": {
+    ".mp3": "82ca5422e8037dee3f93cc386a2fc897a7908f62727651de166230b9d4df9f56",
+    ".ogg": "bd70da25dc17cf42788a54192a49376b09a522544f934457713874162294d6db",
+    "input": "347b42b18f0db3d7d93e81130f2804901a212ca40d3e43d6522d85c91de7f77d"
+  },
+  "en/Sunny/Blunder-3": {
+    ".mp3": "3a91a78345860c846061deab4f3d74c469d3ebafb3dec7f30be814ce7638a53a",
+    ".ogg": "fccf7ce1e9f9d2de5542dca3135e7d2e9ca61616b45ab4a4477d3a46e13ab617",
+    "input": "81c4fe4006531ef629fbb9fc98d8ab2546250ca246bf37e2b31724e0669c31be"
+  },
+  "en/Sunny/Brilliant-0": {
+    ".mp3": "2115cecff4039d35057a7556aee5bf67320449ca0a1a27ece4b1bf968a523937",
+    ".ogg": "34d365312d28f9685fcd9dde2d231335d4744e2a36343bea625abf3d02b1dba5",
+    "input": "dc77a13f4b2fca98c99ea9c4f433f11102ab71922acf2004e2addfee190d9674"
+  },
+  "en/Sunny/Brilliant-1": {
+    ".mp3": "ae5c372b127e0d593abfd03421ae67ce08e259edd126e9de10cabc990b34c082",
+    ".ogg": "7443a68520b876d239c28d49455cb44b22a7bce916ee244b72680970e9f5db5a",
+    "input": "9172feefb3dd162dfbe044089d8e2c7eb362d44323624c0099d0512f93b16610"
+  },
+  "en/Sunny/Brilliant-2": {
+    ".mp3": "46a22e2537835b6749f26f90db4813373d4cf65a3eb543f8924aa737251cc00e",
+    ".ogg": "f61e432dbb4d880accbf2a46cf8700704c78e2319aefabc449c9213f1a3d1694",
+    "input": "1f2df2721552c9c768fb73a46476f844f0ade9e6ff666de9e1b23556a81c7f16"
+  },
+  "en/Sunny/Brilliant-3": {
+    ".mp3": "8db2d4e44e0b8927fd1b28bac2fa6def45d390134e541ed99a86fd95577d0de3",
+    ".ogg": "9bdbc26324122758f81939865c1aa35d704d26fac7454cc85fc8eb187047cc1e",
+    "input": "2672f12a4c3aa05fc6442c15b3961f0bd60d117aa80aef331a8f47242a8ab25f"
+  },
+  "en/Sunny/Castle-0": {
+    ".mp3": "c530b165ba593b22c019763a339db703906a5ee7f21eb2b3ecc7f631f46da7ad",
+    ".ogg": "c24fde85ea778f8c7e0f63aa0c4155ea1a32da9a3ddcce34b836623ebc307601",
+    "input": "2e4a0c361472f632b668b5c9f7cbd5adf2dbdcdd976a1fbd91dccb1c17fef81d"
+  },
+  "en/Sunny/Castle-1": {
+    ".mp3": "df9fd0f583be1dc516acb0cedfff468def70b77698092294eb8d71e42be57b2c",
+    ".ogg": "bff3b034d578a7022e2808a323faad69bbe8bab286546eea6176591204a394f9",
+    "input": "2d4212cba1ac54d107e79ea71f7f17150d7e480706b9d9f0b3e5817b410019cc"
+  },
+  "en/Sunny/Castle-2": {
+    ".mp3": "cc5c4c53ed8a5a2688774fd2fd4864ab29b782e46f6be539bcb314cb80e3fca9",
+    ".ogg": "4c34650b0101fd41a217c7988f0b1e0cb318e75f3591983a1e5beb016e18ec2a",
+    "input": "0fe2416f0ca9b31d6f544a20e19fc7bdd655b3ea98907f512a733cc814048aa8"
+  },
+  "en/Sunny/Castle-3": {
+    ".mp3": "177ccd93f395156ac3c40ce25f24bb3f122ca01a28e0111d1b1436472265a28b",
+    ".ogg": "70b7270072c1aba6cf45a053e2b6e8ea6e1b786d1a84a69d2159fa858a829320",
+    "input": "54240b9d49d4758c04c86e567abda8f5ef9d64cd93ef3db64569e18fe74f4a6f"
+  },
+  "en/Sunny/Check-0": {
+    ".mp3": "5d791151672d77154e113ba489822d50ab39e86a4556ab029de7cdf7aef6e1e6",
+    ".ogg": "42f833f27a37fa43329b71f5ade7d591e15b334d2c344e26f85b950cc0f01a33",
+    "input": "c337bee3e375823e09a4b8cfc7937f3ec6595eef642991c3098d93fa4d773751"
+  },
+  "en/Sunny/Check-1": {
+    ".mp3": "54d50432f02e3a188eb500a7409de190bc5f137132f4f0ccbbe6b202233b9c86",
+    ".ogg": "cead921acd72a8a315819b1dccbc2cb7633737f6e838a2bd522e6f928b852284",
+    "input": "4be0fc35282decf7252fba21f23614c43cc8e90c04c7c629a7b32cca1795eaa3"
+  },
+  "en/Sunny/Check-2": {
+    ".mp3": "d0d3867bbc6cdd883f9e6be058d30fee2578cba5faaa518555118c6623ae09b8",
+    ".ogg": "93e0de74a7c17ef833ef8f3b937297918d5d5dc3e054ca05aeab4e18ecac1c5e",
+    "input": "0726f4a737a96bd958eaa75bc8822310745b7b5631d602e66914f32a07691916"
+  },
+  "en/Sunny/Check-3": {
+    ".mp3": "a5f8b3704c258ae8b66407d0e9a0749571c63600d3ca99691a07309d14e6913b",
+    ".ogg": "0a930b40857ec9af408e551109b26e50184e7887a3552e08fe6b8550dbfa2036",
+    "input": "2670756281d3ef0b5269fae5d9d43a122825967eff93e8d55d1feb28b41a9472"
+  },
+  "en/Sunny/Explain-0": {
+    ".mp3": "88f575794f709ef9189105175f3516dd932c837f0638a96061927854d6464150",
+    ".ogg": "171658efdf1c202496e962ff7debb3b973a2270b9e9fd4f218bae1b76f18fc78",
+    "input": "3d8750cf82819e7efb87d00964420bd32db65f9ce7f9cb627d42008b1e27caab"
+  },
+  "en/Sunny/Explain-1": {
+    ".mp3": "fda128146bfe11c2164cfef9eb7748eaf961843a6d44e22b4ec7df9d054dfc13",
+    ".ogg": "6ae6436b6b7d1dd93fafdae9bc38f93878b43bbe582f1d4302bcc84db28ffdca",
+    "input": "8cb987c80937b5b3474831ad325cf043bc11ea9976126f98bc1539377c9e2ba7"
+  },
+  "en/Sunny/Explain-2": {
+    ".mp3": "0c6ef25e533ede652c76fac4383438b6ceff75db26e427a17f1e7efef4654e1e",
+    ".ogg": "5ac25cdf12c8ef3524a77f260e3c199fb03c6c0d6b720f1008d3e9c929f0e54d",
+    "input": "2115db2dfb07ad8e0130206f799716cc1dba877c37562fcb93efc904d6a5c7b9"
+  },
+  "en/Sunny/Explain-3": {
+    ".mp3": "5939a57f647c6f1fcc79105bc887e15b83a402171fbee5ede896b5f0cceaae13",
+    ".ogg": "aaeac726a7f2af7a96bfe5dc6238eef80fd982ec57c0a930c147b943a451447a",
+    "input": "6f4bc1eec3b7c0b561972e73368cad08cfa6dee3cef2df4cab5dae830ec8215b"
+  },
+  "en/Sunny/Fork-0": {
+    ".mp3": "71e66ad3f105a80af7fa0aefad4a9b6746c9d43e0a50926e717c6dd21b0b9e05",
+    ".ogg": "6aa8922208b76e9ba576a0abaeb229f31d83da62d97022f55b5725623f6d2a69",
+    "input": "58528bda04accff1b8d2d3af400d07c9ca7b7f4f1fd4ee44edb75581517d327c"
+  },
+  "en/Sunny/Fork-1": {
+    ".mp3": "9cead6a41084fb13a162d21e2a570827bf4e07bba9c65e947b0d499aa841aed8",
+    ".ogg": "3b6ba5a4085bca59e8d7abbccf1385013f316a43c46d89360acab715bb44fbb7",
+    "input": "880ea6c0c0d768615b9135158f8ed994b63d26a2f35f503918e12e83556da055"
+  },
+  "en/Sunny/Fork-2": {
+    ".mp3": "9aab864757a3c6388cb1fcdaa02faa9780929f7f7a26653a2637eec65e3a009c",
+    ".ogg": "edd991fa470bb6f06b57979f5d62421bc8898619fada35f2044edff787f946c7",
+    "input": "6638241873b926baceaa298a4a471144d286a7c7369e2584ceb65441c4c730f1"
+  },
+  "en/Sunny/Fork-3": {
+    ".mp3": "59bebe68917882fc302b1a36d6062602e133b3e6b5456e57067b576367a6bc2e",
+    ".ogg": "3ce5525cb2b44d16e74d4d38d187ffcb03b75ce2979dcd0cbafc41392e3e37fd",
+    "input": "75c7b71a9dfcaf4b958508ba69ae9a03f8634920103150317b70eb6b6914e8d8"
+  },
+  "en/Sunny/Good-0": {
+    ".mp3": "5a096842244e7456add0e42565d76def10b09ac55b78ce7f9757163b4a0e7657",
+    ".ogg": "7425b86f8ce3ae4a0c088e2959842b3e225eb2b9cc10102aa1ca995f33811258",
+    "input": "5a651c117e45cf9ae75613ed25e26a2fb695692a05834910d03852b14e8b82b9"
+  },
+  "en/Sunny/Good-1": {
+    ".mp3": "aaef5b883c9baec1a998f69c28470e038e4382ca76ad8487d4f13c7c44743498",
+    ".ogg": "04367e0b1a7bf212d3e0e862dfd82c56757c7c933a9f81beba09dd2849b12df4",
+    "input": "9a64bbdc648fbb7ff9017b2500d264eb7e71202b4e08bbe3b470311dd727cd2c"
+  },
+  "en/Sunny/Good-2": {
+    ".mp3": "fe89c262b324791e4abc92204d372dba8eefe8c51b3fccac2521010fe04a6c5d",
+    ".ogg": "19472267147ffb008751e89977a35b44677d58bdbc2af46183720e4b17582d38",
+    "input": "ccc439f9bac7034ec0cdda194b073fe710a97c88612e7a5422fcbecd2707d7c3"
+  },
+  "en/Sunny/Good-3": {
+    ".mp3": "750e5d9c52831d8c62900cb1b9245587684fcd74ac6ed2f5e2289c278b663f97",
+    ".ogg": "2504369065331c514b5ab586e42d91e73da585f4bb9892cba566f056af6be37e",
+    "input": "30c5c86b8f9952d5e7c4014f4f9ebcb2c17489572866c818e478b1e45a1e31cb"
+  },
+  "en/Sunny/Great-0": {
+    ".mp3": "049ff1106976911a1f341d663b9050da05737fa86eb14820605d51c3a5d714ed",
+    ".ogg": "87254c17070adb0f886eeac4bed3c43b53f90011dd818365764513ec687fe0d4",
+    "input": "bbe47b88c8d45a39ec40bc84a1c2008cdf4e7d6b67e5d7085107efb89985f99a"
+  },
+  "en/Sunny/Great-1": {
+    ".mp3": "d3f0e256a6e8ff1620364f37e1ca2b40d58b6c2002e2da619c73abebf5b48943",
+    ".ogg": "ef18f48f7392ab71890eedec11f110513f994033229e0d51e754752def80c0f7",
+    "input": "add9ba6b3473bbfb7c2dead1f32b3744798134659970a83dd5ecf047875edc8e"
+  },
+  "en/Sunny/Great-2": {
+    ".mp3": "b3a59072b3cb87a80f4c3e7462e068386a1a77b77c0e59dfe527064f6cc7e88f",
+    ".ogg": "704e327f69ffd3505894aadde5db9f2534820b4b0751a8839b0a878bbd4ce0a2",
+    "input": "40837601d229494b8400816d54d86f1099fdba889a236f2dd250b47e109dbc8d"
+  },
+  "en/Sunny/Great-3": {
+    ".mp3": "378bdc078fa7a7ebb2de9591c777c3d70333b2664256719aa91a18624eac0175",
+    ".ogg": "a4ac7d7bf08f685ec026d5b0ce811f7afcab0e634ce1a3f943f3abdb8c1cff87",
+    "input": "86460b47dda52fb63c17e6819718fe74e499aba8b84640dec7fb4b86c697bb9c"
+  },
+  "en/Sunny/Hint-0": {
+    ".mp3": "6f3a9bd0dd5167a8cb9415ed100ced9b4b079566f9df9ad1fc48d597e8c064fa",
+    ".ogg": "7da497a67f03c5b6982d136f4a846f199b3f9fa5e93fa53c25cb168c2535d71e",
+    "input": "500c8fb425a9965bdd1e0e226afeaaaa2479c2815d660f7d7292b1a04ad49036"
+  },
+  "en/Sunny/Hint-1": {
+    ".mp3": "d22ca2ddf7bd4ad3ca195516f369e65d4ac815e3a34882e0b5fb4e247fce218d",
+    ".ogg": "4cd802039ecb81c87f373a4f3f9060b76ceecfd004682ee2aa78d6baba80b8e1",
+    "input": "799d354dd0b360a012ab2d40a4ad16302763787b7dd5ea13c84ab0ba5aa6ef3b"
+  },
+  "en/Sunny/Hint-2": {
+    ".mp3": "106c3ba123ff288b50280c56d6e296f7f239ab4e963db78c0fb3c9129a6919c3",
+    ".ogg": "7377022aff4b8141bc9950495811b24d38ab67f3e1265cecc34143aa43ea1795",
+    "input": "b3235af9ceeafbcb7d87f53a264a29cfdf64cfaf091e527f2cf182b87e56848a"
+  },
+  "en/Sunny/Hint-3": {
+    ".mp3": "99feebf9ae541479228d659416f4913a985db7f6be20a148c94eec628efd6535",
+    ".ogg": "b2d8b6907f74e0b9404f6c8ff8761c00817a4c6b7e88c89a16ebcac5e36907c1",
+    "input": "8b6f1289fd8a340c5e44c5cbfce5d83237937e2530d8a0daeca0d36a232ad399"
+  },
+  "en/Sunny/Inaccuracy-0": {
+    ".mp3": "225627cbf7ed00e0c4586257e2f152b3101b6d8afa03e9d9c877f62aaeded430",
+    ".ogg": "0f125c4177b917e24457a7d6b951c1b3179b359b4513f16661211306819f43f9",
+    "input": "9d1735b2baa24d3ae94b3de2c46f77ad7a1e6a77aebde4767eb0621ca69f3991"
+  },
+  "en/Sunny/Inaccuracy-1": {
+    ".mp3": "de861a3bfa12f8c242ebb0c404d5826123fec53163314ed319fc71f715ceac25",
+    ".ogg": "e87db28c980a1e3d5f9396befd7adaedddd98dfa35ba711ce94638f4200b8756",
+    "input": "901bfce9cd6aee1fa350408c00f0ec3aaeb63fd12b8b2a0e8e7b63c4c00d483b"
+  },
+  "en/Sunny/Inaccuracy-2": {
+    ".mp3": "5fbfee972600a0ed3fd47c83bd00ce2a8f16c4b2dbea4fd11d3127d3d46f8b70",
+    ".ogg": "b163cdc4a59d5da532e3d1bc625b54ffb1e12cd7a26083bed340d5645ff630bb",
+    "input": "aa6b6991056a7867201c0b538333e19b8f6e37edb4a65a42b9cd3232bf5be903"
+  },
+  "en/Sunny/Inaccuracy-3": {
+    ".mp3": "066dc64579e5e143a0a7c7261de8cb1f8a2bbd17075117034e8e4d769632feb5",
+    ".ogg": "77c40256b5c18d4be3e6e432e423fc570c52f2af71b0abde94db2010ad523b34",
+    "input": "57bf1aaf81ba0532a2c82020a73ae50063823274ba88c02f4404e154097f7bd9"
+  },
+  "en/Sunny/Mate-0": {
+    ".mp3": "5d84697c38ad7c4877ecc012aa1ed3fc452ae32b14f5c8352b6047a60211ca80",
+    ".ogg": "47486e8d50b211dd6cfc6789c75db15c5a384b3dd8313783f5cf099f61b07b2a",
+    "input": "ff6464e88d64d346b55178ed84fbe66c22a7f90e84fde1fa3dfac4300bce1a2a"
+  },
+  "en/Sunny/Mate-1": {
+    ".mp3": "749084e136973eb7a415169ca45e03be9b9a3979bc7e7d0debfcb85cd2a223d8",
+    ".ogg": "34d0e8e088539a941ada279204a7471a32d40805b2d86528b966f83e693608a6",
+    "input": "eefa71cdb0785ce9342f887f1f75fa96f868532a7324da807d24da390c2bd7c4"
+  },
+  "en/Sunny/Mate-2": {
+    ".mp3": "9b1dc0444796181de481174fe61034881dd51aed339eaace4ced8e4ac16dac30",
+    ".ogg": "50519d5db3eb4bee0685c088dd9c8df3de33c7e7f598746dcbb839ba5a3666d2",
+    "input": "a730c7f87b23956c3b10f05255b2468a5073128e88b2394118003e71dbb68b80"
+  },
+  "en/Sunny/Mate-3": {
+    ".mp3": "1c32ede4559c2c15f9665ee107102c0cffef4c58c72e3a9732ad2e7036124d1b",
+    ".ogg": "e87878eeca498c52c3bd3b880b5ffb8f27eadea65033404c210e3782af0ed74b",
+    "input": "883d61f532fb7452567d664576f698d9ee4e4d3a6f8a534c21674d770ad3860b"
+  },
+  "en/Sunny/Mistake-0": {
+    ".mp3": "69d0521bedfe70bc2bc865d9bcd0860e78f294ba7fc9ea531b79572127416e76",
+    ".ogg": "c52d1d6d3169130d8cc7c2b3a2b8e2e5d76278bfc89bc24ec35c31fc3369ed90",
+    "input": "3ffc5831f8784afa232b7ac507f2086d183af1c2834a2c614f2b8480afbab117"
+  },
+  "en/Sunny/Mistake-1": {
+    ".mp3": "4cfdf258d453bfe00d4406eef6eb86b312e3200667f2aa0320a205b9ec438623",
+    ".ogg": "3fcabd124f6a0ebb40c0af8c3bb10bdb6e94c794a5e0e6fa3d117fd319e62b07",
+    "input": "5435df148609958c943c589ec609f192a66448e70f69639f8da31be0edf133f3"
+  },
+  "en/Sunny/Mistake-2": {
+    ".mp3": "3be5e2503750902bf4ec843b519ffe0caaa6df4f47cd7282ee6ab907d97baa76",
+    ".ogg": "4ef169f6412df05faaf16fb7ed24022356d685a77c8bd327d33f71c5d93c5354",
+    "input": "0f96e90040afa89cd9aa9499ec95342ce88d54ceaeb7f2164d491f3d22472b60"
+  },
+  "en/Sunny/Mistake-3": {
+    ".mp3": "09183c433b5e7b358e35ec151ac46821927e376e4b9ef12f8120516f9ab013c0",
+    ".ogg": "1df6528a99ad548171bccc49fd88aa360777a1ca888551d6748ed5618622abd1",
+    "input": "b5c25b7e62fcf2c6e23b139ee095079c712b2f17c52393ede27af3a7c8a6fca4"
+  },
+  "en/Sunny/Retry-0": {
+    ".mp3": "bc37b5264efdb2b3e3778ba07dd5f5e577a17d8ce6d90eeff51922a635b7504a",
+    ".ogg": "eff18bbdb01e48267095ac6294dbe5bfe514bf2f95f431ed369f2b225a16bb64",
+    "input": "89c3e3402cd40c2b042fa3589650b80251dcb8c49f5dd4ba7130735c8065cc67"
+  },
+  "en/Sunny/Retry-1": {
+    ".mp3": "90a9105e4883c2206d4ae732653abcb05101a1ccf18699014660b8244d9c3883",
+    ".ogg": "d569974bbfb4d66e51159dd145c11731bdca828d8be6379eab6beefb5af5e1c0",
+    "input": "8c768d31e4305228b9f02d83f25300e7d53b476572f812104cafbf619e250546"
+  },
+  "en/Sunny/Retry-2": {
+    ".mp3": "fef363fb0fab28920f7b9aa62fa0b48e4b5b8cbdbcaa3b52486f1da7418c2917",
+    ".ogg": "64fc7c4c5ec4e5e8f5df44b6a0f229c47fdb35140a17e904e75fe9f4c2d00514",
+    "input": "f78901b8969c656dd5e7f9251ad271285ecd8ac824dd692d392fe6249a68441e"
+  },
+  "en/Sunny/Retry-3": {
+    ".mp3": "c2f9df52c020b02df5ac58adf5d62d3919c839decbe08e1e2ce32f8865ba2b1b",
+    ".ogg": "47ccc97ebb8ef5a41ff5a5153fe9e42386ee31285fcba9afa7f1eb8fee49593e",
+    "input": "5ae2b3baf5a49dedf65e7bcd91beb9c737f0972f6a3002afb120e11a546ffe91"
+  },
+  "ru/Atlas/Best-0": {
+    ".mp3": "f0325bdac9cd402b34e565f8248418ade1a13ad5e5c45195496a95c5f8df958a",
+    ".ogg": "1ee371751037f71a3b817368471620923f671f2e1bb06b4e130a642b7d1e59b3",
+    "input": "26e47fdf61caaf3664905d7c7c491f9fb122ea99d1b22294f636eb70fa6c931a"
+  },
+  "ru/Atlas/Best-1": {
+    ".mp3": "4fc7107361056b38e6ba5b2ebf08ec28f8f83aa7f37d08aba5c314216b79c15d",
+    ".ogg": "7e437c03b23af31179710abd5db829acfd0f7362b9c56cd8734104d31e1c2a18",
+    "input": "2ef663a1a5d42616d9ff3529efb356fec9a86a7ff98e22f7cb352040ae31a066"
+  },
+  "ru/Atlas/Best-2": {
+    ".mp3": "4df4c02b09836672187e4b9e022473f6c9b84ffd4c20c19f2684cd6a7d8e4d1c",
+    ".ogg": "b6af2430b60ed269c064df606512bccbe0bed605c0cb2749bbbcd83a69c4388e",
+    "input": "37404915b5e03e972e04964054f8d0cf647c5bbfabbcca96e324041bb3550b71"
+  },
+  "ru/Atlas/Best-3": {
+    ".mp3": "19523109c269d6f84562de9a36a3806797ca96b1f38371f67da22ba9708b9f2c",
+    ".ogg": "6733518d2c5de5b15d1930f922acf90d0ecc3a861c5b83bde15fd012c3a3e15d",
+    "input": "9f296185aad34ff95730a0df689dfc2b0a787035428f51fbd70af8bc6b7cd819"
+  },
+  "ru/Atlas/Blunder-0": {
+    ".mp3": "531c2503dce2146612090f041a122a638c71a8eac02e067ad8492334788db2cf",
+    ".ogg": "bd51e290b15fc2b38a9302db2522b534e97c1630099f8b8532e9b1a7f80c86c4",
+    "input": "67948c90c6803ae00459dd5d76ebc8a0b14c95cd5ca68fab8315415645d7dc39"
+  },
+  "ru/Atlas/Blunder-1": {
+    ".mp3": "6686f6a92c3fa2f0332736ecea44a713e2f9c46582a89d48917db63d60d837b1",
+    ".ogg": "9ab7fbcdefa92afb4d61ca8a066cf434b6d164835fd9d995b78208fe14062433",
+    "input": "8214bd8cd350043c4d3cf01d908e8a69063975da0dbdee8b0a82f4ec62f12067"
+  },
+  "ru/Atlas/Blunder-2": {
+    ".mp3": "5125c550d9d523c678e0ed37eee9e1fff2fdecc330443984d8f323b3ea345b5b",
+    ".ogg": "65a0da663f9ad77bdc8cf84cec88d257454f7a1111f2ec687dccd59e960ff629",
+    "input": "3b41b2d957a4d86bc9b31bd39a19edf38682c16dc015c2e7c71fd4e3a0c7c701"
+  },
+  "ru/Atlas/Blunder-3": {
+    ".mp3": "88685ac5107dbb3bfa9f4c225d21ea51701f2a2689bd7fa751cdac6f5e404e70",
+    ".ogg": "db318429ea3c45f8526f6b6e0b07b3afa88fe82c9fc4d05df94e5494d78b3e9b",
+    "input": "e438a88200076ac21340be0fd670fc5184ad6ba5fc464f44d17d46abbb4771ec"
+  },
+  "ru/Atlas/Brilliant-0": {
+    ".mp3": "292ae6016761ed34064451c71196d9fb2246936dc9c644db9eae545844492cd6",
+    ".ogg": "68f3c99b245a2a0d98a97ca4aca04e744f2b7e4afef33579e37bc3f042306951",
+    "input": "3b807eca1d60d2978c6a72051e22cd9321261982ec5c9a4e3c994a9652860d8f"
+  },
+  "ru/Atlas/Brilliant-1": {
+    ".mp3": "d75758934c9c3f57d612f5ae6ceb3b93f664109ef1a5a1adf420f78af20e8304",
+    ".ogg": "b5203c63030efd57c0824c6997a5cc40f50e4fbffb887c18616d3deb88eb1d54",
+    "input": "785ff8aff0460ce50f44a97aecf78df7dac1fec07ea229383ed4118561026b7b"
+  },
+  "ru/Atlas/Brilliant-2": {
+    ".mp3": "a9e1b0d6e59be276db72b43e28fd6d3c48a38989aa42338627f6722b4b262aff",
+    ".ogg": "c61df02b20aac2e1cc0e638f9685530efb1e445a8ac8e5e1366377fbe5162a60",
+    "input": "5d150b3f4e27218a8325d9a18b6ea61f223e001cc523ee4d286ec5ccc3970ae5"
+  },
+  "ru/Atlas/Brilliant-3": {
+    ".mp3": "db6b3963a959d1accfe39e5ffebffe6ed3cff984daf87595bd1f26f90f866c48",
+    ".ogg": "d462c808d4dcba02547e3598af078139742e46b6cf57d794f8ea84b845a31754",
+    "input": "516d59490c45af562467132f0370c8f32355ce5b6886b07583d724545bd26fea"
+  },
+  "ru/Atlas/Castle-0": {
+    ".mp3": "db0528a1ae5479c8e0c3ee6f9908edd23a9582f88873a9ed52f9dc73f9680f20",
+    ".ogg": "f364f9439c6348408c18b38cb65dc877848eb41a4feae7c4549c262ef1511197",
+    "input": "4fbac84c337048c1d0630638f732877fe1977b62c347b3ce2831b459ae9085ce"
+  },
+  "ru/Atlas/Castle-1": {
+    ".mp3": "b83ee49db52edbcdaf1b92cdb5bcb404ce7b832ed35cc4b295a06fc9d71e370c",
+    ".ogg": "7c4640fccd2d00ec99fad7d8907ee67f2a25764833a13cd820007b178299510e",
+    "input": "a1abde30f32214c9142731719b4a9972801d355d4393a071a5a10649e3a62c39"
+  },
+  "ru/Atlas/Castle-2": {
+    ".mp3": "376772c0ffa4188d13ed8a18bfd79c3508cdd96781bf2d76dca9b99d583a9ac6",
+    ".ogg": "ea0317e3b174681811a78d9a9e405985ff1285d161c86b03e7366aa049ebf831",
+    "input": "90724ecf7385aa3d702feb0533ad6f6bdc8385324f95f12374aa8f8270254977"
+  },
+  "ru/Atlas/Castle-3": {
+    ".mp3": "2b862026474c5afbf56d82620e762024fb3416db6a408a249df4f829f6224eff",
+    ".ogg": "0e987c5028ecea15272acb15cbf4a18073ab4e4b0a96af919104f892b543d311",
+    "input": "a403405aa38ad37e769713ae11bde685e4ffc5a5cba231bf43e24c6d0aca106a"
+  },
+  "ru/Atlas/Check-0": {
+    ".mp3": "671d27dc36ec9a82ccda106ce24bc4d2ff2c4e6cf4c508be04972b2eb6d98f3d",
+    ".ogg": "b0f516659d7f2a52bebdd270b5d04b6db563c94522ddf8877da0c2306f5e6f02",
+    "input": "f7f9e98c258c31e3bf7f6bae1e2ad7d86f9bda542eb890d864e2201b7f04c759"
+  },
+  "ru/Atlas/Check-1": {
+    ".mp3": "0e0773d42b73a270d3e3317af82d81f2c8bfb791b58c59b5cc2474d3d24cac28",
+    ".ogg": "d8399c0f69e1b81e3f7e6d5c9768fcceb6359570ec09db8e0b98592f1fc92450",
+    "input": "1091233aebe379e3c8bde2861fba8092f44741599c8adcc11fdc676f0075d613"
+  },
+  "ru/Atlas/Check-2": {
+    ".mp3": "ef198e7ce9c2f8b385d6af36815f4ef6f8702855abdbc13f4654638d5c897fad",
+    ".ogg": "7d87b5ccedfad3a5e8ac6baa02272aff99e443adfb626c3f543efbd672c3f128",
+    "input": "1f77616a1d468103cec450d56023e5d65141f2fe715890698bb13748d7a61b33"
+  },
+  "ru/Atlas/Check-3": {
+    ".mp3": "fb159d1ebf2c4d1bcf2f116a999bd21c7bf4f2d84e6ded539127b1fdf9902e8e",
+    ".ogg": "4736a6fb900456c51d084f8eb2448ebb4f229a9da3e145eef8dbdc7dc068830c",
+    "input": "f117ed42b1a8bfc9a66d194ebf8f2b67f36bb63277bc50067eb83dbccf772558"
+  },
+  "ru/Atlas/Explain-0": {
+    ".mp3": "68b0bbe7a740a0e03e16fc5624a5432af351ccb5ea6e94cc7a386670b803e871",
+    ".ogg": "012fefc9526871555a02012c82a5e3a37c4cccbe31437509276a28f70a8e3f80",
+    "input": "d5a53ff70c0d37619e83667c28c27d85350e338226be9cc9e42ffdde405cde33"
+  },
+  "ru/Atlas/Explain-1": {
+    ".mp3": "c6d6061dddca84674240c7f89f7a7287a757ff104f5bb1c7336b9c81ee86b0c3",
+    ".ogg": "ed80efeed459af17a969021fe8273743561da66548d6512549ffcd5850bb60b9",
+    "input": "daae91dcd68b5c212ecbfa8dd1d52152646b67066e155b59fcba569be7b51136"
+  },
+  "ru/Atlas/Explain-2": {
+    ".mp3": "345f881eccbe139370e67fd96345da71aa2b61dd7e813bef5b7d6984895fb363",
+    ".ogg": "5b2d7a838b791899dc9ba486b00a2603e6478d96a7149f353d0242dda0f747ae",
+    "input": "65f24a863065e0815e54540e1ca731923055cdac1f96775df9fc06a47ca785b7"
+  },
+  "ru/Atlas/Explain-3": {
+    ".mp3": "758cbc68a05be52159eb96a7f354b17c8f7a583b10166bd7f1fa8204bafcf05e",
+    ".ogg": "71532d414e6d38a081f0715d116cc8ab39c83f70b7c5ef1f9ff584fe57618322",
+    "input": "46f9a51c2e8d552d974232abd7a436d2bf316ec706cfcb3fa470340aac528574"
+  },
+  "ru/Atlas/Fork-0": {
+    ".mp3": "962b1179655f1d635b303f8c873e8d6229021503b3d9053760573732ccf68957",
+    ".ogg": "9b68c30ce8bbd754f536c4301526608ac081d2ec8aa3276a2e47408461cd9109",
+    "input": "ae0f301151e789844354cd69ed563d7336d60297c0aca0294846dc8112c3a229"
+  },
+  "ru/Atlas/Fork-1": {
+    ".mp3": "fc147c04b89fe351f1c504da772d659d4aa631ecec3f303aab1992f6648130f6",
+    ".ogg": "3d62493c36998bb7a5969d4d1ac3807cabd496ee6ce50720ee63dbcc90e7cedf",
+    "input": "407ceb05f6d4cb34d7c9ff30d81baa242475399959606f45801e5f7cc9207c7a"
+  },
+  "ru/Atlas/Fork-2": {
+    ".mp3": "8042f39f6a709a9c2c67c3d39a101d5962d7bb808799eb07ae52f4b965076764",
+    ".ogg": "a3af6929867d8d64f9ab425f09b339759ebef80a53464aa47dd0ecb5b0ddb4ab",
+    "input": "71a988f12c073c7de02dfdb4d44b9ff6b006667f3f7f4da7673c9f5e3ca05977"
+  },
+  "ru/Atlas/Fork-3": {
+    ".mp3": "06ee73156ce901a6da09d526beb2caa0cab6b9cf19b921372bd0d28eb06226b4",
+    ".ogg": "443eaad37ac2be17b29ca7f7b3fb4a20488741f8a0a5994d9c19d2fdef90cdb7",
+    "input": "09cc83edf3c96244b6c2e95926f34e5bcceac7e7060c2803196683be158dc2eb"
+  },
+  "ru/Atlas/Good-0": {
+    ".mp3": "d13838550fdd62468391689d92e2d3d11a3c914c087b3cd03e4ae1bf43c7679f",
+    ".ogg": "5c9e8e5d85bd4a4991489ad51c5f4eaee871c9ec60067adb9b04027ce9c89380",
+    "input": "9d3e8aebcde12989fec126540934d82d3fe1ab10f0fafc73bbbe782b06ab8a9b"
+  },
+  "ru/Atlas/Good-1": {
+    ".mp3": "f7e8f3896cc02417b9c519c3bfd16a4b79a0fe00ff47f3dff67e620aa9e5df0b",
+    ".ogg": "54f5edc50d109df4536a1dfeced7c8a5639399f6a0d9ff2d078b8d5a9ec21846",
+    "input": "5f8b7a5fc3df138d64b42e5ba3ef46df867092a12b424358623e9134f6ec2d6c"
+  },
+  "ru/Atlas/Good-2": {
+    ".mp3": "27098f6f9c325071da16f783dbae22a740dfc7417267dc70eceeb06d519b7d96",
+    ".ogg": "c93fb94afc70dc2cfe5fd2052b05f3fe259dbf49d69fe74bf868ac18e2b00efb",
+    "input": "131480e76578bcb51ccd4a1d6cede30f662b6c6759490f104139a6c19ef8fe0a"
+  },
+  "ru/Atlas/Good-3": {
+    ".mp3": "08922db4ef0e06b1c80b2289e288c807da55f031dd4010f58fcfbe944fe9e8c8",
+    ".ogg": "985fd85fbd74c6c9f83d07b89b82d8adc0a9b235595fd61aa1f54291a35812e1",
+    "input": "c13078464c164d4b97081523c1daf948d96e48b88f2c7d64e18e4191a70dd5c3"
+  },
+  "ru/Atlas/Great-0": {
+    ".mp3": "483e935cb7dbaffda8ba15d14f67446468ac0500950b08c413884a4f34a46150",
+    ".ogg": "c46b155d82825d8547f9bef78293b14c2965f1304f84c1c41b88fb3d621f9bb8",
+    "input": "c8614c46ec9557b8c98f5ddeb9a1e845f140f3350363637fedd81a300f2c519b"
+  },
+  "ru/Atlas/Great-1": {
+    ".mp3": "66953c004c4cef2811d520a717b0ba85c0d43d89ad2c11b71e921cd553261c86",
+    ".ogg": "718e6f67ea80cd687d6ac0e44c1c2c7503d00e18d56b8ad141f526a73d0f5ae6",
+    "input": "39394e4b4b06b843b1a0b904a5b592a1e1fa237e594ef945c93c0b5b76bd6cdc"
+  },
+  "ru/Atlas/Great-2": {
+    ".mp3": "f4c66aad55b88e67ae392bcfaa7bf84076d03a65696e6e05eeae57e5524c2ea6",
+    ".ogg": "2e047824326cf969455b57d2e1b7d0a4c3cc3f99dc83fc34e7fec130e3bd7ee8",
+    "input": "bc084209a4f8906af934f3019b609dba466e9b74b88bdbcd46b91e0f52415c90"
+  },
+  "ru/Atlas/Great-3": {
+    ".mp3": "59d0f84e36ad37b2ab28a561c38d774de6fc8ec70a9397f0456ccfa25fed6833",
+    ".ogg": "85c086c0e38c9e3005bbb1b3a56490b0a0c66a8ee8050bcd09dd545df64a2a47",
+    "input": "c17223597024d9c177922286b202208ea50135380c41fed71e1f0b764417fa74"
+  },
+  "ru/Atlas/Hint-0": {
+    ".mp3": "f7b3cefd014e295910138e4c792f791183f1ed189327aca22fe72df41001228c",
+    ".ogg": "45cca6cb4be8b1e05e268e1645d38b530659a24604627a883cd6e1e38d72c07b",
+    "input": "3b4b294b192e859a82e1b7ab74a8990e24b7068f2e592c98e590df43a2dd6723"
+  },
+  "ru/Atlas/Hint-1": {
+    ".mp3": "b86b62c85da91a012755922c98b9b250be2621f87d0bb29f4cc1628a3a548a44",
+    ".ogg": "01e29ad095dbab6deca76c242f716d61e016253a7b4b97e8b5145d2f6cd2b432",
+    "input": "4f9442735d2620084059fd4551f969ab0812b3275a30df8269deaad8cbebd1a3"
+  },
+  "ru/Atlas/Hint-2": {
+    ".mp3": "1a212e0c57a5a57070228e20565c24e5bbcb8ed53ae6aec35b25b53092bb9b50",
+    ".ogg": "d2ad76b64c34a9dda41a8f180f4857d8444a52c6a58e40bac675079b4e60f081",
+    "input": "5b129002c0ba8e2530c1e2b9e0e640eee31a01d1ef6a17e98abb38366220a37d"
+  },
+  "ru/Atlas/Hint-3": {
+    ".mp3": "8f8cdf470d324b15d5b43ed8ae8e0eae6929a358e70892c431774d863cab9d9d",
+    ".ogg": "78a02155a9b19d751a92a3e4eb03b49735f1461171caf5d9de2cad27f65a3ae0",
+    "input": "149f707188d9937488c0a2997d76af5d3f432dacb493bf1d6ec98e978c93f6e3"
+  },
+  "ru/Atlas/Inaccuracy-0": {
+    ".mp3": "31efa47988d98a90d67b0b874e7d2d0a4811cc1666f07b813bb927866612ceb9",
+    ".ogg": "47901252326701d1fcad4fd301d14d45424e2776045c59821da84bf2b232bea0",
+    "input": "7556902b4f71896b2ea798f736b76383d5af7b8edffe61329053707962667884"
+  },
+  "ru/Atlas/Inaccuracy-1": {
+    ".mp3": "315f557b4f5a1e7640c20eeda769af97559fa0d1ac1a5aae0d740aee7a341c78",
+    ".ogg": "b000071302138d56a202746a30c7ae244991fd1bd9eb23f83806c9d4a0beb361",
+    "input": "f852a77c368cb57e5c154e1cea5731071eb1259bb65e569ae34e67b6df05fd1f"
+  },
+  "ru/Atlas/Inaccuracy-2": {
+    ".mp3": "f8b01334ebc50dfe3c6707c394b93c51973476553e8c37435c3946d5772e784d",
+    ".ogg": "1fd8731e4399fce2a18609c6eec54327e57cabd2ee4261d69c7ce10f5160da92",
+    "input": "a3910475ca6b1b2498c388288f7c43ccf127d57a87523a23c8863d8180aa9000"
+  },
+  "ru/Atlas/Inaccuracy-3": {
+    ".mp3": "c1eef0a1db018dc6b628e47691c2ad0b438c843e0e13deef312b033030404eba",
+    ".ogg": "5cf8f6c2e236d71dc3039bc6c5e07b7cc5a9f31ed3e11f93458f841d90d4fda1",
+    "input": "8cbfb81c0491f7dbb1580fe9d0938ccbda4ed3664f3a777242917b8ac25b582c"
+  },
+  "ru/Atlas/Mate-0": {
+    ".mp3": "90f000c7c9d45c328914aee1009cfebe262893384f83543c03e085867b420e00",
+    ".ogg": "532d19eb06d2d4ef7d2e16158c7ad2adb56fb52ae322e36fdc20fd375a52bc3b",
+    "input": "36459da0a2e3b63c4b5cf769d6a5c3888d1d0c81d8b5415b7c5aa83ed0ff6a5b"
+  },
+  "ru/Atlas/Mate-1": {
+    ".mp3": "bdade1155786b694bccb31a3106ff0b26e9ae542be4182c2e4818162982b5b96",
+    ".ogg": "9daaa87a4d6a039d787f256fabc76af1a983c5b0cb03dfe628f180e4b2051e99",
+    "input": "dbec3b10af3ff46d2c82a68ee6804e07e18505d4a28453ca624abf423582bb28"
+  },
+  "ru/Atlas/Mate-2": {
+    ".mp3": "2240362231ed5b4136046b28dc636592d6f1e2b86f51ee93f4e45e7dfd9c4f0b",
+    ".ogg": "b706e5c1643fb9cbd46f39734c77a84d03a39ce9e82eb1110727484e76ec7a2a",
+    "input": "7a97e67f31fc3234f3b965b2e9cdda9faada2da53c750884d5b0514180092780"
+  },
+  "ru/Atlas/Mate-3": {
+    ".mp3": "dcddcf89f32d9769686219f81c9266f8b80293354fb5dd70a8b305648f9880a5",
+    ".ogg": "a7c72dc1786d249b10c3d4a1239dd01644b6abcddf52e6790aab02d25464e866",
+    "input": "98467cf6afec476e8d999379fa5d4662f295a4dfb0e392e3cf91a3130f72b66f"
+  },
+  "ru/Atlas/Mistake-0": {
+    ".mp3": "a794a26e7fe84cda4972883ff79b7eaebf14eb87b3e885a6147682a5c72eb864",
+    ".ogg": "a69b1bd583189cd11dda2052367918808d1f989e7860948f3b15472d7c10aaee",
+    "input": "b7441f5a2eb956d2dc6bc328678ce462e35071d6d508e103b033ffc38d1a5a32"
+  },
+  "ru/Atlas/Mistake-1": {
+    ".mp3": "dc55aaf0a95fe15c9026c7cc7c3ef33fa09887813a49872416fd5935900403b1",
+    ".ogg": "eda051cf4808e5060970195c984b2325957ab21651043ddb61787811ef44991a",
+    "input": "47059c8265ad4e4cdb63e76eea64cb030ff4086ef90c613eef4bff7d11f93aef"
+  },
+  "ru/Atlas/Mistake-2": {
+    ".mp3": "5031f6382660fd1425a7d43ad8424a336f92c22114d79abfc5e7b3311e260bf7",
+    ".ogg": "a57159f4dd385624d744652007704f8e3190ff318c4cae30b4dc41053aa666f7",
+    "input": "e8691a098f2079a225b5bd3429cd814af286f488980a51c0ea582e8e6c581f67"
+  },
+  "ru/Atlas/Mistake-3": {
+    ".mp3": "fb54eeedf3e8502a8bb4ac9313a732e48c9e345055f687cdb54d08b0893bd7f2",
+    ".ogg": "8cdf6bcfbcd2943218e377a7bac45eb64e7e8817dc8b1348a0f5e95a7f46c10e",
+    "input": "4d818410a1a52b31ba63b67b62925aac26a95ae452071f9a921a309e067a5b1d"
+  },
+  "ru/Atlas/Retry-0": {
+    ".mp3": "d5d05f5c3509efdd07eb315d2a24a5fe2ba8a50ce1e7a5c0937233aead00c84e",
+    ".ogg": "7cca339b78ca9fec31c44b1b48dc072f473abe023e32651b1df1bdfcba6c351d",
+    "input": "0249f42414425eda38510813b53b99b88aeec81aec596c91204c75f0954aa463"
+  },
+  "ru/Atlas/Retry-1": {
+    ".mp3": "9fc2253c9705db2c38b52a2a27fe8e8ddd6779c786a60e1182b942148b42f87e",
+    ".ogg": "aa06d26520736865301026579658fc3dce8cd7d7076d3a3758990a2bb3ea8a17",
+    "input": "be4a591043dcd2cd051f20d77bb02cff9078c639efc544f106cecdfa1de8291c"
+  },
+  "ru/Atlas/Retry-2": {
+    ".mp3": "66eb0bdc27051601b8a8ebfb5234aa868e20e413893500fd5bd8c65614cb46dd",
+    ".ogg": "193e0fe2ef9dae7641f279c35ef79893e7c8723fb83bd12b33b9a57899e53152",
+    "input": "56af7c4b42644883e6ea49f938be9ffa53c3241d73bf23a3909d94588e311577"
+  },
+  "ru/Atlas/Retry-3": {
+    ".mp3": "c3e78605d284f55ec8d96a72299c5748170e8f116671af01d3343c01465872de",
+    ".ogg": "815dfd0e170f3a4ec7026ba68ae6e8c155efc38e8d0cf2e5d10928dae8aaa550",
+    "input": "d20d7c7a92189436977efd3d540e3b4a9ede25bac03a6455df4b718d67e7b51e"
+  },
+  "ru/Luna/Best-0": {
+    ".mp3": "131e2e4741f014cf9d2c33a2dc7c3692b9fa3c74a0b79326de576e48c6165261",
+    ".ogg": "85f33d2bfdcc2b7dd73c4996ef780e676c3372d73511e786fef25239360a1fdf",
+    "input": "21bf8dd64d663cccf18eb8b0eee64c6a3bdc9a94ee34226f47a4cb3357bdc618"
+  },
+  "ru/Luna/Best-1": {
+    ".mp3": "e9f3638501f1df88799e1345a9a1fcc4d3acfbdebbd07613831d6689ca93b338",
+    ".ogg": "c39c543aa4266d2ddd7e85ad5328bac30cc85a5603b40297acae81b79f0f7fad",
+    "input": "8a9e4bc67e78a9ff8705556a0f0f4e2332c931b24f3816937708ec58f98835a1"
+  },
+  "ru/Luna/Best-2": {
+    ".mp3": "fc1fa5451e35be34534a3dc31ac248f53101354e89c4a8fa312e158e43f73272",
+    ".ogg": "02d6f745e753fbbaa88df700d418c6a8dd5856118138bfe171ac90f2f133073d",
+    "input": "0d44320ea6102faeb8e7f9d80d701ad66aa9c85ba5d3a0cda6c385d016b5daae"
+  },
+  "ru/Luna/Best-3": {
+    ".mp3": "024b368d595248d45fddc19b110826bacaaacedf9f4d01fe8c56e36676fe057b",
+    ".ogg": "729626ff068700ea0fd88a58aba647fa31d0b74f2cf5c451db7bf47f9fa270af",
+    "input": "8fe145615377bc7d64dca34660acc0fcf3e6acff6553f1524a101b2d440c090c"
+  },
+  "ru/Luna/Blunder-0": {
+    ".mp3": "5296d21cb90a09ce648bf8410bf6902ecb1e7802fa835f3dcc406a58f095365a",
+    ".ogg": "ec44977e0e879ddde8f2589e90618b866e491587835ff53388115ccb2837ad7a",
+    "input": "61c8f0f9f262315a75f73db62dc98765ba40d5ca11fea0ab84abd16ada386934"
+  },
+  "ru/Luna/Blunder-1": {
+    ".mp3": "17611e5d84e155915c495861aa63aeaef19cb4ee164510c2701daa7123517978",
+    ".ogg": "2ae29bfdc9b74ab2c4c65831d39a51a2a48254cf6fca39fd28815f969f045078",
+    "input": "078098255537d8716c2c9edac740d514142226ecbf6bffa887d4261ef55107cb"
+  },
+  "ru/Luna/Blunder-2": {
+    ".mp3": "5c857a3ab3dd66684b3398f9f48311e7739e76146b9fa6c4ef03e1a71247b5de",
+    ".ogg": "087b7bb018d63b62595f067857ad2af24078da6ec1c8f67767c9d73a14cd79b9",
+    "input": "08e8760902f60f3fa5b8f4ec169f7de08090530f7669dc3b75ba2762618b4677"
+  },
+  "ru/Luna/Blunder-3": {
+    ".mp3": "66eeea7da3f7211b3bddc27ed97250d814564f0ed6b1fd720a4926d47391ef7b",
+    ".ogg": "68dbd4f473c96549ab74e2917fc8a03587f45f9b475b63989aa523d41cb42a47",
+    "input": "9d656befa9ada3c39c7566271b848d59c30ae125b165acd781fa089096fb3428"
+  },
+  "ru/Luna/Brilliant-0": {
+    ".mp3": "542aeff8f9b6a95cbbd3518289b067c3f1e1285ed249b2e511939a75e04a01af",
+    ".ogg": "dce2921bbdfcd69594234f8c1801ba9c98a22d46f565e4fb72225e3b7b759df8",
+    "input": "b6414483544806bb1e409b9c829006c66ef65d20d7279176c6a5fc4252f09f1d"
+  },
+  "ru/Luna/Brilliant-1": {
+    ".mp3": "f55e62d773026fa2803717103c6d175bceb91294e995b91822aec5a2de505ce4",
+    ".ogg": "3d8a28c4a04be3458f56054397e3a724f23e86d32b7656156c85b06184675044",
+    "input": "030a898d6dea83f006a07e7fcbb6456930a55312d315eb17d2075de7350c5202"
+  },
+  "ru/Luna/Brilliant-2": {
+    ".mp3": "031d01402c80c2c7db0f2a70f4b31b0919db49e92e89785ab88240083bf390c3",
+    ".ogg": "2ed4b23602a9580b73bb890604cacbd4839857e022b45f830a4b44362f70622c",
+    "input": "56b383fdc4054746c5a1e1276dc8c835999146fb5bfc964744088731f90c1f32"
+  },
+  "ru/Luna/Brilliant-3": {
+    ".mp3": "c3229f637c00bed609971924f53107aaf720a39db61ec647812c590a5004798c",
+    ".ogg": "cf80a756c678455224ff4f61e42bd6fc686d776e5e73893c82265b03b9b33b71",
+    "input": "26023943207bbea59236895aea3ecdc0fe505b35f6483bf9ddfebe3cc1070554"
+  },
+  "ru/Luna/Castle-0": {
+    ".mp3": "ac5f8030501757cf549c4cba76a83d3a2f967b570e8ea8bb241de0233d2d5d83",
+    ".ogg": "ace9cb7e02126474b8ef1679fe80079135d860b431ee356736fc64c3983ee40a",
+    "input": "4afcd12e543424380499702d6a621abf001e3d863bd281604ddd72a30411fffb"
+  },
+  "ru/Luna/Castle-1": {
+    ".mp3": "c377ffa53f21c4e30dd099ca3b31b223449adefc893a1ebdbaa033cd12d32a1c",
+    ".ogg": "2b4e6ec0e9fe3377fcd830909618e8b8f2f51f76c9fbf2c477717d408b90239f",
+    "input": "0fae19ef40e206cc350a769aebd061f0054e00d86cf6caa04db1f856da78aefe"
+  },
+  "ru/Luna/Castle-2": {
+    ".mp3": "514bb13e623b7b8521bd03d81073ab7adb62b0c07cba6f61c78cf9f1a595c4f2",
+    ".ogg": "47df546a7dcd18b4248ec59b2fbfa707789ae0fa849197c6d3c8d1c856f22511",
+    "input": "eefbd402b4cd2173c8a36fb27974cfffd78f5fb0f1d876342e8536fc74c6079d"
+  },
+  "ru/Luna/Castle-3": {
+    ".mp3": "951a6212fb2c7db5dc39a7aceb53fe98c893d96e9b75971030b4270352cf666f",
+    ".ogg": "83ffe84076bb4f05ca76dfe895477308c0cb26a51271a1a3ac6f9d2c365737a8",
+    "input": "d254cbc54c946df3451803e84f4d1fba4118ff81407a161f273d1f8a2c9d94e2"
+  },
+  "ru/Luna/Check-0": {
+    ".mp3": "705dab22b908e6ca24cedd9ddbff1c2c087e0078137d3d3028618e5c43f3590b",
+    ".ogg": "d3c019ddd58c6f67d6cb2ef2cd8fcd58421371e8fbd294bc291acc5d105d47a7",
+    "input": "5353bcfdfd7143c129a6bd5529b127d281b5225f00949c4501355230545529d4"
+  },
+  "ru/Luna/Check-1": {
+    ".mp3": "44614320c15e12f59bd2466b113662fbe8a77dffb7a45c023ae5be8bb83fc962",
+    ".ogg": "a941188ee7d4f5f101cd223e67a72349df4e6e9b6e448ca950ee93c0c8fd1be7",
+    "input": "ee6cc9038f19bd7e0435ebb7e6261db629f8d0cf220dba6cdf07684dbb478d96"
+  },
+  "ru/Luna/Check-2": {
+    ".mp3": "51ce56e20e6a4b210315348d83821d0ca478f50c160e55b8652bcbf6b662683d",
+    ".ogg": "74e2764a659703311ab8aa9d6b3aeb418050372f69d522270158311fab32124a",
+    "input": "95cec979108df26cf9953d6637ee8aac3cc3baa794557db8b9e7a140b4a0ddaa"
+  },
+  "ru/Luna/Check-3": {
+    ".mp3": "13b4b057225314bdcefa204e05e3490928accf31ff2389ff8b910cbc9628be8a",
+    ".ogg": "055b45226911640208aef5bf6270b2db2e9fabeadf22075f657c17fbe0faef61",
+    "input": "29c852fdd8c15d0f7e1fa8b34bc6877b526ccb195546dfffbebc35b3673b07e5"
+  },
+  "ru/Luna/Explain-0": {
+    ".mp3": "94d958f756c357bf1443c1bc47da0ef0555e82b850301f83322131692a0c3be4",
+    ".ogg": "b3850d76d5db85f9f33fc33f2983f9f1c16ee827611438ed5be27a67e08aaca8",
+    "input": "0329cd3f0c348b729294b3315f48d5472def98b8425c19d403a8734de81ca9b5"
+  },
+  "ru/Luna/Explain-1": {
+    ".mp3": "17b568599456cc3b95c08fa8b28349b5aed5b05e2b5f034b6e6c1f4870672e1d",
+    ".ogg": "08f22360bce4adcbf991311e1f24190ca7d0c37511e82f8adb94f7eeeb9aad7c",
+    "input": "20eec5afce2c1bc5982d5efa35f9e6e6e5dcc5ba80e4cc4dc883a906e7bb2106"
+  },
+  "ru/Luna/Explain-2": {
+    ".mp3": "9301bb99bb089250535ea2395244948c90d687a937d22ad63d1aa0f6e854602b",
+    ".ogg": "a48c5e8d237a3be429a117abcf83329bd99376541fb7a5ea63c4d8ea2bdb18c7",
+    "input": "dbbaf87f5ef3713680a9d07054f3a260a73d3b86713b145dc4f87101c79fa38f"
+  },
+  "ru/Luna/Explain-3": {
+    ".mp3": "eb92ee88aadbe588fb1f65c31427299a65093fc28a49603b62127b0c5f828e0f",
+    ".ogg": "a711656ee9e952d3a7d84b6924b847523c42f332b1a2a6f1a4cefdb80596700c",
+    "input": "c3cf193f63245f7faf1f5493cadf0e9d899253be43b5c0213748dad176013364"
+  },
+  "ru/Luna/Fork-0": {
+    ".mp3": "59cb9398905a3da3da7c270b10c44dde965583a6e49a764dadae2f9f5a9b6324",
+    ".ogg": "d7cdf76876f2f8ea8f288cd22f457fa34357dddd4d6ecff823b399614dd61194",
+    "input": "6a9f176d7cc0f29b9055f7f47dd5efac104bd3cfc86c50a8d05964d4976ed81c"
+  },
+  "ru/Luna/Fork-1": {
+    ".mp3": "b4462c01d89da7aebe0a5bdeda8ff73947e0c9fd784978119f842227a6b96986",
+    ".ogg": "1c86f6820696120aa14de025ad5a0e7c5337ed7103a9af1068fd9b3935e720e4",
+    "input": "ff14a0278d387b32dccb959301a20c57a8d15462518c6f190812e0e6027c0afd"
+  },
+  "ru/Luna/Fork-2": {
+    ".mp3": "f710eda96dbaa7c57757f55cac3c61944a3c63969d3f0f5c4ac735f65fbca48a",
+    ".ogg": "0c6cd380c52c7adda0c225723c55aedd2252a1b8a4470d43ee58591973507dff",
+    "input": "984f4a46ce531de6f9bfe44fef0afd2bb26f2d6087a048fedaadb4284a714e19"
+  },
+  "ru/Luna/Fork-3": {
+    ".mp3": "f64e18ea75549a213d51eac4f99d25ce7b35c1ae34f0c7084cca07821ebd7839",
+    ".ogg": "f24e87986203bb0fb64e006e2d741b04b20771bb8810b74ff73e76b3c0bfe56f",
+    "input": "77231258137a464ee1566e90efc12c4d9e67f0d7f7d5b136fd9e90df805f401a"
+  },
+  "ru/Luna/Good-0": {
+    ".mp3": "f6a6949076957eab27ff8aa8caa6c5946b8ca7b6df0e0040502ff3c1bafeb8f4",
+    ".ogg": "a6280fab9ac90329cc3aeba16de9cb8391d43bb6f645164679c5772c542e5a17",
+    "input": "a37413ad06c72be0276a5541fd814b07c2b7ce2142b9ba059feffec6e85a5187"
+  },
+  "ru/Luna/Good-1": {
+    ".mp3": "f74c2f20e784b20c7a62e825e6f7c1d25978b2f2bf3630e984ceb1bcc35ea920",
+    ".ogg": "94cabb85fc8989b6514e0875b9ae368b2371d3f4157193233d4a50887fe103e3",
+    "input": "c3514e63c4e631dec7550455024c329fe6f17c8bfea51eff3189a8e641c43889"
+  },
+  "ru/Luna/Good-2": {
+    ".mp3": "33cac364c38c01e2b8f1d5f5386f96966abe0567c8dfda74744fa4417a7dfc99",
+    ".ogg": "8eb8f0df64e7b8e4fd263aaf9b568b90518dc2aed55ac0abea38925fed73d413",
+    "input": "24774af309f30994298ae9d2dfce2bf7a2fd219ebb0ec11242772f500fd5f471"
+  },
+  "ru/Luna/Good-3": {
+    ".mp3": "714a9b25feb12ea6c9e04b0f5e965b3f51ea063045a5a4c379a8960cc4b7346b",
+    ".ogg": "696df1eae77120e93d9f1ea9b57414242eae8914f51b69e4f9cf2dc536175fb7",
+    "input": "e2548bdafa8463ae41ada7eaefa204ce0a463ab00827a863e11b1adeb813b856"
+  },
+  "ru/Luna/Great-0": {
+    ".mp3": "84eefccc3d45261d9f89c728c14d7af76f081d2a3e8c364f989e145ae10795eb",
+    ".ogg": "04b389c84603836c36712f74af7125e6d6d426e102086a00f9b555858fce9e09",
+    "input": "03e8653bfce92a4618333b90402252eed7e92f2869dbe11668526fb7753cae3c"
+  },
+  "ru/Luna/Great-1": {
+    ".mp3": "1f6ba075127aa25d0ef67b6b5d10ce2c9677bafb6c49ef479eaf40a4b31996db",
+    ".ogg": "57553e0f6cac52531646b9ba01a5b515c9ca6afc1589425a4477b62ffea0b1f5",
+    "input": "001cde74a53c0dc0df283589628a1dc8f85e50ccaf01715a74202a1a415e3f0c"
+  },
+  "ru/Luna/Great-2": {
+    ".mp3": "2465d09c150511ecf5c04233fd52802a82336ac50bbc1e41a8013415580827e3",
+    ".ogg": "b677e050b6e76261349324473389f084a3473af5449038b8b4c15872af1d1b24",
+    "input": "a0626f79c3efdfcf2a547056a1f81ed0b6acf37f5493920a4ef6594af994f51b"
+  },
+  "ru/Luna/Great-3": {
+    ".mp3": "63d03a7196d42b041d6240ce1118b3e6e321bdaeb4e2820e61b26384ed8f2afb",
+    ".ogg": "6135e73f3748333cfd2079d7526c7d2d4aeb95773ad0302b16f4ef2a6a4ef536",
+    "input": "b7b3b7211db421bb3702f4c6ed2bfe6489e3bbee3f14d27ab1f08903cdac8981"
+  },
+  "ru/Luna/Hint-0": {
+    ".mp3": "d82ba582b1fc26062702bbdec6a619d94eff41601151ea49759322dbeefcce1e",
+    ".ogg": "44027544425bc55919e5b8c4781e745d327f28758ac1110824fd88cd7134f68c",
+    "input": "a772c516ea3047c8a23ef319c99757a259b36c2e82c626bd71e020a34ff76212"
+  },
+  "ru/Luna/Hint-1": {
+    ".mp3": "43945e5465c93d0802e16a1202ba2cf9a362e88965f705beed6ddeef8a57fe01",
+    ".ogg": "3d2eca98a0df28c40e1d5114116e46e0db7792cd12b07a454f8dbb95819a3652",
+    "input": "20f4e847be44a5b52a62869544e98dc5aa7cbaf0769f461031ec4a87fdad79c3"
+  },
+  "ru/Luna/Hint-2": {
+    ".mp3": "cdabee33f139a8bad8a5bc10a4d7d41dd2ad0582c2ecae226216fd6c8646c874",
+    ".ogg": "9dab475928ba087b9b5c3058594427eed084973ee5f8c4c4533942520110ea4e",
+    "input": "8fb21f3dcf62d03f4d980944feb5bd9aa56b4926c0af2c36470572590040777a"
+  },
+  "ru/Luna/Hint-3": {
+    ".mp3": "ddcfde9eb4d648f6e96ce69648ea26c23f3ac5c028c87c8d54c8a88a126cc309",
+    ".ogg": "8ac4fc9821d71763a7a957821562a629a9b23734b6aefbe12014a7f4efd44da3",
+    "input": "c1644b76cdb66dfbfed3a97f454aae6d77a87a7b1585480488a311c8b4b773c9"
+  },
+  "ru/Luna/Inaccuracy-0": {
+    ".mp3": "508768f28909d8e45457ee425d0f2838f882145d2f444f271035dc42acdc2277",
+    ".ogg": "02f67b7701e642aaf10824a7c846a71eeaafa91d05ef23e6a4db6bd08ed8c8f1",
+    "input": "610a233ef78420d0c811edd9c0a5cc4b35d02423254816d7b0c70f6a04277399"
+  },
+  "ru/Luna/Inaccuracy-1": {
+    ".mp3": "1c6a80ca06886d5e2421842e029cefc869396157c5d8c4f0f90da17ff950a5fe",
+    ".ogg": "be1e5e6eaa7fbc802e592a112faefa0508a4ad0e506a8e3fc77e28a2cd54c103",
+    "input": "237b2d03a0da23fc557a7ae6e64a4c6f2ae48beef16e033bc4cf412acbb75e12"
+  },
+  "ru/Luna/Inaccuracy-2": {
+    ".mp3": "a6645181c15d30afe7547110cd47305735ee11deeb021e39d80de442b2af6a6d",
+    ".ogg": "cc7d7ecbf3c38107de8918724ff539ed86c1d1248554a73868e6dd8d5a92a0ad",
+    "input": "455d2343d862a816a3133e86bdeb3dd36aa31717a098ebb890a6f5bf1b1ea43b"
+  },
+  "ru/Luna/Inaccuracy-3": {
+    ".mp3": "cf30ec90cf674cc860187dc8fe4fce8ea2498683a00ab0de53ef7763a6f5ac27",
+    ".ogg": "32265ad60b84fb5c9c10371de0312a2587b260f4bf7a0e37cd85e8b227640ca0",
+    "input": "3d937028ce7b5e3a1d7567781799155c482a05a7ba29dd7a92a23236a2a99043"
+  },
+  "ru/Luna/Mate-0": {
+    ".mp3": "ced2ef631ae977d8c1d6156c983c691a2b5d3579c0dce51103b4ce8d2b565f30",
+    ".ogg": "e253b2c83d2ccdc820a4ea70fbfeb9436e8fc3a199ec7e20059c582d5bf5d7a5",
+    "input": "2c7a44ed90679c33397523d079e221cd0bd13baf134281ba433866c54c8b47c3"
+  },
+  "ru/Luna/Mate-1": {
+    ".mp3": "1b94148751a5243b19adf3890316523e31198f632a8f5a32d7c51f79cf7a1097",
+    ".ogg": "cc9cc8e415733f2210c3963a34f83c4018eece6df9eba9d0adbbe7b4acecd93f",
+    "input": "f89f3bd6fbcefd936b3e36efbed6018dfeef726db11c1a0cdc7b769b92634ace"
+  },
+  "ru/Luna/Mate-2": {
+    ".mp3": "ff2a93e9b6a6746e0604d6537c5e692e9d9ec1a4444f0b7d4d68f97882ece87d",
+    ".ogg": "76421e64552819135e27ce06b6344fe41cfe211ccac27091c5a93099008950f6",
+    "input": "fcc29b79056e93f4ef6edbd895e426025adf8adc7ede6832f2b72d43dd25f5a3"
+  },
+  "ru/Luna/Mate-3": {
+    ".mp3": "fefa986efd80abf51828d9182d11d2b3426ae37f0645bb673ae7559f83cb62c2",
+    ".ogg": "78e01d6a01741afe60951e4ebacd1379d67df62b207929e0bdba56d40ee3691f",
+    "input": "a276e7abc95526a85bd948ab956c66b5dde9b28306b08075ee5deb5c13b9b50f"
+  },
+  "ru/Luna/Mistake-0": {
+    ".mp3": "e53b5a63fb2f17ff06c45e04e0fc931a902179dc101186aa581def4234439863",
+    ".ogg": "6a27d3ae17f774cafd834526e3b3557e48149a18985626a4d6c5f46a84f90c1c",
+    "input": "e111e8482b929ede020bd70b7e475fcc58e988a07548348f7ab87eebd5859bbb"
+  },
+  "ru/Luna/Mistake-1": {
+    ".mp3": "3b410f86e1719a1788b0fcfad9cfe7ee0adea9abf9ba1c4befcfd074d4bef2b1",
+    ".ogg": "818de7d403b2ab52dacd2c67e61c9515c2ba8b533dc16205fb19414533013d4b",
+    "input": "41bc7553502dca9ff3fe5316fde5323f9397a359e81d1bcc6cef85b142dfa992"
+  },
+  "ru/Luna/Mistake-2": {
+    ".mp3": "0a01b4b1bd9000241c7f585e5b1a577e40acbd15c37d53709d985f2e8b8bd826",
+    ".ogg": "0887aa8aacd0ce14cbcffc18cdc17887c9b2625f40e77d31d6205f2400d57160",
+    "input": "063ad6dafd187cebc1ba19d1b0db21e26da2f98d697fc6a05649476c175c40ae"
+  },
+  "ru/Luna/Mistake-3": {
+    ".mp3": "58c63d6d10516e8e36dca18512115429dbe1de8d8c1c6b209f9d5e4eab2d5794",
+    ".ogg": "39d13e11995770dc7b3464c8100bb05b47c29b9d6358149a1dda8899cb966f8d",
+    "input": "c213aa4fb66c8415881933a419fc6742c662ae8751223d0400ee9e6750218111"
+  },
+  "ru/Luna/Retry-0": {
+    ".mp3": "3aa64fbeac8414261d3a58a0ff549501e92eae19a2e6af310ceebcf5529b6026",
+    ".ogg": "3a29291463c3260f06d5ce8973ab20d19311a6171cee463a4720ea746cb13abd",
+    "input": "cea17924850c13890a73f08d60334f810a4fd3e622ca7a0847946b129a73257d"
+  },
+  "ru/Luna/Retry-1": {
+    ".mp3": "c133bdeaae51b472bad1a18ed69fbbcbd2e2584798c31de0ea66500fc9041c0a",
+    ".ogg": "eea718da27abc17e4e8bd6cbaf99ae680eb8021650a75f5b208f712e50961ea1",
+    "input": "d2b1f2af0e2aa40041ab8d826aac07588613a9e60412804489b49a485809df1f"
+  },
+  "ru/Luna/Retry-2": {
+    ".mp3": "51d489c2ca1e96192f4fc25904e487114964933cb9e69d8a55df3a06621f0e32",
+    ".ogg": "c2365b6efad79e3a953b7a7b6600036fc9886b01470346baed5c78a26e256d71",
+    "input": "0fffdddd83590aa83bf48b4ff924df2461041309c3ed77762a62fcffbfc1b2b6"
+  },
+  "ru/Luna/Retry-3": {
+    ".mp3": "796975adab4e3be6c32ed8d4b18b98f74513cdec5cdeeeda1636d19d8024563a",
+    ".ogg": "5f0f6c587b449fa2d5593528f315afdb868a9f5a5103c7d46ac735b9d08924b3",
+    "input": "b72ea4d0595da73cda3ce982f27a7d2a947d372870cd01d832190d47ca8e1458"
+  },
+  "ru/Maple/Best-0": {
+    ".mp3": "9915c1aabdf0faa5cdd689a0d9eb62a05257e13c600ee8f75b8e82c6811ef2d7",
+    ".ogg": "ae57107ce848b4294896e3b8a5f70f567a9f34946e53e853497423b4be039439",
+    "input": "6987afc3b5c2b9d4243c3c37d7ee93cdc5982714ca32dc966d2c892716f48e97"
+  },
+  "ru/Maple/Best-1": {
+    ".mp3": "5f8ef10d6a9eb37379f99c72c81f20ba894dfadefcdd1a1e5951a5bb3f561d48",
+    ".ogg": "9b4330966c298ad75921d4130d372052dc1ed93a79c3542ea51dad206040a972",
+    "input": "65ce69876c95903608f010191efe66930e5e1e7b695420ebf4ff0aa1430d7edf"
+  },
+  "ru/Maple/Best-2": {
+    ".mp3": "c5a78f4d6654a4f433ad6823241a131322e1f3e41c0e54900fe0bfc32f8b0293",
+    ".ogg": "b13d71ce0ecdcb0f61208ca1d3a6b95ca1278506cb1f41093d9e46b72253e582",
+    "input": "a38ca6866215da29f9c552be8bd993d08c70ba6c663ceff811052f9d5d350f1e"
+  },
+  "ru/Maple/Best-3": {
+    ".mp3": "570143811b6e1c2742a2704da3549cba70a789855bf8493f4cc6319e673fc1f9",
+    ".ogg": "fd37c1f8bddb40424c971bf48fc8a045618b0d1355c8e1807215af296566a0bd",
+    "input": "3121f8ec122aa5ff637bc9d3d2de13e8c350c7a3c48b37fe456096f5ff7b8761"
+  },
+  "ru/Maple/Blunder-0": {
+    ".mp3": "8b08109a69859253f57bce8eacfd7add8446f6ca1a7adcb236dd6dbcee63bcbe",
+    ".ogg": "6f3ed9f4da936e92a71081f75b1039b4314141544b87897f2e0f0fd73c55dfdf",
+    "input": "6b1dd093e8cab94957557f87be883e7d763df7562b5301d4bf65db4b596ab2f4"
+  },
+  "ru/Maple/Blunder-1": {
+    ".mp3": "7024f1cd99607726313be5a82a40fb3bb53c058b1e53ff3001a503da9d4c7410",
+    ".ogg": "d542f66dac47f41797e67e882f65aafce84a9b732adaafe2aa3ccc54ebd5d09c",
+    "input": "d7ea9de17b263784d3e8d39fb57b2e063de43362bb43eff7fdf23b2d9fddd7d3"
+  },
+  "ru/Maple/Blunder-2": {
+    ".mp3": "f081308c71a4f141981f590bd6838db24be696725755b1ad3ceb244f4994df7e",
+    ".ogg": "2908853112361ccf9faf580d33d1ba6429e8e3d91db92d855ec0b66d6dc5dd31",
+    "input": "b7176f09dbb5d6108767334ad5179076ed5241ef5a958152b1d05c1980c79b8a"
+  },
+  "ru/Maple/Blunder-3": {
+    ".mp3": "3a641da1590f5559bf9fe668a31340c6d9513a5f79e78ffcbcced5f6aef6f6d2",
+    ".ogg": "c97ceadb0fe3b09e094694bcfc584d19526b622694ca02102324a528eb434646",
+    "input": "3e5675612ab8c81c161a1b1d7cd51292591567f655114ac13bcdae893d53f8bf"
+  },
+  "ru/Maple/Brilliant-0": {
+    ".mp3": "2b02a3e6e86b9a2580908db4d3f5334f5b0055f97d232cb2e69be23700260777",
+    ".ogg": "a7d978980139815215db1919eadafff8b39a96b6c01c08430c0016f35fa63bee",
+    "input": "d068ffedb8c1911217fd32dc18b0d0667336c6a7c84d57e65053744a64d7faa9"
+  },
+  "ru/Maple/Brilliant-1": {
+    ".mp3": "192b75b342a79398cae5e8644b9792cecdd5ac7e5f724449603b32ea0539dce2",
+    ".ogg": "4e5a242badef5fceb1b8fcef37b369228fbfdb4344fb2e8724b463afb5e1d034",
+    "input": "566e1b9889062575c95de9e40ee0bdb79b34be3d309b54912f5789b0858be2ab"
+  },
+  "ru/Maple/Brilliant-2": {
+    ".mp3": "90597e2a6b4ec43f378eea914ffcb9d540c09a34f599daf4ea4592c147269700",
+    ".ogg": "cbc30df219a7e9f490ad407e10d710816ef76d76ee9144415ddb6390e7698643",
+    "input": "e821e23483e3074dc15944e8a9042ca3eab31cce9fe2a5759fd9197ec4d71bfd"
+  },
+  "ru/Maple/Brilliant-3": {
+    ".mp3": "8edefea8c570c3aa7d90be9baff4d579fb08ea0cfdfccaa44a8e190e99d4e12f",
+    ".ogg": "0eb6b838f270810b2a8746843c72c2107cabbb91f94d371560700bb5ccd6dba4",
+    "input": "3220ec990a810e6dd70a663d93dfc4664513cf4353cbaec5508babea1071cfee"
+  },
+  "ru/Maple/Castle-0": {
+    ".mp3": "e1d9d956920487c222d914c1f7dbc65a7d5fdc331ccd9b5cdbaded9005a40a55",
+    ".ogg": "814ce11e55bb0ea06f03dd2cf53374bb327cdc2c1696274c8ba9f3e704d75741",
+    "input": "2f72742bd5f52923621bccf077414acc4471803300f304677c2a05bc18b46d00"
+  },
+  "ru/Maple/Castle-1": {
+    ".mp3": "9ae73577d6fad15c92610cf1bf4a18c75cd2e52afef20c62bed00599c6afd538",
+    ".ogg": "c73ce843c160c1f42cf913e9932717b1eb152e9f291e7aa7c35c3ddb94329430",
+    "input": "1d58b9a3e3362f4b7ca18f3fc7b58873373db03cb7d6ae5a149e2c805850b2f9"
+  },
+  "ru/Maple/Castle-2": {
+    ".mp3": "ad0cc08349a6923f389f07b8188351ed104c2f6c8b1cbc1f513bc612982c806a",
+    ".ogg": "3bdecb2474e6898026192e0cc0b2d97b9ad3bb52f88f708fbec06872cac2aa1b",
+    "input": "480fbca59ee81c7da89d06eae42090b29e739add7245818df4f5ee3fc3165a47"
+  },
+  "ru/Maple/Castle-3": {
+    ".mp3": "b17f2ec3ead238693969f1cd4b5f6218a9d9ba604f751289a4dac3ba77fe7056",
+    ".ogg": "5f030968e760d0b9ceabdc19976e2e85ef05b3b1ae91f419a5bc06b39f64bf8a",
+    "input": "5dda1b9d01d69e490e222df277f13d7b0b438d4c60ed1c771a47aa46704498b3"
+  },
+  "ru/Maple/Check-0": {
+    ".mp3": "0779a6dc9187d5d3d4ee01d99695c635503259da750fa6b3628d2f2b4839d7f3",
+    ".ogg": "64e1cbd225cfca0792175e5d357172aad59b822159c4d657ae0907484b6dc1e6",
+    "input": "eb673c247001cde2deb7691b372d176a910aa5929b76f38d782f8811616def67"
+  },
+  "ru/Maple/Check-1": {
+    ".mp3": "560fa7c92c5a13689ad85330530bf302a6a454bcdb1fc5e6455134984915b926",
+    ".ogg": "7410243c706690c6b70719248800a823d3da18782d0f74aec17d9f88cd5f6bd4",
+    "input": "db683e5f59cd77a162b056d3aafcddf9aea178394381c709338868f96c84e333"
+  },
+  "ru/Maple/Check-2": {
+    ".mp3": "c3a4ab51c232568270922d08a4546931bfbe131e58e17a29e320021d2e005d8a",
+    ".ogg": "e3646224f5c5fb60d418bdbb8f85dc34d3989786e6cc0b7fa6e7d1305aa1886b",
+    "input": "928403eda6061a3a2b8224b2c20819a6a5ab8f13dcc19abcd0d5cd39beccfa6f"
+  },
+  "ru/Maple/Check-3": {
+    ".mp3": "f5a8855f4d425acf8f52cd31fb208be6bfdcaa5e13b3106f804fed75db41e78f",
+    ".ogg": "0db0449a2881c3143a5980425cc7060fb99e0476e2171e77e200c9cb9c17dfb9",
+    "input": "8b8fe73271e5b8845540ff558e42d93053c318ca534f559b8869b194f55235b6"
+  },
+  "ru/Maple/Explain-0": {
+    ".mp3": "2ad48a16da2f88cdedb6a5a0c76b34ac5f7c6096c84c49041a6a4428ccbc8528",
+    ".ogg": "eda7dcc8f9571934aca6f24e00560ceb58bf9860ba02cc05a131f9924670c6f7",
+    "input": "10388bef525ef0b195a0f7797fdd8dc77eb28e51503c521f4bf17a7e00b4fed3"
+  },
+  "ru/Maple/Explain-1": {
+    ".mp3": "ae403311cacdd829261e806673d0735749ffd651f15142f2f39cca0b5ea1904b",
+    ".ogg": "de6fd7030a817c9cbd7d51bbf0b5cff30afaff63b00411c3ad684e4b8f056f95",
+    "input": "a5155c46fc8d27d287d6710cbd066ee5ccca3abfa694a401f229650f34442f83"
+  },
+  "ru/Maple/Explain-2": {
+    ".mp3": "0835e290d9b55c9fa6d2a01e349c178451dd99f7782070b3c870a3d546623db2",
+    ".ogg": "8c22897195eab5f5a006b4638da5679016aac696201e9f3e04fe46a42f3e122e",
+    "input": "8e1c0573101a53f11663ea1a4cb1c467e4a05f5e11c2f747e18ed0c6854d7044"
+  },
+  "ru/Maple/Explain-3": {
+    ".mp3": "d47245f60122def97346b483099c391657ec892694616c68306fcbf356492348",
+    ".ogg": "fb20d71d27456387e904fb2dc2934256a6e4fd9b5e1efaa51b9697ad397e61c8",
+    "input": "f07ab45b79fbf65384d8991b17ddf749dbea130a5a12453d7e9456a9bab96312"
+  },
+  "ru/Maple/Fork-0": {
+    ".mp3": "ddbb4dc8a041d4c9120f1039254c48323e4d50ce4523ccae30cb2dd6a0d2fd16",
+    ".ogg": "9a5edb0a12d5d37a10175d4f8993db91f1827f52b2ea23f75c159731173b2fbf",
+    "input": "10e506ebcd555ce834117fc17d6f7d7a4df8030f4444b38149cab457fe0de872"
+  },
+  "ru/Maple/Fork-1": {
+    ".mp3": "ef241b3c5297708f407fcda2d626daf625e3a2465e2a3c8abb3f2cb60167b53f",
+    ".ogg": "70b603358822e642057003eb8788648da844b519c8ee072f05873246e77f7e2a",
+    "input": "621888fbc0baa7a02c3b43a03304538e675aee303df5a490e0aeaefeec2aa4a1"
+  },
+  "ru/Maple/Fork-2": {
+    ".mp3": "a8c90fd33c19caa0641c33104ac06da46a5538c451a22d99e5ee399a9e998f70",
+    ".ogg": "a2f42a42047a6db0daa8ae4fb932d4f3e503c617e9290b6872e3bc2435e97d19",
+    "input": "dcf652e9fe75deace91ad41ebd082da238ba7a1575527fdd8d0d3bd0f679c506"
+  },
+  "ru/Maple/Fork-3": {
+    ".mp3": "47fa01ebb2da6f69b1582d10cfd84a0b763afa18f569890db002d0396d62947c",
+    ".ogg": "e18f7177a6591141eb730bc763a13b2f673f087d1e47cb758e2f7fde0633e79d",
+    "input": "1a8911184f08e2fff3b2f0bb2f9135d74f29166ac18dc7fa1249cc60251bb58a"
+  },
+  "ru/Maple/Good-0": {
+    ".mp3": "45418f85a3481aab673c945530a8cb4a043a31d2a6cfd9cb9870525b3a74a966",
+    ".ogg": "db094b1403aa4123020c6675548ab55942fe3791d932f286fa376c3153e0bc2e",
+    "input": "55b5c1fb3bc1c3d2290e818873d54456d05fd410f3feb6b514aa4e6637a7d5f9"
+  },
+  "ru/Maple/Good-1": {
+    ".mp3": "bb31959962cf0feff6c238b0d10ec1c1af89315473e54dc5d28d90aa868c1796",
+    ".ogg": "ed71788d2035da57a354b7f25cd38f605fd52779eb59f50fd14cdf609d0c0aac",
+    "input": "decf5d724114cf8108e382604a4bb15d519cfef2978b8864446a5856c0eec660"
+  },
+  "ru/Maple/Good-2": {
+    ".mp3": "d0e327970a0e3d90b477bf96e1e40373621fb3e67051ed8ba86fac881798fba7",
+    ".ogg": "316dcecbc4929eb8e2d9224a2d75c8bc6c0dc84c4c39539a86563cc13b20e1a8",
+    "input": "e340327a9816c65a3a859d47436a0c9205d0a40b77ea9a885ee42811da5de509"
+  },
+  "ru/Maple/Good-3": {
+    ".mp3": "19d438080c3a8cbf17b6ee7239dc449ab2361f28147d21ea1dbf31f388305034",
+    ".ogg": "2d7e4301b5d190346bf5576ca87b42eb2d44a769338a00cfa0a0fc13ed2866f1",
+    "input": "97ea1a5d0d3898d9c93fba06fa87ab9965ed2a078181b0c5df64ec3defd289e8"
+  },
+  "ru/Maple/Great-0": {
+    ".mp3": "4f9025c1270d9cb4858e85c37ef25926b586c680e48552beb8daa58c1aa3421d",
+    ".ogg": "fe43f5a161748c81be57e7d2e16d7428f3c9fed28b6b5a507b617288abc0aff8",
+    "input": "b6136c1d7a60367c5687adb466bca9389e0e5b083a672a32b82a0407d4b18e59"
+  },
+  "ru/Maple/Great-1": {
+    ".mp3": "b7a2fc906a4148c4b158aecf606c8d7f6f19f3bdc1c04df50094d2aee78f5284",
+    ".ogg": "002fc64e18e5b42f0fdd08c1a062e17ddddaec33a1913c450d136840af860f36",
+    "input": "b14daef525aa442c45aaae9cacb28d86b596ccb22a8bda65d92db7a081122491"
+  },
+  "ru/Maple/Great-2": {
+    ".mp3": "c0bf263929fc37b6972bc334e752a2bd923e3e7c7873cf794772f1239d380955",
+    ".ogg": "51ead51361ed687e105ad824900c73c3ee4ba7493be1e83d39ee8d1d8e34066c",
+    "input": "88b85b9ae71c1bc2e852f55cd476a83d5f9b692600c4fc328225be2576310cc9"
+  },
+  "ru/Maple/Great-3": {
+    ".mp3": "d30272afbf2ce53e7b5feeae9db459aa3d75526d0f77b0579cbaef2549bc0a52",
+    ".ogg": "ed4fbb9b927976e7dec6ead62fced2d38e76bbaaf31cca5b02bb1a410e64c4ce",
+    "input": "af10b597943853c552e2844db5e2ba8cd5e53375fadb7618acb65ddc5e97daa9"
+  },
+  "ru/Maple/Hint-0": {
+    ".mp3": "d73a35538abc5df531c568afcc7cfaeccafc6c73b16c57f6134d79c90856cd7b",
+    ".ogg": "598f5ffd00e679923303fa3aab1d559a68dbb845eef1d35b2a485f59350c5bc3",
+    "input": "d57340c2131ca1186493f747eff8e45c06e149fb0965531c766d0d40a0c00a7b"
+  },
+  "ru/Maple/Hint-1": {
+    ".mp3": "82d751693b002ceb390bd788b04567a238f301c78890e1f2f585c5a458d28bd0",
+    ".ogg": "8f0b286bcdbea913cd9905deceba04c66ab05324ba85289fc1996cd43af0e1bf",
+    "input": "8957dbd614a1e645ed3f62ba1588a9725a5a478437d134904456d1dd17129dfe"
+  },
+  "ru/Maple/Hint-2": {
+    ".mp3": "8c9c5c2fa6ddad7767dcc90c74b4c244e9ee946223b23f4d00cddf7cd9c30b94",
+    ".ogg": "c05110575e3f5c0669fa1fd26e802e3d14fbb330574ab4783cda8d1f2f2c6a3c",
+    "input": "a4678c578af3530b9515c5c0475134068304a0c683b8eac6799cfd195bd98e58"
+  },
+  "ru/Maple/Hint-3": {
+    ".mp3": "88121adf4fcf1b0211a32a37a774e2e1eceacb30ddee9c585ece702be2fbaf90",
+    ".ogg": "20d07f0a39973ca9826680de1f4d3fe8027823e2ccbaa5256034e983cc155508",
+    "input": "c9a6bdbe23ed598646e2c9cb5bb30dccfb76f7654e38bea977d49dc3b0451564"
+  },
+  "ru/Maple/Inaccuracy-0": {
+    ".mp3": "3639fff801d8eae301555beca7577adf7138d103699b4875f64f8a8a5fffaa0b",
+    ".ogg": "845946359aff863a1b3391faca8e78ad52c3c56798492c75d879920c3f105f6c",
+    "input": "7e8cb7b3b80b4b8c7cff8a6c7f4978230f1062fc925a0e901fbf78dcd5d49855"
+  },
+  "ru/Maple/Inaccuracy-1": {
+    ".mp3": "81255cbc1ed1adcb16307c2b9a9ab721ca6e1770ba7acb964206322f6414e1f1",
+    ".ogg": "a78260985a3d540c59fcb6f535b0bd3090a67e07cfa248175f9393d1feb7ce55",
+    "input": "79c49b68e59150ff9aa45249fbcb21f52e3cbec95270da74b6178683faad99bf"
+  },
+  "ru/Maple/Inaccuracy-2": {
+    ".mp3": "70cba7f7cd91c4f85d8084fcb662755bc3e7650b5b5545d36a0a584017764e8c",
+    ".ogg": "e99e467cd5b9b4ca234ffe5fae8921bea8e99533fb38bc6dd7f5c2b6b41c15a1",
+    "input": "02acb6fd5e3167e2caaf38c3c18ce2ea242404f11fa2aadc3fe3dc51bb12f930"
+  },
+  "ru/Maple/Inaccuracy-3": {
+    ".mp3": "9cc5c5b9ff5f7ebd8248c5ff69de2197fb275a1e03dbfe5c4714c15972612eb6",
+    ".ogg": "d78c5c9ebca1b3b18bad1903ead860b5ae1cc763ce2701e8eaa206e3b0cee139",
+    "input": "0b9ab9515135f89736d7b16e43270129e077d8ef7e2a796e3aa4e97c86312acb"
+  },
+  "ru/Maple/Mate-0": {
+    ".mp3": "22c6883a2b250b0c3718ed50461b8113408fd8bd8f52ca558cc3d8b22d6900b7",
+    ".ogg": "b22e82437b2f1a23277dad5641950a3416933dfd8a4cb0fe8da385d1c831d60e",
+    "input": "b53017e7befaabbb4d0e04d42165cf2f1a20a2cda91618b7e0c4c18196665708"
+  },
+  "ru/Maple/Mate-1": {
+    ".mp3": "5f12d987800761c09364bd522782087cad9eca5af5421f6bc04eecd41bd8627d",
+    ".ogg": "fd0bb5177df44be13ac714a7b8e3442e11f2affca69eb70eb3eb3d65cba85225",
+    "input": "d6f716fcfea905eade020b1f61465d6717921bf537fe34ad3db71c4941192ac8"
+  },
+  "ru/Maple/Mate-2": {
+    ".mp3": "add10ad870b010910301e17edd7f63d512f3ab55ef855fd987f638eb41e3d0dd",
+    ".ogg": "1da94cb355a8880c9c651a2200762c4bd67af0c2b3596c629d8727ba803694f7",
+    "input": "109b68d4f70f26e718f33a4f95f47ce59b53ebda7d1925e68f19c17c9cbd0374"
+  },
+  "ru/Maple/Mate-3": {
+    ".mp3": "1d3a31c5543357053da851bc13d12877253e3fed8475d8ce4c98508f4aad05a9",
+    ".ogg": "2936f34cc34ecf3f80dc3d0d76e9a6fb35017613819e789a2f828b160ae554aa",
+    "input": "655b02423372cba2d2c0472f2980c369c572d2278f4e454a491ac469e56e2f35"
+  },
+  "ru/Maple/Mistake-0": {
+    ".mp3": "6de9b1ae5acce516ac687759abb4f403f9f54864d20cf01f27571c3688314ca4",
+    ".ogg": "7fadc129cad82ae074d2939fd98fb9b7a56d4f7ee6e12dd4883cd25b61c5e663",
+    "input": "a9dbb4ba79021118dc0ab3c0fa68f1673d547cd66a214d8d9dd71be350fa42bd"
+  },
+  "ru/Maple/Mistake-1": {
+    ".mp3": "258bf19e77bad5b784a1fa1439637de4ac09b3ebe075e6ab66e4a5f7a70a5536",
+    ".ogg": "d66a0bbf12db7130f271e69337e376b6af2b250b642e5d6483309f01e87a1501",
+    "input": "5f5490e613f3dcad80fb53ea0844945c037f6ab9e7b36bcb6593c06e88dc46ec"
+  },
+  "ru/Maple/Mistake-2": {
+    ".mp3": "b5f2dc6c28809751066b842ac706d89571f977232632aea659a9edd31944621c",
+    ".ogg": "875ca3f50ae9e875b1d270a7f22664c34a414a2e6748359e84d00dea1d99e79e",
+    "input": "ae1230e58ecee9e38870e29637a382586b1972d60b36212a97f0732a2804b928"
+  },
+  "ru/Maple/Mistake-3": {
+    ".mp3": "ca6287aaeff334ab4054595c4b53850e2a94f601357c2a852e60e850d5e53596",
+    ".ogg": "380e16e8501a735c7e64050fe52a1951afbd41ac10ecd8f37c1c3816c5549fd3",
+    "input": "053416d5a9ef29b11854fedbbb479163cb6536089b962efeb5c1d7719b7a4d0f"
+  },
+  "ru/Maple/Retry-0": {
+    ".mp3": "ceec628927de50133f996f2428046d58ad05a9133a68511ab74eaa12bd354d1c",
+    ".ogg": "c96a4b5bc5645be883df99712d3dba5346e815ec94034cf8c0262094e9b53a1d",
+    "input": "fa4d5021a07034fbdaa11ca2b482b3b5045d26d3e74086274b7740e536cd0a17"
+  },
+  "ru/Maple/Retry-1": {
+    ".mp3": "98d828a670d773289ac36e0bc2419fdf212ab23a477b8b5e6b6f117f28da0b10",
+    ".ogg": "47db9dc280fb4e94a1128294e2eb35c0b3ad3d73000898adeda465e9fdc86e01",
+    "input": "dc5c1f3df791da25b678906df9bd61413f6b2b59d7b471f45bb74b28fc977163"
+  },
+  "ru/Maple/Retry-2": {
+    ".mp3": "6aee7ea78899e97736957b1d637ab852cd7fa15b92b52aac2586cc0f476749fa",
+    ".ogg": "98c2cc3beef1d7e92757a0006e2bb173131386f5bc481a392fe8b9fe1cce702f",
+    "input": "90698bf3713795038d12026aa8d042b0b7ef5468cd306fb7d46b712dfb43aac7"
+  },
+  "ru/Maple/Retry-3": {
+    ".mp3": "cf15e5219379a1192c6f5ba6b5c590ca1117eb3a96a2c0afea6d0a0be9a93252",
+    ".ogg": "86ea71306b285b78adc78220e0b03f0fbfff5fd69e7033566d2940a7918373de",
+    "input": "4828a19058628ce4709484b6f0cee747d89636f08ddc941a2860ef165b829df6"
+  },
+  "ru/Pip/Best-0": {
+    ".mp3": "754aa3f23874cd2ddc7bbc6e7303805dc9c82c9bbd5f3e6ed23a45602782ac97",
+    ".ogg": "030d81600725d8f903748e8a469d5fe435903912af7481437a90797b25ca9226",
+    "input": "78e204a043caf3921b9c9f92ccc9c7f2c697220cb38a135df28c0954012ed633"
+  },
+  "ru/Pip/Best-1": {
+    ".mp3": "7963746db4819a6f52d5ae35245c673290223b94f8e92a8bd9cbaae03fe1878d",
+    ".ogg": "2998636b662045ae4dee30dd99cb1c87c3e964de478cc593bbc719e15804bbec",
+    "input": "4863e7b7aeffe69f8d371fcfe7ee540d886a240165cf7274dbb22a6c1c0d0cfb"
+  },
+  "ru/Pip/Best-2": {
+    ".mp3": "74e2f7e9db9cccbcbd9dc888b73c16f4fb3d18673628f62106ed03bd7932d21c",
+    ".ogg": "3323e18721a4dd2f14e453acb833dcac3780d95ae37d7e558594d180abc08222",
+    "input": "beb2714868316f1fdef008aa1a8b6f829d535823d8e27e6d8bce1a187299fdd9"
+  },
+  "ru/Pip/Best-3": {
+    ".mp3": "89cc4059a45efecef7898c61a92d93c26552cab928faf5054e140e389ebc16f5",
+    ".ogg": "ec5fb7d792d4f6585febdd6973b803249504468cf85b87524e8d0f2bd1fd833a",
+    "input": "336b9f83456c70c9f3c146acfd91c5c3ccd3bba13903abe54d6cbf5ae5e23d38"
+  },
+  "ru/Pip/Blunder-0": {
+    ".mp3": "f94c44ad457b1b9583e05633803be0eade5e3c8fe545192b940da53926648d2e",
+    ".ogg": "ff162b1578651c0c623f65337a112c355976c1ed5273c013d84091b3ae4fbde1",
+    "input": "cbbd76593f1e6deba5d5f77d096817209398b64510923f2e4643681cef86594f"
+  },
+  "ru/Pip/Blunder-1": {
+    ".mp3": "0931c0176311be3521cd8f69d902acb4e91ade2c0dcaed39e669ae5483d6867a",
+    ".ogg": "89920d36581915ed6506aaa1152b51ea8ebc68c5a827d1ac1e0988527a44c4d5",
+    "input": "de7cb4a6764fd829e53b8a1ddf9072749ab7b059866bcce05882bd7015752e18"
+  },
+  "ru/Pip/Blunder-2": {
+    ".mp3": "b8abccaffc3ac1237e8ce3cdd94de7e5ab351c273da0ecc12bfa2ec30445a4c1",
+    ".ogg": "2fcb0eec0d7ac4c7d0dc26a2d0a1ce0d6f8baef372807f72fb5b2b95280bf1eb",
+    "input": "2185d8db2a4e763c6f7c20245d63522240c25742f990ae40001639311d2a6d11"
+  },
+  "ru/Pip/Blunder-3": {
+    ".mp3": "b4bfa33d88a8c891f69a60fedc433b4357bc7df8213f144cebc97eedf83a2c88",
+    ".ogg": "fa8273cd8fb46005f5d90c9e15d2c3f6fb1622376a527eb6869129a02b7e6a2c",
+    "input": "c0daa17b85dee552eb9aa8ed2b0d50076cef0937d38dbbe305c0ec0a86db0884"
+  },
+  "ru/Pip/Brilliant-0": {
+    ".mp3": "1278cbb33cd339068b28b9128e8e866f9b79e553b96d4299ff355a75448b70f5",
+    ".ogg": "5233ec5af54d45046f1369b0cf6e9c3bcca5299f96a4531b7f0da6fc5700b64b",
+    "input": "ef1e04ac0edb71330544502055fe5daf69c9a707cd96d8e80956e8fd52c18e99"
+  },
+  "ru/Pip/Brilliant-1": {
+    ".mp3": "1eda9d8e7db70bcc4ebe859c358cf3d441705ade2405a39a765c979320378acf",
+    ".ogg": "d144ce5cdb0e4ef3d7e76769260ed45eb17e2ca2393f82fa6e11a5a95527fd87",
+    "input": "dd38043caf9c85c9fb91406ccff899be3e24e868ba170c1b342095f102352468"
+  },
+  "ru/Pip/Brilliant-2": {
+    ".mp3": "daeae3e31e1655546faf90ad8fb0fe708752def95f25519f023e91e18d5d84ea",
+    ".ogg": "c538ee35799cea2c013cd63490a7cb082ef74c1752467cd207880ecf4fb03521",
+    "input": "5b6119a29780fde6424e5f398c021c8ca96a7a436462348ebb3950c135dd303e"
+  },
+  "ru/Pip/Brilliant-3": {
+    ".mp3": "2b50ed18e0da6b5e95f9300a922df4d3db970bc775ba491f39add3a907e0fdf5",
+    ".ogg": "cda3c46345dac407a65228d8df1e155764fa0d2578f124f671418688e3b55508",
+    "input": "504d98ff40f10a0d0ab44af871971a065a6d0755db485cc7ded7ecd4c393989e"
+  },
+  "ru/Pip/Castle-0": {
+    ".mp3": "00734872454b5788dea978b7116884be2149aa13df0acda1bbdce4ecf86eea25",
+    ".ogg": "8d5547238a3a695bf7516c27ea32d268999cabb94e5eceb26abb7b29f02dfc6f",
+    "input": "b35872137def6477b7ee9ce72630f4a4ca894f32e630789fe54ee80d485c7de9"
+  },
+  "ru/Pip/Castle-1": {
+    ".mp3": "2b46b29c8fc7f501d3e4ff64978ce7b5811751dc718b67968c0df2effb2c8000",
+    ".ogg": "d6d9752e375f90dab220de7e47ece99e869d43879234cb1007130a36d5a3ebae",
+    "input": "ea5561667d755b9f745d86306d191d1d77e274811e2e2e4dabc470cd209e89ef"
+  },
+  "ru/Pip/Castle-2": {
+    ".mp3": "750e523470dbad9d0768803686409b4154f2c1db7dba5d9129fe5442d928e14f",
+    ".ogg": "0e26afe88a112918d1dc2710435dcc178a823bb2119225a22b6445bd5f1210e9",
+    "input": "cf294229ac9cc642b933d0654ee0d028c297f35863feb22a161f00fe12c4f053"
+  },
+  "ru/Pip/Castle-3": {
+    ".mp3": "36c23e4b64183e0fca377f99d7316991dadf4c65123789077bd4e7e896ce3ee6",
+    ".ogg": "ffa799d7fc99527a3f2c672479c0536c2fdee86d03e09bdfba73831491d0a037",
+    "input": "9eb0c158645344436670c52d7fc4cc1d32b086b392195d384fa873c18ca07413"
+  },
+  "ru/Pip/Check-0": {
+    ".mp3": "ddf098aa44dc0ed14233ae276b22057a5f0bc01815a026ff9fb3883fec37d139",
+    ".ogg": "71706216a9d7a6ca510bf988c3bcb884d6cf2281562a2ab3f60eff92d2b58e48",
+    "input": "f089ac1bf40dbc485db73672b7452f3add0b04a14106979137461c3931912dc8"
+  },
+  "ru/Pip/Check-1": {
+    ".mp3": "5e20eed51a0b92ad45c05d2d845ad85144fd374ec9fb2ead44c6ae90892bb6f2",
+    ".ogg": "6f9ec8a5c56b73ece1c03483f7f59f1d66cfa9936ef8290aff1b74b028dfa2e7",
+    "input": "aee2d0be24d59d83c8b7fd80a283e424754af85a7c40730b27b981a9abe94a6d"
+  },
+  "ru/Pip/Check-2": {
+    ".mp3": "d9015242363bd1627b4f79ed33413ec4a081a3af4bbc8937744bd883039fce52",
+    ".ogg": "a3042765a178cad09d451b4527539d9b7ee10e85c94ff97f824f6af675a1306c",
+    "input": "9b74a3461f6387aa8e421a36eddc6c12f9432ced8e335135e69e046ecfedc889"
+  },
+  "ru/Pip/Check-3": {
+    ".mp3": "363fb2d47e86691be654ffbff71c05249d9df94abba0d345ee41b6cd12570db9",
+    ".ogg": "8b1f61dcd88dbbfebb4cc77b78a8dfc7bd1c5f53742cb4c73162bc85694d2f3d",
+    "input": "90ff5d0957755cb9f63761fc54a6e715f7008e5e3976d262255b9da2799b5ee1"
+  },
+  "ru/Pip/Explain-0": {
+    ".mp3": "931b0f768b76645dd874452779122afced2882aa4e4fdbf75b9b19d9071e28b1",
+    ".ogg": "9b971f0e2cd6dcce4d1f10d92786c770ff6853a383104564b2689f630b47907f",
+    "input": "1af147e8938782773f78efde4a4bbe64ad0850628d139fb4f3b887de090c7eec"
+  },
+  "ru/Pip/Explain-1": {
+    ".mp3": "595fedf5c51034afcf0920999be42d8d8aab62245a41a074b209856886ded8a7",
+    ".ogg": "602b8a9212979c28439267cc119306c14c96827b6539868cfe83d2f3fa1acbe3",
+    "input": "84bb4c2968101295e42ccbf655a9522222534eef299331ac75b8133c7e91cf21"
+  },
+  "ru/Pip/Explain-2": {
+    ".mp3": "32917e70bd943823fbd591e788580c1b3707ac42ea37dc1cec315f31aaf3c313",
+    ".ogg": "b64ca1243e1061afea6c651f69a8db6d77729a78ca17462313656eb9c8fdd85a",
+    "input": "234ac23569361e1d79ffa9be48d0d9f52b9e43c402d535db4a4544382b61df1c"
+  },
+  "ru/Pip/Explain-3": {
+    ".mp3": "58938aee542dba1a3c5d749225050e9c437a23a6cff15162fc23333e779afc8c",
+    ".ogg": "ecd5a703c312654c08c69973a0d7c93c6ff927a3721cb41583f1d9512ed30ba0",
+    "input": "f3d9596172a4cf1de5e7ac426b404fac247481714454e7a68e2ab661aaed92c8"
+  },
+  "ru/Pip/Fork-0": {
+    ".mp3": "ff35423254bd1c6201fbd7be8c4c9779370be8e54a365a6040626e333a09cf88",
+    ".ogg": "afef18ba9af102a072401ca67bbc293c4c1333fddc5c98496ba4a6308f26c3a4",
+    "input": "55a83b9dfceaf39e341578b8e4a6d86f81cc1f0573a3da9271ead83c77fdc27d"
+  },
+  "ru/Pip/Fork-1": {
+    ".mp3": "cb620e389c70cab091085440b00451dcc911302ad6a6a794c24a685b589b961b",
+    ".ogg": "b5b0a1b18365a3e8a10bae3ea69968c88a46ce50529a587f8462ef57faf3d4b3",
+    "input": "7a697525822e46cd011f65e83f9af64ad00a87337cbb5a4358eaa780f121f131"
+  },
+  "ru/Pip/Fork-2": {
+    ".mp3": "cbd51de25870b16053a01875a374cbb5eaabff1f0b10d686e85adcf561747a4b",
+    ".ogg": "9ece4d4fd0f240f4eed53afd823fa62ec3e1726f7695b64cf0b6c316d5cfcfdd",
+    "input": "cfaaa7f30c5669efdc842eca46179b45efbac99dde1f4cb2b5141ced44753de6"
+  },
+  "ru/Pip/Fork-3": {
+    ".mp3": "4b218cb4510a1cd1b99d3b03fe383f0beadfe261c70b4698ccafdcd9566f4a68",
+    ".ogg": "5f953d7c029a40ffe391d4785186483f95e8ece72a73b610a5be6091be293b60",
+    "input": "e651781fd9697b71c6725aa7a3d2eaf618fe0a29896cb6114a148990152ced17"
+  },
+  "ru/Pip/Good-0": {
+    ".mp3": "173debad7276637287b12f75d71712fc6d09834856af7da90a1ee0b45bc4e155",
+    ".ogg": "42d7883a2e3b0b89ddbc4ae06c82ea1684aba246eadcc2a486e17ada8d7ed50d",
+    "input": "15a42c018f337876835ff5fe68f90f60e120938d63a9bbc7f906d25c207ed947"
+  },
+  "ru/Pip/Good-1": {
+    ".mp3": "c9dd701147a67af131a2452e19bdc1d9899bac8dfc4fce9c9a94b6cdf63b3414",
+    ".ogg": "9647c34f82dcc830759e1f3af376e6bd4b43adeac0f09c0821d2a6b404f552b8",
+    "input": "c3e6a56aaa824a321b91aada13f2d8ec4266c33d86f43914c76d10f6c59572a6"
+  },
+  "ru/Pip/Good-2": {
+    ".mp3": "04f57e0f806a3cbcbffbb6895f67d88f6f71846864a81cafc7eea9b815915847",
+    ".ogg": "917ae531e6e37351a9f10d9b8ddac78aad7f0088e7c6e018f02bafd7c6afb458",
+    "input": "77bda4d0cad0ee545bc35e065ea4f8a2b7b9a5c24f4b99936fdff93f31788ea8"
+  },
+  "ru/Pip/Good-3": {
+    ".mp3": "0c2627fc6bf12c2086c4fa91b5013f43f52c42493a8c0bf338b3d25ec518591b",
+    ".ogg": "7a33ee50b5e09215ab51a3ccd172d2f0621766b918690910917e39b0cd90ed68",
+    "input": "a20fccd9d649877462f6cbb7bc08ad419e5d61a35375e92734a4f823ded3cee0"
+  },
+  "ru/Pip/Great-0": {
+    ".mp3": "73e22dd84ff7a54dd9d8b40c15787fedc62402bcf168d0212f5e71566b2e0267",
+    ".ogg": "e88f39940abfe05707581a9d968be4d43dd6d47ab1901080005a80710a53f5f6",
+    "input": "257c61526844fe48e9eda1713cb3af0e5d81a129092cba6587dd08ff501cedc7"
+  },
+  "ru/Pip/Great-1": {
+    ".mp3": "492fb6b962f76ca052dc3257d122769d5d5e5ee0ac0eae90e2964658536251e5",
+    ".ogg": "5198dcc86fdb238dcd9ded2efb4f7b0571aa45fa24784399734e674cba0fa1fe",
+    "input": "4d32ae91cf215d9db3156b0f3696de583c4780df4d762e7dfedb7cc31ce4590c"
+  },
+  "ru/Pip/Great-2": {
+    ".mp3": "b08a43573ce1e75aaac302de9273933f8def1bddbe00dc64582d1ff1a3302b30",
+    ".ogg": "286b13575d1a3c61055bc59fd0a08719aca089fa1827dd244bb633d26f16dab7",
+    "input": "d0ca7ce9275ee85b2228962bf9e3bc79f1e643e34ec17d39a7dbb6b2c865b12a"
+  },
+  "ru/Pip/Great-3": {
+    ".mp3": "3a1255528fe9cc9e822431b189fad093511e7281438b380957ea6e9091cb3f32",
+    ".ogg": "069c4928b341b9a6d33f80001c28bd0f4824ecebd4fa10145e03850dc430734a",
+    "input": "e61efba09dd92c86d916604ddd713fffc5fdd784c22781b5a123fdaa35cb22d1"
+  },
+  "ru/Pip/Hint-0": {
+    ".mp3": "76cff38b620a47e3ddd1176c463d45a9674074b58ed7d8b5ff169a38da582c85",
+    ".ogg": "a670b7aa44f43f7b870b8e7d1095e34c2562bfde27c7c2f273368522f4c2bc00",
+    "input": "5d1257fb788e4e56b0ed190b49cf517995779474129a40df1021599db7c9903d"
+  },
+  "ru/Pip/Hint-1": {
+    ".mp3": "ed6d89f4955d9e6721f8303d4425661b88405f84760565c612caea224427c9bc",
+    ".ogg": "9ae302e140dc8cff6c2beb55aec0c245b88a273e026ec049cc1362169d33a084",
+    "input": "f19d2447a1ac0a7da87c465caaa0ca3cfd4af47d780237ac484fb25e64ecdf9f"
+  },
+  "ru/Pip/Hint-2": {
+    ".mp3": "6e90c964000cfcdcbe87945e1950c361fecc38b283a00e9fbf3390e2668ed3f7",
+    ".ogg": "aa518aa3683af1d3d0b0699613a51109f34e0efbe546e4d5ae205d9378330e31",
+    "input": "8a9bb674cfc9cd962759ecf46fd7c936b05effac03c2c6bad01c97055e8e81e3"
+  },
+  "ru/Pip/Hint-3": {
+    ".mp3": "0afff158a5f7a12ddca214a49b1b30b39b13fef338707799f924276b9d5b1689",
+    ".ogg": "094e763a28df649cd37c1a289c7ca6aa1f8836982202691ddf44021e110e98c1",
+    "input": "f04ce2814843298093c27a61c01d879ba10a07399127341af02efa973d29f4e2"
+  },
+  "ru/Pip/Inaccuracy-0": {
+    ".mp3": "b3ff498431a47777f812cf13dd499c280962eea7e8d508d81fd8018d98eb35e4",
+    ".ogg": "3809b9d1b128378a3ef076e00daf9d51bf62d600946732756091ea5a6128e3c6",
+    "input": "429e3fb0002c1de2685d869d2603b900f227ab11c95885931dccfa5284dac23e"
+  },
+  "ru/Pip/Inaccuracy-1": {
+    ".mp3": "a78f70dd89312c758dc793fe834429eb7922cfcb348c69bfc88d96a7c39abdfc",
+    ".ogg": "f5f7a3e7b94f055c3cd6b606deac1a0137a89fd871f246a6ea7163ab5411ddae",
+    "input": "9bf29343c10e36be55a07a0a4fbfbce98ab244281e3bcf0eecda897cc94216d9"
+  },
+  "ru/Pip/Inaccuracy-2": {
+    ".mp3": "fd02cddfe17ad623537c6e0d6339a3d735396ab68910a453d439b34a8d5cdb17",
+    ".ogg": "5c1b36a5fc8f032d46600e2567388b5179a8bab900c7b2e10f67136904c9f1ce",
+    "input": "65986061cf9fe708dd8547abf6713a08c9b1c37df9c319a071846520323f4a2e"
+  },
+  "ru/Pip/Inaccuracy-3": {
+    ".mp3": "26fabb1795173693f41b9b371e4270adaeb61b78a9cd75dae46b26c04c1ce60e",
+    ".ogg": "41b395a98a8a3073574e459cd12ad09898eda9bd4680e59d8aac0340713899fa",
+    "input": "28629cc2c98552d28537b8af2afcb58f72f590e4c64ea55cf452643e9b9f10d9"
+  },
+  "ru/Pip/Mate-0": {
+    ".mp3": "cd767a1551eefa55b1b882a7530e0d73a878879981d04a5ebabea1ff7daa8f07",
+    ".ogg": "a8f7c1a177f803532d65690a6a1a4ac2a0b7656eb876b80b42795c88431d87ba",
+    "input": "50a8c3f597b06a5151529970ba34f3db58f710e622e06d6d450637227f2911e7"
+  },
+  "ru/Pip/Mate-1": {
+    ".mp3": "1d971d1518285be0c89f51e6f4a426d0c73b0a5a9d3bb1fa5effa9ed0d9d67d2",
+    ".ogg": "cad94736b156d56dec6f6811ba639177f38a0177dcb689afe89c99cccbd44a3e",
+    "input": "3e88eebb18f4353d02669da8b7815788e860efcf10afa1280c8e07ba5d11afde"
+  },
+  "ru/Pip/Mate-2": {
+    ".mp3": "b308331bc484d86def70c9134ea80a8a31606f59a320f2cadb672ca9352f59d4",
+    ".ogg": "3e6b94600961f919dd1fc7dc55400b05efa2949933d2bd52db7da952a7e4b060",
+    "input": "35caa176947c278a65894c3af42db5a29f8adeefd2ffaf4611fd49cfc54f5801"
+  },
+  "ru/Pip/Mate-3": {
+    ".mp3": "289cc71a0a32a3b7322e47e1417ca96432df0c1e5ba81303b9c2e2ec842eefc5",
+    ".ogg": "f61ea086bde72d5e5672c74a612af076fd4c05a89d31b15a3bf0707140306ded",
+    "input": "841bf047591414b08c97906b87a59ef723eec5e6c563199bca3d897ec3001fb7"
+  },
+  "ru/Pip/Mistake-0": {
+    ".mp3": "73b7750042d015e14d7cc7aa240ba4af994a69a6b5f1efb9b636794e919b6f1c",
+    ".ogg": "7638fdd934d17b212a7b18028912c2a313196626013b9c90329eecea39fe3880",
+    "input": "1d1557765d9236b4b974df8962bc30a7d318f4bb5773c51db6a7cc15872fdf45"
+  },
+  "ru/Pip/Mistake-1": {
+    ".mp3": "453f94c65f60160fb5e1a28f4d5353866cbab24cc722f05896bf7fc9003dcefe",
+    ".ogg": "8492b44c8b99f3ba8ec462f88d7deb84f3b5717f4004884942492a352f52eb7d",
+    "input": "451261089522f4f5843fdd2a9201d3fd8deec687859eb50ef97424f8f78e0432"
+  },
+  "ru/Pip/Mistake-2": {
+    ".mp3": "8d0be7ae7289258f60d40106ca386d70d72e790fe80d523522140f55c00fd825",
+    ".ogg": "cae6683bc0415e542c4d247a3c7b46b6a3b928db0025c729d8bc8d714af04eee",
+    "input": "16b620bd75f6f0666ba9f8cb5a257cb28b4c50afe720bb481e3f79e8b9ba482c"
+  },
+  "ru/Pip/Mistake-3": {
+    ".mp3": "d8723e8a04be8f840c306bec9d4a2ea3876df55457f1338ae672cabd5602fadb",
+    ".ogg": "c76705a68fb0e587f674e301d0ead77bb36d8222f1294673a7cae399d7a1dc67",
+    "input": "98ed218db5d01ec13e5a59e72aa4860bc4d6c8ee1be4dc4237a15fd5ae309fa0"
+  },
+  "ru/Pip/Retry-0": {
+    ".mp3": "086b02903fa2834ca36a60fb213370e1b7deb617066f009cc192fc4dbc0a9344",
+    ".ogg": "9e9c9fb56e1f7cb0d4fa1348c355d1386694ea42708bcf71ef0e018ac9c8a3f1",
+    "input": "387e24d6bf5f61224479d781bfd3e21c883f99d54c324469ea44260f9a0477b8"
+  },
+  "ru/Pip/Retry-1": {
+    ".mp3": "df5977cfe5d81a96669644c8a70808d92c198847ae19fd8d927149157ae36678",
+    ".ogg": "f1b5d2f0995f3e09493399206a3e148ad3fc3f41c8d7ab2781d466fe7ace09f3",
+    "input": "7b4f47b315a6c4eefa604f83cf6d13feb00b321eacd32bbe6aec09c4c33b010d"
+  },
+  "ru/Pip/Retry-2": {
+    ".mp3": "5355fbee5daf378168c23e434096a881eb1803f2a415e5aa15ddfdc390f0e8c8",
+    ".ogg": "d8a44550e96de4077d5c34e5f54b03ad4003b7be4332d3955e4e2045e372a05d",
+    "input": "acfb0345907f122529c83bfd1aace24e46e0db5e446e05f67d45be3fc5e6d10c"
+  },
+  "ru/Pip/Retry-3": {
+    ".mp3": "91cc05fb2eb2ae83a66343cecb72ee5cc00cc94c1a3246698b33940876f02147",
+    ".ogg": "665e16f15dbed4ac3eb299f712d180076db14457d700ea786845a62f7ffd6e61",
+    "input": "dad668f56505952c703db316b542d724e0055946689dc52baaf9a50f41657954"
+  },
+  "ru/Sunny/Best-0": {
+    ".mp3": "2eba22aef501ef64e3c00f4b47e32f36ac710d11564f3a0769fc98045fd9e49d",
+    ".ogg": "ebd2fc4ace23cb97b341281d38d2da0c70b72ceb5a71f2ab47b3de39454e78e4",
+    "input": "091f208fd7c55b960355056762c6ec8f5f49fd016cdb1ef9d676604e4d93815e"
+  },
+  "ru/Sunny/Best-1": {
+    ".mp3": "c4f38c02222a8a42946950c9bea6fa295bcbd4b9d1e35e3ffe0d2ca57f63e52b",
+    ".ogg": "03cb5fcb175865d5049f58d0ae319d3ff02994a231351e22cd6ea94f8a39c82b",
+    "input": "82d9d0db489c83cb9798875ab6560f59bb1109a91559595d0a516b400cbcf03a"
+  },
+  "ru/Sunny/Best-2": {
+    ".mp3": "f4bc85c4b01af7159a8ae82d8c319747591d3a6f3412f80bd51c75a88f4839c5",
+    ".ogg": "77916162ea4c214906e7dcf0c7d4b8b8b2d4c95dd2c059906aa8f830dd9f8866",
+    "input": "e07b3214dad6bd173b2882b28f6f2a461b8cb7364ce280fb82e720a972659a05"
+  },
+  "ru/Sunny/Best-3": {
+    ".mp3": "d4720bdb18764037382ca16f8240c7d331011d8f11df02901941e0b00a9d85dd",
+    ".ogg": "35751e3360e0b258906938479889b3382324c6114b7e67c99e72499ec5395574",
+    "input": "93fae3f27d0a10f82d1795c36ce5d18701ce5e94d936f4c64561a9a000590749"
+  },
+  "ru/Sunny/Blunder-0": {
+    ".mp3": "0754912b4cc5897d7bc524ed80def46e859edde419841727f8e7e9a259ee4259",
+    ".ogg": "330948f3a8606f58fb78eaaf5e2f1d55c4b9462e87fdaebebf7183257a184b9c",
+    "input": "bb7e1f4d2257ee5fe9e93706028365518e47559283fdf32fba65579ffbf21f57"
+  },
+  "ru/Sunny/Blunder-1": {
+    ".mp3": "e93fe424ffb0a4c15d113774895ee27de378dc0071ed4699b40eca0a1c2059db",
+    ".ogg": "ffddb81247bb27acc72f439ce5ae2dbcd26bfc3faff7166d394735530845742c",
+    "input": "4b5cbc8d7b1c6439c8f3de544ae371feb52a3b20ada516cb956601ff34e25d21"
+  },
+  "ru/Sunny/Blunder-2": {
+    ".mp3": "be91e35f661d72391e9c6528fbaab54621f67fc79b4dfbc64ea0c791ff001e28",
+    ".ogg": "1acc664b4d98c564e6be32aefa751d6b996c6176c732f8effb72adba4759a30f",
+    "input": "3df02287ce6608603ac74e9e56feae842317cd92983ac472b99fb8ec9e650f57"
+  },
+  "ru/Sunny/Blunder-3": {
+    ".mp3": "84d4a6e2bfd6bfffc7f0b197a476af3adb903953eaf578c60b2d09a7b3d35f49",
+    ".ogg": "a6498c33e853e306d62fbb06703219738becb830a9271a5d35dbcbe509dc6cfc",
+    "input": "5e3edb2c23de83153d2d9d5dc0210248853d59ea00f73262c3832d7031afa2e0"
+  },
+  "ru/Sunny/Brilliant-0": {
+    ".mp3": "cc5e70fbe40d3f9862741da5833c15f26cf2c3c77034338552aa61899ce9ad65",
+    ".ogg": "de6f049dd996336b9176176edae81f1b0c2e32099c1f3c80032ddfcfe392a43e",
+    "input": "f24c6301352f3ebd8a7f3e86f8eb085ebd49a0a4f1a1418cf8194ac8639b7d73"
+  },
+  "ru/Sunny/Brilliant-1": {
+    ".mp3": "3bcd651a6fafbb114c7dce10dfb79e3562f591bcd70405d9696a1fd78372acb3",
+    ".ogg": "9fc15c1e981859c5bdba651d36f559690c6b7e64e61bf0d09e4c026d59ff4861",
+    "input": "1536b5f22cfe2da858d9030adc3cdcc7a6e3cd20861cb5abb3225d50979a340a"
+  },
+  "ru/Sunny/Brilliant-2": {
+    ".mp3": "cddd5704546744cd525a9574bcd9f3b33fc7de8e0dbe2cee759101c0cfbbb631",
+    ".ogg": "0d261314c80ea3c0bb15af12d0470268edb1079a6f9c8dc760ceb6686d94d5eb",
+    "input": "49fac6a8d5c934deb115a4510c59e4414bc6e68cfee52bad18ea2ff701b28ef4"
+  },
+  "ru/Sunny/Brilliant-3": {
+    ".mp3": "efe5247495f6b753a8f6dfebaada62893891a28042afa1d04af7659f8e130dab",
+    ".ogg": "86d5b5f1a13a796e1f61500c34793cca8abefcde51af0840a9589bf488db5138",
+    "input": "d5f047eaaef2f9bffaecc6928e270e4d72bc2814bb031235ce237906691e7fa5"
+  },
+  "ru/Sunny/Castle-0": {
+    ".mp3": "76e19fafc028a625e78dab151f4785d8427e00654b8316787f5aca64a01ca81d",
+    ".ogg": "8c81443fdce46ccc45d285ffcaf8d63fedcc1e614620ddfb17f530fc25d5a4b8",
+    "input": "c1c94b73fcd9133a4e5c7383720f5447db9d54d974de681ed02f00319800d31d"
+  },
+  "ru/Sunny/Castle-1": {
+    ".mp3": "0c2cd2862b62384e97195e5059234d876e58f077f3b577fd2e3d79057f4ae98b",
+    ".ogg": "2e5fc0a4c1ab08073281e57253cb6f2f7d63fc726aa2bf6e5708d5dc3bc6d93c",
+    "input": "999432eb33fed30d252bb5ccf292a3df31068c47681c7d489ec7e944bdbf0a98"
+  },
+  "ru/Sunny/Castle-2": {
+    ".mp3": "417bf005d21c04da25a19faac2d318279a2ee4d51022046c71e92810ebefd77f",
+    ".ogg": "1682d9fd145ca973b5635a8ca9d4a0bb6674656186f74702e744163a0d9e0ae9",
+    "input": "3589fcaf824bfc4a649cefbffcd4bd7ede06d244d0d98ff9e300107f5f344602"
+  },
+  "ru/Sunny/Castle-3": {
+    ".mp3": "37623afc73c6ed598724550290ccf98bc753fc222ecf4228a976df40df9065ed",
+    ".ogg": "c052b240c0817f97738e8a3ad91a6a7f137c1e631ecb5e07af2e443dca8100d5",
+    "input": "4d794d5f189194df9a314cba605e13faa115156b36fc3c1ed44333b635cfafda"
+  },
+  "ru/Sunny/Check-0": {
+    ".mp3": "c6351c0a82ec39a67d270ec4e0f52ca3ecadccd3a8258f66d7b9435b6a38b067",
+    ".ogg": "ef888291bbac7ff04427a215adf2eebf17b28881342b1e9c1b3defe912f4f8c1",
+    "input": "bb9fbb251256c2af5f64cbf837d97566632c397865e5fc2ab4d1ee1d40af3cee"
+  },
+  "ru/Sunny/Check-1": {
+    ".mp3": "5e7b3f7bcab488592d1a48907e080daa064e25d5d685aa56f0a8f36cb799d3d3",
+    ".ogg": "1147620ae193b3af8782d255a4da069225e72e0e40e17efe985a0b7268b9e289",
+    "input": "d8728c3af1332e2cb7d7f8271128312c7c40f25b0300ec35d369e71050c18cfe"
+  },
+  "ru/Sunny/Check-2": {
+    ".mp3": "b8f2e3ef5dc16187ad6eed91227a575d3062846f43f22025d8e884a422278e0e",
+    ".ogg": "85d6fc2e58049e26a87766130de771735490e2425dd832f646d6672fd3f5bcf4",
+    "input": "a13a898a47ab99495a51c54a78191da29083499a7c4ea9d3fa6a33e88eace717"
+  },
+  "ru/Sunny/Check-3": {
+    ".mp3": "40f4f5d489cbcc21ad75445d2fbb77449ecd216fb6df1ac544fa8c30783cc028",
+    ".ogg": "553c5f22ee881a80db3d5b4bb092b9b9f3515cd7276cd1bad704a8d4cf4dc4a6",
+    "input": "c34ebbe96bdd48ed1f07f148de730515d315050d3c7078733eba1a3624d96323"
+  },
+  "ru/Sunny/Explain-0": {
+    ".mp3": "9cce608363b3ef912b4f3227028e22a906246d6774b798d6ef421c1ccf1401df",
+    ".ogg": "94190031aa1fd1575a1cf6da973c91f149fab967cdb043600ef0a047c0687e82",
+    "input": "be1b6e4c72155d0e41342ce4499608115d368d6381283135d4565855d0016a2a"
+  },
+  "ru/Sunny/Explain-1": {
+    ".mp3": "e153f9f80c245ef97ebcdfae39e04949ca702f5b23cea8fda216d6a880dfe94f",
+    ".ogg": "e682c64c66c859e537ee73be214c3229b045a36ef80be98771c8936e9652f70f",
+    "input": "f4514476f0536c7281fde4762f8bb4a4da74aa26dfc501babd6775e7383320f2"
+  },
+  "ru/Sunny/Explain-2": {
+    ".mp3": "cc6cbc565a9aa3d3616803d7b533b2471c3a26fc749a70cddac03084a63beb45",
+    ".ogg": "7a44e0fe33b812981912622467a61889c90f0ef186f84236f570dbbf0ddb5376",
+    "input": "f27f21a02468ec18a3fb3cf467f66fdc2cac203657b2729e2055bc6c21704de1"
+  },
+  "ru/Sunny/Explain-3": {
+    ".mp3": "32a525b50e83b5c7a3b4f5bd11adbe2c0b8040911d326b62fc6b3a4613ec8f48",
+    ".ogg": "326532bc27d03949b46afcf4f2964e307422b57cb66de547468b4eb28a38d9a1",
+    "input": "ca263d43a01bfb8227d6cf119bb52a24cef82b89712d54880e88597790f560c0"
+  },
+  "ru/Sunny/Fork-0": {
+    ".mp3": "c3d9b5c11bd64af60401859e76ce19fa84d13b8c0a5f79459779a31752cc906e",
+    ".ogg": "0a0d23b14e012fa5bee566c6f84d99342a60aa8169fbd35db0ccc9b998e2bf7a",
+    "input": "33758f9b53ec46957af101f37018b6940c2eed41318dbca3e072f73200a017c9"
+  },
+  "ru/Sunny/Fork-1": {
+    ".mp3": "5317dfa0212e4ccbb6e3d1ec8772facf03051739b14db48ab29b5dc9d19a9f19",
+    ".ogg": "82d7e78dbb7b2039da608220a991aafb60407ec5c660f317e939a58fcccfa782",
+    "input": "407d4a2276a327afd9d9dd69eb623a5e69407545674e861b03592c4069246bf2"
+  },
+  "ru/Sunny/Fork-2": {
+    ".mp3": "bab9821e2925ad4ea4398edaf18732c6273cdd97a8e3e03edf8b8576c653c5f3",
+    ".ogg": "2f0a5031afdc83e0702c7dcd6c02aec6725742a68185b4a02a7f25cae86eea9f",
+    "input": "0c2423e77bc7ad71e16462f2e5444519e12126b6976b7a56e85253066d0fe0ac"
+  },
+  "ru/Sunny/Fork-3": {
+    ".mp3": "d5ba445eb3f4bb59c21d1f46c9ad780b7147295696ae106060b7f00b7932327c",
+    ".ogg": "0941055cb5c26b546a564900d213e316f2c369f100308c7cc38d8c257e6e8252",
+    "input": "b671942d4c636505aa87b38cf7a932429917eb1e7bf16066fccc61490483068d"
+  },
+  "ru/Sunny/Good-0": {
+    ".mp3": "0fa35d27b9cc5f0fbe9b6a4c0374a90e140f906892024e4d623c2f99b483781f",
+    ".ogg": "a13798307b25aca932f3874fb395eb7d1adeac07561a97821c7f1a370ed30118",
+    "input": "6580f4d952eafc95432d6d2817ed94ff59a5053d85f5680457331cc9b8b38dd1"
+  },
+  "ru/Sunny/Good-1": {
+    ".mp3": "38e350dbebb6e8ec46cb8f780dd94e4e5c0678b3e7ec242ee65408b9e64f2d2d",
+    ".ogg": "9d495fa7b89a56ee7030c733a3dfb1c3da8f3fbfe8de01f2886a98b691866f1c",
+    "input": "6c42a07cbb53036e2e387c28e262a32a693033b8da86521687eaeeb96c4c9fb5"
+  },
+  "ru/Sunny/Good-2": {
+    ".mp3": "d92b48153b2d0a8301f52935bb03d57d113ae55c42b40fff54052f58e2675992",
+    ".ogg": "9bc18fb4a0ae045a39075864f75986694262c5c77612f933c3e66cc8d0443ad0",
+    "input": "0677be3fbaaa4c26e39d595353cb2dc8798822ca7767e5f76ca8fa3ea6d5da96"
+  },
+  "ru/Sunny/Good-3": {
+    ".mp3": "da6a5298b8b2554ffb6154d88bd680e4e42c98d9d7162701c95c2d58109845c8",
+    ".ogg": "5a66089cad4039749d0f871512c0450ece4fe75587ac2b69cc052236fc551dd5",
+    "input": "36bdb72cdfa7c5fe309ff09c8b78fd8657839a9bac61e1c680ae71deb3e124d5"
+  },
+  "ru/Sunny/Great-0": {
+    ".mp3": "53c630c19f89b59f2ea23d5161db0d66707f26c94ce5faa0e05b43fbf859720c",
+    ".ogg": "3092deb834446797e02f53aca4abef9f63cf2149d720ca827d2764d0cded8d73",
+    "input": "8c237261fc6f6bae99663f4217c0214e4039d74b696a7c87dd2a23d1bed16c2f"
+  },
+  "ru/Sunny/Great-1": {
+    ".mp3": "94dc11de58dd1563334ce551d99ea058c61b4c0e61c8db12dcd7c79d6aad56ca",
+    ".ogg": "b1cd66ea2f62ea1b4e62947de71c8eea89f6e22ba25801fa54afb724abfcaf69",
+    "input": "598807aeae275313088fd2df4a6d85cb446aa77feaa23bb3c69ef897069248ec"
+  },
+  "ru/Sunny/Great-2": {
+    ".mp3": "9f5b59eee6a282362a2e2ec4ddc9ff3b4b3adb5311d443926f4df3efdecca569",
+    ".ogg": "a382dc041eec609af861fcefb39bdd066d3271199c145845975f7ec34bc32f81",
+    "input": "61166b1f38efc3b81b1e24d1912032394bd81865c96f76eba6a85bca17a21cc9"
+  },
+  "ru/Sunny/Great-3": {
+    ".mp3": "c6c9224352371ecf15087b070140599d5fa0e20a94915eaf447effb137424568",
+    ".ogg": "8009f937c373c9718530dd16d88dce4229d5eb6970abe28d23a7bdb133fd846a",
+    "input": "c16a479ac959c194f9a7597ab04462e95e842b9f7aa10e1ed21813ee1cffb7ec"
+  },
+  "ru/Sunny/Hint-0": {
+    ".mp3": "6b6a0c6eae01c47fdf8b78d0b3cc2556ac74fb8bbf9f937ed1c5953468fb18fb",
+    ".ogg": "9a5e30ed75001bad7092e3c291f46a0849aab83c3ea4e883fe9d0eefbcced4c1",
+    "input": "5a6352a1fedf7a2aceebcd0f8c722f6cbc3c5987e07a8aaddc2134249cfa56c0"
+  },
+  "ru/Sunny/Hint-1": {
+    ".mp3": "b00f346ac9d22edefe65b2df5750b790619ead6e19c9c613ea896f03a4a661cf",
+    ".ogg": "241260af3e835aa1e8272c037ca34d7cecc0c8311a2f70b3e9d01f0f44aee2cf",
+    "input": "8e1009f77739376c4b740e31d12332f185e953edb1e90d2de01a6cc89444ae2b"
+  },
+  "ru/Sunny/Hint-2": {
+    ".mp3": "af777facc48ae9ec701c9cf3bf63de1bb72fef7e70a238449422d79020427c1a",
+    ".ogg": "8d3f7d68e6001aa5364b4312be883e3918e6aac0a3f0fb60ef8fd26f5758669f",
+    "input": "ed6414b726c3ac08ac1639cb1ca591982c0888497f5be521b353ad0fdfc28a73"
+  },
+  "ru/Sunny/Hint-3": {
+    ".mp3": "cf9242ba42fe98c88ce3e03bcf970d57ca944b0e9fad19c66c185b2fea21fb93",
+    ".ogg": "287d2bbe90f830a773938e1cc062d88e92d8e6ef0bf01227dbf9c769995775d7",
+    "input": "a0f0b6407071f25e1614554ad4728985ce1206e7f42233be41291e3a8cd5d014"
+  },
+  "ru/Sunny/Inaccuracy-0": {
+    ".mp3": "4bf947d619d7122cd998f66469f0ffc99118a21e07cc82a2290c1aeed6c56667",
+    ".ogg": "52dc58bd1c457ba3d639db7e32adc925162d7d1daa35cd85960620b05c22ab28",
+    "input": "5427a8f4ca6c48a572574f2907802072ca81c8b0a39f3e556e1eb5919a9155b5"
+  },
+  "ru/Sunny/Inaccuracy-1": {
+    ".mp3": "c15763599c0e0fa3d5d22a4c802a4328c17efd50b2c91e9dc663f103e973c812",
+    ".ogg": "94c28ecb8d79c75b5ed7a302a609101441d9a9f54750e7160bebcb7092f3ea67",
+    "input": "098a7a5bb85e8abfcdd4d58e44c928829481e2abbd46b7e934b84d19a220ee67"
+  },
+  "ru/Sunny/Inaccuracy-2": {
+    ".mp3": "2c2d1b844e8daac94c150380eff6531b67623f4f23fa1986f632fa61ce516d2f",
+    ".ogg": "bc4d2b9eb5eb7f5f79d194e07ef96421176437c091da3a4f21db25042fcbc77f",
+    "input": "9ba453967c8382c1a74a3cf88078c86673373674810d84b46150586531ec4f40"
+  },
+  "ru/Sunny/Inaccuracy-3": {
+    ".mp3": "509a3ebd036e348b78a2ab61f5e9a0b026a2770ffc8f41e5018081294534ef6e",
+    ".ogg": "3979fd17afc6ed1372a00f12179014c15ea4cc8da0ff01d1b19ada74c4bf9a5d",
+    "input": "7a38abb644417d99eefdad18a6d392844c13f4ef5876e3128299c484fd0e9a38"
+  },
+  "ru/Sunny/Mate-0": {
+    ".mp3": "cf12cf7d379352e0b7d6843c5f01284b4414bf14762ed4dee5720273319916bd",
+    ".ogg": "78807aaca0860c6ecc14e4adc3789c0048cb5f0e460bb1221460982995cc0ee5",
+    "input": "03c452bd3b6308793ebe41f975a3f36d6ccc1304f9d6fde3f981a02b69a35080"
+  },
+  "ru/Sunny/Mate-1": {
+    ".mp3": "80a4f6bc8e501e01e13c0fd83c302c9f132022fb1c1ef3508770cd7457c1e2c7",
+    ".ogg": "d38cad488c4256b04d75c15e6b4e2761c4f88f465120b464f5d966325cf6a561",
+    "input": "3dca558683848cb00592e195709189b2284672912c5473703fba585afdedcce7"
+  },
+  "ru/Sunny/Mate-2": {
+    ".mp3": "f61f54a5913a1c99d896eeb1a9035f9c2ddb1c20e4391f7fdeb62ab0d6a3fbec",
+    ".ogg": "fff2d0f07970386e584a02bb87d43ab050aec77748560b815d46f89406424583",
+    "input": "8964ecc55ad97d9bb7d2cc0cfe1efe9393f4de69d78f50c45698114404d6398f"
+  },
+  "ru/Sunny/Mate-3": {
+    ".mp3": "becab3f629d30fd7e33ebce9a032348b93f80c01873da56be7fcceb1e93b6c67",
+    ".ogg": "ac65862386eebf5e3e398737e771e94f3bc1f280c1238913f7e3a6f85967f0e0",
+    "input": "88615bb5911e4821f3ec7da65255d7dae4f11c4809d9bdfdc0dae11fc5a8813c"
+  },
+  "ru/Sunny/Mistake-0": {
+    ".mp3": "b50cd7294e78071fa36fc31a77ca5abbbb4d2c307c30e77db46eebe5fafff6cd",
+    ".ogg": "de1163b7bab3161edae64dfbc14c44e6f579c6d6fff818eb76a8fb38ef67921c",
+    "input": "50fa983ac11b0a271510318703a6f06eaaf407d35cb530ba6ec246b2185782a4"
+  },
+  "ru/Sunny/Mistake-1": {
+    ".mp3": "0d6b0e4fc3f6ea3fde1427374519358e019734c708a3ff1c69329e34f283a8fa",
+    ".ogg": "64138b42bf75f9e1cd309acb54c2e9af1b49adeff9b7a4571c737db2b4172ee7",
+    "input": "9eea195781c21b76cb714f4e6d1eb38e9e778c72bee36bf45cee006e104a66e8"
+  },
+  "ru/Sunny/Mistake-2": {
+    ".mp3": "50f3981b3f676b13b20591d2dc3a3e792ebb359c4f01fd7b8dcf0b7279f5c096",
+    ".ogg": "4b17b32ed36a89b729d4ddc3841977bc13aa3f4bbadc1e45a4db7f053a9b2791",
+    "input": "86bb262b1528962842c29c21fc46a9b12c8acefe228e3f53675e9739ac28a610"
+  },
+  "ru/Sunny/Mistake-3": {
+    ".mp3": "05833c7e7dab5ade6040118240a1d5c64cfe1987fd7a834d270ddabf90499336",
+    ".ogg": "c60fe21fc6b945a69577e4b2defc160df3d12aa6eb006050a14c254d047375a4",
+    "input": "a68de5aa46b717b87ca5ec5ccc25fe07107c0aedf7878be65ee9e5659ccde31a"
+  },
+  "ru/Sunny/Retry-0": {
+    ".mp3": "430a9327ff82448f9ff651498b9121e84bac6cb68415df95535bd7064ece0ae3",
+    ".ogg": "675ac30b473041f19144feeadd4f7e8eb6c5106a12670db3c1b4ca0c56b0d2ab",
+    "input": "b5c606bfdb4a01cd24f2554613fa5b452865b5c3cf7f97bcc4c3307d1b86f909"
+  },
+  "ru/Sunny/Retry-1": {
+    ".mp3": "fbd25b41e1b38b8d8766b8a572e2915f83902a90fd0ef9ce4c95774486e9d10d",
+    ".ogg": "604e5c64cf56557e48a2227e3eb0e19c802faa1519dfac4a1a4229efaab3c699",
+    "input": "56823f8d9f7926ccc87126b8663c8e1f5c56a05a6c1940e236be5fb2d846314c"
+  },
+  "ru/Sunny/Retry-2": {
+    ".mp3": "1aebfee79c7114f4d0764ac8644f8f5ddcfabd0c23a79102e643ad5f46fdbadd",
+    ".ogg": "94cc0efc0659487a09ed581b757f07c6cf4d236c3048ba17ebce5a13ebb91ec3",
+    "input": "9bdae36cc2077a535e111ca85b2eea7abe1f33681220975e298691642063bef6"
+  },
+  "ru/Sunny/Retry-3": {
+    ".mp3": "32893e59f154305af04a9b9bbce032df27c1c9bada238401e4530579f21249ce",
+    ".ogg": "9582e4abb7d4881e8a239a98826213ef01888fed2336b0cdc410b54419832a5f",
+    "input": "c17077ba10e886911dfbc43cddc29eca2118873b751ef2001297e7dd065044e8"
+  }
+}
