@@ -100,12 +100,36 @@ async function decode(audio: AudioContext, data: string) {
   if (sound.duration > 3) throw Error("Clip too long");
   return sound;
 }
-export async function setCustomSound(event: SoundEvent, file?: File) {
-  if (!file) {
-    localStorage.removeItem(key(event));
-    cache.delete(event);
-    return;
+export type SoundClip = { data: string; sound: AudioBuffer };
+export type SoundDraft = Partial<Record<SoundEvent, SoundClip | null>>;
+export const soundEvents = Object.keys(clipsByEvent) as SoundEvent[];
+
+export function saveSounds(draft: SoundDraft) {
+  const changes = soundEvents.filter((event) => draft[event] !== undefined);
+  const previous = new Map<string, string | null>();
+  try {
+    // Release space before writing replacements.
+    for (const event of changes) {
+      const id = key(event);
+      previous.set(id, localStorage.getItem(id));
+      localStorage.removeItem(id);
+    }
+    for (const event of changes) {
+      const clip = draft[event];
+      if (clip) localStorage.setItem(key(event), clip.data);
+    }
+  } catch (error) {
+    for (const id of previous.keys()) localStorage.removeItem(id);
+    for (const [id, data] of previous) if (data) localStorage.setItem(id, data);
+    throw error;
   }
+  for (const event of changes)
+    cache.set(event, Promise.resolve(draft[event]?.sound));
+}
+export async function setCustomSound(event: SoundEvent, file?: File) {
+  saveSounds({ [event]: file ? await readSound(file) : null });
+}
+export async function readSound(file: File): Promise<SoundClip> {
   if (file.size > 300000 || !file.size) throw Error("Invalid clip size");
   context ??= new AudioContext({ latencyHint: "interactive" });
   const data = await new Promise<string>((resolve, reject) => {
@@ -115,16 +139,22 @@ export async function setCustomSound(event: SoundEvent, file?: File) {
     reader.readAsDataURL(file);
   });
   const sound = await decode(context, data);
-  localStorage.setItem(key(event), data);
-  cache.set(event, Promise.resolve(sound));
+  return { data, sound };
 }
 
-export async function playMove(san: string, dropped = false) {
+export async function playMove(
+  san: string,
+  dropped = false,
+  preview?: SoundClip | null,
+) {
   const audio = context;
   if (!enabled || !audio || !clips) return;
   const current = generation;
   const start = audio.currentTime;
-  const custom = await loadCustom(audio, soundEvent(san));
+  const custom =
+    preview === undefined
+      ? await loadCustom(audio, soundEvent(san))
+      : preview?.sound;
   const buffer = custom ?? (await clips);
   if (!buffer || current !== generation || audio.currentTime > start + 0.3)
     return;

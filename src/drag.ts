@@ -82,7 +82,7 @@ export function usePieceDrag(
     e.currentTarget.classList.remove("dragging");
     e.currentTarget.style.removeProperty("transform");
     suppressClick.current = commit;
-    const to = SQUARES.find((s) => s === target?.title);
+    const to = SQUARES.find((s) => s === target?.dataset.square);
     if (commit && to) callbacks.current.drop(to);
   }
   return useRef({

@@ -227,8 +227,8 @@ export function BoardNotes({
           e.stopPropagation();
           if (e.detail !== 0 || !(e.target instanceof HTMLButtonElement))
             return;
-          const title = e.target.title;
-          const square = SQUARES.find((s) => s === title);
+          const target = e.target.dataset.square;
+          const square = SQUARES.find((s) => s === target);
           if (!square) return;
           if (!start.current && e.shiftKey) {
             start.current = square;

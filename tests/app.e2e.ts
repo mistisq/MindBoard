@@ -347,7 +347,7 @@ test("welcomes players, previews styles and remembers preferences", async ({
   await page.reload();
   const setup = page.locator(".setup");
   await expect(setup.getByLabel("Board style").locator("option")).toHaveCount(
-    15,
+    31,
   );
   await expect(setup.getByLabel("Piece style").locator("option")).toHaveCount(
     15,
@@ -1240,4 +1240,83 @@ test("local clips load on demand, respect mute and leave Misti unchanged", async
   expect(await owl.evaluate((el) => el.outerHTML)).toBe(original);
   expect(await layout()).toEqual(bounds);
   expect(errors).toEqual([]);
+});
+
+test("stages themes and keeps drag working without coordinates", async ({
+  page,
+}) => {
+  const studio = page.locator(".studio");
+  async function open() {
+    await page.getByTitle("Settings").click();
+    await page.getByRole("button", { name: "Themes" }).click();
+  }
+  await open();
+  await studio.getByText("Forest", { exact: true }).click();
+  await studio.getByText("Sounds", { exact: true }).click();
+  await studio
+    .getByLabel("Capture", { exact: true })
+    .setInputFiles("src/pieces.wav");
+  await expect(studio.getByText("Custom", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  expect(
+    await page.evaluate(() => localStorage.getItem("mistichess.audio.Capture")),
+  ).toBeNull();
+  await open();
+  await expect(studio.getByText("Walnut", { exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await studio.getByText("Green", { exact: true }).click();
+  await studio.getByText("Pieces", { exact: true }).click();
+  await studio.getByText("Onyx", { exact: true }).click();
+  await studio.getByLabel("Coordinates").uncheck();
+  await studio.getByText("Apply").click();
+  await page.reload();
+  await expect(page.locator(".setup").getByLabel("Board style")).toHaveValue(
+    "Green",
+  );
+  await expect(page.locator(".setup").getByLabel("Piece style")).toHaveValue(
+    "Onyx",
+  );
+  await page.locator(".setup").getByTitle("Close").click();
+  await expect(page.locator(".board small")).toHaveCount(0);
+  await page
+    .locator('[data-square="e2"] span')
+    .dragTo(page.locator('[data-square="e4"]'));
+  await expect(page.locator('[data-square="e4"] span')).toBeVisible();
+});
+
+test("applies and resets a sound from the mobile themes menu", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const studio = page.locator(".studio");
+  const open = async () => {
+    await page.getByTitle("Menu").click();
+    await page
+      .locator(".gameMenu")
+      .getByText("Themes", { exact: true })
+      .click();
+    await studio.getByText("Sounds", { exact: true }).click();
+  };
+  await open();
+  const apply = studio.getByRole("button", { name: "Apply" });
+  await expect(apply).toBeInViewport({ ratio: 1 });
+  await expect(studio.locator(".themeOptions")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await studio
+    .getByLabel("Checkmate", { exact: true })
+    .setInputFiles("src/pieces.wav");
+  await expect(studio.getByText("Custom", { exact: true })).toBeVisible();
+  await apply.click();
+  const saved = () =>
+    page.evaluate(() => !!localStorage.getItem("mistichess.audio.Checkmate"));
+  expect(await saved()).toBe(true);
+  await open();
+  await studio.getByTitle("Reset · Checkmate").click();
+  await apply.click();
+  expect(await saved()).toBe(false);
 });

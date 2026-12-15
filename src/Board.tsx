@@ -18,6 +18,7 @@ export const Board = memo(function Board({
   threat,
   board,
   history,
+  coordinates = true,
   pieceStyle,
   flip,
   target,
@@ -33,6 +34,7 @@ export const Board = memo(function Board({
   threat?: string;
   board: Chess;
   history: Move[];
+  coordinates?: boolean;
   pieceStyle: PieceStyle;
   flip: boolean;
   target?: string;
@@ -127,7 +129,7 @@ export const Board = memo(function Board({
               key={s}
               s={s}
               i={i}
-              coordinates={training?.coordinates ?? true}
+              coordinates={training?.coordinates ?? coordinates}
               display={display}
               events={events}
               handlers={handlers}
@@ -278,6 +280,7 @@ const Cell = memo(function Cell({
   return (
     <button
       aria-label={s + (p ? " " + t(names[p.type]) : "")}
+      data-square={s}
       title={coordinates ? s : undefined}
       className={className}
       onClick={() => events.current(s)}
