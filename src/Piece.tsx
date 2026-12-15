@@ -1,5 +1,6 @@
 import { memo, useId } from "react";
 import type { Color, PieceSymbol } from "chess.js";
+import { PixelPiece } from "./PixelPiece";
 import { defaultPieces } from "react-chessboard";
 
 // Light, dark, outline and engraving colors.
@@ -19,18 +20,30 @@ const palettes = {
   Solar: ["#ffef78", "#27345e", "#101b38", "#ffda44"],
   Copper: ["#ffd2ac", "#65372e", "#382321", "#e49a76"],
 } as const;
-export const styles = [
+export const pieceSets = [
+  "Staunton",
+  "Neo",
+  "Alpha",
+  "Merida",
+  "Maestro",
+  "Minimalist",
+  "Pixel / 8-Bit",
+  "Outline",
+  "Woodland",
+  "Modern",
   "Classic",
-  ...(Object.keys(palettes) as (keyof typeof palettes)[]),
+  "Bold / Heavy",
 ] as const;
+export const colorSets = Object.keys(palettes) as (keyof typeof palettes)[];
+export const styles = [...pieceSets, ...colorSets] as const;
 export type PieceStyle = (typeof styles)[number];
 
 export function savedStyle(): PieceStyle {
   try {
     const value = localStorage.getItem("mistichess.pieces");
-    return styles.find((style) => style === value) ?? "Classic";
+    return styles.find((style) => style === value) ?? "Staunton";
   } catch {
-    return "Classic";
+    return "Staunton";
   }
 }
 
@@ -93,25 +106,137 @@ const marks = {
   k: "M24 17V24M15 28Q24 25 33 28M22 23l2-3 2 3",
 };
 
-export function ClassicFinishes() {
+const finishes = {
+  Neo: ["#ffffff", "#524e4c", "#26252a", "#ada7a3"],
+  Alpha: ["#ffffff", "#49484a", "#090909", "#e5e5e5"],
+  Merida: ["#fffaf0", "#373636", "#171514", "#b5b1ad"],
+  Maestro: ["#fffdfa", "#474442", "#161419", "#cccccc"],
+  Minimalist: ["#ffffff", "#49494a", "#080808", "#e2e3e4"],
+  Outline: ["#f4f7fa", "#202327", "#17191d", "#e7edf3"],
+  Woodland: ["#ffdcac", "#a86236", "#623821", "#f9cd99"],
+  Modern: ["#e8edf2", "#4b5260", "#202733", "#b4bdca"],
+  Classic: ["#ead9b6", "#222321", "#24221d", "#ead9b6"],
+  "Bold / Heavy": ["#ffffff", "#050506", "#080808", "#ffffff"],
+} as const;
+type Finish = keyof typeof finishes;
+function isFinish(style: PieceStyle): style is Finish {
+  return Object.hasOwn(finishes, style);
+}
+
+// The outline, crest and muzzle distinguish each knight even without color.
+const knights: Record<Finish, string> = {
+  Neo: "M11 35Q12 30 21 26L25 20L14 25Q7 26 7 20L17 10L19 4L24 9Q43 11 37 35Z",
+  Alpha: "M12 35L25 21L13 26L7 21L18 10L18 4L25 9L33 12L38 20L37 35Z",
+  Merida:
+    "M11 35Q13 29 22 23L24 19L15 24L10 24L7 20L16 10L16 5L21 8L25 4L26 8Q42 9 38 35Z",
+  Maestro:
+    "M12 35Q25 26 23 19L14 25Q9 27 7 22L10 16L16 10L15 5L21 9L23 4L27 9Q43 14 36 35Z",
+  Minimalist: "M12 35L24 21L15 25L8 19L19 9V4L28 10L34 13L39 23L36 35Z",
+  Outline:
+    "M12 35Q23 27 24 20L14 26L8 24L7 20L17 10L16 5L21 8L25 4L27 9Q43 13 37 35Z",
+  Woodland:
+    "M12 35Q13 31 21 25L24 19L15 24Q9 27 7 21L17 10L18 4L24 9Q41 12 37 35Z",
+  Modern:
+    "M11 35Q14 29 23 23L24 19L15 25L9 24L7 20L16 10L19 4L25 9Q42 15 37 35Z",
+  Classic:
+    "M11 35Q14 30 21 24L24 19L14 24L9 23L7 19L15 12L17 5L22 9L25 5L26 9Q42 9 37 35Z",
+  "Bold / Heavy":
+    "M11 35L22 25L24 20L14 25L9 24L7 20L17 10L17 5L22 9L26 5L27 10Q41 13 37 35Z",
+};
+function StyledPiece({
+  style,
+  type,
+  white,
+  id,
+}: {
+  style: Finish;
+  type: PieceSymbol;
+  white: boolean;
+  id: string;
+}) {
+  const [light, dark, ink, detail] = finishes[style];
+  const fill = white ? light : dark;
+  const bold = style === "Bold / Heavy";
+  const outline = style === "Outline";
+  const minimal = style === "Minimalist";
+  const angular = minimal || style === "Alpha" || style === "Modern";
+  const ornate = style === "Classic" || style === "Merida";
+  const shaded =
+    style === "Neo" ||
+    style === "Woodland" ||
+    style === "Modern" ||
+    style === "Maestro";
+  const line = outline ? fill : white ? ink : detail;
+  const border =
+    !white && (bold || outline || style === "Classic") ? detail : ink;
+  const body =
+    type === "n" ? (
+      <path d={knights[style]} />
+    ) : angular ? (
+      <path d={geometric[type]} />
+    ) : ornate ? (
+      <path d={carved[type]} />
+    ) : (
+      shapes[type]
+    );
+  const base = minimal
+    ? "M9 35H39V43H9Z"
+    : angular
+      ? "M12 35H36L40 40V43H8V40Z"
+      : ornate
+        ? "M12 35H36L37 38L40 41V43H8V41L11 38Z"
+        : "M12 35H36Q40 37 40 43H8Q8 37 12 35Z";
   return (
     <svg
       aria-hidden="true"
-      style={{ position: "absolute", width: 0, height: 0 }}
+      viewBox="0 0 48 48"
+      fill={fill}
+      stroke={border}
+      strokeWidth={bold ? 3 : shaded ? 1.25 : 1.8}
+      strokeLinejoin="round"
+      strokeLinecap="round"
     >
-      <defs>
-        <linearGradient id="porcelain" x2="80%" y2="100%">
-          <stop stopColor="#fff5df" />
-          <stop offset=".35" stopColor="#fff" />
-          <stop offset=".8" stopColor="#fff9ee" />
-          <stop offset="1" stopColor="#d7bd9c" />
-        </linearGradient>
-        <linearGradient id="ebony" x2="80%" y2="100%">
-          <stop stopColor="#675856" />
-          <stop offset=".4" stopColor="#393033" />
-          <stop offset="1" stopColor="#15131b" />
-        </linearGradient>
-      </defs>
+      {shaded && (
+        <defs>
+          <linearGradient id={id} x1="0" x2="1" y1="0" y2=".25">
+            <stop offset=".6" stopColor={fill} />
+            <stop
+              offset="1"
+              stopColor={white && style !== "Woodland" ? "#b4b8bd" : ink}
+            />
+          </linearGradient>
+        </defs>
+      )}
+      {outline && (
+        <g strokeWidth="3.3" fill="none">
+          {body}
+          <path d={base} />
+        </g>
+      )}
+      <g
+        stroke={outline ? fill : border}
+        fill={outline ? "none" : shaded ? `url(#${id})` : fill}
+      >
+        {body}
+        <path d={base} />
+      </g>
+      {!minimal && (
+        <g stroke={line} strokeWidth={bold ? 2.6 : 1.55} fill="none">
+          <path d={type === "n" ? "M18 14l-1 1M11 20h.3" : marks[type]} />
+          {(ornate || outline || bold) && <path d="M11 38H37" />}
+          {type === "n" && (ornate || outline || bold) && (
+            <path d="M26 10Q38 16 32 32" />
+          )}
+          {type === "n" && style === "Classic" && (
+            <path
+              d="M28 11Q39 15 35 33"
+              strokeWidth="3"
+              strokeDasharray="0.6 2.4"
+            />
+          )}
+        </g>
+      )}
+      {outline && <path d="M13 32H35" stroke={line} fill="none" />}
     </svg>
   );
 }
@@ -126,10 +251,14 @@ export const Piece = memo(function Piece({
 }) {
   const polish = useId();
   const white = color === "w";
-  if (style === "Classic")
+  if (style === "Staunton")
     return defaultPieces[color + type.toUpperCase()]({
-      fill: white ? "url(#porcelain) #fffdfa" : "url(#ebony) #252321",
+      fill: white ? "#fff" : "#000",
     });
+  if (style === "Pixel / 8-Bit")
+    return <PixelPiece type={type} white={white} />;
+  if (isFinish(style))
+    return <StyledPiece style={style} type={type} white={white} id={polish} />;
   const [light, dark, ink, detail] = palettes[style];
   const fill = white ? light : dark;
   const angular = ["Onyx", "Mint", "Sakura", "Solar", "Copper"].includes(style);

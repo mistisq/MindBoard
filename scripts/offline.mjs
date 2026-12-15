@@ -1,7 +1,10 @@
 // Generate a content-versioned cache of the production build only.
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
+// Vite copies ignored public assets left by earlier builds into dist.
+rmSync("dist/voice-packs", { recursive: true, force: true });
 
 const hash = createHash("sha256");
 const assets = {};
@@ -17,7 +20,6 @@ for (const entry of readdirSync("dist", {
   hash.update(url).update(bytes);
   assets[url] =
     url.startsWith("/stockfish/") ||
-    url.startsWith("/voice-packs/") ||
     url.endsWith(".js") ||
     url.startsWith("/endless/")
       ? "sha256-" + createHash("sha256").update(bytes).digest("base64")

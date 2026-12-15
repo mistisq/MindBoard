@@ -64,11 +64,9 @@ import "./style.css";
 import { enableSound, playMove, unlockAudio } from "./sound";
 import { MoveIcon } from "./MoveIcon";
 import { GameMenu } from "./GameMenu";
-import { ClassicFinishes, savedStyle } from "./Piece";
+import { savedStyle } from "./Piece";
 import { FrameMeter } from "./FrameMeter";
 import { Board } from "./Board";
-import { VoiceSettings } from "./VoiceSettings";
-import { explanation, isSpeaker, type Reaction } from "./voices";
 import { useGameGrades } from "./gameGrades";
 import { BotIcon } from "./BotIcon";
 import { Owl, reaction, coaches, savedCoach } from "./Owl";
@@ -92,7 +90,6 @@ import {
 import {
   marks,
   accuracy,
-  blunderReason,
   gameGrade,
   type Candidate,
   type Grade,
@@ -132,7 +129,6 @@ const tabs = ["Play", "Puzzles", "Lessons", "Review"];
 
 function App() {
   const { language, setLanguage, t } = useLanguage();
-  const [spokenPly, setSpokenPly] = useState<number>();
   const [mentor, setMentor] = useState(savedCoach);
   const levels = bots.map((b) => t(b.name) + " · " + b.elo);
   levels.push(t("My twin"));
@@ -446,27 +442,7 @@ function App() {
   const vision = modal === "Board vision";
   const thinking =
     !vision && !mode && pos === n && !over && side !== board.turn();
-  const speaker = isSpeaker(mentor.name) ? mentor.name : undefined;
   const companion = mentor.animal !== "owl";
-  function spokenLine(): Reaction | undefined {
-    if (busy || variation) return;
-    if (warn) return blunderReason(submitted);
-    if (answer.attempt)
-      return answer.attempt.correct ? answer.attempt.result.label : "Retry";
-    if (answer.guidance) {
-      if (answer.guidance.action === "hint") return "Hint";
-      return explanation(history.at(-1)?.san ?? "", answer.guidance.lastMotifs);
-    }
-    // Only play() marks a move for speech. Let timed replies proceed while
-    // the worker catches up, and never announce a bot move as the learner's.
-    const row =
-      mode === 3
-        ? focus
-        : !mode && spokenPly && !thinking && !answerText
-          ? grades[spokenPly - 1]
-          : undefined;
-    return row?.label === "Blunder" ? blunderReason(row) : row?.label;
-  }
   const step = Math.floor(n / 2);
   const taskNumber = supplement
     ? taskIndex
@@ -498,8 +474,7 @@ function App() {
                         : board.inCheck()
                           ? "In check"
                           : "Your turn";
-  function clear(keepVoice = false) {
-    if (!keepVoice) setSpokenPly(undefined);
+  function clear() {
     chooseIntent(undefined);
     setPlan(undefined);
     verify(undefined);
@@ -672,7 +647,7 @@ function App() {
           const next = advanceMatch(liveMatch, move);
           if (!switchClock()) return;
           setMatch(next);
-          clear(true);
+          clear();
           setReviewed(submitted ?? reviewed);
           setPlan(plan);
           playMove(move);
@@ -711,7 +686,6 @@ function App() {
     playMove(san, dropped);
     if (!learning) {
       const next = advanceMatch(liveMatch, san);
-      setSpokenPly(n + 1);
       if (!clock) {
         learnerMoves.current[n + 1] = null;
         if (explaining && intent) {
@@ -1170,7 +1144,7 @@ function App() {
             <h2>
               <Sparkles />
               {t(mode === 3 ? "Game review" : "AI Coach")}
-              {companion && <span className="coachName">{speaker}</span>}
+              {companion && <span className="coachName">{mentor.name}</span>}
               {(!intro || companion) && (
                 <span className="coachFace">
                   <Owl coach={mentor} mood={mood} />
@@ -1283,7 +1257,6 @@ function App() {
                 </button>
                 <button
                   onClick={() => {
-                    setSpokenPly(undefined);
                     if (plan) setReviewed(submitted);
                     verify(undefined);
                   }}
@@ -1414,17 +1387,6 @@ function App() {
                 </select>
               </label>
             </div>
-            {speaker && (
-              <VoiceSettings
-                key={speaker + language}
-                speaker={speaker}
-                language={language}
-                line={spokenLine()}
-                position={[mode, id, pos, variation].join("/")}
-                paused={!sound || !!modal || busy || !!vision}
-                t={t}
-              />
-            )}
           </article>
           <article className="history">
             <h2>
@@ -1753,30 +1715,6 @@ function App() {
                   <SoundSettings t={t} enabled={sound} />
                   <details>
                     <summary>{t("About")}</summary>
-                    <p>
-                      {t("Coach recordings made with Piper. Adapted from")}{" "}
-                      <a href="https://github.com/OHF-Voice/voice-datasets">
-                        Nabu Casa (CC0)
-                      </a>
-                      ,{" "}
-                      <a href="https://github.com/r-dh/dutch-vl-tts">
-                        rdh (CC0)
-                      </a>
-                      ,{" "}
-                      <a href="https://brycebeattie.com/files/tts/">
-                        Bryce Beattie · LJ Speech · LibriVox
-                      </a>
-                      ,{" "}
-                      <a href="https://www.openslr.org/109/">
-                        Hi-Fi TTS · NVIDIA Corporation · Cori Samuel (92)
-                      </a>{" "}
-                      (
-                      <a href="https://creativecommons.org/licenses/by/4.0/">
-                        CC BY 4.0
-                      </a>
-                      ).{" "}
-                      {t("Synthesized, edited and normalized for MistiChess.")}
-                    </p>
                     <a
                       href="https://database.lichess.org/#puzzles"
                       target="_blank"
@@ -1805,12 +1743,7 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(
-  <>
-    <ClassicFinishes />
-    <App />
-  </>,
-);
+createRoot(document.getElementById("root")!).render(<App />);
 
 const HistoryMove = memo(function HistoryMove({
   san,

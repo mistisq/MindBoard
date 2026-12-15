@@ -350,7 +350,7 @@ test("welcomes players, previews styles and remembers preferences", async ({
     31,
   );
   await expect(setup.getByLabel("Piece style").locator("option")).toHaveCount(
-    15,
+    26,
   );
   await setup.getByLabel("Board style").selectOption("Marine");
   await setup.getByLabel("Piece style").selectOption("Jade");
@@ -1057,13 +1057,12 @@ test("matches bot art to ratings and remembers the coach", async ({ page }) => {
   );
 });
 
-test("keeps game grades out of practice and uses Misti clips with persistent mute", async ({
+test("keeps game grades out of practice and all coaches silent", async ({
   page,
 }) => {
   const clips: string[] = [];
   page.on("request", (req) => {
-    if (req.url().includes("/voice-packs/") && req.url().endsWith(".bin"))
-      clips.push(req.url());
+    if (req.url().includes("/voice-packs/")) clips.push(req.url());
   });
   await page.reload();
   await page.locator(".setup nav").getByText("Puzzles").click();
@@ -1084,13 +1083,7 @@ test("keeps game grades out of practice and uses Misti clips with persistent mut
     );
   }
   await picker.selectOption("Misti");
-  const voice = page.getByTitle("Coach voice");
-  await expect(voice).toHaveAttribute("aria-pressed", "true");
-  await page.getByText("Test voice", { exact: true }).click();
-  await expect(page.locator(".voiceCaption")).toBeVisible();
-  expect(clips[0]).toContain("/en-Misti-");
-  await voice.click();
-  await expect(page.locator(".voiceCaption")).toHaveCount(0);
+  await expect(page.getByTitle("Coach voice")).toHaveCount(0);
   await move(page, "e4", "f6");
   await expect(page.getByText(/Step 2/)).toBeVisible();
   await expect(page.locator(".moves .badge,.board .badge")).toHaveCount(0);
@@ -1100,12 +1093,12 @@ test("keeps game grades out of practice and uses Misti clips with persistent mut
   await expect(page.locator(".moves .badge,.board .badge")).toHaveCount(0);
   await page.reload();
   await page.locator(".setup").getByTitle("Close").click();
-  await expect(voice).toHaveAttribute("aria-pressed", "false");
+  expect(clips).toEqual([]);
 });
 
 for (const type of ["Bullet", "Blitz", "Rapid", "Unlimited"]) {
   test(
-    "retains grades and speaks the player's move in " + type,
+    "retains grades through history navigation in " + type,
     async ({ page }) => {
       await page.getByText("New game").click();
       const setup = page.locator(".setup");
@@ -1118,129 +1111,12 @@ for (const type of ["Bullet", "Blitz", "Rapid", "Unlimited"]) {
         timeout: 15000,
       });
       await expect(page.locator(".board .badge")).toHaveCount(1);
-      await expect(page.locator(".voiceCaption")).toBeVisible();
       await page.getByTitle("Previous").click();
-      await expect(page.locator(".voiceCaption")).toHaveCount(0);
       await expect(page.locator('.board [title="e4"] .badge')).toHaveCount(1);
       await expect(page.locator(".moves .badge")).toHaveCount(2);
     },
   );
 }
-
-test("hides non-owl controls without installed clips", async ({ page }) => {
-  await page.route("**/voice-packs/index.json", (route) =>
-    route.fulfill({ json: { en: {} } }),
-  );
-  const loaded = page.waitForResponse("**/voice-packs/index.json");
-  await page.locator(".mentorPicker select").selectOption("Pip");
-  await loaded;
-  await expect(page.locator(".coachName")).toHaveText("Pip");
-  await expect(page.getByTitle("Coach voice")).toHaveCount(0);
-});
-
-test("local clips load on demand, respect mute and leave Misti unchanged", async ({
-  page,
-}) => {
-  const requests: string[] = [];
-  page.on("request", (request) => {
-    if (
-      request.url().includes("/voice-packs/") &&
-      request.url().endsWith(".bin")
-    )
-      requests.push(request.url());
-  });
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text());
-  });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.evaluate(
-    () =>
-      Object.defineProperty(window, "speechSynthesis", { value: undefined }) &&
-      true,
-  );
-  const picker = page.locator(".mentorPicker select");
-  const owl = page.locator(".coach .owl");
-  const original = await owl.evaluate((el) => el.outerHTML);
-  const layout = () =>
-    owl.evaluate((el) => {
-      const rect = el.getBoundingClientRect();
-      const parent = el.closest("article")!.getBoundingClientRect();
-      return [rect.width, rect.height, rect.x - parent.x, rect.y - parent.y];
-    });
-  const bounds = await layout();
-  await picker.selectOption("Luna");
-  const toggle = page.getByTitle("Coach voice");
-  await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  const panel = page.locator(".voiceSettings");
-  const select = panel.locator("select");
-  await expect(select.locator("option")).toHaveCount(7);
-  await select.selectOption("Sunny");
-  await picker.selectOption("Atlas");
-  await expect(select).toHaveValue("");
-  await picker.selectOption("Luna");
-  await expect(select).toHaveValue("Sunny");
-  const controls = panel.locator("button,select,input");
-  await expect(controls).toHaveCount(5);
-  for (const control of await controls.all()) {
-    const box = await control.boundingBox();
-    expect(box?.height).toBeGreaterThanOrEqual(44);
-    expect(box?.width).toBeGreaterThanOrEqual(44);
-    expect(box!.x + box!.width).toBeLessThanOrEqual(390);
-  }
-  const ratios = await panel
-    .locator("label,button,select")
-    .evaluateAll((nodes) => {
-      function luminance(rgb: string) {
-        const [r, g, b] = (rgb.match(/\d+/g) ?? []).map((channel) => {
-          const c = Number(channel) / 255;
-          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-        });
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      }
-      return nodes.map((node) => {
-        const style = getComputedStyle(node);
-        // Transparent labels sit on the cream gradient. Use its darker stop.
-        const bg =
-          style.backgroundColor === "rgba(0, 0, 0, 0)"
-            ? "rgb(255,243,231)"
-            : style.backgroundColor;
-        return (luminance(bg) + 0.05) / (luminance(style.color) + 0.05);
-      });
-    });
-  expect(Math.min(...ratios)).toBeGreaterThanOrEqual(4.5);
-  const preview = page.getByText("Test voice", { exact: true });
-  expect(requests).toEqual([]);
-  await preview.click();
-  await expect(panel.locator(".voiceCaption")).toBeVisible();
-  expect(requests).toHaveLength(1);
-  expect(requests[0]).toContain("/en-Sunny-");
-  await expect(panel).toHaveAttribute("data-speaking", "true");
-
-  await expect(panel).toHaveAttribute("data-speaking", "false");
-  await page.getByText("Get a hint").click();
-  await expect(panel).toHaveAttribute("data-speaking", "true");
-  expect(requests).toHaveLength(1);
-  await page.getByTitle("Mute", { exact: true }).click();
-  await expect(panel).toHaveAttribute("data-speaking", "false");
-  await expect(preview).toBeDisabled();
-  await page.getByTitle("Enable sound").click();
-  await preview.click();
-  await move(page, "e2", "e4");
-  await expect(panel).toHaveAttribute("data-speaking", "false");
-  await expect(page.locator(".moves button")).toHaveCount(2);
-  await expect(panel).toHaveAttribute("data-speaking", "true");
-  await page.getByTitle("Take back").click();
-  await expect(panel).toHaveAttribute("data-speaking", "false");
-  await picker.selectOption("Misti");
-  await expect(panel).toHaveCount(1);
-  await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  expect(await owl.evaluate((el) => el.outerHTML)).toBe(original);
-  expect(await layout()).toEqual(bounds);
-  expect(errors).toEqual([]);
-});
 
 test("stages themes and keeps drag working without coordinates", async ({
   page,
@@ -1262,18 +1138,19 @@ test("stages themes and keeps drag working without coordinates", async ({
     await page.evaluate(() => localStorage.getItem("mistichess.audio.Capture")),
   ).toBeNull();
   await open();
-  await expect(studio.getByText("Walnut", { exact: true })).toHaveAttribute(
+  await expect(studio.getByText("Green", { exact: true })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
-  await studio.getByText("Green", { exact: true }).click();
+  await studio.getByText("Navy", { exact: true }).click();
   await studio.getByText("Pieces", { exact: true }).click();
+  await studio.getByText("Additional colors").click();
   await studio.getByText("Onyx", { exact: true }).click();
   await studio.getByLabel("Coordinates").uncheck();
   await studio.getByText("Apply").click();
   await page.reload();
   await expect(page.locator(".setup").getByLabel("Board style")).toHaveValue(
-    "Green",
+    "Navy",
   );
   await expect(page.locator(".setup").getByLabel("Piece style")).toHaveValue(
     "Onyx",
@@ -1319,4 +1196,41 @@ test("applies and resets a sound from the mobile themes menu", async ({
   await studio.getByTitle("Reset · Checkmate").click();
   await apply.click();
   expect(await saved()).toBe(false);
+});
+
+test("shares the dark palette and keeps piece dimensions across reference sets", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1344, height: 756 });
+  await expect(page.locator("html")).toHaveCSS(
+    "background-color",
+    "rgb(22, 24, 26)",
+  );
+  await expect(page.locator(".coach")).toHaveCSS(
+    "background-color",
+    "rgb(30, 33, 36)",
+  );
+  const knight = page.locator('[data-square="b1"] svg');
+  const dimensions = async (locator: import("@playwright/test").Locator) =>
+    locator.evaluate((el) => {
+      const { width, height } = el.getBoundingClientRect();
+      return [width, height];
+    });
+  const before = await dimensions(knight);
+  await page.getByTitle("Settings").click();
+  await page.getByRole("button", { name: "Themes" }).click();
+  const studio = page.locator(".studio");
+  await studio.getByText("Pieces", { exact: true }).click();
+  const sample = studio.locator(".sampleBoard svg").first();
+  const size = await dimensions(sample);
+  const sets = studio.locator(".themeOptions > .themeGrid button");
+  await expect(sets).toHaveCount(12);
+  for (const button of await sets.all()) {
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    expect(await dimensions(sample)).toEqual(size);
+    await expect(studio.locator(".sampleBoard svg")).toHaveCount(32);
+  }
+  await studio.getByText("Apply").click();
+  expect(await dimensions(knight)).toEqual(before);
 });

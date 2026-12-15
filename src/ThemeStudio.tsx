@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Chess, SQUARES } from "chess.js";
 import { ArrowLeft, ChessRook, Play, Upload, RotateCcw } from "lucide-react";
-import { Piece, styles, type PieceStyle } from "./Piece";
+import { Piece, pieceSets, colorSets, type PieceStyle } from "./Piece";
 import { boards, themes, type Theme } from "./themes";
 import {
   soundEvents,
@@ -115,6 +115,21 @@ export function ThemeStudio({
     } finally {
       wait(false);
     }
+  }
+  function pieceButton(name: PieceStyle) {
+    return (
+      <button
+        key={name}
+        aria-pressed={value.pieceStyle === name}
+        onClick={() => set({ ...value, pieceStyle: name })}
+      >
+        <span className="knights">
+          <Piece style={name} color="w" type="n" />
+          <Piece style={name} color="b" type="n" />
+        </span>
+        {t(name)}
+      </button>
+    );
   }
   function commit() {
     try {
@@ -245,20 +260,19 @@ export function ThemeStudio({
                           </button>
                         );
                       })
-                    : styles.map((name) => (
-                        <button
-                          key={name}
-                          aria-pressed={value.pieceStyle === name}
-                          onClick={() => set({ ...value, pieceStyle: name })}
-                        >
-                          <span className="knights">
-                            <Piece style={name} color="w" type="n" />
-                            <Piece style={name} color="b" type="n" />
-                          </span>
-                          {t(name)}
-                        </button>
-                      ))}
+                    : pieceSets.map(pieceButton)}
                 </div>
+                {tab === "Pieces" && (
+                  <details
+                    className="moreColors"
+                    open={colorSets.some((name) => name === initial.pieceStyle)}
+                  >
+                    <summary>{t("Additional colors")}</summary>
+                    <div className="themeGrid">
+                      {colorSets.map(pieceButton)}
+                    </div>
+                  </details>
+                )}
               </>
             )}
           </div>

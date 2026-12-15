@@ -1,7 +1,7 @@
 import { clue, purpose, explainMotifs } from "./explain";
 import { replay, describe, type Game } from "./game";
 import { courses } from "./learning";
-import { grade, review, tactics, type Search } from "./analysis";
+import { grade, review, type Search } from "./analysis";
 export const bots = [
   { name: "Beginner", style: "Curious", elo: 400, depth: 2 },
   { name: "Intermediate", style: "Adventurous", elo: 900, depth: 6 },
@@ -93,7 +93,6 @@ export async function analyze(
     ?.slice()
     .sort((a, b) => b.loss - a.loss)
     .slice(0, 5);
-  const lastMotifs = last ? tactics(last) : [];
   const risk =
     previous[0] &&
     last?.san !== previous[0].san &&
@@ -155,7 +154,6 @@ export async function analyze(
     result: b.getHeaders().Result,
     options,
     previous,
-    lastMotifs,
     turning,
     task: task?.title,
     objective: task?.steps[Math.floor(history.length / 2)],

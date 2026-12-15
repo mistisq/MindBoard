@@ -28,8 +28,6 @@ export const languages = {
 export type Language = keyof typeof languages;
 export const interfaceText = {
   it: {
-    "Coach voice": "Voce del coach",
-    "Voice unavailable": "Voce non disponibile",
     "Draw arrows": "Disegna",
     Done: "Fine",
     "Clear markings": "Cancella segni",
@@ -123,8 +121,6 @@ export const interfaceText = {
       "Un errore grave, come perdere la donna o subire un matto forzato. Negli esercizi la croce rossa invita a riprovare.",
   },
   nl: {
-    "Coach voice": "Coachstem",
-    "Voice unavailable": "Stem niet beschikbaar",
     "Draw arrows": "Tekenen",
     Done: "Klaar",
     "Clear markings": "Wis markeringen",
@@ -217,8 +213,6 @@ export const interfaceText = {
       "Een grote fout zoals dameverlies of geforceerd mat toelaten. Bij oefeningen betekent het rode kruis ook dat je opnieuw mag proberen.",
   },
   pl: {
-    "Coach voice": "Głos trenera",
-    "Voice unavailable": "Głos niedostępny",
     "Draw arrows": "Rysuj",
     Done: "Gotowe",
     "Clear markings": "Usuń oznaczenia",
@@ -313,6 +307,18 @@ export const interfaceText = {
   },
   ru: {
     Themes: "Темы",
+    Staunton: "Стаунтон",
+    Neo: "Нео",
+    Alpha: "Альфа",
+    Merida: "Мерида",
+    Maestro: "Маэстро",
+    Minimalist: "Минимализм",
+    "Pixel / 8-Bit": "Пиксели / 8 бит",
+    Outline: "Контур",
+    Woodland: "Дерево",
+    Modern: "Модерн",
+    "Bold / Heavy": "Жирный контур",
+    "Additional colors": "Другие цвета",
     Boards: "Доски",
     Pieces: "Фигуры",
     Sounds: "Звуки",
@@ -335,12 +341,6 @@ export const interfaceText = {
     Rust: "Ржавый",
     "Warm Grey": "Тёплый серый",
     Forest: "Лесной",
-    "Coach voice": "Голос тренера",
-    "Voice unavailable": "Озвучивание недоступно",
-    "Coach recordings made with Piper. Adapted from":
-      "Голоса тренеров созданы с помощью Piper. Источники",
-    "Synthesized, edited and normalized for MistiChess.":
-      "Речь синтезирована и обработана для MistiChess, громкость выровнена.",
     "A blunder gives away a clear win or turns a playable position into a losing one. Higher difficulty uses a stricter threshold.":
       "Зевок упускает явный выигрыш или превращает игровую позицию в проигранную. На высоких уровнях оценка строже.",
     "Your opponent can force checkmate.":
@@ -352,11 +352,6 @@ export const interfaceText = {
     "percentage points": "п. п.",
     "Look for the tactic in the reply.":
       "Найдите тактический приём в ответном ходе.",
-    "Test voice": "Проверить голос",
-    Voice: "Голос",
-    Volume: "Громкость",
-    Speed: "Скорость",
-    Automatic: "Автоматически",
     "Board vision": "Видение доски",
     "Find the square": "Найдите поле",
     "Name the square": "Назовите поле",
@@ -1256,8 +1251,6 @@ export const interfaceText = {
     "FPS · ms": "Кадры/с · мс",
   },
   uk: {
-    "Coach voice": "Голос тренера",
-    "Voice unavailable": "Озвучення недоступне",
     "Draw arrows": "Малювати",
     Done: "Готово",
     "Clear markings": "Стерти позначки",
@@ -1351,8 +1344,6 @@ export const interfaceText = {
       "Серйозна помилка, як-от втрата ферзя або неминучий мат. У вправах червоний хрестик також означає повторну спробу.",
   },
   cs: {
-    "Coach voice": "Hlas trenéra",
-    "Voice unavailable": "Hlas není dostupný",
     "Draw arrows": "Kreslit",
     Done: "Hotovo",
     "Clear markings": "Smazat značky",
@@ -1445,8 +1436,6 @@ export const interfaceText = {
       "Vážná chyba jako ztráta dámy nebo vynucený mat soupeře. Červený křížek ve cvičení znamená i další pokus.",
   },
   sv: {
-    "Coach voice": "Tränarens röst",
-    "Voice unavailable": "Röst saknas",
     "Draw arrows": "Rita",
     Done: "Klar",
     "Clear markings": "Rensa markeringar",
@@ -1539,8 +1528,6 @@ export const interfaceText = {
       "Ett allvarligt fel som att förlora damen eller tillåta forcerad matt. I övningar betyder rött kryss även försök igen.",
   },
   da: {
-    "Coach voice": "Trænerens stemme",
-    "Voice unavailable": "Stemme ikke tilgængelig",
     "Draw arrows": "Tegn",
     Done: "Færdig",
     "Clear markings": "Ryd markeringer",
@@ -1633,8 +1620,6 @@ export const interfaceText = {
       "En alvorlig fejl som at miste dronningen eller tillade en tvungen mat. I øvelser betyder rødt kryds også prøv igen.",
   },
   nb: {
-    "Coach voice": "Trenerens stemme",
-    "Voice unavailable": "Stemme ikke tilgjengelig",
     "Draw arrows": "Tegn",
     Done: "Ferdig",
     "Clear markings": "Fjern markeringer",
@@ -1727,8 +1712,6 @@ export const interfaceText = {
       "En alvorlig feil som å miste dronningen eller tillate tvungen matt. I oppgaver betyr rødt kryss også prøv igjen.",
   },
   fi: {
-    "Coach voice": "Valmentajan ääni",
-    "Voice unavailable": "Puhe ei ole käytettävissä",
     "Draw arrows": "Piirrä",
     Done: "Valmis",
     "Clear markings": "Poista merkinnät",
@@ -1821,8 +1804,6 @@ export const interfaceText = {
       "Vakava virhe, kuten kuningattaren menetys tai pakkomatin salliminen. Tehtävissä punainen rasti kehottaa myös yrittämään uudelleen.",
   },
   ro: {
-    "Coach voice": "Vocea antrenorului",
-    "Voice unavailable": "Voce indisponibilă",
     "Draw arrows": "Desenează",
     Done: "Gata",
     "Clear markings": "Șterge marcajele",
@@ -1916,8 +1897,6 @@ export const interfaceText = {
       "O eroare gravă precum pierderea damei sau permiterea unui mat forțat. La exerciții crucea roșie cere și o nouă încercare.",
   },
   hu: {
-    "Coach voice": "Edző hangja",
-    "Voice unavailable": "A hang nem érhető el",
     "Draw arrows": "Rajzolás",
     Done: "Kész",
     "Clear markings": "Jelölések törlése",
@@ -2010,8 +1989,6 @@ export const interfaceText = {
       "Súlyos hiba, például vezérvesztés vagy kényszermatt engedése. A feladatokban a piros kereszt új próbát is jelez.",
   },
   tr: {
-    "Coach voice": "Antrenör sesi",
-    "Voice unavailable": "Ses kullanılamıyor",
     "Draw arrows": "Çiz",
     Done: "Bitti",
     "Clear markings": "İşaretleri sil",
@@ -2104,8 +2081,6 @@ export const interfaceText = {
       "Veziri kaybetmek veya zorunlu mata izin vermek gibi ciddi bir hata. Alıştırmalarda kırmızı çarpı tekrar dene anlamına da gelir.",
   },
   el: {
-    "Coach voice": "Φωνή προπονητή",
-    "Voice unavailable": "Μη διαθέσιμη φωνή",
     "Draw arrows": "Σχεδίαση",
     Done: "Τέλος",
     "Clear markings": "Σβήσιμο σημαδιών",
@@ -2198,8 +2173,6 @@ export const interfaceText = {
       "Σοβαρό λάθος όπως απώλεια βασίλισσας ή αναγκαστικό ματ. Στις ασκήσεις ο κόκκινος σταυρός σημαίνει επίσης νέα προσπάθεια.",
   },
   id: {
-    "Coach voice": "Suara pelatih",
-    "Voice unavailable": "Suara tidak tersedia",
     "Draw arrows": "Gambar",
     Done: "Selesai",
     "Clear markings": "Hapus tanda",
@@ -2292,8 +2265,6 @@ export const interfaceText = {
       "Kesalahan besar seperti kehilangan menteri atau membiarkan lawan memaksa skakmat. Dalam latihan tanda silang merah juga berarti coba lagi.",
   },
   vi: {
-    "Coach voice": "Giọng huấn luyện viên",
-    "Voice unavailable": "Không có giọng đọc",
     "Draw arrows": "Vẽ",
     Done: "Xong",
     "Clear markings": "Xóa dấu",
@@ -2386,8 +2357,6 @@ export const interfaceText = {
       "Lỗi nghiêm trọng như mất hậu hoặc để đối thủ chiếu hết bắt buộc. Trong bài tập dấu chéo đỏ cũng có nghĩa là thử lại.",
   },
   ja: {
-    "Coach voice": "コーチの音声",
-    "Voice unavailable": "音声を利用できません",
     "Draw arrows": "描く",
     Done: "完了",
     "Clear markings": "印を消す",
@@ -2480,8 +2449,6 @@ export const interfaceText = {
       "クイーンを失ったり、強制メイトを許したりする大きなミス。練習では赤いバツは再挑戦の合図でもあります。",
   },
   ko: {
-    "Coach voice": "코치 음성",
-    "Voice unavailable": "음성을 사용할 수 없습니다",
     "Draw arrows": "그리기",
     Done: "완료",
     "Clear markings": "표시 지우기",
@@ -2573,8 +2540,6 @@ export const interfaceText = {
       "퀸을 잃거나 강제 체크메이트를 허용하는 등 심각한 실수입니다. 연습에서 빨간 가위표는 다시 시도하라는 의미도 있습니다.",
   },
   zh: {
-    "Coach voice": "教练语音",
-    "Voice unavailable": "语音不可用",
     "Draw arrows": "标注",
     Done: "完成",
     "Clear markings": "清除标注",
@@ -2666,8 +2631,6 @@ export const interfaceText = {
       "严重失误，例如丢后或让对手有机会强制将死。练习中的红叉也表示请重试。",
   },
   hi: {
-    "Coach voice": "कोच की आवाज़",
-    "Voice unavailable": "आवाज़ उपलब्ध नहीं है",
     "Draw arrows": "बनाएँ",
     Done: "हो गया",
     "Clear markings": "निशान मिटाएँ",

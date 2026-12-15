@@ -38,26 +38,8 @@ try {
   await page.context().setOffline(true);
   await page.reload();
   await page.locator(".setup").getByTitle("Close").click();
-  const installed = await page.evaluate(async () => {
-    const index = await globalThis.caches.match("/voice-packs/index.json");
-    return index && (await index.json()).en?.Luna;
-  });
-  if (installed) {
-    const requests = [];
-    page.on("request", (request) => {
-      if (request.url().includes("/voice-packs/")) requests.push(request.url());
-    });
-    const picker = page.locator(".mentorPicker select");
-    await picker.selectOption("Luna");
-    await expect(page.getByTitle("Coach voice")).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    await page.getByText("Test voice", { exact: true }).click();
-    await expect(page.locator(".voiceCaption")).toBeVisible();
-    expect(requests).toEqual([]);
-    await picker.selectOption("Misti");
-  }
+  await page.locator(".mentorPicker select").selectOption("Luna");
+  await expect(page.locator(".coachName")).toHaveText("Luna");
   for (const s of ["e2", "e4"])
     await page.locator('.board [title="' + s + '"]').click();
   await expect(page.locator(".moves button")).toHaveCount(2, {
