@@ -406,7 +406,9 @@ test("menu scrolls independently and describes all move badges", async ({
   expect(
     await menu.evaluate((el) => innerWidth - el.getBoundingClientRect().right),
   ).toBeLessThanOrEqual(13);
-  await expect(menu.getByText(/^(Board vision|Themes)$/)).toHaveCount(0);
+  await expect(
+    menu.getByRole("button", { name: /^(Board vision|Themes)$/ }),
+  ).toHaveCount(0);
   await menu.getByText("Icon guide").click();
   await expect(menu.locator(".guide .badge")).toHaveCount(7);
   await expect(menu.locator(".guide")).toContainText("serious error");
@@ -1128,7 +1130,10 @@ test("stages themes and keeps drag working without coordinates", async ({
   const studio = page.locator(".studio");
   async function open() {
     await page.getByTitle("Settings").click();
-    await page.getByRole("button", { name: "Themes" }).click();
+    await page
+      .locator(".settingsDrawer")
+      .getByRole("button", { name: "Themes" })
+      .click();
   }
   await open();
   await studio.getByText("Forest", { exact: true }).click();
@@ -1219,7 +1224,10 @@ test("shares the dark palette and keeps piece dimensions across reference sets",
     });
   const before = await dimensions(knight);
   await page.getByTitle("Settings").click();
-  await page.getByRole("button", { name: "Themes" }).click();
+  await page
+    .locator(".settingsDrawer")
+    .getByRole("button", { name: "Themes" })
+    .click();
   const studio = page.locator(".studio");
   await studio.getByText("Pieces", { exact: true }).click();
   const sample = studio.locator(".sampleBoard svg").first();
