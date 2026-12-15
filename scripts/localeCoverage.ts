@@ -1,3 +1,4 @@
+import { basics } from "../chess/beginner";
 import { courses } from "../chess/learning";
 import { directTranslation, messages } from "../src/language";
 import type { Language } from "../src/locales";
@@ -6,6 +7,8 @@ import type { Language } from "../src/locales";
 // language has translated a new exercise yet.
 export const englishKeys = new Set([
   ...Object.keys(messages),
+  "That move is legal. Try the highlighted move.",
+  ...basics.flatMap(({ title, rule, goal, why }) => [title, rule, goal, why]),
   ...courses.flatMap(({ title, steps, why }) => [title, ...steps, why]),
 ]);
 

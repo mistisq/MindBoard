@@ -85,13 +85,7 @@ import {
   replayWithHistory,
   type Game,
 } from "../chess/game";
-import {
-  courses,
-  puzzleIds,
-  openings,
-  endgames,
-  orderedLessons,
-} from "../chess/learning";
+import { courses, puzzleIds, openings, endgames } from "../chess/learning";
 import {
   marks,
   accuracy,
@@ -307,7 +301,8 @@ function App() {
     [retry, setRetry] = useState(0);
   const pending = useRef<AbortController | null>(null);
   const learning = mode === 1 || mode === 2;
-  const ids = mode === 1 ? puzzleIds : orderedLessons;
+  const ids =
+    mode === 1 ? puzzleIds : openings.includes(id) ? openings : endgames;
   const basic = mode === 2 && id === beginnerId ? basics[taskIndex] : undefined;
   const tasks = mode === 2 && !basic ? lessonTasks(id) : [];
   const active = tasks[taskIndex];
@@ -1041,20 +1036,21 @@ function App() {
                   {mode === 1 ? (
                     puzzleIds.map(courseOption)
                   ) : (
-                    <>
-                      <optgroup label={t("Openings")}>
-                        {openings.map(courseOption)}
-                      </optgroup>
-                      <optgroup label={t("Endgame drills")}>
-                        {endgames.map(courseOption)}
-                      </optgroup>
-                    </>
+                    <optgroup
+                      label={t(
+                        ids === openings ? "Openings" : "Endgame drills",
+                      )}
+                    >
+                      {ids.map(courseOption)}
+                    </optgroup>
                   )}
                 </select>
               )}
               {mode === 2 && (
                 <>
-                  <p>{t(courses[id].why)}</p>
+                  <p className="lessonIntro" key={id}>
+                    {t(courses[id].why)}
+                  </p>
                   <div className="row lessonTasks">
                     {tasks.map((task, i) => (
                       <button
@@ -1071,7 +1067,9 @@ function App() {
                         onClick={() => navigate(2, id, undefined, i)}
                       >
                         {i + 1}
-                        {solved.includes(task.key) ? " ✓" : ""}
+                        {solved.includes(task.key) && (
+                          <span className="taskCheck"> ✓</span>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1086,7 +1084,10 @@ function App() {
                   {supplement && <p>{t(course.title)}</p>}
                 </>
               )}
-              <p>
+              <p
+                className="stepPrompt"
+                key={`${source}-${taskIndex}-${step}-${done}`}
+              >
                 {done ? (
                   (mode === 2 && solved.length === 5
                     ? t("Completed")

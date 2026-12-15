@@ -2534,7 +2534,7 @@ dialog.settingsDrawer article {
 
 .lessonPath {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px;
   align-items: start;
   width: min(94%, 660px);
@@ -2622,5 +2622,57 @@ dialog.settingsDrawer article {
     padding: 10px 12px;
     margin-bottom: 8px;
     font-weight: 620;
+  }
+}
+
+.lessonPath span,
+.basicList button,
+.objective {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.objective strong {
+  display: block;
+}
+.taskCheck {
+  display: inline-block;
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lessonPath [aria-current] svg,
+  .basics .samplePiece {
+    animation: stageLift 380ms ease-out;
+  }
+  .lessonIntro,
+  .stepPrompt,
+  .objective strong {
+    animation: promptEnter 210ms ease-out;
+  }
+  .taskCheck,
+  .basicList svg,
+  .lessonTasks [aria-current] {
+    animation: taskPop 280ms ease-out;
+  }
+  @keyframes stageLift {
+    0% {
+      transform: translateY(4px) rotate(-15deg);
+    }
+    55% {
+      transform: translateY(-3px) rotate(5deg);
+    }
+  }
+  @keyframes promptEnter {
+    from {
+      opacity: 0;
+      transform: translateX(-7px);
+    }
+  }
+  @keyframes taskPop {
+    0% {
+      transform: scale(0.8);
+    }
+    55% {
+      transform: scale(1.12);
+    }
   }
 }

@@ -1,3 +1,23 @@
+import it from "./translations/it.json" with { type: "json" };
+import nl from "./translations/nl.json" with { type: "json" };
+import pl from "./translations/pl.json" with { type: "json" };
+import ru from "./translations/ru.json" with { type: "json" };
+import uk from "./translations/uk.json" with { type: "json" };
+import cs from "./translations/cs.json" with { type: "json" };
+import sv from "./translations/sv.json" with { type: "json" };
+import da from "./translations/da.json" with { type: "json" };
+import nb from "./translations/nb.json" with { type: "json" };
+import fi from "./translations/fi.json" with { type: "json" };
+import ro from "./translations/ro.json" with { type: "json" };
+import hu from "./translations/hu.json" with { type: "json" };
+import tr from "./translations/tr.json" with { type: "json" };
+import el from "./translations/el.json" with { type: "json" };
+import id from "./translations/id.json" with { type: "json" };
+import vi from "./translations/vi.json" with { type: "json" };
+import ja from "./translations/ja.json" with { type: "json" };
+import ko from "./translations/ko.json" with { type: "json" };
+import zh from "./translations/zh.json" with { type: "json" };
+import hi from "./translations/hi.json" with { type: "json" };
 export const languages = {
   en: "English",
   es: "Español",
@@ -28,6 +48,7 @@ export const languages = {
 export type Language = keyof typeof languages;
 export const interfaceText = {
   it: {
+    ...it,
     "Draw arrows": "Disegna",
     Done: "Fine",
     "Clear markings": "Cancella segni",
@@ -124,6 +145,7 @@ export const interfaceText = {
       "Un errore grave, come perdere la donna o subire un matto forzato. Negli esercizi la croce rossa invita a riprovare.",
   },
   nl: {
+    ...nl,
     "Draw arrows": "Tekenen",
     Done: "Klaar",
     "Clear markings": "Wis markeringen",
@@ -219,6 +241,7 @@ export const interfaceText = {
       "Een grote fout zoals dameverlies of geforceerd mat toelaten. Bij oefeningen betekent het rode kruis ook dat je opnieuw mag proberen.",
   },
   pl: {
+    ...pl,
     "Draw arrows": "Rysuj",
     Done: "Gotowe",
     "Clear markings": "Usuń oznaczenia",
@@ -315,6 +338,7 @@ export const interfaceText = {
       "Poważny błąd, np. strata hetmana lub dopuszczenie mata. W ćwiczeniach czerwony krzyżyk oznacza też ponowną próbę.",
   },
   ru: {
+    ...ru,
     Themes: "Темы",
     Staunton: "Стаунтон",
     Neo: "Нео",
@@ -1263,6 +1287,7 @@ export const interfaceText = {
     "FPS · ms": "Кадры/с · мс",
   },
   uk: {
+    ...uk,
     "Draw arrows": "Малювати",
     Done: "Готово",
     "Clear markings": "Стерти позначки",
@@ -1359,6 +1384,7 @@ export const interfaceText = {
       "Серйозна помилка, як-от втрата ферзя або неминучий мат. У вправах червоний хрестик також означає повторну спробу.",
   },
   cs: {
+    ...cs,
     "Draw arrows": "Kreslit",
     Done: "Hotovo",
     "Clear markings": "Smazat značky",
@@ -1454,6 +1480,7 @@ export const interfaceText = {
       "Vážná chyba jako ztráta dámy nebo vynucený mat soupeře. Červený křížek ve cvičení znamená i další pokus.",
   },
   sv: {
+    ...sv,
     "Draw arrows": "Rita",
     Done: "Klar",
     "Clear markings": "Rensa markeringar",
@@ -1549,6 +1576,7 @@ export const interfaceText = {
       "Ett allvarligt fel som att förlora damen eller tillåta forcerad matt. I övningar betyder rött kryss även försök igen.",
   },
   da: {
+    ...da,
     "Draw arrows": "Tegn",
     Done: "Færdig",
     "Clear markings": "Ryd markeringer",
@@ -1644,6 +1672,7 @@ export const interfaceText = {
       "En alvorlig fejl som at miste dronningen eller tillade en tvungen mat. I øvelser betyder rødt kryds også prøv igen.",
   },
   nb: {
+    ...nb,
     "Draw arrows": "Tegn",
     Done: "Ferdig",
     "Clear markings": "Fjern markeringer",
@@ -1739,6 +1768,7 @@ export const interfaceText = {
       "En alvorlig feil som å miste dronningen eller tillate tvungen matt. I oppgaver betyr rødt kryss også prøv igjen.",
   },
   fi: {
+    ...fi,
     "Draw arrows": "Piirrä",
     Done: "Valmis",
     "Clear markings": "Poista merkinnät",
@@ -1834,6 +1864,7 @@ export const interfaceText = {
       "Vakava virhe, kuten kuningattaren menetys tai pakkomatin salliminen. Tehtävissä punainen rasti kehottaa myös yrittämään uudelleen.",
   },
   ro: {
+    ...ro,
     "Draw arrows": "Desenează",
     Done: "Gata",
     "Clear markings": "Șterge marcajele",
@@ -1930,6 +1961,7 @@ export const interfaceText = {
       "O eroare gravă precum pierderea damei sau permiterea unui mat forțat. La exerciții crucea roșie cere și o nouă încercare.",
   },
   hu: {
+    ...hu,
     "Draw arrows": "Rajzolás",
     Done: "Kész",
     "Clear markings": "Jelölések törlése",
@@ -2025,6 +2057,7 @@ export const interfaceText = {
       "Súlyos hiba, például vezérvesztés vagy kényszermatt engedése. A feladatokban a piros kereszt új próbát is jelez.",
   },
   tr: {
+    ...tr,
     "Draw arrows": "Çiz",
     Done: "Bitti",
     "Clear markings": "İşaretleri sil",
@@ -2120,6 +2153,7 @@ export const interfaceText = {
       "Veziri kaybetmek veya zorunlu mata izin vermek gibi ciddi bir hata. Alıştırmalarda kırmızı çarpı tekrar dene anlamına da gelir.",
   },
   el: {
+    ...el,
     "Draw arrows": "Σχεδίαση",
     Done: "Τέλος",
     "Clear markings": "Σβήσιμο σημαδιών",
@@ -2215,6 +2249,7 @@ export const interfaceText = {
       "Σοβαρό λάθος όπως απώλεια βασίλισσας ή αναγκαστικό ματ. Στις ασκήσεις ο κόκκινος σταυρός σημαίνει επίσης νέα προσπάθεια.",
   },
   id: {
+    ...id,
     "Draw arrows": "Gambar",
     Done: "Selesai",
     "Clear markings": "Hapus tanda",
@@ -2310,6 +2345,7 @@ export const interfaceText = {
       "Kesalahan besar seperti kehilangan menteri atau membiarkan lawan memaksa skakmat. Dalam latihan tanda silang merah juga berarti coba lagi.",
   },
   vi: {
+    ...vi,
     "Draw arrows": "Vẽ",
     Done: "Xong",
     "Clear markings": "Xóa dấu",
@@ -2405,6 +2441,7 @@ export const interfaceText = {
       "Lỗi nghiêm trọng như mất hậu hoặc để đối thủ chiếu hết bắt buộc. Trong bài tập dấu chéo đỏ cũng có nghĩa là thử lại.",
   },
   ja: {
+    ...ja,
     "Draw arrows": "描く",
     Done: "完了",
     "Clear markings": "印を消す",
@@ -2500,6 +2537,7 @@ export const interfaceText = {
       "クイーンを失ったり、強制メイトを許したりする大きなミス。練習では赤いバツは再挑戦の合図でもあります。",
   },
   ko: {
+    ...ko,
     "Draw arrows": "그리기",
     Done: "완료",
     "Clear markings": "표시 지우기",
@@ -2594,6 +2632,7 @@ export const interfaceText = {
       "퀸을 잃거나 강제 체크메이트를 허용하는 등 심각한 실수입니다. 연습에서 빨간 가위표는 다시 시도하라는 의미도 있습니다.",
   },
   zh: {
+    ...zh,
     "Draw arrows": "标注",
     Done: "完成",
     "Clear markings": "清除标注",
@@ -2688,6 +2727,7 @@ export const interfaceText = {
       "严重失误，例如丢后或让对手有机会强制将死。练习中的红叉也表示请重试。",
   },
   hi: {
+    ...hi,
     "Draw arrows": "बनाएँ",
     Done: "हो गया",
     "Clear markings": "निशान मिटाएँ",

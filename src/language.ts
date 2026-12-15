@@ -1,6 +1,16 @@
+import es from "./translations/es.json" with { type: "json" };
+import fr from "./translations/fr.json" with { type: "json" };
+import de from "./translations/de.json" with { type: "json" };
+import pt from "./translations/pt.json" with { type: "json" };
 import { useCallback, useEffect, useState } from "react";
 import { languages, interfaceText, type Language } from "./locales";
 export type { Language };
+const extra: Record<"es" | "fr" | "de" | "pt", Record<string, string>> = {
+  es,
+  fr,
+  de,
+  pt,
+};
 export function isLanguage(value: string | null): value is Language {
   return !!value && Object.hasOwn(languages, value);
 }
@@ -1754,8 +1764,13 @@ export function directTranslation(
     language === "fr" ||
     language === "de" ||
     language === "pt"
-  )
-    return messages[key]?.[language];
+  ) {
+    const pack = extra[language];
+    return (
+      messages[key]?.[language] ??
+      (Object.hasOwn(pack, key) ? pack[key] : undefined)
+    );
+  }
   const labels: Record<string, string> = interfaceText[language];
   return Object.hasOwn(labels, key) ? labels[key] : undefined;
 }
