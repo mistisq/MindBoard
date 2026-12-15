@@ -107,7 +107,7 @@ header {
 }
 nav {
   height: 100%;
-  gap: 22px;
+  gap: clamp(2px, 1vw, 16px);
 }
 nav button {
   height: 100%;
@@ -123,7 +123,7 @@ nav button.active {
 }
 .actions {
   gap: 6px;
-  margin-left: 50px;
+  margin-left: 0;
 }
 main {
   display: grid;
@@ -992,7 +992,6 @@ body:has(.setup[open]) {
   background: var(--surface);
   padding: 14px 5%;
   border-bottom: 1px solid var(--line);
-  flex-wrap: wrap;
 }
 .setupBar .brand {
   font-size: 29px;
@@ -1001,7 +1000,7 @@ body:has(.setup[open]) {
   order: -1;
   height: auto;
   margin: auto;
-  gap: clamp(2px, 1.6vw, 24px);
+  gap: clamp(2px, 0.8vw, 14px);
 }
 .setupBar .brand {
   order: -2;
@@ -2254,16 +2253,10 @@ dialog.studio {
   width: 100%;
   height: 100%;
 }
-.setupBar .themeLink,
 .welcomeRow button,
 .customClock button {
   background: var(--control);
   border: 1px solid #444950;
-}
-.setupBar .themeLink {
-  color: var(--accent);
-  padding-inline: 12px;
-  border-radius: 9px;
 }
 .setupBar .brand img {
   width: 38px;
@@ -2388,9 +2381,6 @@ dialog.studio {
   width: 18px;
 }
 @media (max-width: 930px) {
-  .setupBar .themeLink {
-    padding-inline: 4px;
-  }
   .sides,
   .preferences {
     gap: 6px;
@@ -2457,9 +2447,19 @@ dialog.settingsDrawer article {
   max-height: calc(100dvh - 24px);
   animation: none;
 }
-.gameMenu[open],
-dialog.settingsDrawer[open] {
+.gameMenu[open] {
   animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.settingsDrawer[open] {
+    animation: settingsEnter 180ms ease-out;
+  }
+  @keyframes settingsEnter {
+    from {
+      transform: translateX(36px);
+      opacity: 0;
+    }
+  }
 }
 .settingsDrawer .settings {
   justify-content: space-between;
@@ -2474,6 +2474,62 @@ dialog.settingsDrawer[open] {
 }
 .settingsDrawer .settings select {
   max-width: 60%;
+}
+
+@media (min-width: 1151px) and (max-width: 1350px) {
+  .bar,
+  .setupBar {
+    padding-inline: 3%;
+  }
+}
+@media (max-width: 1150px) {
+  .bar,
+  .setupBar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 3% 0;
+    gap: 4px;
+  }
+  .setupBar .brand {
+    margin-right: auto;
+  }
+  .bar nav,
+  .setupBar nav {
+    order: 3;
+    width: 100%;
+    height: 48px;
+    gap: 2px;
+    justify-content: space-evenly;
+  }
+  .bar nav button,
+  .setupBar nav button {
+    padding-inline: 4px;
+    gap: 5px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 650px) {
+  .bar nav,
+  .setupBar nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    height: auto;
+    align-items: stretch;
+  }
+  .bar nav button,
+  .setupBar nav button {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 6px 0;
+    font-size: clamp(10px, 3vw, 13px);
+    line-height: 1.15;
+    gap: 4px;
+  }
+  nav svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
 }
 
 .lessonPath {

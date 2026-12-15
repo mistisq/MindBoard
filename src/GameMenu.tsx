@@ -6,11 +6,9 @@ import {
   ArrowRightLeft,
   ArrowDownUp,
   Menu,
-  ScanEye,
   History,
   ChartColumn,
   Plus,
-  Palette,
   Settings,
   X,
 } from "lucide-react";
@@ -24,11 +22,9 @@ export function GameMenu({
   chooseTheme,
   newGame,
   flip,
-  customize,
   settings,
   transfer,
   myGames,
-  vision,
   profile,
 }: {
   t: (key: string) => string;
@@ -38,10 +34,8 @@ export function GameMenu({
   choose: (style: PieceStyle) => void;
   newGame: () => void;
   flip: () => void;
-  customize: () => void;
   settings: () => void;
   transfer: () => void;
-  vision: () => void;
   myGames: () => void;
   profile?: () => void;
 }) {
@@ -49,12 +43,10 @@ export function GameMenu({
   const dialog = useRef<HTMLDialogElement>(null);
   const actions = [
     [Plus, "New game", newGame],
-    [ScanEye, "Board vision", vision],
     [History, "My games", myGames],
     ...(profile ? [[ChartColumn, "My profile", profile] as const] : []),
     [ArrowDownUp, "Flip board", flip],
     [ArrowRightLeft, "Import / Export", transfer],
-    [Palette, "Themes", customize],
     [Settings, "Settings", settings],
   ] as const;
   return (

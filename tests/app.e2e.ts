@@ -413,6 +413,9 @@ test("menu scrolls independently and describes all move badges", async ({
   expect(
     await menu.evaluate((el) => innerWidth - el.getBoundingClientRect().right),
   ).toBeLessThanOrEqual(13);
+  await expect(
+    menu.getByRole("button", { name: /^(Board vision|Themes)$/ }),
+  ).toHaveCount(0);
   await menu.getByText("Icon guide").click();
   await expect(menu.locator(".guide .badge")).toHaveCount(7);
   await expect(menu.locator(".guide")).toContainText("serious error");
@@ -1138,7 +1141,10 @@ test("stages themes and keeps drag working without coordinates", async ({
   const studio = page.locator(".studio");
   async function open() {
     await page.getByTitle("Settings").click();
-    await page.getByRole("button", { name: "Themes" }).click();
+    await page
+      .locator(".settingsDrawer")
+      .getByRole("button", { name: "Themes" })
+      .click();
   }
   await open();
   await studio.getByText("Forest", { exact: true }).click();
@@ -1184,11 +1190,7 @@ test("applies and resets a sound from the mobile themes menu", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   const studio = page.locator(".studio");
   const open = async () => {
-    await page.getByTitle("Menu").click();
-    await page
-      .locator(".gameMenu")
-      .getByText("Themes", { exact: true })
-      .click();
+    await page.locator("header nav").getByText("Themes").click();
     await studio.getByText("Sounds", { exact: true }).click();
   };
   await open();
@@ -1233,7 +1235,10 @@ test("shares the dark palette and keeps piece dimensions across reference sets",
     });
   const before = await dimensions(knight);
   await page.getByTitle("Settings").click();
-  await page.getByRole("button", { name: "Themes" }).click();
+  await page
+    .locator(".settingsDrawer")
+    .getByRole("button", { name: "Themes" })
+    .click();
   const studio = page.locator(".studio");
   await studio.getByText("Pieces", { exact: true }).click();
   const sample = studio.locator(".sampleBoard svg").first();
@@ -1263,7 +1268,17 @@ test("keeps setup choices across settings and themes and starts a custom clock",
   await minutes.fill("0");
   await expect(setup.getByText("White", { exact: true })).toBeDisabled();
   await minutes.fill("7");
+  await expect(setup.getByText("Themes")).toHaveCSS("border-top-width", "0px");
+  await setup.getByText("Board vision").click();
+  await expect(page.locator(".vision")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(minutes).toHaveValue("7");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await setup.getByText("Settings").click();
+  await expect(page.locator(".settingsDrawer")).toHaveCSS(
+    "animation-name",
+    "settingsEnter",
+  );
   await expect(setup).toBeVisible();
   await expect(page.locator(".settingsDrawer")).toBeVisible();
   expect(
