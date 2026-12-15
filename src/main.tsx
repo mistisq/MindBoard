@@ -13,7 +13,8 @@ import { useEndless, EndlessPanel } from "./Endless";
 import { themes } from "../chess/endless";
 import { SoundSettings } from "./SoundSettings";
 import { Setup, Languages } from "./Setup";
-import { boards, savedTheme, type Theme } from "./themes";
+import { ThemeStudio } from "./ThemeStudio";
+import { boards, savedCoordinates, savedTheme, type Theme } from "./themes";
 import {
   startClock,
   remaining,
@@ -136,16 +137,18 @@ function App() {
   const levels = bots.map((b) => t(b.name) + " · " + b.elo);
   levels.push(t("My twin"));
   const [pieceStyle, setPieceStyle] = useState(savedStyle);
+  const [coordinates, setCoordinates] = useState(savedCoordinates);
   const [theme, setTheme] = useState<Theme>(savedTheme);
   useEffect(() => {
     try {
       localStorage.setItem("mistichess.coach", mentor.name);
       localStorage.setItem("mistichess.pieces", pieceStyle);
       localStorage.setItem("mistichess.board", theme);
+      localStorage.setItem("mistichess.coordinates", String(coordinates));
     } catch {
       /* Session-only when storage is blocked. */
     }
-  }, [theme, pieceStyle, mentor]);
+  }, [theme, pieceStyle, mentor, coordinates]);
   const [experimental, setExperimental] = useState(() => {
     try {
       return localStorage.getItem("mistichess.insights") === "true";
@@ -947,6 +950,7 @@ function App() {
               chooseTheme={setTheme}
               newGame={() => show("New game")}
               flip={() => setFlip(!flip)}
+              customize={() => show("Themes")}
               settings={() => show("Settings")}
               transfer={io}
               profile={profileEnabled ? () => show("My profile") : undefined}
@@ -964,6 +968,7 @@ function App() {
         <section ref={boardSection}>
           {player(true)}
           <Board
+            coordinates={coordinates}
             key={[mode, id, taskIndex, game.start, game.result].join("-")}
             board={board}
             history={history}
@@ -1539,7 +1544,22 @@ function App() {
           )}
         </aside>
       </main>
-      {vision ? (
+      {modal === "Themes" ? (
+        <ThemeStudio
+          t={t}
+          flip={flip}
+          enabled={sound}
+          toggleSound={toggleSound}
+          initial={{ theme, pieceStyle, coordinates }}
+          close={() => show("")}
+          apply={(value) => {
+            setTheme(value.theme);
+            setPieceStyle(value.pieceStyle);
+            setCoordinates(value.coordinates);
+            show("");
+          }}
+        />
+      ) : vision ? (
         <Vision
           t={t}
           pieceStyle={pieceStyle}
@@ -1675,6 +1695,9 @@ function App() {
                       ))}
                     </select>
                   </p>
+                  <button className="primary" onClick={() => show("Themes")}>
+                    {t("Themes")}
+                  </button>
                   <button onClick={toggleSound}>
                     {t(sound ? "Sound on" : "Sound off")}
                   </button>

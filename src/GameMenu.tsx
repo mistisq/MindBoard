@@ -10,6 +10,7 @@ import {
   History,
   ChartColumn,
   Plus,
+  Palette,
   Settings,
   X,
 } from "lucide-react";
@@ -23,6 +24,7 @@ export function GameMenu({
   chooseTheme,
   newGame,
   flip,
+  customize,
   settings,
   transfer,
   myGames,
@@ -36,6 +38,7 @@ export function GameMenu({
   choose: (style: PieceStyle) => void;
   newGame: () => void;
   flip: () => void;
+  customize: () => void;
   settings: () => void;
   transfer: () => void;
   vision: () => void;
@@ -51,6 +54,7 @@ export function GameMenu({
     ...(profile ? [[ChartColumn, "My profile", profile] as const] : []),
     [ArrowDownUp, "Flip board", flip],
     [ArrowRightLeft, "Import / Export", transfer],
+    [Palette, "Themes", customize],
     [Settings, "Settings", settings],
   ] as const;
   return (

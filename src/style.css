@@ -1985,3 +1985,366 @@ dialog.vision {
   border-radius: 14px;
   outline: 2px solid #337375;
 }
+
+/* Theme studio */
+dialog.studio {
+  color-scheme: dark;
+  --edge: #34383d;
+  --surface: #1e2124;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: #16181a;
+  color: #abb2bc;
+  font-size: 13px;
+}
+.studioTop {
+  background: var(--surface);
+  border-bottom: 1px solid var(--edge);
+}
+.studioTop > div,
+.studioBody {
+  width: min(90%, 1210px);
+  margin: auto;
+}
+.studioTop > div,
+.studioTop strong,
+.themeTabs,
+.themeFooter,
+.themeFooter label,
+.soundIntro,
+.eventSound,
+.eventSound label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.studioTop > div {
+  height: 72px;
+  font-size: 17px;
+  gap: 20px;
+}
+.studioTop strong {
+  font-size: 20px;
+  color: #f6f7f8;
+  border-right: 1px solid var(--edge);
+  padding-right: 20px;
+  letter-spacing: -0.5px;
+}
+.studioTop strong svg {
+  width: 26px;
+  height: 26px;
+  color: #4ca371;
+  fill: currentColor;
+}
+.studio button,
+.eventSound label {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 7px;
+}
+.studio button:hover:enabled,
+.eventSound label:hover {
+  background: #2d3236;
+  color: white;
+}
+.studioTop button {
+  margin-left: auto;
+  border: 1px solid var(--edge);
+}
+.studio button svg,
+.eventSound svg {
+  width: 16px;
+  height: 16px;
+}
+.studioBody {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  padding: 30px 0;
+}
+.themePreview,
+.themePanel {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+.themePreview {
+  padding: 22px 22px 18px;
+  text-align: center;
+}
+.sampleBoard {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  margin-bottom: 24px;
+}
+.sampleBoard > div {
+  position: relative;
+}
+.sampleBoard > div:first-child {
+  border-top-left-radius: 7px;
+}
+.sampleBoard > div:nth-child(8) {
+  border-top-right-radius: 7px;
+}
+.sampleBoard > div:nth-child(57) {
+  border-bottom-left-radius: 7px;
+}
+.sampleBoard > div:last-child {
+  border-bottom-right-radius: 7px;
+}
+.sampleBoard span {
+  position: absolute;
+  inset: 3%;
+  display: grid;
+  place-items: center;
+}
+.sampleBoard svg {
+  width: 100%;
+  height: 100%;
+}
+.sampleBoard small {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: #969fab;
+  font-size: 11px;
+  inset: 0;
+}
+.sampleBoard .north {
+  bottom: 100%;
+  top: -22px;
+}
+.sampleBoard .south {
+  top: 100%;
+  bottom: -22px;
+}
+.sampleBoard .east {
+  left: 100%;
+  right: -22px;
+}
+.sampleBoard .west {
+  right: 100%;
+  left: -22px;
+}
+.themePanel {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: 0;
+  height: 100%;
+  contain: size;
+}
+.themeTabs,
+.themeFooter {
+  padding: 0 19px;
+  border-bottom: 1px solid var(--edge);
+  gap: 6px;
+}
+.themeTabs button {
+  border-radius: 0;
+  height: 51px;
+  border-bottom: 2px solid transparent;
+}
+.themeTabs [aria-pressed="true"] {
+  color: white;
+  border-color: #569369;
+}
+.themeOptions {
+  overflow: auto;
+  padding: 18px 19px;
+  scrollbar-width: thin;
+  scrollbar-color: #464b51 transparent;
+}
+.themeIntro {
+  margin-bottom: 14px;
+}
+.themeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+.themeGrid button {
+  border: 1px solid var(--edge);
+  padding: 9px 2px;
+  gap: 5px;
+  flex-direction: column;
+  font-size: 12px;
+  border-radius: 9px;
+}
+.themeGrid [aria-pressed="true"] {
+  border-color: #60996d;
+  box-shadow: inset 0 0 0 1px #60996d;
+  background: #272e2c;
+  color: #fff;
+}
+.themeGrid span {
+  height: min(4.56vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 7px;
+}
+.themeGrid .knights {
+  display: flex;
+  width: 94%;
+  justify-content: center;
+}
+.knights svg {
+  width: 50%;
+  height: 100%;
+}
+.themeFooter {
+  grid-row: 4;
+  min-height: 62px;
+  border-top: 1px solid var(--edge);
+  border-bottom: 0;
+}
+.themeFooter label,
+.soundIntro span,
+.eventSound div {
+  margin-right: auto;
+}
+.themeFooter input {
+  width: 16px;
+  height: 16px;
+  accent-color: #538b65;
+  margin: 0;
+}
+.themeFooter button:last-child,
+.themeFooter button:last-child:hover {
+  color: white;
+  background: #477c58;
+}
+.themeFooter button:last-child:hover {
+  background: #528f66;
+}
+.eventSound {
+  border-top: 1px solid var(--edge);
+  padding: 16px 0;
+  color: white;
+  font-size: 15px;
+}
+.eventSound small {
+  display: block;
+  color: #abb2bc;
+  margin-top: 3px;
+}
+.soundIntro {
+  margin-bottom: 14px;
+}
+.eventSound label {
+  position: relative;
+  border: 1px solid var(--edge);
+  cursor: pointer;
+}
+.eventSound input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.eventSound label:focus-within {
+  outline: 2px solid white;
+}
+.studio [role="alert"] {
+  padding: 8px 18px;
+  color: #ffb09c;
+}
+@media (max-width: 900px) {
+  .studioBody,
+  .studioTop > div {
+    width: 95%;
+  }
+  .studioBody {
+    gap: 14px;
+  }
+  .themeOptions,
+  .themeFooter {
+    padding: 10px;
+  }
+  .themeGrid {
+    gap: 6px;
+  }
+  .themeGrid button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 740px) {
+  .studioBody {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    padding: 12px 0;
+  }
+  .studioTop > div {
+    height: 54px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .studioTop strong {
+    font-size: 16px;
+    padding-right: 8px;
+    gap: 4px;
+  }
+  .studioTop button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .themePreview {
+    display: grid;
+    justify-items: center;
+    padding: 18px 0 8px;
+    font-size: 12px;
+  }
+  .sampleBoard {
+    width: min(32dvh, 75vw);
+    margin-bottom: 18px;
+  }
+  .themePanel {
+    contain: none;
+    height: auto;
+  }
+  .themeOptions {
+    max-height: max(150px, calc(68dvh - 252px));
+  }
+  .themeGrid span {
+    height: min(11vw, 50px);
+  }
+  .themeFooter {
+    flex-wrap: wrap;
+    padding: 6px;
+    min-height: 50px;
+  }
+  .themeTabs button {
+    height: 43px;
+  }
+  .eventSound {
+    gap: 2px;
+    padding: 9px 0;
+  }
+  .eventSound label {
+    padding: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .themeOptions,
+  .sampleBoard span {
+    animation: appear 180ms ease-out;
+  }
+  .sampleBoard > div,
+  .board > button {
+    transition: background-color 210ms ease;
+  }
+  .studio button {
+    transition:
+      background-color 160ms,
+      border-color 160ms,
+      color 160ms,
+      transform 110ms;
+  }
+}

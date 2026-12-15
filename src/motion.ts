@@ -14,7 +14,7 @@ export function animateMoves(
   const unit = (flip ? -1 : 1) * 12.5;
   function slide(from: string, to: string, delay: number) {
     const piece = grid.querySelector<HTMLElement>(
-      `button[title="${to}"] > span`,
+      `button[data-square="${to}"] > span`,
     );
     if (!piece) return;
 
