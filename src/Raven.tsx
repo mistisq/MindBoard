@@ -1,4 +1,4 @@
-import { symbols, type Mood } from "./reaction";
+import { pose, symbols, type Mood } from "./reaction";
 
 function Wing({ raised = false, mirror = false }) {
   return (
@@ -29,7 +29,8 @@ function Wing({ raised = false, mirror = false }) {
   );
 }
 
-export function Raven({ mood = "calm" }: { mood?: Mood }) {
+export function Raven({ mood: reaction = "calm" }: { mood?: Mood }) {
+  const mood = pose(reaction);
   const win = mood === "win",
     shock = mood === "shocked",
     reading = mood === "book";
@@ -41,7 +42,7 @@ export function Raven({ mood = "calm" }: { mood?: Mood }) {
       data-mood={mood}
       viewBox="0 0 160 150"
       role="img"
-      aria-label={`Raven ${symbols[mood]} ${mood}`}
+      aria-label={`Raven ${symbols[reaction]} ${mood}`}
       stroke="#10151b"
       strokeWidth="1.8"
       strokeLinejoin="round"
@@ -169,7 +170,7 @@ export function Raven({ mood = "calm" }: { mood?: Mood }) {
         <rect x="99" y="128" width="33" height="5" rx="2" />
         <path d="M101 133H130Q131 137 135 139V142H96V139Q100 137 101 133M96 142H135V147H96Z" />
       </g>
-      {symbols[mood] && (
+      {symbols[reaction] && (
         <text
           x={win || mood === "brilliant" ? 114 : 126}
           y="33"
@@ -181,7 +182,7 @@ export function Raven({ mood = "calm" }: { mood?: Mood }) {
             shock || mood === "loss" ? "#ff847f" : tilt ? "#ffc06b" : "#26c89a"
           }
         >
-          {symbols[mood]}
+          {symbols[reaction]}
         </text>
       )}
     </svg>

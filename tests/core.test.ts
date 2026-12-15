@@ -359,7 +359,7 @@ it("keeps new interface translations aligned and falls back for missing text", (
 });
 
 import { createEvaluations } from "../src/evaluations";
-import { reaction, inBook, mateReaction } from "../src/reaction";
+import { pose, reaction, inBook, mateReaction } from "../src/reaction";
 it("reuses previous positions at the same depth and retries failed searches", async () => {
   const run = createEvaluations();
   const search = vi.fn(async (fens: string[]) =>
@@ -431,7 +431,7 @@ it("distinguishes risk from a forced back-rank loss", () => {
   });
   expect(g.motifs).toContain("back-rank threat");
   expect(g.label).toBe("Blunder");
-  expect(reaction("Inaccuracy")).toBe("curious");
+  expect(pose(reaction("Inaccuracy"))).toBe("concerned");
 });
 
 import { causeOf, withInsights } from "../chess/insights";
@@ -890,4 +890,12 @@ it("recognizes opening positions and checkmate from the player's side", () => {
   expect(reaction("Best", true)).toBe("book");
   expect(mateReaction("w", "b")).toBe("win");
   expect(mateReaction("b", "b")).toBe("loss");
+});
+
+it("shares raven poses and reserves the thinking pose for borderline moves", () => {
+  expect(pose(reaction("Great"))).toBe("brilliant");
+  expect(pose(reaction("Mistake"))).toBe(pose(reaction("Inaccuracy")));
+  expect(reaction("Good", false, { loss: 24, swing: 2.9 })).toBe("calm");
+  expect(reaction("Good", false, { loss: 25, swing: 2 })).toBe("curious");
+  expect(reaction("Good", false, { loss: 22, swing: 3 })).toBe("curious");
 });

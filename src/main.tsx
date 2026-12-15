@@ -408,9 +408,17 @@ function App() {
         ? answer.attempt.correct
           ? answer.attempt.result.san.endsWith("#")
             ? "win"
-            : reaction(answer.attempt.result.label, answer.attempt.book)
-          : "concerned"
-        : reaction(learner?.label, learner?.book);
+            : reaction(
+                answer.attempt.result.label,
+                answer.attempt.book,
+                answer.attempt.result,
+              )
+          : answer.attempt.result.label === "Blunder"
+            ? "shocked"
+            : answer.attempt.result.label === "Inaccuracy"
+              ? "inaccurate"
+              : "concerned"
+        : reaction(learner?.label, learner?.book, learner);
   const timed = clock && !mode && pos === n;
   const running = timed && !over;
   function flag(timer: Clock) {
