@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 async function move(page: Page, a: string, b: string) {
   for (const s of [a, b])
     await page.locator('.board [title="' + s + '"]').click();
@@ -1211,9 +1211,10 @@ test("shares the dark palette and keeps piece dimensions across reference sets",
     "rgb(30, 33, 36)",
   );
   const knight = page.locator('[data-square="b1"] svg');
-  const dimensions = async (locator: import("@playwright/test").Locator) =>
+  // Measure the CSS box independently of the animated preview translation.
+  const dimensions = (locator: Locator) =>
     locator.evaluate((el) => {
-      const { width, height } = el.getBoundingClientRect();
+      const { width, height } = getComputedStyle(el);
       return [width, height];
     });
   const before = await dimensions(knight);
