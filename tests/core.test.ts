@@ -12,6 +12,8 @@ import {
   attempt,
   courses,
   lessonIds,
+  openings,
+  endgames,
   puzzleIds,
   verifyAttempt,
 } from "../chess/learning";
@@ -331,18 +333,19 @@ it("keeps Russian and English key sets identical without fallback", () => {
   }
 });
 
-it("reports missing direct translations in both catalog formats", () => {
-  expect(missingKeys("en")).toEqual([]);
-  for (const language of ["es", "it"] as const) {
-    expect(missingKeys(language)).not.toContain("Play");
-    const missing = new Set(missingKeys(language));
+it.each(Object.keys(languages))(
+  "covers all messages and preserves board references in %s",
+  (code) => {
+    if (!isLanguage(code)) throw Error(code);
+    expect(missingKeys(code)).toEqual([]);
+    const references = (text: string) =>
+      text.match(/\{square\}|[a-h][1-8]/g)?.sort() ?? [];
     for (const key of englishKeys) {
-      expect(missing.has(key), key).toBe(
-        !directTranslation(language, key)?.trim(),
-      );
+      const value = directTranslation(code, key);
+      expect(references(value ?? ""), key).toEqual(references(key));
     }
-  }
-});
+  },
+);
 
 it("keeps new interface translations aligned and falls back for missing text", () => {
   expect(Object.keys(languages)).toHaveLength(25);
@@ -671,6 +674,16 @@ describe("history twin", () => {
 });
 
 import { lessonTasks } from "../chess/lessonTasks";
+
+it("keeps Adventure and Mastery lessons and supplementary tasks separate", () => {
+  expect([...openings, ...endgames].sort((a, b) => a - b)).toEqual(lessonIds);
+  const adventure = new Set(
+    openings.flatMap(lessonTasks).map((task) => task.key),
+  );
+  expect(
+    endgames.flatMap(lessonTasks).filter((task) => adventure.has(task.key)),
+  ).toEqual([]);
+});
 import { solve, readProgress } from "../src/lessonProgress";
 
 it("uses distinct original positions and only the documented gaps", () => {

@@ -69,7 +69,7 @@ export function BeginnerPanel({
         <small>
           {t("Beginner")} · {solved.length}/{basics.length} {t("Completed")}
         </small>
-        <h2>
+        <h2 key={lesson.key}>
           <span className="samplePiece">
             <Piece style={style} type={lesson.piece} color="w" />
           </span>
@@ -77,7 +77,9 @@ export function BeginnerPanel({
         </h2>
         <p>{t(lesson.rule)}</p>
         <div className="objective" aria-live="polite">
-          <strong>{done ? t("Well played!") : t(lesson.goal)}</strong>
+          <strong key={lesson.key + done}>
+            {done ? t("Well played!") : t(lesson.goal)}
+          </strong>
           {done && <p>{t(lesson.why)}</p>}
           {message && <p>{t(message)}</p>}
         </div>
