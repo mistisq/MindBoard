@@ -54,7 +54,7 @@ import {
   ChevronRight,
   Plus,
   X,
-  ChessKnight,
+  Palette,
   UserRound,
   MessageCircleQuestion,
   History,
@@ -69,7 +69,8 @@ import { FrameMeter } from "./FrameMeter";
 import { Board } from "./Board";
 import { useGameGrades } from "./gameGrades";
 import { BotIcon } from "./BotIcon";
-import { Owl, reaction, coaches, savedCoach } from "./Owl";
+import { Raven } from "./Raven";
+import { reaction, mateReaction, inBook } from "./reaction";
 import {
   initial,
   maxPlies,
@@ -115,7 +116,7 @@ type ArchivedReview = Pick<SavedGame, "color" | "level" | "submittedPlies"> & {
 
 type Answer = {
   guidance?: Guidance;
-  attempt?: { result: Grade; correct: boolean };
+  attempt?: { result: Grade; correct: boolean; book: boolean };
   text?: string;
   notice?: string;
   target?: string;
@@ -129,7 +130,6 @@ const tabs = ["Play", "Puzzles", "Lessons", "Review"];
 
 function App() {
   const { language, setLanguage, t } = useLanguage();
-  const [mentor, setMentor] = useState(savedCoach);
   const levels = bots.map((b) => t(b.name) + " · " + b.elo);
   levels.push(t("My twin"));
   const [pieceStyle, setPieceStyle] = useState(savedStyle);
@@ -137,14 +137,14 @@ function App() {
   const [theme, setTheme] = useState<Theme>(savedTheme);
   useEffect(() => {
     try {
-      localStorage.setItem("mistichess.coach", mentor.name);
+      localStorage.removeItem("mistichess.coach");
       localStorage.setItem("mistichess.pieces", pieceStyle);
       localStorage.setItem("mistichess.board", theme);
       localStorage.setItem("mistichess.coordinates", String(coordinates));
     } catch {
       /* Session-only when storage is blocked. */
     }
-  }, [theme, pieceStyle, mentor, coordinates]);
+  }, [theme, pieceStyle, coordinates]);
   const [experimental, setExperimental] = useState(() => {
     try {
       return localStorage.getItem("mistichess.insights") === "true";
@@ -169,7 +169,7 @@ function App() {
   const [depth, setDepth] = useState(8);
   const [configured, configure] = useState(false);
   const [fps, setFps] = useState(false);
-  const [reviewed, setReviewed] = useState<Grade>();
+  const [reviewed, setReviewed] = useState<Grade & { book: boolean }>();
   const [feedback, enable] = useState(true);
   const [check, verify] = useState<Game>();
   const [variation, preview] = useState(0);
@@ -241,6 +241,16 @@ function App() {
   const [modal, show] = useState("Welcome!"),
     [input, edit] = useState(""),
     [error, fail] = useState("");
+  const [setupOrigin, setSetupOrigin] = useState("");
+  const settingUp = modal === "Welcome!" || modal === "New game";
+  function openSetupPanel(panel: "Themes" | "Settings") {
+    setSetupOrigin(modal);
+    show(panel);
+  }
+  function closePanel() {
+    show(setupOrigin);
+    setSetupOrigin("");
+  }
   const [ply, seek] = useState<number>(),
     [hint, setHint] = useState(0),
     [query, ask] = useState("");
@@ -339,9 +349,12 @@ function App() {
   const submitted = useMemo(
     () =>
       !mode && check === match && pos === n && (feedback || plan) && live?.last
-        ? gameGrade(live.last, level)
+        ? {
+            ...gameGrade(live.last, level),
+            book: inBook(liveMatch.history[n - 1]),
+          }
         : undefined,
-    [mode, check, match, pos, n, feedback, plan, live, level],
+    [mode, check, match, pos, n, feedback, plan, live, level, liveMatch],
   );
   const learner = submitted ?? reviewed;
   const plannedMove = plan && learner ? history[plan.ply - 1] : undefined;
@@ -388,11 +401,16 @@ function App() {
     !!current.result ||
     pos >= maxPlies;
   const intro = !answerText && !busy && !mode && !n;
-  const mood = answer.attempt
-    ? answer.attempt.correct
-      ? reaction(answer.attempt.result.label)
-      : "concerned"
-    : reaction(learner?.label);
+  const mood =
+    !mode && pos === n && board.isCheckmate()
+      ? mateReaction(board.turn(), side)
+      : answer.attempt
+        ? answer.attempt.correct
+          ? answer.attempt.result.san.endsWith("#")
+            ? "win"
+            : reaction(answer.attempt.result.label, answer.attempt.book)
+          : "concerned"
+        : reaction(learner?.label, learner?.book);
   const timed = clock && !mode && pos === n;
   const running = timed && !over;
   function flag(timer: Clock) {
@@ -442,7 +460,6 @@ function App() {
   const vision = modal === "Board vision";
   const thinking =
     !vision && !mode && pos === n && !over && side !== board.turn();
-  const companion = mentor.animal !== "owl";
   const step = Math.floor(n / 2);
   const taskNumber = supplement
     ? taskIndex
@@ -499,6 +516,7 @@ function App() {
   });
   const jumpTo = useCallback((p: number) => latestJump.current(p), []);
   function start(g = initial, color: Color = "w", minutes = 0) {
+    setSetupOrigin("");
     choices.current = {};
     learnerMoves.current = {};
     setMinutes(minutes);
@@ -721,7 +739,13 @@ function App() {
         if (next.moves[n + 1]) playMove(next.moves[n + 1]);
         setPractice(next);
       }
-      respond({ attempt: { result, correct: !!next } });
+      respond({
+        attempt: {
+          result,
+          correct: !!next,
+          book: !!next && inBook(replayWithHistory(next).history[n]),
+        },
+      });
     } catch {
       if (!ctrl.signal.aborted)
         respond({ text: "Could not verify this move. Try again." });
@@ -890,6 +914,12 @@ function App() {
           {t(tabs[i])}
         </button>
       ))}
+      {setup && (
+        <button className="themeLink" onClick={() => openSetupPanel("Themes")}>
+          <Palette />
+          {t("Themes")}
+        </button>
+      )}
     </nav>
   );
   const [light, dark] = boards[theme];
@@ -902,7 +932,7 @@ function App() {
       <header>
         <div className="bar">
           <div className="brand">
-            <ChessKnight />
+            <img src="/raven.svg" alt="" />
             MistiChess
           </div>
           {navigation(false)}
@@ -1140,18 +1170,14 @@ function App() {
               play={(day) => nextEndless(endless.filter, day)}
             />
           )}
-          <article className={companion ? "coach companion" : "coach"}>
+          <article className="coach">
             <h2>
               <Sparkles />
               {t(mode === 3 ? "Game review" : "AI Coach")}
-              {companion && <span className="coachName">{mentor.name}</span>}
-              {(!intro || companion) && (
-                <span className="coachFace">
-                  <Owl coach={mentor} mood={mood} />
-                </span>
-              )}
+              <span className="coachFace">
+                <Raven mood={mood} />
+              </span>
             </h2>
-            {intro && !companion && <Owl coach={mentor} />}
             <div
               className={
                 answer.attempt?.correct === false
@@ -1372,21 +1398,6 @@ function App() {
                 {t("Retry analysis")}
               </button>
             )}
-            <div className="mentorPicker">
-              <label>
-                {t("AI Coach")}
-                <select
-                  value={mentor.name}
-                  onChange={(e) => setMentor(coaches[e.target.selectedIndex])}
-                >
-                  {coaches.map((c) => (
-                    <option key={c.name} value={c.name}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
           </article>
           <article className="history">
             <h2>
@@ -1506,34 +1517,16 @@ function App() {
           )}
         </aside>
       </main>
-      {modal === "Themes" ? (
-        <ThemeStudio
-          t={t}
-          flip={flip}
-          enabled={sound}
-          toggleSound={toggleSound}
-          initial={{ theme, pieceStyle, coordinates }}
-          close={() => show("")}
-          apply={(value) => {
-            setTheme(value.theme);
-            setPieceStyle(value.pieceStyle);
-            setCoordinates(value.coordinates);
-            show("");
-          }}
-        />
-      ) : vision ? (
-        <Vision
-          t={t}
-          pieceStyle={pieceStyle}
-          close={() => {
-            show("");
-            viewClock(!mode && pos === n);
-          }}
-        />
-      ) : modal === "Welcome!" || modal === "New game" ? (
+      {(settingUp || setupOrigin) && (
         <Setup
+          visible={settingUp}
           navigation={navigation(true)}
-          welcome={modal === "Welcome!"}
+          settings={() => openSetupPanel("Settings")}
+          coordinates={coordinates}
+          toggleCoordinates={() => setCoordinates(!coordinates)}
+          sound={sound}
+          toggleSound={toggleSound}
+          welcome={(setupOrigin || modal) === "Welcome!"}
           t={t}
           languages={languages}
           difficulty={
@@ -1558,12 +1551,38 @@ function App() {
           close={() => show("")}
           start={(color, minutes) => start(initial, color, minutes)}
         />
+      )}
+      {modal === "Themes" ? (
+        <ThemeStudio
+          t={t}
+          flip={flip}
+          enabled={sound}
+          toggleSound={toggleSound}
+          initial={{ theme, pieceStyle, coordinates }}
+          close={closePanel}
+          apply={(value) => {
+            setTheme(value.theme);
+            setPieceStyle(value.pieceStyle);
+            setCoordinates(value.coordinates);
+            closePanel();
+          }}
+        />
+      ) : vision ? (
+        <Vision
+          t={t}
+          pieceStyle={pieceStyle}
+          close={() => {
+            show("");
+            viewClock(!mode && pos === n);
+          }}
+        />
       ) : (
+        !settingUp &&
         modal && (
           <div
             className="veil"
             onMouseDown={(e) => {
-              if (e.target === e.currentTarget) show("");
+              if (e.target === e.currentTarget) closePanel();
             }}
           >
             <article
@@ -1573,13 +1592,12 @@ function App() {
               <h2>
                 {t(modal)}
                 <span className="spacer" />
-                <button title={t("Close")} onClick={() => show("")}>
+                <button title={t("Close")} onClick={closePanel}>
                   <X />
                 </button>
               </h2>
               {modal === "My profile" && profileEnabled ? (
                 <MyProfile
-                  mentor={mentor}
                   experimental={experimental}
                   explain={explain}
                   t={t}

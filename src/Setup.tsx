@@ -1,12 +1,25 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { X } from "lucide-react";
-import { BotIcon } from "./BotIcon";
+import {
+  X,
+  Settings,
+  Infinity as Unlimited,
+  Zap,
+  Timer,
+  Hourglass,
+  Shuffle,
+  Plus,
+} from "lucide-react";
 import { controls } from "../chess/clock";
 import { Piece, styles, type PieceStyle } from "./Piece";
 import { boards, themes, type Theme } from "./themes";
 import { languages } from "./locales";
 import { isLanguage, type Language } from "./language";
 
+const timeIcons = { Unlimited, Bullet: Zap, Blitz: Timer, Rapid: Hourglass };
+function timeIcon(name: keyof typeof timeIcons) {
+  const Icon = timeIcons[name];
+  return <Icon aria-hidden />;
+}
 export function Languages({
   value,
   change,
@@ -55,6 +68,12 @@ export function BoardPicker({
 }
 
 export function Setup({
+  visible,
+  settings,
+  coordinates,
+  toggleCoordinates,
+  sound,
+  toggleSound,
   navigation,
   welcome,
   t,
@@ -67,6 +86,12 @@ export function Setup({
   close,
   start,
 }: {
+  visible: boolean;
+  settings: () => void;
+  coordinates: boolean;
+  toggleCoordinates: () => void;
+  sound: boolean;
+  toggleSound: () => void;
   navigation: ReactNode;
   welcome: boolean;
   t: (key: string) => string;
@@ -81,9 +106,17 @@ export function Setup({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    ref.current?.showModal();
-  }, []);
+    if (visible) ref.current?.showModal();
+    else ref.current?.close();
+  }, [visible]);
   const [minutes, setMinutes] = useState<number>(0);
+  const [custom, setCustom] = useState(false);
+  const [duration, setDuration] = useState("15");
+  const invalid =
+    custom &&
+    (!Number.isInteger(Number(duration)) ||
+      Number(duration) < 1 ||
+      Number(duration) > 180);
   const back = ["r", "n", "b", "q", "k", "b", "n", "r"] as const;
   return (
     <dialog
@@ -94,7 +127,7 @@ export function Setup({
     >
       <div className="setupBar">
         <div className="brand">
-          <BotIcon elo={2400} />
+          <img src="/raven.svg" alt="" />
           MistiChess
         </div>
         {languages}
@@ -119,8 +152,15 @@ export function Setup({
                 <span
                   key={i}
                   className={(row + file) % 2 ? "dark" : "light"}
-                  style={{ background: boards[theme][(row + file) % 2] }}
+                  style={{
+                    background: boards[theme][(row + file) % 2],
+                    color: boards[theme][1 - ((row + file) % 2)],
+                  }}
                 >
+                  {coordinates && file === 0 && <small>{8 - row}</small>}
+                  {coordinates && row === 7 && (
+                    <small className="file">{"abcdefgh"[file]}</small>
+                  )}
                   {type && (
                     <Piece
                       style={style}
@@ -148,9 +188,27 @@ export function Setup({
               </select>
             </label>
           </div>
+          <div className="preferences">
+            <button
+              role="switch"
+              aria-checked={coordinates}
+              onClick={toggleCoordinates}
+            >
+              {t("Coordinates")}
+            </button>
+            <button role="switch" aria-checked={sound} onClick={toggleSound}>
+              {t("Sounds")}
+            </button>
+          </div>
         </div>
         <div className="setupOptions">
-          <h1 id="setup-title">{t(welcome ? "Welcome!" : "New game")}</h1>
+          <div className="welcomeRow">
+            <h1 id="setup-title">{t(welcome ? "Welcome!" : "New game")}</h1>
+            <button onClick={settings}>
+              <Settings />
+              {t("Settings")}
+            </button>
+          </div>
           <div className="opponent">
             {t("Opponent difficulty")}
             {difficulty}
@@ -160,13 +218,37 @@ export function Setup({
             {controls.map((c) => (
               <button
                 key={c.name}
-                aria-pressed={minutes === c.minutes}
-                onClick={() => setMinutes(c.minutes)}
+                aria-pressed={!custom && minutes === c.minutes}
+                onClick={() => {
+                  setCustom(false);
+                  setMinutes(c.minutes);
+                }}
               >
-                {t(c.name)}
+                <span>{t(c.name)}</span>
+                {timeIcon(c.name)}
                 <strong>{c.minutes ? c.minutes + " + 0" : "∞"}</strong>
               </button>
             ))}
+          </div>
+          <div className="customClock">
+            {custom && (
+              <label>
+                <input
+                  aria-label={t("Custom")}
+                  type="number"
+                  min="1"
+                  max="180"
+                  value={duration}
+                  onChange={(e) => setDuration(e.target.value)}
+                  aria-invalid={invalid}
+                />{" "}
+                min {invalid && "(1–180)"}
+              </label>
+            )}
+            <button aria-pressed={custom} onClick={() => setCustom(!custom)}>
+              <Plus />
+              {t("Custom")}
+            </button>
           </div>
           <p>
             {t(
@@ -176,10 +258,32 @@ export function Setup({
             )}
           </p>
           <div className="sides">
-            {(["w", "b"] as const).map((color) => (
-              <button key={color} onClick={() => start(color, minutes)}>
-                <Piece style={style} color={color} type="k" />
-                {t(color === "w" ? "White" : "Black")}
+            {(["w", "random", "b"] as const).map((color) => (
+              <button
+                key={color}
+                disabled={invalid}
+                onClick={() =>
+                  start(
+                    color === "random"
+                      ? Math.random() < 0.5
+                        ? "w"
+                        : "b"
+                      : color,
+                    custom ? Number(duration) : minutes,
+                  )
+                }
+              >
+                {color === "random" ? (
+                  <>
+                    <Shuffle />
+                    {t("Random side")}
+                  </>
+                ) : (
+                  <>
+                    <Piece style={style} color={color} type="k" />
+                    {t(color === "w" ? "White" : "Black")}
+                  </>
+                )}
               </button>
             ))}
           </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Chess, SQUARES } from "chess.js";
-import { ArrowLeft, ChessRook, Play, Upload, RotateCcw } from "lucide-react";
+import { ArrowLeft, Play, Upload, RotateCcw } from "lucide-react";
 import { Piece, pieceSets, colorSets, type PieceStyle } from "./Piece";
 import { boards, themes, type Theme } from "./themes";
 import {
@@ -150,7 +150,7 @@ export function ThemeStudio({
       <div className="studioTop">
         <div>
           <strong>
-            <ChessRook />
+            <img src="/raven.svg" alt="" />
             MistiChess
           </strong>
           <span>{t("Themes")}</span>

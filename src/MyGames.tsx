@@ -77,7 +77,7 @@ export function MyGames({
           ·{" "}
           {t(
             controls.find((c) => c.minutes === record.minutes)?.name ??
-              "Unlimited",
+              (record.minutes ? record.minutes + " + 0" : "Unlimited"),
           )}
         </button>
       ))}

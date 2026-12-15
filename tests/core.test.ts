@@ -359,7 +359,7 @@ it("keeps new interface translations aligned and falls back for missing text", (
 });
 
 import { createEvaluations } from "../src/evaluations";
-import { reaction } from "../src/Owl";
+import { reaction, inBook, mateReaction } from "../src/reaction";
 it("reuses previous positions at the same depth and retries failed searches", async () => {
   const run = createEvaluations();
   const search = vi.fn(async (fens: string[]) =>
@@ -382,8 +382,8 @@ it("matches coach expressions to grades", () => {
   expect(reaction()).toBe("calm");
   expect(reaction("Blunder")).toBe("shocked");
   expect(reaction("Mistake")).toBe("concerned");
-  expect(reaction("Best")).toBe("excited");
-  expect(reaction("Brilliant")).toBe("excited");
+  expect(reaction("Best")).toBe("best");
+  expect(reaction("Brilliant")).toBe("brilliant");
 });
 
 import { arrowPaths, point } from "../src/arrows";
@@ -876,4 +876,18 @@ describe("consequence-based game grades", () => {
       "Hanging",
     );
   });
+});
+
+it("recognizes opening positions and checkmate from the player's side", () => {
+  const { history } = replayWithHistory(parseGame("1. e4 e5 2. Ke2 *"));
+  expect(inBook(history[1])).toBe(true);
+  expect(inBook(history[2])).toBe(false);
+  expect(
+    inBook(
+      replayWithHistory(parseGame("1. e4 e5 2. Nf3 Nc6 3. Bb5 *")).history[4],
+    ),
+  ).toBe(true);
+  expect(reaction("Best", true)).toBe("book");
+  expect(mateReaction("w", "b")).toBe("win");
+  expect(mateReaction("b", "b")).toBe("loss");
 });
