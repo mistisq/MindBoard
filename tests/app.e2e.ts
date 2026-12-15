@@ -46,6 +46,7 @@ test("retries a fork and practices opening replies on mobile", async ({
   await move(page, "f6", "h7");
   await expect(page.getByText(/Well played/)).toBeVisible();
   await page.getByText("Lessons").click();
+  await page.getByRole("button", { name: /Adventure/ }).click();
   await move(page, "e2", "e4");
   await expect(page.getByText(/Step 2/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
@@ -108,6 +109,7 @@ test("chooses black, changes difficulty, exports and plays a promotion", async (
   await expect(page.getByLabel("PGN or FEN")).toHaveValue(/ b /);
   await page.getByTitle("Close").click();
   await page.getByText("Lessons").click();
+  await page.getByRole("button", { name: /Adventure/ }).click();
   await expect(page.locator('optgroup[label="Endgame drills"]')).toContainText(
     "Pawn endgame",
   );
@@ -170,6 +172,7 @@ test("switches languages without losing play and remembers the choice", async ({
   await page.locator(".setup").getByRole("button").first().click();
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await page.getByText("Lecciones").click();
+  await page.getByRole("button", { name: /Aventura/ }).click();
   await expect(page.getByText(/Ocupa el centro/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     375,
@@ -260,6 +263,7 @@ test("drags pieces and clears incorrect lesson feedback on retry", async ({
   page,
 }) => {
   await page.getByText("Lessons").click();
+  await page.getByRole("button", { name: /Adventure/ }).click();
   await page
     .locator('[title="d2"] span')
     .dragTo(page.getByTitle("d4", { exact: true }));
@@ -279,6 +283,7 @@ test("retries a rejected promotion with piece icons and finishes the fork", asyn
   page,
 }) => {
   await page.getByText("Lessons").click();
+  await page.getByRole("button", { name: /Adventure/ }).click();
   await page.getByLabel("Exercise").selectOption("12");
   await move(page, "c7", "c8");
   await expect(page.locator(".choices button svg")).toHaveCount(4);
@@ -314,6 +319,7 @@ test("menu changes pieces across reloads and promotion on mobile", async ({
   await page.locator(".setup").getByRole("button").first().click();
   await expect(page.locator('.board span svg[fill="#14647a"]')).toHaveCount(16);
   await page.getByText("Lessons").click();
+  await page.getByRole("button", { name: /Adventure/ }).click();
   await page.getByLabel("Exercise").selectOption("12");
   await move(page, "c7", "c8");
   await expect(page.locator('.choices svg[fill="#cefff4"]')).toHaveCount(4);
@@ -332,6 +338,7 @@ test("shows a clicked practice move before verification and restores a rejected 
   });
   try {
     await page.getByText("Lessons").click();
+    await page.getByRole("button", { name: /Adventure/ }).click();
     await move(page, "d2", "d4");
     await expect(page.locator('[title="d4"] span')).toBeVisible();
     await expect(page.locator(".moves button")).toHaveCount(0);
@@ -452,6 +459,7 @@ test("offers 25 languages and keeps exercises accessible on mobile", async ({
   await expect(page.getByText("Сбросить кеш приложения")).toBeVisible();
   await page.getByTitle("Закрыть").click();
   await page.getByText("Уроки", { exact: true }).click();
+  await page.getByRole("button", { name: /Приключение/ }).click();
   await expect(page.locator(".course option")).toHaveCount(43);
 });
 
@@ -961,6 +969,7 @@ test("resumes a lesson and completes it only after five distinct tasks", async (
   });
   const selected = page.locator(".course option:checked");
   await page.getByText("Lessons").click();
+  await page.getByRole("button", { name: /Adventure/ }).click();
   await expect(selected).toHaveText("Italian Game · 0/5");
   await move(page, "e2", "e4");
   await expect(selected).toHaveText("Italian Game · 1/5");
@@ -971,6 +980,7 @@ test("resumes a lesson and completes it only after five distinct tasks", async (
   await page.reload();
   await page.locator(".setup").getByTitle("Close").click();
   await page.getByText("Lessons").click();
+  await page.getByRole("button", { name: /Adventure/ }).click();
   await expect(page.getByText(/Step 2 of 5/)).toBeVisible();
   await move(page, "g1", "f3");
   await expect(selected).toHaveText("Italian Game · 2/5");
@@ -1091,6 +1101,7 @@ test("keeps game grades out of practice and the raven silent", async ({
   await expect(page.getByText(/Step 2/)).toBeVisible();
   await expect(page.locator(".moves .badge,.board .badge")).toHaveCount(0);
   await page.getByText("Lessons").click();
+  await page.getByRole("button", { name: /Adventure/ }).click();
   await move(page, "e2", "e4");
   await expect(page.getByText(/Step 2/)).toBeVisible();
   await expect(page.locator(".moves .badge,.board .badge")).toHaveCount(0);
@@ -1269,4 +1280,43 @@ test("keeps setup choices across settings and themes and starts a custom clock",
   await expect(page.locator("time")).toHaveCount(2);
   await expect(page.locator(".activeClock")).toHaveText(/^(7:00|6:5\d)$/);
   await expect(page.getByTitle("Enable sound")).toBeVisible();
+});
+
+test("learns the board, resumes Beginner and climbs both stages on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.getByText("Lessons").click();
+  const stage = page.locator(".lessonPath [aria-current]");
+  await expect(stage).toContainText("Beginner");
+  await expect(page.locator(".basics h2")).toContainText("Meet the board");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
+  await move(page, "d2", "d4");
+  await expect(page.locator(".objective")).toContainText("That move is legal");
+  await expect(page.locator(".arrows path")).toHaveCount(1);
+  await move(page, "e2", "e4");
+  await expect(page.locator(".basics small")).toContainText("1/13");
+  await page.reload();
+  await page.locator(".setup").getByTitle("Close").click();
+  await page.getByText("Lessons").click();
+  await expect(page.locator(".basics h2")).toContainText("The pawn");
+  await move(page, "e4", "d5");
+  await page.getByText("Retry").click();
+  await page.getByText("Get a hint").click();
+  await expect(page.locator(".arrows path")).toHaveCount(1);
+  await page.getByRole("button", { name: /Your first checkmate/ }).click();
+  await move(page, "g2", "g7");
+  await expect(page.locator(".objective")).toContainText("Well played!");
+  await page.locator(".basics .primary").click();
+  await expect(stage).toContainText("Adventure");
+  await expect(page.locator(".course option:checked")).toContainText(
+    "Italian Game",
+  );
+  await page.getByRole("button", { name: /Mastery/ }).click();
+  await expect(stage).toContainText("Mastery");
+  await expect(
+    page.locator('optgroup[label="Endgame drills"] option:checked'),
+  ).toHaveCount(1);
 });

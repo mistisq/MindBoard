@@ -137,7 +137,8 @@ main {
   height: 44px;
   gap: 12px;
 }
-.player:first-child {
+.player:first-child,
+.mobileGoal + .player {
   margin-bottom: 15px;
 }
 .player:last-of-type {
@@ -616,7 +617,8 @@ textarea {
   .row button {
     font-size: 13px;
   }
-  .player:first-child {
+  .player:first-child,
+  .mobileGoal + .player {
     margin-bottom: 10px;
   }
   .player:last-of-type {
@@ -2472,4 +2474,97 @@ dialog.settingsDrawer[open] {
 }
 .settingsDrawer .settings select {
   max-width: 60%;
+}
+
+.lessonPath {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  align-items: start;
+  width: min(94%, 660px);
+  margin: 18px auto 0;
+}
+.lessonPath button {
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom-width: 4px;
+  min-height: 48px;
+}
+.lessonPath button:first-child {
+  margin-top: 20px;
+}
+.lessonPath button:nth-child(2) {
+  margin-top: 10px;
+}
+.lessonPath button[aria-current],
+.basicList button[aria-current] {
+  color: var(--accent);
+  background: var(--selected);
+  border-color: var(--accent);
+}
+.lessonPath + main {
+  margin-top: 14px;
+}
+.basics h2 {
+  margin-top: 10px;
+}
+.samplePiece,
+.samplePiece svg {
+  width: 44px;
+  height: 44px;
+}
+.basics small,
+.basicList svg {
+  color: var(--accent);
+}
+.objective {
+  padding: 14px;
+  background: var(--selected);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.objective p {
+  margin: 8px 0 0;
+}
+.basicList {
+  padding: 10px;
+}
+.basicList button {
+  justify-content: start;
+  width: 100%;
+  text-align: left;
+}
+.basicList span {
+  color: var(--muted);
+  width: 24px;
+  text-align: center;
+}
+.basicList svg {
+  margin-left: auto;
+}
+@media (max-width: 600px) {
+  .lessonPath button {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    padding: 7px 2px;
+  }
+}
+
+.mobileGoal {
+  display: none;
+}
+@media (max-width: 930px) {
+  .mobileGoal {
+    display: block;
+    background: var(--selected);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-weight: 620;
+  }
 }

@@ -707,6 +707,24 @@ export const messages: Record<
     pt: "Promover peão",
   },
   Cancel: { es: "Cancelar", fr: "Annuler", de: "Abbrechen", pt: "Cancelar" },
+  "Lesson stages": {
+    es: "Etapas de aprendizaje",
+    fr: "Étapes du parcours",
+    de: "Lernstufen",
+    pt: "Etapas de aprendizagem",
+  },
+  Adventure: {
+    es: "Aventura",
+    fr: "Aventure",
+    de: "Abenteuer",
+    pt: "Aventura",
+  },
+  Mastery: {
+    es: "Dominio",
+    fr: "Maîtrise",
+    de: "Meisterschaft",
+    pt: "Domínio",
+  },
   Beginner: {
     es: "Principiante",
     fr: "Débutant",
