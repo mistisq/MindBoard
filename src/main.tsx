@@ -1,3 +1,5 @@
+import { basics, beginnerId } from "../chess/beginner";
+import { BeginnerPanel, LessonPath } from "./LessonPath";
 import { Vision } from "./Vision";
 import { lessonTasks } from "../chess/lessonTasks";
 import { readProgress, saveProgress, solve } from "./lessonProgress";
@@ -306,7 +308,8 @@ function App() {
   const pending = useRef<AbortController | null>(null);
   const learning = mode === 1 || mode === 2;
   const ids = mode === 1 ? puzzleIds : orderedLessons;
-  const tasks = mode === 2 ? lessonTasks(id) : [];
+  const basic = mode === 2 && id === beginnerId ? basics[taskIndex] : undefined;
+  const tasks = mode === 2 && !basic ? lessonTasks(id) : [];
   const active = tasks[taskIndex];
   const source = active?.source ?? id;
   const boardSection = useRef<HTMLElement>(null);
@@ -322,7 +325,9 @@ function App() {
         steps: puzzle.line.map(() => "Find the best move."),
       }
     : undefined;
-  const course = custom ?? courses[source];
+  const course = basic
+    ? { ...basic, steps: [basic.goal], line: [basic.san] }
+    : (custom ?? courses[source]);
   function nextEndless(options = endless.filter, day?: string) {
     if (day) navigate(1);
     clear();
@@ -414,6 +419,7 @@ function App() {
   const warn = feedback && submitted?.label === "Blunder";
   const checking = !!(feedback || plan) && check === match && !live;
   const needsLegal = !!(
+    basic ||
     (answer.guidance && language !== "en") ||
     (mode === 3 && (focus || badge?.reply)) ||
     (warn && badge?.reply)
@@ -603,7 +609,7 @@ function App() {
   }
   function navigate(
     m: number,
-    index = m === 2 ? 4 : 0,
+    index = m === 2 ? beginnerId : 0,
     saved?: ArchivedReview,
     requested?: number,
   ) {
@@ -615,7 +621,16 @@ function App() {
     setMode(m);
     setId(index);
     setFlip(m === 0 && side === "b");
-    if (m === 2) {
+    if (m === 2 && index === beginnerId) {
+      const resume = basics.findIndex(
+        (item) => !progress[index]?.solved.includes(item.key),
+      );
+      const selected = requested ?? Math.max(0, resume);
+      setTaskIndex(selected);
+      setPractice({ start: basics[selected].start, moves: [] });
+      if (requested !== undefined)
+        boardSection.current?.scrollIntoView({ block: "nearest" });
+    } else if (m === 2) {
       const list = lessonTasks(index);
       const resume = list.findIndex(
         (task) => !progress[index]?.solved.includes(task.key),
@@ -750,11 +765,29 @@ function App() {
     const scroll = el?.closest(".scroll");
     if (el && scroll) scroll.scrollTop = el.offsetTop - scroll.clientHeight / 2;
   }, [pos, mode]);
+  function recordStep(key: string) {
+    const record = solve(progress, id, key);
+    setProgress({ ...progress, [id]: record });
+    setSaveFailed(!saveProgress(record));
+  }
   async function play(san: string, dropped = false) {
     if (thinking || over || mode === 3 || pos !== n || done) return;
     if (explaining && !intent) return;
     clear();
     if (!learning && !switchClock()) return;
+    if (basic) {
+      if (san !== basic.san) {
+        respond({
+          text: "That move is legal. Try the highlighted move.",
+          arrow: arrowFor(basic.san),
+        });
+        return;
+      }
+      playMove(san, dropped);
+      recordStep(basic.key);
+      setPractice({ start: basic.start, moves: [san] });
+      return;
+    }
     playMove(san, dropped);
     if (!learning) {
       const next = advanceMatch(liveMatch, san);
@@ -786,9 +819,7 @@ function App() {
       }
       if (next) {
         if (mode === 2) {
-          const record = solve(progress, id, tasks[taskNumber].key);
-          setProgress({ ...progress, [id]: record });
-          setSaveFailed(!saveProgress(record));
+          recordStep(tasks[taskNumber].key);
         }
         if (next.moves[n + 1]) playMove(next.moves[n + 1]);
         setPractice(next);
@@ -986,108 +1017,9 @@ function App() {
       </button>
     </nav>
   );
-  const [light, dark] = boards[theme];
-  return (
-    <div
-      style={{ ...{ "--light": light, "--dark": dark }, color: "inherit" }}
-      onPointerDownCapture={unlockAudio}
-      onKeyDownCapture={unlockAudio}
-    >
-      <header>
-        <div className="bar">
-          <div className="brand">
-            <img src="/raven.jpg" alt="" />
-            MistiChess
-          </div>
-          {navigation(false)}
-          <div className="actions">
-            <button
-              title={t(sound ? "Mute" : "Enable sound")}
-              onClick={toggleSound}
-            >
-              {sound ? <Volume2 /> : <VolumeX />}
-            </button>
-            <button title={t("Settings")} onClick={() => show("Settings")}>
-              <Settings />
-            </button>
-            <GameMenu
-              t={t}
-              style={pieceStyle}
-              choose={setPieceStyle}
-              theme={theme}
-              chooseTheme={setTheme}
-              newGame={() => show("New game")}
-              flip={() => setFlip(!flip)}
-              settings={() => show("Settings")}
-              transfer={io}
-              profile={profileEnabled ? () => show("My profile") : undefined}
-              myGames={() => show("My games")}
-            />
-          </div>
-        </div>
-      </header>
-      {fps && <FrameMeter />}
-      <main>
-        <section ref={boardSection}>
-          {player(true)}
-          <Board
-            coordinates={coordinates}
-            key={[mode, id, taskIndex, game.start, game.result].join("-")}
-            board={board}
-            history={history}
-            pieceStyle={pieceStyle}
-            t={t}
-            score={live?.score}
-            wrong={
-              learning && answer.attempt?.correct === false
-                ? answer.attempt.result.to
-                : undefined
-            }
-            badge={learning ? undefined : badge}
-            arrow={bestArrow}
-            threat={threat}
-            flip={flip}
-            target={pos === n ? answer.target : undefined}
-            play={submitMove}
-            locked={
-              (explaining && !intent) ||
-              (learning && (busy || endless.loading)) ||
-              over ||
-              thinking ||
-              mode === 3 ||
-              pos !== n ||
-              done
-            }
-          />
-          {player(false)}
-          {explaining && !thinking && !over && (
-            <fieldset className="intentPicker">
-              <legend>
-                {t("Explain your move")} · {t("Choose your intent")}
-              </legend>
-              {intents.map((key) => (
-                <button
-                  key={key}
-                  aria-pressed={intent === key}
-                  onClick={() => chooseIntent(key)}
-                >
-                  {t(key)}
-                </button>
-              ))}
-            </fieldset>
-          )}
-          {storageError && <p role="alert">{t("Game storage unavailable.")}</p>}
-          {error && !modal && (
-            <button
-              onClick={() => {
-                fail("");
-                setRetry(retry + 1);
-              }}
-            >
-              {t(error)} {t("Retry")}
-            </button>
-          )}
-        </section>
+  function renderSidebar() {
+    if (!basic) {
+      return (
         <aside>
           {learning && (
             <article>
@@ -1575,6 +1507,130 @@ function App() {
             </button>
           )}
         </aside>
+      );
+    }
+    return (
+      <BeginnerPanel
+        index={taskIndex}
+        solved={solved}
+        done={done}
+        message={answer.text}
+        failed={saveFailed}
+        style={pieceStyle}
+        select={(i) => navigate(2, beginnerId, undefined, i)}
+        hint={() => respond({ arrow: arrowFor(basic.san) })}
+        advance={() => navigate(2, openings[0])}
+        t={t}
+      />
+    );
+  }
+  const [light, dark] = boards[theme];
+  return (
+    <div
+      style={{ ...{ "--light": light, "--dark": dark }, color: "inherit" }}
+      onPointerDownCapture={unlockAudio}
+      onKeyDownCapture={unlockAudio}
+    >
+      <header>
+        <div className="bar">
+          <div className="brand">
+            <img src="/raven.jpg" alt="" />
+            MistiChess
+          </div>
+          {navigation(false)}
+          <div className="actions">
+            <button
+              title={t(sound ? "Mute" : "Enable sound")}
+              onClick={toggleSound}
+            >
+              {sound ? <Volume2 /> : <VolumeX />}
+            </button>
+            <button title={t("Settings")} onClick={() => show("Settings")}>
+              <Settings />
+            </button>
+            <GameMenu
+              t={t}
+              style={pieceStyle}
+              choose={setPieceStyle}
+              theme={theme}
+              chooseTheme={setTheme}
+              newGame={() => show("New game")}
+              flip={() => setFlip(!flip)}
+              settings={() => show("Settings")}
+              transfer={io}
+              profile={profileEnabled ? () => show("My profile") : undefined}
+              myGames={() => show("My games")}
+            />
+          </div>
+        </div>
+      </header>
+      {fps && <FrameMeter />}
+      {mode === 2 && (
+        <LessonPath id={id} choose={(index) => navigate(2, index)} t={t} />
+      )}
+      <main>
+        <section ref={boardSection}>
+          {basic && !done && <div className="mobileGoal">{t(basic.goal)}</div>}
+          {player(true)}
+          <Board
+            coordinates={!!basic || coordinates}
+            key={[mode, id, taskIndex, game.start, game.result].join("-")}
+            board={board}
+            history={history}
+            pieceStyle={pieceStyle}
+            t={t}
+            score={live?.score}
+            wrong={
+              learning && answer.attempt?.correct === false
+                ? answer.attempt.result.to
+                : undefined
+            }
+            badge={learning ? undefined : badge}
+            arrow={bestArrow}
+            threat={threat}
+            flip={flip}
+            target={pos === n ? answer.target : undefined}
+            play={submitMove}
+            locked={
+              (explaining && !intent) ||
+              (learning && (busy || endless.loading)) ||
+              over ||
+              thinking ||
+              mode === 3 ||
+              pos !== n ||
+              done
+            }
+          />
+          {player(false)}
+          {explaining && !thinking && !over && (
+            <fieldset className="intentPicker">
+              <legend>
+                {t("Explain your move")} · {t("Choose your intent")}
+              </legend>
+              {intents.map((key) => (
+                <button
+                  key={key}
+                  aria-pressed={intent === key}
+                  onClick={() => chooseIntent(key)}
+                >
+                  {t(key)}
+                </button>
+              ))}
+            </fieldset>
+          )}
+          {storageError && <p role="alert">{t("Game storage unavailable.")}</p>}
+          {error && !modal && (
+            <button
+              onClick={() => {
+                fail("");
+                setRetry(retry + 1);
+              }}
+            >
+              {t(error)} {t("Retry")}
+            </button>
+          )}
+        </section>
+        {renderSidebar()}
       </main>
       {(settingUp || setupOrigin) && (
         <Setup

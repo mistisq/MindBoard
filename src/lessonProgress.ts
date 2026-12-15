@@ -1,3 +1,4 @@
+import { basics, beginnerId } from "../chess/beginner";
 import { lessonTasks } from "../chess/lessonTasks";
 import { lessonIds } from "../chess/learning";
 
@@ -11,7 +12,7 @@ const storageKey = (id: number) => "mistichess.lesson." + id;
 
 export function readProgress(): Progress {
   const progress: Progress = {};
-  for (const id of lessonIds) {
+  for (const id of [beginnerId, ...lessonIds]) {
     try {
       const record = JSON.parse(localStorage.getItem(storageKey(id)) ?? "null");
       if (
@@ -20,7 +21,7 @@ export function readProgress(): Progress {
         !Array.isArray(record.solved)
       )
         continue;
-      const solved = lessonTasks(id)
+      const solved = (id === beginnerId ? basics : lessonTasks(id))
         .map((task) => task.key)
         .filter((key) => record.solved.includes(key));
       progress[id] = { id, updatedAt: record.updatedAt, solved };
