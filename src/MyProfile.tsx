@@ -4,7 +4,7 @@ import { parseGame, type Game } from "../chess/game";
 import type { Cause } from "../chess/insights";
 import { listGames, type SavedGame } from "./archive";
 import { summarize, type Period } from "./profile";
-import { Owl, type coaches } from "./Owl";
+import { Raven } from "./Raven";
 
 const tips: Record<Cause | "Played too fast", string> = {
   "Hung piece": "Before moving, check which pieces will lose their defender.",
@@ -22,14 +22,12 @@ const tips: Record<Cause | "Played too fast", string> = {
 };
 
 export function MyProfile({
-  mentor,
   t,
   language,
   review,
   experimental,
   explain,
 }: {
-  mentor: (typeof coaches)[number];
   t: (key: string) => string;
   language: string;
   experimental: boolean;
@@ -154,7 +152,7 @@ export function MyProfile({
           </section>
           <section>
             <h3>
-              <Owl coach={mentor} /> {t(current[0])}
+              <Raven /> {t(current[0])}
             </h3>
             <b>{t("Practice tip")}</b>
             <p>{t(tips[current[0]])}</p>

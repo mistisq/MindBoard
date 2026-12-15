@@ -14,7 +14,7 @@ Open **Menu → Board vision** for a 30- or 60-second round. Find or name square
 
 The classroom has 42 puzzles and 43 lessons. Find **Endgame drills** in the Lessons exercise picker. Open Menu → Icon guide for the seven move grades, arrows and legal move markers. Animations follow the display refresh rate and respect reduced motion. Enable **Settings → FPS · ms** to see the frame rate and average frame time. A sustained 90 FPS depends on the display, browser and device.
 
-Unlimited play supports takebacks and automatic blunder pauses. Bullet (1 minute), Blitz (5 minutes) and Rapid (10 minutes) give each side a separate clock with no increment. Clocks start immediately, pause when browsing history or other classroom tabs and resume on returning to live play. A timeout awards the opponent the win. Imported positions are untimed.
+Unlimited play supports takebacks and automatic blunder pauses. Bullet (1 minute), Blitz (5 minutes) and Rapid (10 minutes) give each side a separate clock with no increment. Custom accepts 1–180 whole minutes per side. Random side chooses White or Black when you start. Clocks start immediately, pause when browsing history or other classroom tabs and resume on returning to live play. A timeout awards the opponent the win. Imported positions are untimed.
 
 No key is required. Stockfish runs in a browser worker from local assets. Settings controls analysis depth. Coach Feedback pauses after a blunder for a retry. In Review select a turning point, then click moves in the best line to explore it. Green arrows show suggestions and red arrows show threats. Ratings and accuracy are estimates. Beginner and Intermediate use shallow searches. Advanced, Expert and Master use Stockfish’s rating limits at 1400, 1900 and 2400. Timed opponents budget up to 2% of their remaining clock per search with a 25 ms minimum.
 
@@ -38,13 +38,13 @@ Right-click a piece or square to pin it in gold. Drag with the right mouse butto
 
 Repeat a mark to remove it, or use the eraser to clear your notes. Notes follow board flips and clear on an ordinary board click or position change. They leave coach hints and legal moves intact.
 
-With Coach Feedback enabled, the owl reacts to your untimed moves and keeps your feedback visible through the bot reply. Practice feedback also follows your attempt. The owl opens its beak in surprise for a blunder, looks concerned after smaller errors, and cheers for strong moves. Animations respect reduced motion. All six coaches give visual feedback without speech. The speaker button controls piece sounds.
+With Coach Feedback enabled, the raven reacts to your untimed moves and keeps your feedback visible through the bot reply. Practice feedback follows your attempt. The raven distinguishes blunders (??), mistakes (?), inaccuracies (?!), brilliant moves (!!), best moves (★), and positions in the opening lessons (📖). At checkmate (#), it celebrates a win or folds a wing across its chest for a loss. Animations respect reduced motion. The speaker button controls piece sounds.
 
 Every game shows the latest move grade on the board and keeps both players’ grades in history. Timed play never waits for coaching. Lessons and puzzles keep their existing practice feedback.
 
 The game estimates a blunder when a playable position becomes losing or a clear advantage disappears. The required estimated win-chance drop is 25, 23, 21, 19 or 17 percentage points from Beginner through Master. My twin uses 21. Opponent difficulty is a rough proxy for the player's skill. The engine evaluates the consequences of sacrifices, missed tactics and forced mates. A large material change alone does not determine the grade.
 
-Enable **Settings → Explain your move** in an untimed game to choose a plan before each move. The owl compares it with the ideas it detects and shows the Stockfish grade. Several plans can fit one move. A match means the move serves the plan, even if the opponent has a strong reply. The rules look for development, attacks, defensive moves, expected recaptures, threats and cleared castling paths. Other matches when none apply.
+Enable **Settings → Explain your move** in an untimed game to choose a plan before each move. The raven compares it with the ideas it detects and shows the Stockfish grade. Several plans can fit one move. A match means the move serves the plan, even if the opponent has a strong reply. The rules look for development, attacks, defensive moves, expected recaptures, threats and cleared castling paths. Other matches when none apply.
 
 After analysis finishes, **Menu → My profile** shows matches out of explained moves for this week or month across the latest 100 finished games. This works independently of Experimental insights. Taken-back moves, imported history and bot replies do not count.
 

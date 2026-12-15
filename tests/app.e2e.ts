@@ -98,7 +98,7 @@ test("chooses black, changes difficulty, exports and plays a promotion", async (
   await page.getByRole("button", { name: "Black", exact: true }).click();
   await expect(page.locator(".moves button")).toHaveCount(1);
   await expect(page.locator(".meter")).not.toHaveAttribute("aria-label", /…/);
-  await expect(page.locator(".owl")).toHaveAttribute("data-mood", "calm");
+  await expect(page.locator(".raven")).toHaveAttribute("data-mood", "calm");
   await expect(page.locator(".board .badge")).toHaveCount(1);
   await expect(page.locator(".learnerGrade")).toHaveCount(0);
   await page.getByTitle("Import / Export").click();
@@ -138,7 +138,7 @@ test("pauses for a blunder and restores the position on retry", async ({
     "Your opponent can force checkmate.",
   );
   await expect(page.locator(".moves .badge.Blunder")).toBeVisible();
-  await expect(page.locator(".owl[data-mood=shocked] .gasp")).toBeVisible();
+  await expect(page.locator(".raven[data-mood=shocked] text")).toBeVisible();
   await expect(page.locator(".arrows path")).toHaveCount(1);
   await page.getByText("Retry move").click();
   await expect(page.locator(".moves button")).toHaveCount(2);
@@ -575,10 +575,10 @@ test("keeps only learner feedback after a reply and clears it on history navigat
   await page.getByTitle("Previous").click();
   await expect(page.locator(".meter")).not.toHaveAttribute("aria-label", /…/);
   await expect(page.locator(".learnerGrade")).toHaveCount(0);
-  await expect(page.locator(".owl")).toHaveAttribute("data-mood", "calm");
+  await expect(page.locator(".raven")).toHaveAttribute("data-mood", "calm");
   await page.getByTitle("End", { exact: true }).click();
   await page.getByTitle("Take back").click();
-  await expect(page.locator(".owl")).toHaveAttribute("data-mood", "calm");
+  await expect(page.locator(".raven")).toHaveAttribute("data-mood", "calm");
 });
 
 test("toggles colored knight annotations and clears on selection", async ({
@@ -691,6 +691,10 @@ test("saves a played mate, reopens graded Review across reloads and keeps Export
   await page.getByLabel("PGN or FEN").fill("1. f3 e5 2. g4 *");
   await page.getByRole("button", { name: "Import", exact: true }).click();
   await move(page, "d8", "h4");
+  await expect(page.locator(".coach .raven")).toHaveAttribute(
+    "data-mood",
+    "win",
+  );
   await expect(page.getByText("Review game")).toBeVisible();
   await expect
     .poll(
@@ -796,6 +800,10 @@ test("experimental profile links a learner blunder to the saved turning point", 
   await page.getByRole("button", { name: "Import", exact: true }).click();
   await move(page, "g2", "g4");
   await page.getByText("Play on", { exact: true }).click();
+  await expect(page.locator(".coach .raven")).toHaveAttribute(
+    "data-mood",
+    "loss",
+  );
   await expect(page.getByText("Review game")).toBeVisible();
   await page.getByTitle("Menu").click();
   await page.locator(".gameMenu").getByText("My profile").click();
@@ -870,6 +878,10 @@ test("archives only the student's intent and shows the match rate after reload",
   await page.getByRole("button", { name: "Import", exact: true }).click();
   await page.locator(".intentPicker").getByText("Development").click();
   await move(page, "d8", "h4");
+  await expect(page.locator(".coach .raven")).toHaveAttribute(
+    "data-mood",
+    "win",
+  );
   await expect(page.locator(".intentResult")).toContainText(
     "Different idea · Development → Attack",
   );
@@ -947,6 +959,10 @@ test("resumes a lesson and completes it only after five distinct tasks", async (
   await expect(selected).toHaveText("Italian Game · 0/5");
   await move(page, "e2", "e4");
   await expect(selected).toHaveText("Italian Game · 1/5");
+  await expect(page.locator(".coach .raven")).toHaveAttribute(
+    "data-mood",
+    "book",
+  );
   await page.reload();
   await page.locator(".setup").getByTitle("Close").click();
   await page.getByText("Lessons").click();
@@ -1028,7 +1044,9 @@ test("solves today's daily puzzle, replays a past day and keeps the streak on re
   expect(errors).toEqual([]);
 });
 
-test("matches bot art to ratings and remembers the coach", async ({ page }) => {
+test("matches bot art to ratings and shows one raven coach", async ({
+  page,
+}) => {
   for (const [level, piece] of [
     "pawn",
     "knight",
@@ -1047,17 +1065,11 @@ test("matches bot art to ratings and remembers the coach", async ({ page }) => {
       String(400 + 500 * level),
     );
   }
-  const picker = page.locator(".mentorPicker select");
-  await expect(picker.locator("option")).toHaveCount(6);
-  await picker.selectOption("Atlas");
-  await page.reload();
-  await expect(page.locator(".coach .owl")).toHaveAttribute(
-    "data-coach",
-    "Atlas",
-  );
+  await expect(page.locator(".mentorPicker")).toHaveCount(0);
+  await expect(page.locator(".coach .raven")).toHaveCount(1);
 });
 
-test("keeps game grades out of practice and all coaches silent", async ({
+test("keeps game grades out of practice and the raven silent", async ({
   page,
 }) => {
   const clips: string[] = [];
@@ -1067,22 +1079,8 @@ test("keeps game grades out of practice and all coaches silent", async ({
   await page.reload();
   await page.locator(".setup nav").getByText("Puzzles").click();
   await expect(page.locator(".course")).toBeVisible();
-  const picker = page.locator(".mentorPicker select");
-  for (const [index, animal] of [
-    "owl",
-    "cat",
-    "frog",
-    "fox",
-    "bear",
-    "rabbit",
-  ].entries()) {
-    await picker.selectOption({ index });
-    await expect(page.locator(".coach .owl")).toHaveAttribute(
-      "data-animal",
-      animal,
-    );
-  }
-  await picker.selectOption("Misti");
+  await expect(page.locator(".mentorPicker")).toHaveCount(0);
+  await expect(page.locator(".coach .raven")).toHaveCount(1);
   await expect(page.getByTitle("Coach voice")).toHaveCount(0);
   await move(page, "e4", "f6");
   await expect(page.getByText(/Step 2/)).toBeVisible();
@@ -1234,4 +1232,29 @@ test("shares the dark palette and keeps piece dimensions across reference sets",
   }
   await studio.getByText("Apply").click();
   expect(await dimensions(knight)).toEqual(before);
+});
+
+test("keeps setup choices across settings and themes and starts a custom clock", async ({
+  page,
+}) => {
+  await page.reload();
+  const setup = page.locator(".setup");
+  await setup.getByRole("switch", { name: "Coordinates" }).click();
+  await expect(setup.locator(".sample small")).toHaveCount(0);
+  await setup.getByRole("switch", { name: "Sounds" }).click();
+  await setup.getByText("Custom").click();
+  const minutes = setup.getByRole("spinbutton");
+  await minutes.fill("0");
+  await expect(setup.getByText("White", { exact: true })).toBeDisabled();
+  await minutes.fill("7");
+  await setup.getByText("Settings").click();
+  await page.locator(".veil").getByTitle("Close").click();
+  await setup.getByText("Themes").click();
+  await expect(page.locator(".studio")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(minutes).toHaveValue("7");
+  await setup.getByText("Random side").click();
+  await expect(page.locator("time")).toHaveCount(2);
+  await expect(page.locator(".activeClock")).toHaveText(/^(7:00|6:5\d)$/);
+  await expect(page.getByTitle("Enable sound")).toBeVisible();
 });

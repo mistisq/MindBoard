@@ -48,7 +48,7 @@ test("reload upgrades a controlled page and preserves offline engine play", asyn
     "/voice-packs/",
   );
   const app = express();
-  app.get("/bot.svg", (_req, res) => res.sendStatus(404));
+  app.get("/raven.svg", (_req, res) => res.sendStatus(404));
   app.use(express.static(join(cwd, "dist")));
   const server = app.listen(0, "127.0.0.1");
   await once(server, "listening");
