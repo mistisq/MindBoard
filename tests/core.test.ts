@@ -899,3 +899,19 @@ it("shares raven poses and reserves the thinking pose for borderline moves", () 
   expect(reaction("Good", false, { loss: 25, swing: 2 })).toBe("curious");
   expect(reaction("Good", false, { loss: 22, swing: 3 })).toBe("curious");
 });
+
+import { basics } from "../chess/beginner";
+
+it("teaches all six pieces with distinct progress keys and legal moves", () => {
+  expect(new Set(basics.map((item) => item.key)).size).toBe(basics.length);
+  expect(new Set(basics.map((item) => item.piece)).size).toBe(6);
+  for (const lesson of basics) {
+    const { board, history } = replayWithHistory({
+      start: lesson.start,
+      moves: [lesson.san],
+    });
+    expect(history[0].piece, lesson.title).toBe(lesson.piece);
+    expect(board.isStalemate()).toBe(lesson.key === "draw");
+    expect(board.isCheckmate()).toBe(lesson.key === "mate");
+  }
+});
