@@ -14,7 +14,6 @@ test("touch rounds respect orientation, hidden labels, deadline and local record
   async function open() {
     await page.goto("/");
     await page.locator(".setup").getByTitle("Close").tap();
-    await page.getByTitle("Menu").tap();
     await page.getByRole("button", { name: "Board vision" }).tap();
   }
   await open();
@@ -61,7 +60,6 @@ test.describe("desktop", () => {
     await setup.getByText("White", { exact: true }).click();
     const trainer = page.locator(".vision");
     async function start(mode: string) {
-      await page.getByTitle("Menu").click();
       await page.getByRole("button", { name: "Board vision" }).click();
       await trainer.getByLabel("Training mode").selectOption(mode);
       await trainer.getByText("Start round").click();

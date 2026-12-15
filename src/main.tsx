@@ -56,6 +56,7 @@ import {
   Plus,
   X,
   Palette,
+  ScanEye,
   UserRound,
   MessageCircleQuestion,
   History,
@@ -288,7 +289,7 @@ function App() {
     [error, fail] = useState("");
   const [setupOrigin, setSetupOrigin] = useState("");
   const settingUp = modal === "Welcome!" || modal === "New game";
-  function openSetupPanel(panel: "Themes" | "Settings") {
+  function openSetupPanel(panel: "Themes" | "Settings" | "Board vision") {
     setSetupOrigin(modal);
     show(panel);
   }
@@ -967,12 +968,22 @@ function App() {
           {t(tabs[i])}
         </button>
       ))}
-      {setup && (
-        <button className="themeLink" onClick={() => openSetupPanel("Themes")}>
-          <Palette />
-          {t("Themes")}
-        </button>
-      )}
+      <button
+        onClick={() => {
+          viewClock(false);
+          if (setup) openSetupPanel("Board vision");
+          else show("Board vision");
+        }}
+      >
+        <ScanEye />
+        {t("Board vision")}
+      </button>
+      <button
+        onClick={() => (setup ? openSetupPanel("Themes") : show("Themes"))}
+      >
+        <Palette />
+        {t("Themes")}
+      </button>
     </nav>
   );
   const [light, dark] = boards[theme];
@@ -1007,14 +1018,9 @@ function App() {
               chooseTheme={setTheme}
               newGame={() => show("New game")}
               flip={() => setFlip(!flip)}
-              customize={() => show("Themes")}
               settings={() => show("Settings")}
               transfer={io}
               profile={profileEnabled ? () => show("My profile") : undefined}
-              vision={() => {
-                viewClock(false);
-                show("Board vision");
-              }}
               myGames={() => show("My games")}
             />
           </div>
@@ -1625,7 +1631,7 @@ function App() {
           t={t}
           pieceStyle={pieceStyle}
           close={() => {
-            show("");
+            closePanel();
             viewClock(!mode && pos === n);
           }}
         />
