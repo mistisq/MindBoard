@@ -1461,8 +1461,8 @@ nav button,
 .coachFace {
   margin-left: auto;
   flex: none;
-  width: 98px;
-  height: 84px;
+  width: 100px;
+  height: 100px;
   position: relative;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -2242,6 +2242,12 @@ dialog.studio {
   }
 }
 
+.raven {
+  display: block;
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  border-radius: 14%;
+}
 .coachFace .raven {
   width: 100%;
   height: 100%;
@@ -2424,4 +2430,46 @@ dialog.studio {
   .welcomeRow {
     margin-bottom: 10px;
   }
+}
+
+.gameMenu,
+dialog.settingsDrawer {
+  margin: auto 12px auto auto;
+  border: 0;
+  padding: 0;
+  max-height: calc(100dvh - 24px);
+  width: min(440px, calc(100vw - 24px));
+  max-width: none;
+  border-radius: 18px;
+  animation: none;
+}
+dialog.settingsDrawer {
+  display: block;
+  background: var(--surface);
+}
+dialog.settingsDrawer::backdrop {
+  background: #080a0c88;
+}
+dialog.settingsDrawer article {
+  width: 100%;
+  max-height: calc(100dvh - 24px);
+  animation: none;
+}
+.gameMenu[open],
+dialog.settingsDrawer[open] {
+  animation: none;
+}
+.settingsDrawer .settings {
+  justify-content: space-between;
+  min-height: 40px;
+  overflow-wrap: anywhere;
+}
+.settingsDrawer .settings input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.settingsDrawer .settings select {
+  max-width: 60%;
 }

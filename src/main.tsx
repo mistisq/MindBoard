@@ -23,6 +23,7 @@ import {
   type Clock,
 } from "../chess/clock";
 import {
+  type ReactNode,
   memo,
   useLayoutEffect,
   useCallback,
@@ -127,6 +128,50 @@ type Answer = {
 };
 import { runJob, request } from "./engine";
 const tabs = ["Play", "Puzzles", "Lessons", "Review"];
+
+function Panel({
+  title,
+  settings,
+  close,
+  children,
+}: {
+  title: string;
+  settings: boolean;
+  close: () => void;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [settings]);
+  if (settings)
+    return (
+      <dialog
+        ref={ref}
+        className="veil settingsDrawer"
+        aria-label={title}
+        onCancel={close}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) close();
+        }}
+      >
+        {children}
+      </dialog>
+    );
+  return (
+    <div
+      className="veil"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 function App() {
   const { language, setLanguage, t } = useLanguage();
@@ -408,9 +453,17 @@ function App() {
         ? answer.attempt.correct
           ? answer.attempt.result.san.endsWith("#")
             ? "win"
-            : reaction(answer.attempt.result.label, answer.attempt.book)
-          : "concerned"
-        : reaction(learner?.label, learner?.book);
+            : reaction(
+                answer.attempt.result.label,
+                answer.attempt.book,
+                answer.attempt.result,
+              )
+          : answer.attempt.result.label === "Blunder"
+            ? "shocked"
+            : answer.attempt.result.label === "Inaccuracy"
+              ? "inaccurate"
+              : "concerned"
+        : reaction(learner?.label, learner?.book, learner);
   const timed = clock && !mode && pos === n;
   const running = timed && !over;
   function flag(timer: Clock) {
@@ -932,7 +985,7 @@ function App() {
       <header>
         <div className="bar">
           <div className="brand">
-            <img src="/raven.svg" alt="" />
+            <img src="/raven.jpg" alt="" />
             MistiChess
           </div>
           {navigation(false)}
@@ -1519,7 +1572,7 @@ function App() {
       </main>
       {(settingUp || setupOrigin) && (
         <Setup
-          visible={settingUp}
+          visible={settingUp || modal === "Settings"}
           navigation={navigation(true)}
           settings={() => openSetupPanel("Settings")}
           coordinates={coordinates}
@@ -1579,14 +1632,13 @@ function App() {
       ) : (
         !settingUp &&
         modal && (
-          <div
-            className="veil"
-            onMouseDown={(e) => {
-              if (e.target === e.currentTarget) closePanel();
-            }}
+          <Panel
+            title={t(modal)}
+            settings={modal === "Settings"}
+            close={closePanel}
           >
             <article
-              role="dialog"
+              role={modal === "Settings" ? undefined : "dialog"}
               className={modal === "My profile" ? "profile" : undefined}
             >
               <h2>
@@ -1755,7 +1807,7 @@ function App() {
                 </>
               )}
             </article>
-          </div>
+          </Panel>
         )
       )}
     </div>

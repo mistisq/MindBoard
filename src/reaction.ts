@@ -20,7 +20,11 @@ export function inBook(move: Pick<Move, "after">) {
   return openingPositions.has(positionKey(move.after));
 }
 
-export function reaction(label?: Grade["label"], book = false) {
+export function reaction(
+  label?: Grade["label"],
+  book = false,
+  grade?: Pick<Grade, "loss" | "swing">,
+) {
   if (book) return "book";
   switch (label) {
     case "Blunder":
@@ -28,7 +32,14 @@ export function reaction(label?: Grade["label"], book = false) {
     case "Mistake":
       return "concerned";
     case "Inaccuracy":
-      return "curious";
+      return "inaccurate";
+    case "Great":
+      return "great";
+    case "Good":
+      // Half the inaccuracy threshold, for the coach only.
+      return grade && (grade.loss >= 25 || grade.swing >= 3)
+        ? "curious"
+        : "calm";
     case "Brilliant":
       return "brilliant";
     case "Best":
@@ -46,10 +57,18 @@ export const symbols: Record<Mood, string> = {
   calm: "",
   shocked: marks.Blunder,
   concerned: marks.Mistake,
-  curious: marks.Inaccuracy,
+  inaccurate: marks.Inaccuracy,
+  great: marks.Great,
+  curious: "?!",
   brilliant: marks.Brilliant,
   best: marks.Best,
   book: "📖",
   win: "#",
   loss: "#",
 };
+
+export function pose(mood: Mood) {
+  if (mood === "great") return "brilliant";
+  if (mood === "inaccurate") return "concerned";
+  return mood;
+}
