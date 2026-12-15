@@ -150,7 +150,7 @@ export function ThemeStudio({
       <div className="studioTop">
         <div>
           <strong>
-            <img src="/raven.svg" alt="" />
+            <img src="/raven.jpg" alt="" />
             MistiChess
           </strong>
           <span>{t("Themes")}</span>

@@ -138,7 +138,9 @@ test("pauses for a blunder and restores the position on retry", async ({
     "Your opponent can force checkmate.",
   );
   await expect(page.locator(".moves .badge.Blunder")).toBeVisible();
-  await expect(page.locator(".raven[data-mood=shocked] text")).toBeVisible();
+  const raven = page.locator(".raven[data-mood=shocked]");
+  await expect(raven).toHaveCSS("background-image", /raven-moves.jpg/);
+  await expect(raven).toHaveCSS("background-position", "0% 0%");
   await expect(page.locator(".arrows path")).toHaveCount(1);
   await page.getByText("Retry move").click();
   await expect(page.locator(".moves button")).toHaveCount(2);
@@ -401,6 +403,9 @@ test("menu scrolls independently and describes all move badges", async ({
   await page.setViewportSize({ width: 360, height: 640 });
   await page.getByTitle("Menu").click();
   const menu = page.locator(".gameMenu");
+  expect(
+    await menu.evaluate((el) => innerWidth - el.getBoundingClientRect().right),
+  ).toBeLessThanOrEqual(13);
   await menu.getByText("Icon guide").click();
   await expect(menu.locator(".guide .badge")).toHaveCount(7);
   await expect(menu.locator(".guide")).toContainText("serious error");
@@ -1248,6 +1253,13 @@ test("keeps setup choices across settings and themes and starts a custom clock",
   await expect(setup.getByText("White", { exact: true })).toBeDisabled();
   await minutes.fill("7");
   await setup.getByText("Settings").click();
+  await expect(setup).toBeVisible();
+  await expect(page.locator(".settingsDrawer")).toBeVisible();
+  expect(
+    await page
+      .locator(".settingsDrawer")
+      .evaluate((el) => innerWidth - el.getBoundingClientRect().right),
+  ).toBeLessThanOrEqual(13);
   await page.locator(".veil").getByTitle("Close").click();
   await setup.getByText("Themes").click();
   await expect(page.locator(".studio")).toBeVisible();

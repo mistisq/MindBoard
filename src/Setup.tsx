@@ -127,7 +127,7 @@ export function Setup({
     >
       <div className="setupBar">
         <div className="brand">
-          <img src="/raven.svg" alt="" />
+          <img src="/raven.jpg" alt="" />
           MistiChess
         </div>
         {languages}
