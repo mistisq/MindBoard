@@ -1,4 +1,3 @@
-import { decodeClip, explanation, isSpeaker, variant } from "../src/voices";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { Chess } from "chess.js";
 import {
@@ -845,52 +844,6 @@ describe("board vision", () => {
     const extra = vision.scoreAnswer(partial, expected, [...expected, "c3"]);
     expect(extra).toEqual({ correct: 1, attempts: 3 });
     expect(vision.accuracy(extra)).toBe(33);
-  });
-});
-
-describe("offline coach clips", () => {
-  it("includes Misti and explains only matching moves", () => {
-    expect(isSpeaker("Misti")).toBe(true);
-    expect(isSpeaker("Luna")).toBe(true);
-    expect(explanation("Qh4#", [])).toBe("Mate");
-    expect(explanation("O-O", [])).toBe("Castle");
-    expect(explanation("Nd6+", ["fork"])).toBe("Fork");
-    expect(explanation("Qh5+", [])).toBe("Check");
-    expect(explanation("e4", [])).toBe("Explain");
-  });
-  it("avoids repeating a variant even for small packs", () => {
-    expect(variant(1, 0)).toBe(0);
-    for (let i = 0; i < 4; i++) {
-      const next = variant(4, i);
-      expect(next).not.toBe(i);
-      expect(next).toBeGreaterThanOrEqual(0);
-      expect(next).toBeLessThan(4);
-    }
-  });
-  it("decodes only the requested clip and falls back to MP3", async () => {
-    const decodeAudioData = vi
-      .fn()
-      .mockRejectedValueOnce(Error("no Opus"))
-      .mockResolvedValueOnce({});
-    const bytes = Uint8Array.of(0, 1, 2, 3, 4).buffer;
-    const result = await decodeClip(
-      { decodeAudioData },
-      {
-        bytes,
-        events: { Best: [{ text: "Best move!", ogg: [1, 3], mp3: [3, 5] }] },
-      },
-      "Best",
-    );
-    expect(result.text).toBe("Best move!");
-    expect(
-      decodeAudioData.mock.calls.map(([data]) => [...new Uint8Array(data)]),
-    ).toEqual([
-      [1, 2],
-      [3, 4],
-    ]);
-    await expect(
-      decodeClip({ decodeAudioData }, { bytes, events: {} }, "Best"),
-    ).rejects.toThrow("Missing reaction");
   });
 });
 

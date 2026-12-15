@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { appendFileSync, cpSync, readFileSync } from "node:fs";
+import {
+  appendFileSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+} from "node:fs";
 import { join, resolve } from "node:path";
 import express from "express";
 import { once } from "node:events";
@@ -32,7 +38,15 @@ test("reload upgrades a controlled page and preserves offline engine play", asyn
       /src="(\/assets\/index-.*?\.js)"/,
     )?.[1];
   }
+  // Simulate upgrading a checkout that generated coach audio in public.
+  const legacy = join(cwd, "public/voice-packs");
+  mkdirSync(legacy, { recursive: true });
+  appendFileSync(join(legacy, "old.bin"), "legacy audio");
   const first = build();
+  expect(existsSync(join(cwd, "dist/voice-packs"))).toBe(false);
+  expect(readFileSync(join(cwd, "dist/sw.js"), "utf8")).not.toContain(
+    "/voice-packs/",
+  );
   const app = express();
   app.get("/bot.svg", (_req, res) => res.sendStatus(404));
   app.use(express.static(join(cwd, "dist")));

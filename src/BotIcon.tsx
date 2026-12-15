@@ -8,7 +8,7 @@ const pieces = new Map([
 export function BotIcon({ elo }: { elo?: number }) {
   const piece = pieces.get(elo ?? 0);
   if (!piece) return <img src="/bot.svg" alt="" />;
-  const ivory = "#ffdda0";
+  const ivory = "#ddf3e2";
   return (
     <svg
       aria-hidden="true"
@@ -16,8 +16,8 @@ export function BotIcon({ elo }: { elo?: number }) {
       data-piece={piece}
       viewBox="0 0 100 100"
     >
-      <rect width="100" height="100" rx="15" fill="#faf1df" />
-      <g fill="none" stroke="#e8882d" strokeWidth="5">
+      <rect width="100" height="100" rx="15" fill="#272e2c" />
+      <g fill="none" stroke="#4ca371" strokeWidth="5">
         {piece === "bishop" && <path d="M0 67L100 27M0 77L100 37" />}
         {(piece === "rook" || piece === "queen") && (
           <path
@@ -29,8 +29,8 @@ export function BotIcon({ elo }: { elo?: number }) {
         )}
       </g>
       <g
-        fill="#f49b40"
-        stroke="#42271b"
+        fill="#76bb8d"
+        stroke="#0c1b13"
         strokeWidth="2.3"
         strokeLinejoin="round"
         strokeLinecap="round"
@@ -39,7 +39,7 @@ export function BotIcon({ elo }: { elo?: number }) {
         <path d="M37 68C36 74 26 74 30 82Q50 88 70 82C74 74 64 74 63 68Z" />
         {piece !== "knight" && (
           <path
-            fill={piece === "pawn" ? ivory : "#f49b40"}
+            fill={piece === "pawn" ? ivory : "#76bb8d"}
             d="M42 34Q45 55 37 68H63Q55 55 58 34Z"
           />
         )}

@@ -6,7 +6,7 @@ Use Node.js 24. Run `npm ci` and `npm run dev`, then open http://localhost:3000.
 
 For offline reload, run `npm run build` and `npm start`. Visit the production site once on localhost or HTTPS and let the service worker install. It saves the board, exercises, fonts, sounds and engine on the device. While online, use **Settings → Reset app cache** to rebuild that copy. This reloads the page and ends the live session. Saved games, settings and custom sounds stay on the device. You can also run the local server without internet after installing the dependencies.
 
-Open **Settings → Themes** or **Menu → Themes** to preview 31 board palettes and 15 piece styles, toggle coordinates and audition custom sounds. Apply saves these choices on this device. Reset restores the settings you opened with. Back to Game or Escape discards the draft. The speaker control changes game audio immediately. Board vision exercises use their own coordinate rules.
+Open **Settings → Themes** or **Menu → Themes** to preview 31 board palettes and 26 piece styles, toggle coordinates and audition custom sounds. Apply saves these choices on this device. Reset restores the settings you opened with. Back to Game or Escape discards the draft. The speaker control changes game audio immediately. Board vision exercises use their own coordinate rules.
 
 The welcome menu also previews board and piece styles. Choose from 25 languages. Russian covers the full English catalog. Other languages fall back to English for missing strings. Run `npm run locales:report` to list missing direct translations as TODOs for each language. Register new English UI keys in `messages` in `src/language.ts` (use `{}` when no translations for that table are ready) and add Russian text in `src/locales.ts`. Course titles, steps and explanations are included automatically. These preferences stay in local storage. Select White or Black to start, or close the menu to explore the classroom.
 
@@ -38,9 +38,9 @@ Right-click a piece or square to pin it in gold. Drag with the right mouse butto
 
 Repeat a mark to remove it, or use the eraser to clear your notes. Notes follow board flips and clear on an ordinary board click or position change. They leave coach hints and legal moves intact.
 
-With Coach Feedback enabled, the owl reacts to your untimed moves and keeps your feedback visible through the bot reply. Practice feedback also follows your attempt. The owl opens its beak in surprise for a blunder, looks concerned after smaller errors, and cheers for strong moves. Animations respect reduced motion. All six coaches use [local English and Russian recordings](voices/README.md). Coach voice is on by default. Turn it off below the coach to keep only piece sounds, or use the speaker in the header to mute both.
+With Coach Feedback enabled, the owl reacts to your untimed moves and keeps your feedback visible through the bot reply. Practice feedback also follows your attempt. The owl opens its beak in surprise for a blunder, looks concerned after smaller errors, and cheers for strong moves. Animations respect reduced motion. All six coaches give visual feedback without speech. The speaker button controls piece sounds.
 
-Every game shows the latest move grade on the board and keeps both players’ grades in history. Timed play never waits for coaching. Rapid moves cancel unfinished speech. Lessons and puzzles keep their existing practice feedback.
+Every game shows the latest move grade on the board and keeps both players’ grades in history. Timed play never waits for coaching. Lessons and puzzles keep their existing practice feedback.
 
 The game estimates a blunder when a playable position becomes losing or a clear advantage disappears. The required estimated win-chance drop is 25, 23, 21, 19 or 17 percentage points from Beginner through Master. My twin uses 21. Opponent difficulty is a rough proxy for the player's skill. The engine evaluates the consequences of sacrifices, missed tactics and forced mates. A large material change alone does not determine the grade.
 

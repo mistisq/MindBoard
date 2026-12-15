@@ -4,11 +4,35 @@
 }
 :root {
   font-family: "DM Sans Variable", sans-serif;
-  color: #302c29;
-  background: #f8f7f3;
-  --accent: #bb512c;
-  --line: #e7e3dd;
+  color: var(--text);
+  background: var(--canvas);
+  color-scheme: dark;
+  --canvas: #16181a;
+  --surface: #1e2124;
+  --line: #34383d;
+  --control: #262a2e;
+  --hover: #2d3236;
+  --text: #f6f7f8;
+  --muted: #abb2bc;
+  --accent: #87c99b;
+  --selected: #272e2c;
+  --action: #477c58;
+  --action-hover: #528f66;
+  --green: #4ca371;
+  --error: #ffb09c;
   --size: min(620px, calc(100vh - 294px), 56vw);
+}
+dialog,
+select,
+textarea {
+  background: var(--surface);
+  color: var(--text);
+}
+form input {
+  background: transparent;
+}
+a {
+  color: var(--accent);
 }
 button,
 select,
@@ -47,7 +71,7 @@ button {
   font-size: 15px;
 }
 button:hover:not(:disabled) {
-  background: #ede9e2;
+  background: var(--hover);
 }
 button:disabled {
   opacity: 0.45;
@@ -61,7 +85,7 @@ svg.lucide {
   stroke-width: 1.85;
 }
 header {
-  background: #fffefa;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .bar {
@@ -80,8 +104,8 @@ header {
 .brand svg {
   width: 36px;
   height: 36px;
-  fill: #ce6036;
-  color: #a04423;
+  fill: var(--green);
+  color: var(--action-hover);
   stroke-width: 1.45;
 }
 nav {
@@ -91,7 +115,7 @@ nav {
 nav button {
   height: 100%;
   border-radius: 0;
-  color: #69645f;
+  color: var(--muted);
   padding: 3px 11px 0;
   border-bottom: 3px solid transparent;
   font-weight: 600;
@@ -128,8 +152,8 @@ main {
   letter-spacing: -0.4px;
 }
 .avatar {
-  background: #f4dfcf;
-  color: #9f4424;
+  background: var(--selected);
+  color: var(--accent);
   width: 44px;
   height: 44px;
   justify-content: center;
@@ -140,16 +164,16 @@ main {
   height: 26px;
 }
 .human {
-  background: #dce9e2;
-  color: #386254;
+  background: var(--selected);
+  color: var(--accent);
 }
 .spacer {
   flex: 1;
 }
 .player button,
 .level {
-  background: #fffefa;
-  border: 1px solid #e1ddd6;
+  background: var(--surface);
+  border: 1px solid var(--line);
   box-shadow: 0 2px 2px #41240204;
 }
 .player button + button {
@@ -167,7 +191,7 @@ main {
   position: relative;
   border-radius: 8px;
   padding: 6px 10px;
-  color: #59534d;
+  color: var(--muted);
 }
 .level svg {
   width: 14px;
@@ -182,7 +206,7 @@ main {
 }
 .side {
   text-transform: capitalize;
-  color: #746e66;
+  color: var(--muted);
 }
 .disc,
 .turn:before {
@@ -194,17 +218,17 @@ main {
   border: 1px solid #b7b2ac;
 }
 .black {
-  background: #282723;
+  background: #101214;
 }
 .turn {
-  color: #33735b;
-  background: #e3efe7;
+  color: var(--accent);
+  background: var(--selected);
   border-radius: 30px;
   padding: 7px 13px;
 }
 .turn:before {
   content: "";
-  background: #469469;
+  background: var(--green);
   width: 8px;
   height: 8px;
   border: none;
@@ -218,8 +242,8 @@ main {
   overflow: hidden;
   border-radius: 13px;
   box-shadow:
-    0 2px 0 #83553b,
-    0 10px 24px #67452b20;
+    0 2px 0 #101214,
+    0 10px 24px #0002;
   user-select: none;
   container-type: inline-size;
 }
@@ -298,13 +322,13 @@ main {
   width: 28%;
   height: 28%;
   border-radius: 50%;
-  background: #40301e50;
+  background: #10171555;
 }
 .capture:after {
   width: 82%;
   height: 82%;
   background: none;
-  border: 5px solid #40301e55;
+  border: 5px solid #10171555;
 }
 aside {
   display: flex;
@@ -313,13 +337,13 @@ aside {
 }
 article {
   position: relative;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 19px;
   padding: 23px;
   box-shadow:
-    0 3px 6px #41230004,
-    0 1px 2px #41230004;
+    0 3px 6px #0002,
+    0 1px 2px #0002;
 }
 h2 {
   margin: 0;
@@ -333,13 +357,11 @@ h2 > svg {
   height: 22px;
 }
 .coach {
-  background: linear-gradient(125deg, #fffaf4, #fff3e7);
-  border-color: #efdbc9;
   padding: 25px;
 }
 .coach h2 > svg {
-  fill: #d97446;
-  color: #c05b2f;
+  fill: var(--green);
+  color: var(--green);
 }
 .owl {
   position: absolute;
@@ -352,7 +374,7 @@ h2 > svg {
 p {
   font-size: 15.5px;
   line-height: 1.55;
-  color: #554b42;
+  color: var(--text);
   margin: 14px 0 21px;
   overflow-wrap: anywhere;
 }
@@ -362,14 +384,14 @@ p {
 .coach small {
   display: block;
   margin-top: 10px;
-  color: #94502d;
+  color: var(--accent);
 }
 .row button,
 .new,
 .primary,
 .veil article > button {
-  background: white;
-  border: 1px solid #e3d7ca;
+  background: var(--control);
+  border: 1px solid var(--line);
   flex: 1;
   padding: 12px 4px;
   font-size: 14px;
@@ -380,17 +402,17 @@ p {
 }
 button.primary,
 .veil button.primary {
-  background: #bf542d;
+  background: var(--action);
   color: white;
-  border-color: #ae4925;
+  border-color: var(--action);
 }
 button.primary:hover:not(:disabled) {
-  background: #aa4522;
+  background: var(--action-hover);
 }
 form {
   margin-top: 13px;
-  background: white;
-  border: 1px solid #e5dcd3;
+  background: var(--control);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 4px 5px 4px 14px;
 }
@@ -402,7 +424,7 @@ input {
   font-size: 15px;
 }
 form:focus-within {
-  border-color: #bf542d;
+  border-color: var(--accent);
 }
 .history {
   display: flex;
@@ -416,10 +438,10 @@ form:focus-within {
   padding-bottom: 11px;
 }
 .history h2 > svg {
-  color: #675c54;
+  color: var(--muted);
 }
 .history h2 button {
-  color: #716b65;
+  color: var(--muted);
 }
 .scroll {
   flex: 1;
@@ -437,7 +459,7 @@ form:focus-within {
   align-content: center;
   gap: 11px;
   font-size: 15px;
-  color: #908983;
+  color: var(--muted);
 }
 .empty svg {
   width: 32px;
@@ -455,14 +477,14 @@ form:focus-within {
 .new {
   flex: none;
   color: #fff;
-  background: #302c29;
+  background: var(--action);
   font-size: 16px;
   height: 52px;
   border: none;
   border-radius: 12px;
 }
 .new:hover:not(:disabled) {
-  background: #524740;
+  background: var(--action-hover);
 }
 .moves {
   display: grid;
@@ -473,11 +495,11 @@ form:focus-within {
 }
 .moves span {
   padding: 8px;
-  color: #968d85;
+  color: var(--muted);
 }
 .activeMove {
-  background: #f8e6d6;
-  color: #9c421f;
+  background: var(--selected);
+  color: var(--accent);
 }
 .point {
   display: block;
@@ -499,7 +521,7 @@ form:focus-within {
   position: fixed;
   inset: 0;
   z-index: 5;
-  background: #231c175c;
+  background: #080a0caa;
   display: grid;
   place-items: center;
 }
@@ -630,10 +652,10 @@ textarea {
   top: 0;
   height: 100%;
   width: 12px;
-  background: #352f2b;
+  background: #25292e;
   border-radius: 9px;
   overflow: hidden;
-  box-shadow: 0 0 0 1px #d6cec5;
+  box-shadow: 0 0 0 1px #555a62;
 }
 .meter div {
   position: absolute;
@@ -703,7 +725,7 @@ textarea {
   box-shadow: inset 0 0 0 100px #ea3535bb;
 }
 .coach .miss {
-  color: #b02121;
+  color: var(--error);
   font-weight: 650;
 }
 .eval {
@@ -721,7 +743,7 @@ textarea {
 }
 .feedback {
   margin-top: 16px;
-  border-top: 1px solid #ebd8c8;
+  border-top: 1px solid var(--line);
   padding-top: 15px;
 }
 .feedback input {
@@ -735,7 +757,7 @@ textarea {
   border: 1px solid var(--line);
   padding: 6px;
   border-radius: 6px;
-  background: white;
+  background: var(--control);
 }
 .analysis {
   font-size: 14px;
@@ -743,16 +765,16 @@ textarea {
   margin: 12px 0;
 }
 .analysis strong {
-  color: #8c3c20;
+  color: var(--accent);
 }
 .analysis button {
   padding: 5px 8px;
-  background: white;
+  background: var(--control);
   border: 1px solid var(--line);
   margin: 3px 3px 0 0;
 }
 .analysis .selected {
-  background: #356953;
+  background: var(--action);
   color: white;
 }
 @media (max-width: 930px) {
@@ -790,12 +812,12 @@ textarea {
   flex-shrink: 0;
 }
 ::selection {
-  background: #f6d6b8;
-  color: #412719;
+  background: var(--selected);
+  color: var(--text);
 }
 :focus-visible,
 .level:focus-within {
-  outline: 3px solid #bc572d;
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 .board > button:focus-visible {
@@ -803,7 +825,7 @@ textarea {
 }
 .promotion {
   position: absolute;
-  background: #30251d55;
+  background: #080a0caa;
 }
 .promotion article {
   width: min(92%, 360px);
@@ -821,10 +843,10 @@ textarea {
 .choices button {
   aspect-ratio: 1;
   padding: 3px;
-  background: #f6e8d5;
+  background: #bfc9c3;
 }
 .choices button:hover:not(:disabled) {
-  background: #f5cd93;
+  background: #e0efe4;
 }
 .choices svg {
   width: 100%;
@@ -832,13 +854,13 @@ textarea {
 }
 .course {
   padding: 10px 12px;
-  border: 1px solid #e5d6c8;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fffaf4;
+  background: var(--control);
   cursor: pointer;
 }
 .level:hover {
-  border-color: #d39a78;
+  border-color: var(--accent);
 }
 @supports (appearance: base-select) {
   select,
@@ -846,10 +868,10 @@ textarea {
     appearance: base-select;
   }
   select::picker(select) {
-    color: #302c29;
-    background: #fffefa;
-    border: 1px solid #e1d7cb;
-    box-shadow: 0 8px 28px #42250f26;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 28px #0002;
     border-radius: 14px;
     padding: 5px;
     margin-block: 5px;
@@ -874,12 +896,12 @@ textarea {
   }
   option:hover,
   option:focus-visible {
-    background: #f6eee3;
+    background: var(--hover);
     outline: none;
   }
   option:checked {
-    color: #993d1a;
-    background: #fbe2cd;
+    color: var(--accent);
+    background: var(--selected);
     font-weight: 750;
   }
 }
@@ -892,7 +914,7 @@ textarea {
   color: inherit;
 }
 .gameMenu::backdrop {
-  background: #231c175c;
+  background: #080a0caa;
 }
 .menuActions,
 .pieceStyles {
@@ -903,7 +925,7 @@ textarea {
 }
 .menuActions button {
   justify-content: start;
-  background: #f8f7f3;
+  background: var(--control);
   text-align: left;
 }
 .menuActions svg {
@@ -926,8 +948,8 @@ textarea {
 }
 .pieceStyles button[aria-pressed="true"] {
   border-color: var(--accent);
-  background: #fff5ea;
-  color: #973e21;
+  background: var(--selected);
+  color: var(--accent);
 }
 .pieceStyles span {
   display: flex;
@@ -939,12 +961,12 @@ textarea {
 }
 .gameMenu button.primary {
   width: 100%;
-  background: var(--accent);
+  background: var(--action);
   color: white;
   padding: 12px;
 }
 .gameMenu button.primary:hover {
-  background: #a04423;
+  background: var(--action-hover);
 }
 @media (max-width: 420px) {
   .gameMenu article {
@@ -956,16 +978,14 @@ textarea {
   }
 }
 .setup {
-  --accent: #cc5b22;
-  --line: #d9c6b6;
   width: 100%;
   height: 100dvh;
   max-width: none;
   max-height: none;
   border: 0;
   padding: 0;
-  color: #42261b;
-  background: radial-gradient(ellipse, #fffaf1, #faf3e9);
+  color: var(--text);
+  background: var(--canvas);
 }
 body:has(.setup[open]) {
   overflow: hidden;
@@ -975,7 +995,7 @@ body:has(.setup[open]) {
   flex-direction: column;
 }
 .setup::backdrop {
-  background: #faf3e9;
+  background: var(--canvas);
 }
 .setupBar,
 .pickers,
@@ -986,6 +1006,7 @@ body:has(.setup[open]) {
   gap: 12px;
 }
 .setupBar {
+  background: var(--surface);
   padding: 14px 5%;
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
@@ -1029,10 +1050,10 @@ body:has(.setup[open]) {
   align-items: center;
   width: min(932px, 94%);
   padding: 32px;
-  border: 2px solid #543528;
+  border: 2px solid var(--line);
   border-radius: 18px;
-  box-shadow: 8px 9px #87522530;
-  background: #fffdf8;
+  box-shadow: 8px 9px #0002;
+  background: var(--surface);
   margin: auto;
   flex: none;
 }
@@ -1051,7 +1072,7 @@ body:has(.setup[open]) {
   order: 3;
 }
 .setup .sample {
-  border: 2px solid #513123;
+  border: 2px solid var(--line);
   border-radius: 11px;
 }
 .setup .opponent {
@@ -1082,17 +1103,17 @@ body:has(.setup[open]) {
 }
 .setup .sides button {
   min-height: 54px;
-  background: #e36d2e;
-  border: 2px solid #df6b2c;
+  background: var(--action);
+  border: 2px solid var(--action);
   font-weight: 700;
 }
 .setup .sides button:first-child {
-  background: #fff9f0;
+  background: var(--control);
   color: inherit;
-  box-shadow: 0 0 0 4px #efc5a573;
+  box-shadow: 0 0 0 3px #57926933;
 }
 .setup .sides button:first-child:hover {
-  background: #ffe6ce;
+  background: var(--selected);
 }
 .setup p {
   font-weight: 650;
@@ -1179,7 +1200,7 @@ body:has(.setup[open]) {
 .setup select:not(.level select),
 .gameMenu select {
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
   border-radius: 9px;
   padding: 9px;
   min-width: 0;
@@ -1200,7 +1221,7 @@ body:has(.setup[open]) {
   font-size: 15px;
 }
 .opponent .level {
-  background: #f3efe9;
+  background: var(--control);
 }
 .setup h3 {
   font-size: 15px;
@@ -1219,20 +1240,20 @@ body:has(.setup[open]) {
 }
 .times button[aria-pressed="true"] {
   border-color: var(--accent);
-  color: #993d1a;
-  background: #fff1e4;
+  color: var(--accent);
+  background: var(--selected);
 }
 .setup p {
   margin: 20px 0 12px;
-  color: #695f57;
+  color: var(--muted);
 }
 .sides button {
   flex: 1;
-  background: var(--accent);
+  background: var(--action);
   color: white;
 }
 .sides button:hover:not(:disabled) {
-  background: #983d20;
+  background: var(--action-hover);
 }
 .sides svg {
   width: 32px;
@@ -1241,13 +1262,13 @@ body:has(.setup[open]) {
 .player time {
   font-variant-numeric: tabular-nums;
   font-size: 17px;
-  background: #eae6df;
+  background: var(--control);
   padding: 5px 10px;
   border-radius: 7px;
   font-weight: 750;
 }
 .player time.activeClock {
-  background: #392e28;
+  background: var(--action);
   color: white;
 }
 @media (max-width: 720px) {
@@ -1355,7 +1376,7 @@ dialog,
   margin: 14px 0;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fcfaf6;
+  background: var(--control);
 }
 summary {
   cursor: pointer;
@@ -1437,7 +1458,7 @@ nav button,
   align-items: center;
   gap: 8px;
   margin: 9px 0;
-  color: #766355;
+  color: var(--muted);
   font-size: 13px;
 }
 .noteTools span {
@@ -1448,11 +1469,11 @@ nav button,
   font-size: 13px;
   padding: 6px 9px;
   gap: 5px;
-  background: #fffefa;
+  background: var(--surface);
   border: 1px solid var(--line);
 }
 .noteTools button[aria-pressed="true"] {
-  background: var(--accent);
+  background: var(--action);
   color: white;
 }
 .noteTools svg {
@@ -1546,7 +1567,7 @@ nav button,
   bottom: 8px;
   left: 8px;
   pointer-events: none;
-  background: #241e19e8;
+  background: #202428eb;
   color: white;
   border-radius: 8px;
   padding: 6px 10px;
@@ -1554,12 +1575,12 @@ nav button,
   z-index: 99;
 }
 .veil .savedGame {
-  background: #f8f7f3;
+  background: var(--control);
   padding: 12px;
   line-height: 1.5;
 }
 .veil .savedGame:hover {
-  background: #fbe2cd;
+  background: var(--selected);
 }
 
 .veil article.profile {
@@ -1572,7 +1593,7 @@ nav button,
   gap: 6px;
 }
 .periods button[aria-pressed="true"] {
-  background: var(--accent);
+  background: var(--action);
   color: white;
 }
 .profileGrid {
@@ -1612,7 +1633,7 @@ nav button,
   text-align: right;
 }
 .causeRow[aria-pressed="true"] {
-  background: #fbe8de;
+  background: var(--selected);
 }
 .causeRow svg {
   vertical-align: middle;
@@ -1625,12 +1646,12 @@ nav button,
   border-radius: 8px;
 }
 .track span {
-  background: var(--accent);
+  background: var(--action);
 }
 .insight {
   display: block;
   font-weight: 700;
-  color: #994223;
+  color: var(--accent);
 }
 @media (max-width: 680px) {
   .profileGrid {
@@ -1654,14 +1675,14 @@ nav button,
 }
 .intentPicker button {
   display: inline-flex;
-  background: white;
+  background: var(--control);
   margin: 3px;
   padding: 8px 11px;
   font-size: 14px;
 }
 .intentPicker button[aria-pressed="true"],
 .intentPicker button[aria-pressed="true"]:hover {
-  background: var(--accent);
+  background: var(--action);
   color: white;
 }
 .intentResult {
@@ -1669,26 +1690,26 @@ nav button,
 }
 .intentStats {
   padding: 12px 16px;
-  background: #fff3e7;
+  background: var(--selected);
   border-radius: 12px;
 }
 
 .twinStatus {
   flex-basis: 100%;
-  color: #695f57;
+  color: var(--muted);
   line-height: 1.4;
 }
 .lessonTasks button[aria-current="step"] {
   border-color: var(--accent);
   color: var(--accent);
-  background: #fff5eb;
+  background: var(--selected);
 }
 .endless select {
   flex: 1;
   min-width: 0;
 }
 .puzzleModes button[aria-pressed="true"] {
-  background: #f5cd93;
+  background: var(--selected);
 }
 
 .daily {
@@ -1717,8 +1738,8 @@ nav button,
   box-shadow: inset 0 0 0 2px var(--accent);
 }
 .daily .days button.solved {
-  color: #216243;
-  background: #e4f4e9;
+  color: var(--accent);
+  background: var(--selected);
 }
 
 dialog.vision {
@@ -1740,7 +1761,7 @@ dialog.vision {
 }
 .visionStats {
   text-align: center;
-  background: #f8f7f3;
+  background: var(--control);
   font-size: 13px;
   padding: 8px;
   border-radius: 12px;
@@ -1768,29 +1789,29 @@ dialog.vision {
   justify-content: center;
 }
 .visionAnswers button:not(.primary) {
-  background: #f8f7f3;
+  background: var(--control);
   min-height: 44px;
   border: 1px solid var(--line);
 }
 .visionAnswers button[aria-pressed="true"],
 .visionAnswers button:not(.primary):hover {
-  background: #fbe2cd;
+  background: var(--selected);
   border-color: var(--accent);
 }
 .vision [role="status"] {
   min-height: 22px;
   text-align: center;
-  color: #33735b;
+  color: var(--accent);
 }
 .vision .miss[role="status"] {
-  color: #af3924;
+  color: var(--error);
 }
 .vision .picked::after {
   content: "";
   width: 40%;
   height: 40%;
   border-radius: 50%;
-  background: #613b1c;
+  background: #111;
   border: 2px solid white;
 }
 .vision label:has(input) {
@@ -1823,7 +1844,7 @@ dialog.vision {
 .mentorPicker {
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 1px solid #ebd7bf;
+  border-top: 1px solid var(--line);
   justify-content: space-between;
   font-size: 14px;
   font-weight: 600;
@@ -1831,9 +1852,9 @@ dialog.vision {
 .mentorPicker select {
   font: inherit;
   color: inherit;
-  border: 1px solid #e1c9ab;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fffefa;
+  background: var(--surface);
   padding: 6px 12px;
   cursor: pointer;
 }
@@ -1850,8 +1871,8 @@ dialog.vision {
   padding: 6px;
 }
 .mentorPicker button[aria-pressed="true"] {
-  background: #ffe1be;
-  color: #8d391c;
+  background: var(--selected);
+  color: var(--accent);
 }
 
 @media (max-width: 720px) and (max-height: 790px) {
@@ -1881,8 +1902,8 @@ dialog.vision {
   height: 48px;
   flex: none;
   border-radius: 13px;
-  background: #fffefa;
-  box-shadow: 0 0 0 1px #e1c9ab;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
   padding: 2px;
   object-fit: contain;
 }
@@ -1893,19 +1914,16 @@ dialog.vision {
 }
 .companion .coachName {
   margin-left: auto;
-  color: #774025;
+  color: var(--accent);
   font-size: 15px;
 }
 .companion .coachFace {
   margin-left: 0;
 }
-.companion:has(.voiceSettings[data-speaking="true"]) .coachFace {
-  box-shadow: 0 0 0 3px #337375;
-}
 .companion > div[aria-live] {
   position: relative;
-  background: #fffefa;
-  border: 1px solid #ebd7bf;
+  background: var(--surface);
+  border: 1px solid var(--line);
   padding: 12px 15px;
   border-radius: 16px 4px 16px 16px;
   width: 100%;
@@ -1919,41 +1937,14 @@ dialog.vision {
   width: 12px;
   height: 12px;
   background: inherit;
-  border: solid #ebd7bf;
+  border: solid var(--line);
   border-width: 1px 0 0 1px;
   transform: rotate(45deg);
 }
-.voiceSettings {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
-  color: #483627;
-  font-size: 14px;
-  font-weight: 600;
-}
-.voiceSettings label {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-}
-.voiceSettings :is(button, select, input),
 .companion .mentorPicker select {
   min-height: 44px;
   margin: 0;
-  accent-color: #933d1e;
-}
-.voiceSettings :is(button, select) {
-  background: #fffefa;
-  border: 1px solid #ad8264;
-  color: #483627;
-  border-radius: 10px;
-  padding: 8px 10px;
-}
-.voiceSettings button[aria-pressed="true"] {
-  background: #ffe1be;
-  color: #823316;
+  accent-color: var(--green);
 }
 @media (max-width: 720px) {
   .setup .setupBot > :is(svg, img),
@@ -1964,13 +1955,6 @@ dialog.vision {
     border-radius: 10px;
   }
 }
-.voiceCaption {
-  width: 100%;
-  border-left: 3px solid #337375;
-  padding: 4px 10px;
-  line-height: 1.5;
-}
-
 .moves button {
   justify-content: space-between;
   gap: 4px;
@@ -1981,29 +1965,21 @@ dialog.vision {
   flex: none;
   pointer-events: auto;
 }
-.coach:not(.companion):has(.voiceSettings[data-speaking="true"]) .coachFace {
-  border-radius: 14px;
-  outline: 2px solid #337375;
-}
-
 /* Theme studio */
 dialog.studio {
-  color-scheme: dark;
-  --edge: #34383d;
-  --surface: #1e2124;
   width: 100%;
   height: 100dvh;
   max-width: none;
   max-height: none;
   border: 0;
   padding: 0;
-  background: #16181a;
-  color: #abb2bc;
+  background: var(--canvas);
+  color: var(--muted);
   font-size: 13px;
 }
 .studioTop {
   background: var(--surface);
-  border-bottom: 1px solid var(--edge);
+  border-bottom: 1px solid var(--line);
 }
 .studioTop > div,
 .studioBody {
@@ -2029,15 +2005,15 @@ dialog.studio {
 }
 .studioTop strong {
   font-size: 20px;
-  color: #f6f7f8;
-  border-right: 1px solid var(--edge);
+  color: var(--text);
+  border-right: 1px solid var(--line);
   padding-right: 20px;
   letter-spacing: -0.5px;
 }
 .studioTop strong svg {
   width: 26px;
   height: 26px;
-  color: #4ca371;
+  color: var(--green);
   fill: currentColor;
 }
 .studio button,
@@ -2049,12 +2025,12 @@ dialog.studio {
 }
 .studio button:hover:enabled,
 .eventSound label:hover {
-  background: #2d3236;
+  background: var(--hover);
   color: white;
 }
 .studioTop button {
   margin-left: auto;
-  border: 1px solid var(--edge);
+  border: 1px solid var(--line);
 }
 .studio button svg,
 .eventSound svg {
@@ -2070,7 +2046,7 @@ dialog.studio {
 .themePreview,
 .themePanel {
   background: var(--surface);
-  border: 1px solid var(--edge);
+  border: 1px solid var(--line);
   border-radius: 10px;
 }
 .themePreview {
@@ -2143,7 +2119,7 @@ dialog.studio {
 .themeTabs,
 .themeFooter {
   padding: 0 19px;
-  border-bottom: 1px solid var(--edge);
+  border-bottom: 1px solid var(--line);
   gap: 6px;
 }
 .themeTabs button {
@@ -2153,7 +2129,7 @@ dialog.studio {
 }
 .themeTabs [aria-pressed="true"] {
   color: white;
-  border-color: #569369;
+  border-color: var(--green);
 }
 .themeOptions {
   overflow: auto;
@@ -2170,7 +2146,7 @@ dialog.studio {
   gap: 11px;
 }
 .themeGrid button {
-  border: 1px solid var(--edge);
+  border: 1px solid var(--line);
   padding: 9px 2px;
   gap: 5px;
   flex-direction: column;
@@ -2178,9 +2154,9 @@ dialog.studio {
   border-radius: 9px;
 }
 .themeGrid [aria-pressed="true"] {
-  border-color: #60996d;
-  box-shadow: inset 0 0 0 1px #60996d;
-  background: #272e2c;
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+  background: var(--selected);
   color: #fff;
 }
 .themeGrid span {
@@ -2188,19 +2164,27 @@ dialog.studio {
   aspect-ratio: 1;
   border-radius: 7px;
 }
+.moreColors {
+  margin-top: 16px;
+}
+.moreColors summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
 .themeGrid .knights {
   display: flex;
+  align-items: center;
+  gap: 8px;
   width: 94%;
   justify-content: center;
 }
 .knights svg {
-  width: 50%;
-  height: 100%;
+  filter: drop-shadow(0 0 1px #ffffff70);
 }
 .themeFooter {
   grid-row: 4;
   min-height: 62px;
-  border-top: 1px solid var(--edge);
+  border-top: 1px solid var(--line);
   border-bottom: 0;
 }
 .themeFooter label,
@@ -2211,26 +2195,26 @@ dialog.studio {
 .themeFooter input {
   width: 16px;
   height: 16px;
-  accent-color: #538b65;
+  accent-color: var(--green);
   margin: 0;
 }
 .themeFooter button:last-child,
 .themeFooter button:last-child:hover {
   color: white;
-  background: #477c58;
+  background: var(--action);
 }
 .themeFooter button:last-child:hover {
-  background: #528f66;
+  background: var(--action-hover);
 }
 .eventSound {
-  border-top: 1px solid var(--edge);
+  border-top: 1px solid var(--line);
   padding: 16px 0;
   color: white;
   font-size: 15px;
 }
 .eventSound small {
   display: block;
-  color: #abb2bc;
+  color: var(--muted);
   margin-top: 3px;
 }
 .soundIntro {
@@ -2238,7 +2222,7 @@ dialog.studio {
 }
 .eventSound label {
   position: relative;
-  border: 1px solid var(--edge);
+  border: 1px solid var(--line);
   cursor: pointer;
 }
 .eventSound input {
@@ -2254,7 +2238,7 @@ dialog.studio {
 }
 .studio [role="alert"] {
   padding: 8px 18px;
-  color: #ffb09c;
+  color: var(--error);
 }
 @media (max-width: 900px) {
   .studioBody,

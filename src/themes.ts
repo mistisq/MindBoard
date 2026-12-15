@@ -43,8 +43,8 @@ export function savedCoordinates() {
 export function savedTheme(): Theme {
   try {
     const saved = localStorage.getItem("mistichess.board");
-    return themes.find((name) => name === saved) ?? "Walnut";
+    return themes.find((name) => name === saved) ?? "Green";
   } catch {
-    return "Walnut";
+    return "Green";
   }
 }
